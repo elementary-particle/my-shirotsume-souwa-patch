@@ -1,0 +1,1535 @@
+//8-26. エクストラvs暗殺者
+
+#base_path "../"
+
+//===================================================
+page Main
+{
+
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "白", -9, 0, 0, 800, 600, white );
+	
+// 背景指定
+	CreateColor( "背", -10, 0, 0, 800, 600, black );
+	wait 1000;
+	Opaque( "白", 800, 0, true );
+	Delete( "白" );
+	
+// １段落準備
+
+	//仮ＢＧＭ
+	SoundPlayEx( BGM0, "M/BGM_01.ogg", 950, 0, 1000, true );
+
+	wait 400;
+	
+	CreateImage("CG1", 0, 0, 96, "I08/8-26-1.png");
+	Opaque("CG1", 0,0,false);
+	Opaque("CG1", 500, 1000,false);
+	Zoom("CG1", 0, 2000,false);
+	ZoomEx("CG1", 500, 1000, 1000, false, "DecSin");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇し", 101, 230, 41, 271, 133, "Rock", invalid, 
+	"品<TYPE interval=30>……</TYPE>藤<TYPE interval=30>……</TYPE>小<TYPE interval=30>……</TYPE>姐<TYPE interval=30>……");
+	Request("津名川セリフ◇し","Enter");
+	WaitAction("*");
+	
+	wait 400;
+
+	CreateImage("CG2", 0, 200, 331, "I08/8-26-2.bmp");
+	Opaque("CG2", 0,0,false);
+	Opaque("CG2", 1000,1000,false);
+	wait 500;
+
+	CreateBalloon("エマセリフ◇品藤", 101, 651, 301, 175, 96, "Clay", invalid, 
+	"品藤小姐<TYPE interval=30>……");
+	Request("エマセリフ◇品藤","Enter");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("透花セリフ◇いやぁ", 101, 341, 467, 131, 87, "Ellipse", invalid, 
+	"呀呀");
+	Request("透花セリフ◇いやぁ","Enter");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("沙友セリフ◇沈黙", 101, 105, 369, 139, 85, "WormEllipse", invalid, 
+	"<TYPE interval=30>……");
+	Request("沙友セリフ◇沈黙","Enter");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	Delete("*セリフ*");
+	Delete("CG*");
+	
+	//プリクリ
+	CreateBalloon("兎セリフ◇お別れ", 101, 64, 215, 274, 148, "PolyRect", invalid, 
+	"那……<BR> 告束了？");
+	CreateBalloon("兎セリフ◇そんなに", 101, 152, 302, 350, 140, "PolyRect", invalid, 
+	"<TYPE interval=50>那心嘛<BR>，上就把送到同一个地方去");
+	Request( "*◇*", "Erase" );
+
+	CreateImage("CG3", 0, 430, 144, "I08/8-26-3.bmp");
+	Opaque("CG3", 0,0,false);
+	Opaque("CG3", 1000,1000,false);
+	Move("CG3", 6000, 300, @0, false); 
+
+	wait 1000;
+	
+	Request( "*お別れ", "TapEnter" );
+	WaitAction("兎セリフ◇お別れ");
+	
+	wait 400;
+	
+	Request( "*そんなに", "TapEnter" );
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+//グロックを放つ津名川
+
+	//変更
+	SoundPlayEx( SE2, "K/弾倉にこめrev.wav", 1000, 0, 1000, false );
+
+
+	CreateBalloon("津名川セリフ◇貴様", 201, 38, 50, 302, 214, "Star", invalid, 
+	"<FONT size=26>家！");
+	Request("津名川セリフ◇貴様","ShockEnter");
+	CreateImage("CG4", 200, out_left, middle, "I08/8-26-4.bmp");
+	CreateImage("CG4/Light", 0, 0, 0, "I08/8-26-4b.bmp");
+	Delete( "CG3" );
+	Delete( "兎セリフ*" );
+	Opaque("CG4/Light", 0, 0, false);
+	MoveEx("CG4", 200, -192, @0, true, "DecSin"); 
+	WaitAction("*");
+
+	// ♪銃撃音
+	//変更
+	SoundPlayEx( SE1, "K/８話津名川銃.wav", 1000, 0, 1000, false );
+
+	Opaque("CG4/Light", 0, 1000, false);
+	ShakeMove("CG4", 300, @0, @0, 16, 0, 0, 0, false);
+	Opaque("CG4/Light", 300,  0, true);
+
+	// ♪銃撃音
+	//変更
+	SoundPlayEx( SE1, "K/８話津名川銃.wav", 1000, 0, 1000, false );
+
+	Opaque("CG4/Light", 0, 1000, false);
+	ShakeMove("CG4", 300, @0, @0, 32, 0, 0, 0, false);
+	Opaque("CG4/Light", 300,    0, true);
+	
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	Delete("*セリフ*");
+	Delete("CG*");
+
+//兎はすっと弾丸をかわす。まるで弾が見えているかのように
+	
+	CreateWindow("兎", 0, 250, 0, 200, 600, true);
+	CreateImage("兎/CG5", 0, -18, -600, "I08/8-26-5.bmp");
+	CreateColorEx("兎/光", 0, 0, 0, 200, 600, white, "Add");
+	Opaque("兎/光", 0,0, false);
+	Draw();
+	MoveEx("兎", 1600, 200, 0, false, AccSig);
+	MoveEx("兎/CG5", 100, -173, -583, true, AccSig);
+
+
+	// ♪銃撃音
+	//変更
+	SoundPlayEx( SE1, "K/８話津名川銃２.wav", 1000, 0, 1000, false );
+
+
+	Opaque("兎/光", 0,1000, false);
+	Opaque("兎/光", 300, 0, false);
+	MoveEx("兎/CG5", 100, -33, -428, true, AccSig);
+	MoveEx("兎/CG5", 100, -240, -358, true, AccSig);
+	MoveEx("兎/CG5", 100, -85, -278, true, AccSig);
+
+
+	// ♪銃撃音
+	//変更
+	SoundPlayEx( SE1, "K/８話津名川銃３.wav", 1000, 0, 1000, false );
+
+
+	Opaque("兎/光", 0,1000, false);
+	Opaque("兎/光", 300, 0, false);
+	MoveEx("兎/CG5", 200, -270, -150, true, AccSig);
+	MoveEx("兎/CG5", 1000, -205, -122, true, AccSig);
+
+	CreateBalloon("兎セリフ◇はっ", 101, 366, 90, 120, 80, "PolyRect", invalid, 
+	"呵");
+	WaitAction("*");
+	CreateBalloon("兎セリフ◇はっ2", 101, 417, 119, 300, 130, "PolyRect", invalid, 
+	"<TYPE interval=40>就凭那的子<BR>。  可打不中我");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("兎セリフ◇問題は", 101, 314, 315, 242, 137, "PolyRect", invalid, 
+	"<TYPE interval=50>在于。那些大小姐");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+	Opaque( "*◇*", 100, 0, true );
+	Delete("*セリフ*");
+	wait 300;
+
+	CreateBalloon("沙友セリフ◇しな", 101, 530, 245, 260, 120, "Clay", invalid, 
+	"品藤小姐");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("透花セリフ◇なんなの", 101, 10, 230, 260, 120, "RippleEllipse", invalid, 
+	"什<TYPE interval=30>……</TYPE>……<BR>什嘛");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ◇ゆ", 101, 220, 475, 280, 120, "Clay", invalid, 
+	"<TYPE interval=30>……</TYPE>不<TYPE interval=30>……</TYPE>原<TYPE interval=30>……");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	Delete("*セリフ*");
+
+	CreateBalloon("兎セリフ◇くくく", 101, 342, 94, 300, 140, "PolyRect", invalid, 
+	"<TYPE interval=40>……好久不了。<BR>大小姐");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("兎セリフ◇今回は", 101, 445, 183, 300, 140, "PolyRect", invalid, 
+	"<TYPE interval=40>次可不会像上次那<BR>易放了");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	Delete("*セリフ*");
+	Delete("CG*");
+	Delete("兎");
+
+	CreateBalloon("エマセリフ◇許さない", 101, 75, 94, 162, 88, "WormEllipse", invalid, 
+	"<FONT size=12>……不原……");
+	WaitAction("*");
+
+	CreateBalloon("エマセリフ◇許さない2", 101, 59, 213, 385, 184, "ShockEllipse", invalid, 
+	"<FONT size=48><TYPE interval=0>不原！");
+	Request("エマセリフ◇許さない2", "ShockEnter");
+
+
+	//変更
+	SoundPlayEx( SE2, "K/８話オーラ出現.wav", 1000, 0, 1000, false );
+	SoundPlayEx( SE0, "K/気合LP.wav", 600, 0, 500, true );
+	SoundVolume( SE0, 3000, 900 );
+	SoundFrequency( SE0, 8000, 1000 );
+
+
+	CreateImage("CG7", 0, 300, 0, "I08/8-26-7.bmp");
+	CreateImageEx("CG7/オーラ", 0, 0, 0, "I08/8-26-7.bmp", "Add");
+
+
+	Opaque("CG7/オーラ",0, 0, false);
+	Opaque("CG7/オーラ",1000, 1000, true);
+	Move("CG7/オーラ", 1000, 0, -20, false);
+
+	Opaque("CG7/オーラ",1000, 0, true);
+	Move("CG7/オーラ", 1000, 0, 0, false);
+	WaitAction("*");
+
+	Delete("*セリフ*");
+
+//仮ＢＧＭ
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+//感情が爆発して、リミッターがハズれかかるエクストラ達
+//髪の毛がぐわっと乱れる
+
+	// ♪オーラ音
+	CreateWindow("兎の目", 100, 0, 108, 372, 174, true);
+	CreateNode("兎の目/C", 0, center, middle);
+	CreateImage("兎の目/C/CG", 0, center, middle, "I08/8-26-8.bmp");
+	Opaque("兎の目", 0, 0, false);
+	Opaque("兎の目", 300, 1000, false);
+	Zoom("兎の目/C", 0, 2000, false);
+	Zoom("兎の目/C", 300, 1000, false);
+
+	CreateBalloon("兎セリフ◇！？", 101, 23, 33, 154, 107, "NoiseEllipse", invalid, 
+	"<TYPE interval=30>……</TYPE>！？");
+	WaitAction("*");
+
+	wait 300;
+
+	CreateBalloon("兎セリフ◇なんだ", 101, 70, 256, 284, 143, "NoiseEllipse", invalid, 
+	"怎、怎回事……<TYPE interval=30>事<BR>我可没听<TYPE interval=30>……");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	Delete("*セリフ*");
+	Delete("兎の目");
+	Delete("CG*");
+
+//だっと、飛びかかる3人
+
+
+	//変更
+	//SoundPlayEx( SE2, "K/サーッ（フラッシュバック）.wav", 1000, 0, 1000, false );
+
+	CreateBalloon("エマセリフ◇ぅあ", 101, 146, 151, 327, 163, "Explode", invalid, 
+	"<FONT size=32><TYPE interval=0>");
+	Request("エマセリフ◇ぅあ", "ShockEnter");
+	CreateNode("突撃エマ", 0, 400, 350);
+	CreateWindow("突撃エマ/エマ", 0, -400, -150, 800, 300, false);
+	CreateNode("突撃エマ/エマ/C1", 0, 0, 0);
+	CreateNode("突撃エマ/エマ/C2", 0, 0, 0);
+	CreateImage("突撃エマ/エマ/C1/CG", 0, center, middle, "I08/8-26-9.bmp");
+	CreateImage("突撃エマ/エマ/C2/CG", 0, center, middle, "I08/8-26-9b.png");
+	Zoom("突撃エマ", 0, 750, false);
+	Zoom("突撃エマ/エマ/C1", 0, 3000, false);
+	Zoom("突撃エマ/エマ/C2", 0, 750, false);
+
+
+	//変更
+	SoundPlayEx( SE3, "K/蹴り上げrev.wav", 1000, 0, 1000, false );
+
+
+	Zoom("突撃エマ", 500, 1000, false);
+	ShakeMoveEx("突撃エマ/エマ/C2", 500, 0, 0, 4, 0, 4, 0, false, "AccSin");
+	ShakeMoveEx("突撃エマ/エマ/C1", 500, 0, 0, 16, 16, 16, 16, false, "AccSin");
+	Zoom("突撃エマ/エマ/*", 500, 1000, true);
+	WaitAction("*");
+
+	CreateBalloon("兎セリフ◇やばい", 101, 49, 434, 220, 120, "NoiseEllipse", invalid, 
+	"<TYPE interval=30>唔<BR>。");
+	WaitAction("*");
+	
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_30.ogg", 600, 0, 1000, true );
+	SoundVolume( BGM0, 3000, 950 );
+
+
+	Delete("*セリフ*");
+
+//3人の攻撃がそれぞれ兎にあたる
+//ぐるぐる回りながらふきとぷ
+	
+	// ♪殴る音
+	//変更
+	SoundPlayEx( SE1, "K/ドカン.wav", 950, 0, 1000, false );
+
+
+	CreateColorEx("光", 1000,0,0,800,600, white, "Add");
+	Draw();
+	wait 100;
+
+	Delete("突撃エマ");
+	Delete("*セリフ*");
+	CreateWindow("飛ぶ兎", 0, 0, 0, 600, 250, true);
+	CreateImage("飛ぶ兎/CG10", 0, 200, 0, "I08/8-26-10.bmp");
+	Opaque("光", 300, 0, false);
+	MoveEx("飛ぶ兎", 500, 0, 262, false, "Dec4");
+	ShakeMoveEx("飛ぶ兎/CG10", 500, 0, -145, 4, 0, 0, 16, false, "Dec4");
+
+
+	// ♪着地音
+	//変更
+	SoundPlayEx( SE2, "K/ズザー.wav", 950, 0, 1000, false );
+
+
+	CreateBalloon("兎セリフ◇ぐあ", 101, 7, 334, 175, 111, "ExactNoiseEllipse", invalid, 
+	"<TYPE interval=0>！！！");	
+	wait 500;
+	MoveEx( "飛ぶ兎/CG10", 500, @-30, @10, false, Dec2 );
+	
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+	Delete("*セリフ*");
+
+	CreateBalloon("兎セリフ◇ぐ", 101, 305, 175, 220, 120, "Ice", invalid, 
+	"<TYPE interval=30>……");
+	WaitAction("*");
+
+//	wait 400;
+	
+	CreateImage("CG11", 0, 472, 102, "I08/8-26-11.png");
+	Opaque("CG11", 0,0, false);
+	Opaque("CG11", 1000, 1000, false);
+
+	CreateBalloon("兎セリフ◇なるほど", 101, 406, 346, 320, 140, "Ice", invalid, 
+	"<TYPE interval=100>原来如此 ……<TYPE interval=30>就是那位大人<BR>所的力量<TYPE interval=30>……");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+	Delete("*セリフ*");
+
+	CreateBalloon("兎セリフ◇ならば", 101, 82, 64, 320, 140, "Ice", invalid, 
+	"<TYPE interval=30>既然如此。就没必要特意<BR>。那个人心<BR>了");
+	WaitAction("*");
+
+	// (!)PreCreate
+	CreateBalloon("兎セリフ◇ここで", 101, 217, 147, 323, 139, "Ice", invalid, 
+	"<TYPE interval=30>……就在里。解决掉");
+	Request("兎セリフ◇ここで", "Erase");
+
+	// 弾を込める
+
+	CreateImage("CG12", 0, out_left, 349, "I08/8-26-12.bmp");
+	MoveEx("CG12", 1000, in_right, @0, false, "DecSin");
+	Opaque("CG12", 0,0, false);
+	Opaque("CG12", 1000, 1000, false);
+
+	wait 200;
+
+
+	//変更
+	SoundPlayEx( SE1, "K/８話弾倉にこめ.wav", 950, 0, 1000, false );
+
+
+	Request("兎セリフ◇ここで", "TapEnter");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+	Delete("*セリフ*");
+	Delete("飛ぶ兎");
+	Delete("CG*");
+
+	
+	// 突撃する透花
+	//変更
+	SoundPlayEx( SE2, "K/ジェット飛来２.wav", 1000, 0, 1000, false);
+
+
+	CreateImage("CG13", 0,-70, -201, "I08/8-26-13.bmp");
+	CreateBalloon("透花セリフ◇はぁっ", 101, 413, -300, 371, 171, "Ice", invalid, 
+	"<FONT size=32><TYPE style=Stretch interval=70 speed=100>哈！！");
+	Request("透花セリフ◇はぁっ", "ShockEnter");
+	ShakeMoveEx("透花セリフ◇はぁっ", 800, @0, 122, 0, 0, 32,16, false, "Dec2");
+	ShakeMoveEx("CG13", 600, @0, -44, 8, 0, 0, 0, false, "AccSig");
+	WaitAction("*");
+
+	// ほくそえむ兎
+	CreateBalloon("兎セリフ◇はっ", 101, 48, 287, 145, 94, "NoiseEllipse", invalid, 
+	"呵");
+	WaitAction("*");
+	CreateImage("CG14b", 0,0,418, "I08/8-26-14b.png");
+	CreateBalloon("兎セリフ◇所詮", 101, 75, 324, 300, 140, "NoiseEllipse", invalid, 
+	"到来也只有点蛮力");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+	Delete("*セリフ*");
+
+	// フラッシュ
+	// ♪ドガーン
+	//変更
+	SoundPlayEx( SE3, "K/鉄板殴りori.wav", 950, 0, 700, false );
+
+
+	CreateColorEx("フラッシュ", 0, 0, 0, 800, 600, white, "Add");
+	Opaque("フラッシュ", 0, 0, false);
+	Opaque("フラッシュ", 500, 1000, true);
+	Delete("CG*");
+	CreateImage("CG14", 0,123,0, "I08/8-26-14.bmp");
+	CreateColorEx("CG14/光", 0, 0, 0, 234, 600, white, "Add");
+	Opaque("フラッシュ", 500, 0, true);
+	Opaque("CG14/光", 500, 0, true);
+
+	wait 400;
+	Delete("*セリフ*");
+
+	// 突撃するエマ
+	//変更
+	SoundPlayEx( SE1, "K/瞬間移動.wav", 1000, 0, 1000, false);
+
+
+	CreateImage("CG15", 0,out_right,89, "I08/8-26-15.bmp");
+	MoveEx("CG15", 300, 306, @0, false, "DecSin");
+//	DrawEffect("CG15", 300, "FanCenterDouble", 1000, 0); 
+	CreateBalloon("エマセリフ◇た", 101, 372, 12, 300, 140, "Explode", invalid, 
+	"<FONT size=32>！");
+	Request("エマセリフ◇た", "ShockEnter");
+	WaitAction("*");
+
+	// あせる兎
+	CreateImage("CG16b", 0,in_right,413, "I08/8-26-16b.png");
+	CreateBalloon("兎セリフ◇！", 101, 344, 352, 176, 104, "Strike", invalid, 
+	"<FONT size=32>！");
+	Request("兎セリフ◇！", "ShockEnter");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+	Delete("*セリフ*");
+	Delete("フラッシュ");
+	Delete("CG*");
+
+	// 攻撃を喰らう兎
+	//変更
+	SoundPlayEx( SE1, "K/知佳キック.wav", 1000, 0, 1000, false);
+
+	CreateNode("兎", 0, center, middle);
+	CreateFrameEx("兎/CG16", 0,center,middle, "I08/8-26-16.bmp", "None", clear, 0);
+	CreateNode("兎/CG16/Window/C", 0,center,middle);
+	CreateImage("兎/CG16/Window/C/波動", 0,center,middle, "I08/8-26-16.bmp");
+	wait 100;
+	ShakeMoveEx("兎/CG16/Window/C", 500, @0, @0, 32, 32, 0, 0, false, "AccSig");
+	Opaque("兎/CG16/Window/C", 0, 500, false);
+	Zoom("兎", 0, 1100, false);
+	ZoomEx("兎", 500, 1000, 1000, false, "Dec4");
+	Zoom("兎/CG16/Window/C", 0, 2000, false);
+	ZoomEx("兎/CG16/Window/C", 500, 1000, 1000, false, "Dec4");
+
+	CreateBalloon("兎セリフ◇ぐはっ", 101, 59, 61, 251, 127, "Strike", invalid, 
+	"<FONT size=24>哈！");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+	Delete("*セリフ*");
+
+	// 反撃する兎
+	CreateFrameEx("CG17", 10,out_left,70, "I08/8-26-17.bmp", "Vivide", #333333, 2);
+	CreateBalloon("兎セリフ◇く", 101, 54, 102, 135, 88, "WormEllipse", invalid, 
+	"唔……");
+	Opaque("CG17", 0, 0, false);
+	OpaqueEx("CG17", 500, 1000, false, "DecSin");
+	MoveEx("CG17", 500, 112, @0, false, "DecSin");
+	WaitAction("*");
+
+	// ♪構える音
+	//変更
+	SoundPlayEx( SE2, "K/弾倉にこめrev.wav", 1000, 0, 1000, false);
+
+
+	CreateFrameEx("CG18", 0,out_right,218, "I08/8-26-18.bmp", "Vivide", #333333, 2);
+	Opaque("CG18", 0, 0, false);
+	OpaqueEx("CG18", 300, 1000, false, "DecSin");
+	MoveEx("CG18", 300, 403, @0, false, "DecSin");
+	WaitAction("*");
+
+	wait 200;
+
+	// ♪銃撃音
+	//変更
+	SoundPlayEx( SE3, "K/８話毒弾撃つ.wav", 1000, 0, 1000, false);
+
+
+	CreateColorEx("フラッシュ",1000, 0, 0, 800, 600, red, "Add");
+	Opaque("フラッシュ", 0, 0, false);
+	Opaque("フラッシュ", 200, 1000, true);
+	Delete("フラッシュ");
+	CreateColorEx("フラッシュ",1000, 0, 0, 800, 600, red, "Normal");
+
+	Delete("CG*");
+	Delete("*セリフ*");
+	Delete("兎");
+
+	// 銃撃を受ける三人
+	CreateImage("CG19", 0, 0, middle, "I08/8-26-19.bmp");
+	MoveEx("CG19", 200, -350, @0, false, "AccSin");
+	Opaque("フラッシュ", 200, 0, true);
+	WaitAction("*");
+	Opaque( "光", 0, 900, false );
+	Draw();
+	Opaque( "光", 100, 0, false );
+	ShakeMoveEx("CG19", 200, @0, @0, 16,0,0,0, true, "DecSin");
+	Opaque( "光", 0, 900, false );
+	Draw();
+	Opaque( "光", 100, 0, false );
+	ShakeMoveEx("CG19", 200, @0, @0, 16,0,0,0, true, "DecSin");
+	Opaque( "光", 0, 900, false );
+	Draw();
+	Opaque( "光", 100, 0, false );
+	ShakeMoveEx("CG19", 200, @0, @0, 16,0,0,0, true, "DecSin");
+	Delete("フラッシュ");
+	
+//	WaitKey(); //----------------------------------------------
+	
+	SoundStop( SE0 );
+	
+//◆◆◆◆◆◆◆◆◆◆◆◆◆ 選択肢 ◆◆◆◆◆◆◆◆◆◆◆◆◆◆
+//	「エマ！」
+//	「透花！」
+//	「沙友！」
+
+	CreateColor("幕", 50, 0,0,800,600, black);
+	Opaque("幕", 0, 0, false);
+	Opaque("幕", 300, 250, true);
+	CreateBalloonBie("選択肢◆エマ", 101, center, middle, 251, 127, "Star", invalid, "<TYPE interval=0><FONT color=red size=24>艾！");
+	CreateBalloonBie("選択肢◆透花", 101, center, middle, 251, 127, "Star", invalid, "<TYPE interval=0><FONT color=red size=24>透花！");
+	CreateBalloonBie("選択肢◆沙友", 101, center, middle, 251, 127, "Star", invalid, "<TYPE interval=0><FONT color=red size=24>沙友！");
+//	Request("選択肢◆*", "ShockEnter");
+	Request( "選択肢◆*", "Show");
+	Request("選択肢◆*", "Soft");
+	MoveEx("選択肢◆エマ",300,276,88,false,"AccSig");
+	MoveEx("選択肢◆透花",300,50,367,false,"AccSig");
+	MoveEx("選択肢◆沙友",300,527,367,false,"AccSig");
+	WaitAction("*");
+	
+	select
+	{
+	case "選択肢◆エマ":
+		{
+			//エマ+1
+			Operate( @110 += 1 );
+			wait 1000;
+			Opaque("幕", 250, 0, false);
+			WaitAction("*");
+
+			// 兎の顔
+			CreateFrameEx("CG20", 0, 125, 0, "I08/8-26-20.bmp", "Vivide", #333333, 2);
+			CreateBalloon("兎セリフ◇ふふ", 101, 293, 14, 165, 118, "PolyRect", invalid, 
+			"呵。呵。<TYPE interval=30>……");
+			Opaque("CG19", 500, 0, false);
+			WaitAction("*");
+
+			// エマの顔
+			CreateFrameEx("CG_X", 10, 493, in_bottom, "I08/8-26-21.bmp", "None", #333333, 2);
+			DrawEffect("CG_X", 500, "ShaveAll", 1000, 0);
+			CreateBalloon("Xセリフ◇ふふ", 101, 360, 292, 190, 92, "Ice", invalid, 
+			"<FONT size=24>唔！");
+			WaitAction("*");
+
+			wait 500;
+
+			// 踏み出す
+			// ♪踏み出し音
+			//変更
+			SoundPlayEx( SE1, "K/８話ダッシュ.wav", 1000, 0, 1000, false);
+
+
+			CreateImage("CG24", 0, 0, 330, "I08/8-26-24.bmp");
+			ShakeMoveEx("CG24", 400, @0, @0, 0,16,0,0, true, "DecSin");
+			wait 500;
+
+			// まっ白
+			CreateColorEx("フラッシュ", 200, 0, 0, 800, 600, white, "Add");
+			Opaque("フラッシュ", 0, 0, true);
+			Opaque("フラッシュ", 200, 1000, true);
+
+			Delete("CG*");
+			Delete("*セリフ*");
+
+			// ♪捕まえる音
+			// 兎を捕える
+			//変更
+			SoundPlayEx( SE2, "K/津名川腹パンチ.wav", 1000, 0, 1000, false);
+
+
+			CreateImage("CG_X", 0, 0, 108, "I08/8-26-25.bmp");
+			ShakeMoveEx("CG_X", 400, @0, @0, 0,16,0,0, false, "AccSin");
+			Opaque("フラッシュ", 200, 0, true);
+			WaitAction("*");
+		}
+
+	case "選択肢◆透花":
+		{
+			//透花+1
+			Operate( @111 += 1 );
+			wait 1000;
+			Opaque("幕", 250, 0, false);
+			WaitAction("*");
+
+			// 兎の顔
+			CreateFrameEx("CG20", 0, 125, 0, "I08/8-26-20.bmp", "Vivide", #333333, 2);
+			CreateBalloon("兎セリフ◇ふふ", 101, 293, 14, 165, 118, "PolyRect", invalid, 
+			"呵。呵。<TYPE interval=30>……");
+			Opaque("CG19", 500, 0, false);
+			WaitAction("*");
+
+			// 透花の顔
+			CreateFrameEx("CG_X", 10, 493, in_bottom, "I08/8-26-22.bmp", "None", #333333, 2);
+			DrawEffect("CG_X", 500, "ShaveAll", 1000, 0);
+			CreateBalloon("Xセリフ◇ふふ", 101, 360, 292, 190, 92, "Ice", invalid, 
+			"<FONT size=24>唔！");
+			WaitAction("*");
+
+			wait 500;
+
+			// 踏み出す
+			// ♪踏み出し音
+			//変更
+			SoundPlayEx( SE1, "K/８話ダッシュ.wav", 1000, 0, 1000, false);
+
+
+			CreateImage("CG24", 0, 0, 330, "I08/8-26-24.bmp");
+			ShakeMoveEx("CG24", 400, @0, @0, 0,16,0,0, true, "DecSin");
+			wait 500;
+
+			// まっ白
+			CreateColorEx("フラッシュ", 200, 0, 0, 800, 600, white, "Add");
+			Opaque("フラッシュ", 0, 0, true);
+			Opaque("フラッシュ", 200, 1000, true);
+
+			Delete("CG*");
+			Delete("*セリフ*");
+
+			// ♪捕まえる音
+			// 兎を捕える
+			//変更
+			SoundPlayEx( SE2, "K/津名川腹パンチ.wav", 1000, 0, 1000, false);
+
+
+			CreateImage("CG_X", 0, 0, 108, "I08/8-26-27.bmp");
+			ShakeMoveEx("CG_X", 400, @0, @0, 0,16,0,0, false, "AccSin");
+			Opaque("フラッシュ", 200, 0, true);
+			WaitAction("*");
+		}
+
+	case "選択肢◆沙友":
+		{
+			//沙友+1
+			Operate( @112 += 1 );
+			wait 1000;
+			Opaque("幕", 250, 0, false);
+			WaitAction("*");
+
+			// 兎の顔
+			CreateFrameEx("CG20", 0, 125, 0, "I08/8-26-20.bmp", "Vivide", #333333, 2);
+			CreateBalloon("兎セリフ◇ふふ", 101, 293, 14, 165, 118, "PolyRect", invalid, 
+			"呵。呵。<TYPE interval=30>……");
+			Opaque("CG19", 500, 0, false);
+			WaitAction("*");
+
+			// 沙友の顔
+			CreateFrameEx("CG_X", 10, 493, in_bottom, "I08/8-26-23.bmp", "None", #333333, 2);
+			DrawEffect("CG_X", 500, "ShaveAll", 1000, 0);
+			CreateBalloon("Xセリフ◇ふふ", 101, 360, 292, 190, 92, "Ice", invalid, 
+			"<FONT size=24>唔！");
+			WaitAction("*");
+
+			wait 500;
+
+			// 踏み出す
+			// ♪踏み出し音
+			//変更
+			SoundPlayEx( SE1, "K/８話ダッシュ.wav", 1000, 0, 1000, false);
+
+
+			CreateImage("CG24", 0, 0, 330, "I08/8-26-24.bmp");
+			ShakeMoveEx("CG24", 400, @0, @0, 0,16,0,0, true, "DecSin");
+			wait 500;
+
+			// まっ白
+			CreateColorEx("フラッシュ", 200, 0, 0, 800, 600, white, "Add");
+			Opaque("フラッシュ", 0, 0, true);
+			Opaque("フラッシュ", 200, 1000, true);
+
+			Delete("CG*");
+			Delete("*セリフ*");
+
+			// ♪捕まえる音
+			// 兎を捕える
+			//変更
+			SoundPlayEx( SE2, "K/津名川腹パンチ.wav", 1000, 0, 1000, false);
+
+
+			CreateImage("CG_X", 0, 0, 108, "I08/8-26-26.bmp");
+			ShakeMoveEx("CG_X", 400, @0, @0, 0,16,0,0, false, "AccSin");
+			Opaque("フラッシュ", 200, 0, true);
+			WaitAction("*");
+		}
+	}
+	
+	Delete("幕");
+
+	Delete("*セリフ*");
+
+	CreateBalloon("兎セリフ◇あ", 20, 242, 444, 219, 121, "PlosiveEllipse", invalid, 
+	"<TYPE interval=30>，。……");
+	WaitAction("*");
+
+	CreateFrameEx("CG28", 10, 536, out_top, "I08/8-26-28.bmp", "Vivide", #111111, 2);
+	Opaque("CG28", 0, 0, false);
+	Opaque("CG28", 200, 1000, false);
+	MoveEx("CG28", 200, @0, in_top, false, "DecSin");
+	WaitAction("*");
+
+//◆◆◆◆◆◆◆◆◆◆◆◆◆ 選択肢 ◆◆◆◆◆◆◆◆◆◆◆◆◆◆
+//	「殺そうとするエクストラを止める」
+//	「止めない」
+
+
+	//変更
+	SoundVolume( SE0, 8000, 0 );
+
+
+	CreateColor("幕", 50, 0,0,800,600, black);
+	Opaque("幕", 0, 0, false);
+	Opaque("幕", 300, 250, true);
+	CreateBalloonBie("選択肢◆止める", 100, 1200, middle, 360, 146, "Ice", invalid, "<TYPE interval=0><FONT color=red size=24>“已足了……”");
+	CreateBalloonBie("選択肢◆止めない", 100, 1200, middle, 140, 90, "Ice", invalid, "<TYPE interval=0><FONT color=red size=12>“……”");
+	Request("選択肢◆*", "Show");
+	Request("選択肢◆*", "Soft");
+	MoveEx("選択肢◆止める",300,351,196,false,"AccSig");
+	MoveEx("選択肢◆止めない",300,501,377,false,"AccSig");
+	WaitAction("*");
+	select
+	{
+	case "選択肢◆止める":
+		{
+			//true end用フラグ
+			//エレン+1
+			Operate( @115 += 1 );
+			
+			wait 1000;
+			Opaque("幕", 250, 0, false);
+			WaitAction("*");
+			
+			Opaque("*セリフ*", 500, 0, true);
+			Delete("*セリフ*");
+
+			call 制止;
+		}
+
+	case "選択肢◆止めない":
+		{
+			wait 1000;
+			Opaque("幕", 250, 0, false);
+			WaitAction("*");
+
+			Opaque("*セリフ*", 500, 0, true);
+			Delete("*セリフ*");
+
+			call 黙認;
+		}
+	}
+	
+	wait 500;
+	call 戦いの後;
+	
+	
+
+	// フェードアウト 
+//	CreateColor("幕",0,0,0,800,600,black);
+//	Opaque("幕",0,0,false);
+	SoundVolume( BGM0, 5000, 400);
+	
+	
+	Opaque("幕",2000,1000,false);
+	
+	wait 2000;
+	
+	WaitAction("*");
+
+
+	//変更（↓なし）
+	SoundStop( BGM0 );
+	SoundStop( SE0 );
+
+	Delete("*");
+
+}
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////
+//以下8-27,8-28をページ化
+page 黙認
+{
+	Delete( "CG_X" );
+	Delete( "CG28" );
+	
+	//♪体を貫く鈍い音
+	// 血がどぱっ
+	//変更
+	SoundPlayEx( SE2, "K/８話うさぎとどめ２.wav", 1000, 0, 1000, false);
+
+	CreateNode("血", 0, center, middle);
+	CreateImage("血/CG1", 0, #0, #0, "I08/8-27-1.bmp");
+	Zoom("血",0,0,false);
+	ZoomEx("血", 300, 1000, 1000, false, "AccSin");
+	RotateEx("血", 300, @480, false, "AccSin");
+	WaitAction("*");
+	ShakeMove("血", 100, @0, @0, 32, 32,0,0, false);
+	WaitAction("*");
+
+	// 兎を討つ3人
+	CreateImage("CG2_A1", 0, out_left	, 150, "I08/8-27-2-1.bmp");
+	CreateImage("CG2_B2", 0, out_right	, 200, "I08/8-27-2-2.bmp");
+	CreateImage("CG2_A3", 0, out_left	, 250, "I08/8-27-2-3.bmp");
+	CreateImage("CG2_B4", 0, out_right	, 300, "I08/8-27-2-4.bmp");
+	CreateImage("CG2_A5", 0, out_left	, 350, "I08/8-27-2-5.bmp");
+	CreateImage("CG2_B6", 0, out_right	, 400, "I08/8-27-2-6.bmp");
+	MoveEx("CG2_A*", 200, 360, @0, false, "DecSin");
+	wait 100;
+	MoveEx("CG2_B*", 200, -150, @0, false, "DecSin");
+	wait 100;
+	MoveEx("CG2_A*", 200, center, @0, false, "AccSig");
+	wait 100;
+	MoveEx("CG2_B*", 200, center, @0, false, "AccSig");
+	WaitAction("*");
+
+	CreateBalloon("兎セリフ◇ごぁ", 101, 423, 23, 272, 186, "Strike", invalid, 
+	"<FONT size=32><TYPE interval=0 style=OffCenter>");
+	Request("兎セリフ◇ごぁ", "Show");
+	ShakeMove("兎セリフ◇ごぁ", 200, @0, @0, 32,32,0,0, false);
+	WaitAction("*");
+
+	// 血消去
+	Opaque("血", 2000, 0, false);
+	wait 300;
+	WaitAction("*");
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("兎セリフ◇ごぁ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	Delete( "血" );
+
+	CreateBalloon("兎セリフ◇ぐぁ", 101, 34, 107, 300, 130, "Ice", invalid, 
+	"……<TYPE interval=30>……</TYPE>咯<TYPE interval=30>……");
+	WaitAction("*");
+
+	CreateBalloon("兎セリフ◇くくく", 101, 348, 403, 404, 167, "Ice", invalid, 
+	"呵呵呵<TYPE interval=30>……</TYPE>不  ……已<TYPE interval=30>……</TYPE>，
+	<BR>一切都<TYPE interval=30>……</TYPE>束了……
+	<BR>……<TYPE interval=30>已束了<TYPE interval=30>……");
+	WaitAction("*");
+
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Opaque("兎セリフ◇ぐぁ", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇くくく", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateBalloon("兎セリフ◇く", 101, 189, 222, 182, 118, "Strike", invalid, 
+	"<TYPE interval=0>……");
+	Request("兎セリフ◇く", "ShockEnter");
+	ShakeMoveEx("兎セリフ◇く", 200, @0, @0, 64, 0, 0, 0, false, "DecSin");
+	WaitAction("*");
+	wait 200;
+	ShakeMoveEx("兎セリフ◇く", 200, @0, @0, 128, 0, 0, 0, false, "DecSin");
+	Opaque("兎セリフ◇く", 200,0,false);
+	wait 200;
+
+	// ♪肉をひねるような音？
+	// 息をひきとる兎
+	//変更
+	SoundPlayEx( SE2, "K/８話うさぎとどめ.wav", 1000, 0, 1000, false);
+
+
+	ShakeMoveEx("CG2_A3", 200, @-16, @0, 32, 0, 0, 0, false, "DecSin");
+	ShakeMoveEx("CG2_B4", 200, @+16, @0, 32, 0, 0, 0, false, "DecSin");
+	ShakeMoveEx("CG2_A5", 200, @-16, @0, 32, 0, 0, 0, false, "DecSin");
+	wait 300;
+	MoveEx("CG2_A*", 300, out_right, @0, false, "AccSin");
+	MoveEx("CG2_B*", 300, out_left , @0, false, "AccSin");
+	WaitAction("*");
+	Delete("CG2*");
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	wait 2000;
+
+	// 品藤を見る津名川…
+	CreateImage("CG5", 0, 184, 59, "I08/8-27-3.bmp");
+	Opaque("CG5", 0, 0, false);
+	Opaque("CG5", 1000, 1000, false);
+	WaitAction("*");
+	wait 1000;
+	CreateImage("CG津名", 0, 518, in_top, "I08/8-27-4.bmp");
+	Move("CG津名", 3000, @0, in_bottom, false);
+	Opaque("CG津名", 0, 0, false);
+	Opaque("CG津名", 1000, 1000, false);
+
+	CreateBalloon("津名セリフ◇品藤", 101, 345, 174, 220, 120, "PolyRect", invalid, 
+	"品藤<TYPE interval=30>……");
+	Request("津名セリフ◇品藤", "Enter");
+	WaitAction("*");
+
+	wait 1000;
+
+	CreateBalloon("荒山セリフ◇バカ", 101, 62, 419, 220, 120, "Ice", invalid, 
+	"……真是个蠢女人<TYPE interval=30>……");
+	WaitAction("*");
+
+	WaitKey(); //----------------------------------------------
+	Opaque("津名セリフ◇品藤", 200, 0, false);
+	wait 100;
+	Opaque("荒山セリフ◇バカ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	wait 300;
+
+	// 荒山登場
+	CreateImage("CG荒山", 0, 50, 0, "I08/8-27-5.bmp");
+	Opaque("CG荒山", 0, 0, false);
+	Opaque("CG荒山", 1000, 1000, false);
+	WaitAction("*");
+
+	CreateBalloon("津名セリフ", 0,400,146,167,111,"PolyRect",invalid,"荒山……");
+	Request("津名セリフ","Enter");
+	WaitAction("*");
+	wait 1000;
+
+	CreateBalloon("荒山セリフ◇哀れな", 101, 209, 255, 320, 177, "Clay", invalid, 
+	"真是副可怜的姿……<BR>就是所期望的<BR>Extra的姿");
+	WaitAction("*");
+
+	wait 300;
+
+	CreateBalloon("荒山セリフ◇結局", 101, 313, 375, 352, 176, "Clay", invalid, 
+	"到来  ……所做的一切<BR>也和我没什");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("津名セリフ", 200, 0, false);
+	wait 100;
+	Opaque("荒山セリフ◇哀れな", 200, 0, false);
+	wait 100;
+	Opaque("荒山セリフ◇結局", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateBalloon("津名川セリフ◇沈黙", 101, 470, 231, 204, 108, "PolyRect", invalid, 
+	"<TYPE interval=30>……");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("荒山セリフ◇だがな", 101, 175, 346, 308, 159, "Clay", invalid, 
+	"不  ……那事<BR>我来根本无所");
+	WaitAction("*");
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Opaque("津名川セリフ◇沈黙", 200, 0, false);
+	wait 100;
+	Opaque("荒山セリフ◇だがな", 200, 0, false);
+	wait 100;
+	Opaque("CG荒山", 500, 0, false);
+	Move("CG荒山", 500, @-50, @0, false);
+	wait 200;
+	Opaque("CG津名", 500, 0, false);
+	Move("CG津名", 500, @0, @-50, false);
+	wait 200;
+	WaitAction("*");
+	Delete("*セリフ*");
+	Delete("CG荒山");
+	Delete("CG津名");
+}
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////
+//選択肢「もう充分だっ」を選んだ場合
+page 制止
+{
+	CreateBalloon("津名川セリフ◇やめる", 101, 197, 54, 366, 158, "Rock", invalid, 
+	"住手！<BR>……那家  ……被的格都没有……");
+	WaitAction("*");
+	wait 300;
+
+	// PreCreate
+	CreateImage("CG1", 0, 35, 338, "I08/8-28-1.bmp");
+	Opaque("CG1",0, 0, false);
+
+	CreateBalloon("兎セリフ◇ぐっ", 101, 263, 292, 357, 153, "Ice", invalid, 
+		"唔……不个痛快");
+	Request("兎セリフ◇ごぁ", "Enter");
+	wait 500; // 時間差表示
+	Opaque("CG1",500, 1000,false); 
+	Opaque( "CG_X", 500, 0, false );
+	WaitAction("*");
+
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("津名川セリフ◇やめる", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇ぐっ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	Delete( "CG_X" );
+
+	wait 300;
+
+
+	CreateBalloon("津名川セリフ◇僕は", 101, 340, 253, 300, 130, "PolyRect", 64, 
+		"我……和不一");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("兎セリフ◇くくく", 101, 220, 410, 353, 149, "Ice", invalid, 
+	"呵。呵。呵……真是个蠢……<BR>我，和……<BR>到底有什区");
+	Request("兎セリフ◇くくく", "Enter");
+
+	//変更
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("津名川セリフ◇僕は", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇くくく", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+	CreateBalloon("兎セリフ◇生命", 101, 74, 45, 300, 130, "Ice", invalid, 
+		"玩弄生命，<BR>不断走无数生的性命。");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("兎セリフ◇お前の", 101, 182, 135, 356, 158, "Ice", invalid, 
+		"身的三个，<BR>也是踏着无数牲生的。");
+	WaitAction("*");
+	wait 300;	
+
+	CreateBalloon("兎セリフ◇そんな", 101, 290, 344, 300, 130, "Ice", invalid, 
+		"像的，<BR>以能得幸福？");
+	WaitAction("*");
+
+	wait 500;
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("兎セリフ◇生命", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇お前の", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇そんな", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateBalloon("津名川セリフ◇沈黙", 101, 360, 137, 173, 117, "PolyRect", invalid, 
+	"……");
+	WaitAction("*");
+
+	wait 1000;	// 間
+
+	CreateImage("CG1B", 0, out_right, 352, "I08/8-28-2.bmp");
+	MoveEx("CG1B", 500, 0, @0, false, "Dec2");
+	Opaque("CG1", 500, 0, false);
+
+	CreateBalloon("兎セリフ◇オレは", 101, 12, 204, 380, 180, "Ice", invalid, 
+	"<FONT size=20>我最的，<BR>就是那装模作的善之徒。");
+	WaitAction("*");
+	Delete("CG1");
+
+	wait 500;
+	WaitKey(); //----------------------------------------------
+	// 瞬時消去
+	Delete("*セリフ*");
+
+	ShakeMove("兎セリフ◇オレは", 200, @0, @0, 4, 4, 16, 16, false);
+	ShakeMove("CG1B", 200, @0, @0, 0, 4, 0, 16, false);
+	WaitAction("*");
+	Delete("CG1");
+	Delete("CG1B");
+	Delete( "CG28" );
+
+//そういって後ろに下がる兎。だがそこには荒山が
+//そして荒山は兎の体を背後から貫く
+
+	//♪銃を撃つ音
+	// 血がどぱっ
+	//変更
+	SoundPlayEx( SE1, "K/１０話とどめ銃.wav", 1000, 0, 1000, false);
+
+	CreateNode("血", 0, center, middle);
+	CreateImage("血/CG2", 0, #0, #0, "I08/8-27-1.bmp");
+	Zoom("血",0,0,false);
+	ZoomEx("血", 300, 1000, 1000, false, "AccSin");
+	RotateEx("血", 300, @480, false, "AccSin");
+	WaitAction("*");
+	ShakeMove("血", 100, @0, @0, 32, 32,0,0, false);
+	WaitAction("*");
+
+	// 兎を撃つ荒山
+	CreateImage("CG3_A1", 0,   0, out_top	, "I08/8-28-3-1.bmp");
+	CreateImage("CG3_B2", 0, 100, out_bottom, "I08/8-28-3-1.bmp");
+	CreateImage("CG3_A3", 0, 200, out_top	, "I08/8-28-3-2.bmp");
+	CreateImage("CG3_B4", 0, 300, out_bottom, "I08/8-28-3-3.bmp");
+	CreateImage("CG3_A5", 0, 400, out_top	, "I08/8-28-3-4.bmp");
+	CreateImage("CG3_B6", 0, 500, out_bottom, "I08/8-28-3-5.bmp");
+	CreateImage("CG3_A7", 0, 600, out_top	, "I08/8-28-3-1.bmp");
+	CreateImage("CG3_B8", 0, 700, out_bottom, "I08/8-28-3-1.bmp");
+	MoveEx("CG3_A*", 200, @0, 360, false, "DecSin");
+	wait 100;
+	MoveEx("CG3_B*", 200, @0, 140, false, "DecSin");
+	wait 100;
+	MoveEx("CG3_A*", 200, @0, middle, false, "AccSig");
+	wait 100;
+	MoveEx("CG3_B*", 200, @0, middle, false, "AccSig");
+	wait 100;
+	CreateBalloon("兎セリフ◇ごぁ", 101, 5, 95, 272, 186, "Strike", invalid, 
+	"<FONT size=32><TYPE interval=0 style=OffCenter>");
+	Request("兎セリフ◇ごぁ", "Show");
+	ShakeMove("兎セリフ◇ごぁ", 200, @0, @0, 32,32,0,0, false);
+	WaitAction("*");
+
+	// 血消去
+	Opaque("血", 2000, 0, false);
+	wait 300;
+	WaitAction("*");
+
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("兎セリフ◇ごぁ", 200, 0, false);
+	wait 100;
+	Delete("*セリフ*");
+	Delete("血");
+
+	// PreCreate
+	CreateBalloon("荒山セリフ◇フン", 101, 4, 109, 354, 181, "Clay", invalid, 
+	"……把我和<BR>寄生虫混一。");
+	CreateBalloon("荒山セリフ◇そういう", 101, 192, 386, 279, 150, "Clay", invalid, 
+	"人才是<BR>最大的善者。");
+	Request("*セリフ*","Erase");
+
+	// 荒山顔アップ
+	CreateWindow("荒山顔", 0, in_right, 284, 410, 200, true);
+	CreateOutlineEx("荒山顔枠", 0, 390, 284, 500, 200, "Vivide", black, 2);
+	CreateOutlineEx("荒山顔枠2", 0, 386, 280, 504, 204, "Vivide", black, 1);
+	CreateImage("荒山顔/CG5", 0, -260, 0, "I08/8-28-4.png");
+	Opaque("荒山顔",0, 0, false);
+	Opaque("荒山顔",1000, 1000, false);
+	Move("荒山顔/CG5", 6000, -188, @0, false);
+	wait 2000;
+
+	Request("荒山セリフ◇フン","Enter");
+	WaitAction("荒山セリフ◇フン");
+	wait 300;
+
+	Request("荒山セリフ◇そういう","Enter");
+	WaitAction("荒山セリフ◇そういう");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("荒山セリフ◇フン", 200, 0, false);
+	wait 100;
+	Opaque("荒山セリフ◇そういう", 200, 0, true);
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+	CreateBalloon("兎セリフ◇公安", 101, 291, 31, 353, 166, "Ice", invalid, 
+	"……是公安的……荒山……<BR>最清楚……古痕犯下的滔天大罪……");
+	WaitAction("*");
+
+	wait 300;
+
+	CreateBalloon("兎セリフ◇だから", 101, 51, 350, 316, 162, "Ice", invalid, 
+	"正因如此，才脱了古痕……");
+	WaitAction("*");
+
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("兎セリフ◇公安", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇だから", 200, 0, true);
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateBalloon("荒山セリフ◇俺も", 101, 129, 29, 350, 167, "Clay", invalid, 
+	"我也曾想……<BR>……但看来在<BR>下太早了。");
+	WaitAction("*");
+
+	wait 300;	
+
+	CreateBalloon("兎セリフ◇何を", 101, 34, 207, 300, 130, "Ice", invalid, 
+	"等什……<BR>到底在等什……");
+	WaitAction("*");
+
+	wait 300;
+
+	CreateBalloon("荒山セリフ◇お前に", 101, 262, 353, 288, 137, "Clay", 5, 
+	"没必要知道。");
+	WaitAction("*");
+
+	wait 300;	
+
+	WaitKey(); //----------------------------------------------
+	Delete("*セリフ*");
+
+	Opaque("荒山顔*", 300, 0, false);
+	WaitAction("*");
+	Delete("荒山顔*");
+
+//息をひきとる兎
+
+	// ♪銃声
+	//変更
+	SoundPlayEx( SE1, "K/１０話とどめ銃.wav", 1000, 0, 1000, false);
+	SoundVolume( BGM0, 8000, 0 );
+
+	wait 1000;
+
+	//兎にトドメをさす荒山
+	ShakeMoveEx("CG3_A3", 200, @0, @-16, 0, 32, 0, 0, false, "DecSin");
+	ShakeMoveEx("CG3_B4", 200, @0, @+16, 0, 32, 0, 0, false, "DecSin");
+	ShakeMoveEx("CG3_A5", 200, @0, @-16, 0, 32, 0, 0, false, "DecSin");
+	wait 200;
+	wait 100;
+	CreateImage("CG3_A3/B", 0, 0, 0, "I08/8-28-3-2b.bmp");
+	CreateImage("CG3_B4/B", 0, 0, 0, "I08/8-28-3-3b.bmp");
+	CreateImage("CG3_A5/B", 0, 0, 0, "I08/8-28-3-4b.bmp");
+	ShakeMoveEx("CG3_A3", 200, @0, @+16, 0, 32, 0, 0, false, "DecSin");
+	ShakeMoveEx("CG3_B4", 200, @0, @-16, 0, 32, 0, 0, false, "DecSin");
+	ShakeMoveEx("CG3_A5", 200, @0, @+16, 0, 32, 0, 0, false, "DecSin");
+	wait 1000;
+	WaitAction("*");
+
+	// パネル群削除
+	MoveEx("CG3_A*", 300, @0, out_top, false, "AccSin");
+	MoveEx("CG3_B*", 300, @0, out_bottom, false, "AccSin");
+	WaitAction("*");
+	Delete("CG3*");
+
+	wait 1000;
+
+	// 照明点滅
+	// ♪ショート音
+	//変更
+	SoundPlayEx( SE2, "K/電灯ちかちかlong.wav", 1000, 0, 1000, false);
+
+
+	CreateImage("CG5", 0, 65, 129, "I08/8-27-3.bmp");
+	Opaque("CG5", 0, 0, false);
+	Opaque("CG5", 500, 1000, false);
+	wait 500;
+	CreateImage("CG5/Dark", 0, 0, 0, "I08/8-28-5.bmp");
+	wait 500;
+	Opaque("CG5/Dark", 0, 0, false);
+	wait 100;
+	Opaque("CG5/Dark", 0, 1000, false);
+	wait 100;
+	Opaque("CG5/Dark", 0, 0, false);
+
+	wait 1000;
+	
+	CreateBalloon("荒山セリフ◇くだらん", 101, 398, 129, 345, 153, "Clay", invalid, 
+	"<TYPE interval=80>真是无聊的，<BR>津名川宗慈。");
+	WaitAction("*");
+
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇荒山", 101, 172, 375, 215, 116, "PolyRect", invalid, 
+	"<TYPE interval=100>荒山</TYPE>……");
+	WaitAction("*");
+
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("荒山セリフ◇くだらん", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇荒山", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	
+}
+
+/////////////////////////////////////////////////////////////////////////////////////
+
+page 戦いの後
+{
+	// PreCreate
+	CreateEffect("CG5/雨", 0,0,0,400,200, "Rain");
+	Opaque("CG5/雨", 0, 0, false);
+	CreateImage("CG6", 0, center, middle, "I08/8-27-6.bmp");
+	CreateEffect("CG6/雨", 0,0,0,600,330, "Rain");
+	Opaque("CG6", 0, 0, false);
+	Opaque("CG6/雨", 0, 250, false);
+
+	// 雨が降り出す
+	// ♪雨音フェードイン
+	//変更
+	SoundPlayEx( SE0, "K/９話用雨LP.wav", 600, 0, 1000, true);
+	SoundVolume( SE0, 6000, 900 );
+
+
+	Opaque("CG5/雨", 1000, 250, false);
+	WaitAction("*");
+	wait 2000;
+	Move("CG5", 2000, @-100, @0, false);
+	Opaque("CG5", 2000, 0, false);
+	wait 1000;
+
+	// むくろの前にたたずむ荒山
+	Opaque("CG6", 2000, 1000, false);
+	WaitAction("*");
+	Delete("CG5");
+
+	wait 1000;
+
+	// テキストをゆっくり
+	SetBaseTextInterval(80);
+
+	CreateBalloon("セリフ1", 0,115,124,174,111,"Clay",invalid,"好好想想，津名川。");
+	Request("セリフ1","Enter");
+	WaitAction("*");
+	wait 1000;
+	CreateBalloon("セリフ2", 0,460,236,264,140,"Clay",invalid,"在的，<BR>究竟做些什。");
+	WaitAction("*");
+	wait 300;
+	CreateBalloon("セリフ3", 0,35,414,370,162,"Clay",invalid,"守什，又必<BR>什。");
+	WaitAction("*");
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("セリフ1", 200, 0, false);
+	wait 100;
+	Opaque("セリフ2", 200, 0, false);
+	wait 100;
+	Opaque("セリフ3", 200, 0, false);
+	wait 100;	
+	WaitAction("*");
+	Delete("*セリフ*");
+
+//そう言って倒れている品藤のほうを見る。
+
+
+	CreateBalloon("セリフ1", 0,410,63,300,160,"Clay",invalid,"但忘了，<BR>个是那个女人留的。");
+	WaitAction("*");
+	wait 500;
+	CreateBalloon("セリフ2", 0,493,170,316,139,"Clay",invalid,"千万<BR>不要忘那个女人。");
+	WaitAction("*");
+	wait 600;
+	CreateBalloon("セリフ3", 0,65,298,277,142,"Clay",invalid,"就把它当作<BR>献品藤的唯一祭奠。");
+	WaitAction("*");
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("セリフ1", 200, 0, false);
+	wait 100;
+	Opaque("セリフ2", 200, 0, false);
+	wait 100;
+	Opaque("セリフ3", 200, 0, false);
+	wait 100;	
+	Opaque("セリフ4", 200, 0, false);
+	wait 100;	
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+	CreateBalloon("セリフ1", 0,416,62,319,161,"Clay",invalid,"再会了，津名川宗慈，<BR>下次就在巴了。");
+	WaitAction("*");
+	wait 300;
+	CreateBalloon("セリフ2", 0,93,290,184,125,"PolyRect",invalid,"……巴？");
+	WaitAction("*");
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("セリフ1", 200, 0, false);
+	wait 100;
+	Opaque("セリフ2", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateBalloon("セリフ1", 0,106,51,294,135,"PolyRect",invalid,"<TYPE interval=40>巴到底是什！……荒山！");
+	WaitAction("*");
+	wait 300;
+	CreateBalloon("セリフ2", 0,436,134,299,138,"Clay",invalid,"那是古痕曾企犯下的愚行之一。");
+	WaitAction("*");
+	wait 300;
+	CreateBalloon("セリフ3", 0,442,220,407,178,"Clay",invalid,"而在方正在加以利用，<BR>至于他意欲何，我就不得而知了。");
+	WaitAction("*");
+	wait 300;
+
+	
+	//WaitKey(); //----------------------------------------------
+	// 消去
+	Opaque("セリフ1", 200, 0, false);
+	wait 100;
+	Opaque("セリフ2", 200, 0, false);
+	wait 100;
+	Opaque("セリフ3", 200, 0, false);
+	wait 100;	
+	Opaque("セリフ4", 200, 0, false);
+	wait 100;	
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateImage("CG荒山顔", 0, center, middle, "I08/8-27-7.bmp");
+	CreateEffect("CG荒山顔/雨", 0,0,0,800,303, "Rain");
+	Opaque("CG荒山顔/雨", 0, 250, false);
+	Opaque("CG荒山顔", 0, 0, false);
+	Opaque("CG荒山顔", 1000, 1000, false);
+	Opaque("CG6",1000,0,false);
+	WaitAction("*");
+	
+	System( "DisableControl" );
+	
+	wait 500;
+	
+	SoundPlayEx( BGM1, "M/BGM_35.ogg", 1000, 0, 1000, false );
+	
+	wait 1500;
+
+	CreateBalloon("セリフ4", 0,74,356,338,154,"Clay",invalid,"那里恐怕就是<BR>最的决之地。");
+	WaitAction("*");
+
+	//変更
+	SoundVolume( SE0, 8000, 0 );
+
+	wait 1500;
+
+//そういって去っていく荒山。もう振り返らない。
+
+	// 歯切れ悪い…
+/*	CreateBalloon("セリフ1", 0,0,0,100,100,"PolyRect",invalid,"荒山！");
+	WaitAction("*");
+*/
+}

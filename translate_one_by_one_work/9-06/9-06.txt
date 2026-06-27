@@ -1,0 +1,364 @@
+ #base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+
+	// 6.毒の処置のため、奥平先生に連絡を試みる。
+	CreateColor( "back", -15, 0, 0, 800, 600, #000000 );
+	SetBaseTextInterval( 60 );
+
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_15.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 4000, 950);
+
+
+//9-5-1-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateWindow("①窓", 99, 100, 80, 600, 400, true);
+	CreateOutlineEx("①窓枠", 99, 100, 80, 600, 400, "Fade", #886644, 6);
+	CreateImage("①窓/津名川", 100, 0, 0, "I09/9-6-1.bmp");
+	Opaque("①窓*", 0, 0, false);
+
+	wait 1000;
+
+	Opaque("①窓*", 500, 1000, true);
+	wait 500;
+
+	CreateBalloon("セリフ◇･･･", 101, 280, 130, 185, 95, "Clay", invalid,"<TYPE interval=65>･･････</TYPE>");
+	Request("セリフ◇･･･","Enter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇や", 101, 365, 280, 310, 133, "Clay", invalid,"やはりこのままでは<BR>危ないな<TYPE interval=45>･･････</TYPE>");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇･･･", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇や", 200, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇知", 101, 370, 130, 280, 133, "PolyRect", invalid,"知っている毒に<BR>似ているんだが<TYPE interval=45>･･････</TYPE>");
+	WaitEffect( "セ*" );
+
+	wait 100;
+
+	CreateBalloon("セリフ◇確証", 101, 480, 210, 263, 122, "PolyRect", invalid,"確証が無いと<BR>..ワクチンは打てない");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇だ", 101, 230, 405, 310, 140, "PolyRect", invalid,"だが..それ以前に<BR>...この状況ではワクチンが..<BR>手に入れられない");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇知", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇確証", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇だ", 200, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇じ", 101, 307, 115, 330, 133, "Ice", invalid,"<TYPE interval=30>じゃあ<BR>どうするんですか！？");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇こ", 101, 453, 235, 303, 145, "Octagon", invalid,"<TYPE interval=35>このまま黙って<BR>見ているとでも！？");
+	WaitEffect( "セ*" );
+
+	wait 100;
+
+	CreateBalloon("セリフ◇わ", 101, 190, 390, 280, 122, "Ice", invalid,"<TYPE interval=30><FONT size=18>わかっている！");
+	Request("セリフ◇わ","ShockEnter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-2-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateFrameEx("画像◇②", 100, 0, 45, "I09/9-6-2.bmp", "Fade", #886644,6);
+	Opaque("画像◇②", 0, 0, false);
+
+	CreateFrameEx("画像◇③", 100, 500, 240, "I09/9-6-3.bmp", "Fade", #886644,6);
+	Opaque("画像◇③", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇じ", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇こ", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇わ", 200, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇わか", 101, 325, 100, 290, 130, "Ice", invalid,"わかっているんだ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇わか","Enter");
+	wait 300;
+
+	Opaque("画像◇②", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 500;
+
+	CreateBalloon("セリフ◇だが", 101, 195, 203, 192, 100, "Octagon", invalid,"だが<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇だが","Enter");
+	WaitEffect( "セ*" );
+
+	wait 100;
+
+	CreateBalloon("セリフ◇どこ", 101, 220, 400, 310, 133, "Dumpling", 20,"<TYPE interval=30>何処かにないんですか<BR>そのワクチン！？");
+	wait 300;
+
+	Opaque("画像◇③", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇病院", 101, 327, 485, 243, 113, "Dumpling", invalid,"<TYPE interval=50>病院とかには<TYPE interval=45>･･････</TYPE>");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-3-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateFrameEx("画像◇④", 100, 40, 0, "I09/9-6-4.bmp", "Fade", #886644,6);
+	Opaque("画像◇④", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇わか", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇だが", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇どこ", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇病院", 200, 0, true);
+	Delete("セ*");
+	Opaque("画像◇②", 500, 0, false);
+	wait 250;
+
+	Opaque("画像◇④", 500, 1000, true);
+
+	CreateBalloon("セリフ◇病院には", 101, 260, 150, 280, 133, "PolyRect", 180,"病院には<BR>あの手の劇物は<BR>置いてないんだ");
+	WaitEffect( "セ*" );
+
+	wait 600;
+
+	CreateBalloon("セリフ◇おいて", 101, 175, 273, 303, 145, "PolyRect", invalid,"置いてあるとしたら...<BR>最先端の細菌研究所か...<BR>もしくは<TYPE interval=45>･･････");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	WaitKey();
+
+//9-5-4------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	wait 400;
+
+	Opaque("セ*", 100, 0, true);
+	Delete("*セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇あ", 101, 185, 220, 250, 120, "FatStar", invalid,"<TYPE interval=0><FONT size=18>あっ！");
+	Request("セリフ◇あ","BoundEnter");
+	WaitEffect( "セ*" );
+
+	wait 100;
+
+	CreateBalloon("セリフ◇どうした", 101, 294, 405, 267, 120, "Pentagon", invalid,"<TYPE interval=30>どうしたんですか？");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-5------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+	wait 400;
+
+	Opaque("セリフ◇あ", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇どうした", 200, 0, true);
+	Delete("セ*");
+	wait 250;
+
+	CreateBalloon("セリフ◇いや", 101, 155, 40, 262, 120, "PolyRect", 235,"いや<TYPE interval=45>･･････</TYPE><BR>そうだな<TYPE interval=45>･･････</TYPE>");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇やっぱり", 101, 240, 160, 335, 145, "PolyRect", invalid,"あそこになら<TYPE interval=45>･･････</TYPE><BR>あの人なら...持っているはず<TYPE interval=45>･･････</TYPE>");
+	WaitEffect( "セ*" );
+
+	wait 200;
+
+	CreateBalloon("セリフ◇置いて", 101, 210, 375, 280, 133, "Dumpling", 20,"<TYPE interval=40>置いてある場所を<BR>思い出したんですか？");
+	WaitEffect( "セ*" );
+
+	wait 100;
+
+	CreateBalloon("セリフ◇それは", 101, 267, 460, 255, 120, "Dumpling", invalid,"<TYPE interval=30>それは<BR>何処なんです！？");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-6------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateFrameEx("画像◇⑤", 100, 40, 200, "I09/9-6-5.bmp", "Fade", #886644,6);
+	Opaque("画像◇⑤", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇いや", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇やっぱり", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇置いて", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇それは", 200, 0, true);
+	Opaque("画像◇④", 300, 0, false);
+	Opaque("画像◇③", 300, 0, true);
+	Delete("セ*");
+	Delete("画像◇③");
+	Delete("画像◇④");
+	wait 250;
+
+
+	CreateBalloon("セリフ◇知人", 101, 145, 120, 335, 160, "PolyRect", 230,"知人<TYPE interval=45>･･････</TYPE><BR>,というより先輩のところになら....<BR>きっとあるはずだ");
+	wait 300;
+
+	Opaque("画像◇⑤", 300, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇奥平", 101, 230, 377, 250, 123, "PolyRect", invalid,"奥平さんの..<BR>ところになら<TYPE interval=45>･･････</TYPE>");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇何で", 101, 315, 445, 287, 135, "PolyRect", invalid,"何で僕は<BR>こんな大事なことを<BR>..忘れていたんだ");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	WaitKey();
+
+//9-5-7------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+	wait 400;
+
+	Opaque("セリフ◇知人", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇奥平", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇何で", 200, 0, true);
+	Opaque("画像◇⑤", 300, 0, true);
+	Delete("セ*");
+	Delete("画像◇⑤");
+	wait 250;
+
+	CreateBalloon("セリフ◇自分", 101, 285, 45, 330, 125, "Dumpling", invalid,"<TYPE interval=45>後悔は何時でも出来ます");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇まず", 101, 345, 120, 400, 155, "Dumpling", invalid,"<TYPE interval=45>まず今しなければいけないのは...<BR>その人に連絡をとることでしょう");
+	WaitEffect( "セ*" );
+
+	wait 200;
+
+	CreateBalloon("セリフ◇あなた", 101, 190, 380, 330, 140, "Dumpling", invalid,"貴方は..　あの子達の危機に<BR>目が眩んでいるだけ<BR>なんですから");
+	WaitEffect( "セ*" );
+
+	wait 200;
+
+	CreateBalloon("セリフ◇いまから", 101, 355, 460, 266, 130, "Dumpling", invalid,"幸い何も...<BR>失っていません");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-8------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateFrameEx("画像◇⑥", 100, 0, 140, "I09/9-6-6.bmp", "Fade", #886644,6);
+	Opaque("画像◇⑥", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇自分", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇まず", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇あなた", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇いまから", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇まったく", 101, 245, 190, 287, 130, "PolyRect", 180,"全く――...その通りだね,<BR>倉巳君");
+	wait 300;
+
+	Opaque("画像◇⑥", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇君に", 101, 145, 375, 310, 140, "PolyRect", invalid,"君に諭されることになるとは<BR>..思わなかったよ");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇ま*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇君*", 200, 0, true);
+	Opaque("画像◇*", 300, 0, true);
+	Opaque("*窓*", 800, 0, true);
+	wait 500;
+
+
+	//追加
+	SoundVolume( BGM0, 8000, 0);
+	//次シーンに入るまでには、完全に音をフェードアウト
+	wait 3000;
+
+
+	Delete("*");
+
+
+//9-5-9------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+}

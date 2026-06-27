@@ -1,0 +1,139 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// ２０．回復
+	CreateColor( "背", -20, 0, 0, 800, 600, "black" );
+	SetBaseTextInterval( 60 );
+
+
+	CreateImage("背景", -10, 0, 0, "B/living1.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+	CreateFrame( "津名川", 101, 360, 80, "I04/4-20-2.bmp" );
+	Opaque("津名川", 0, 0, false);
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_16.ogg", 950, 0, 1000, true );
+	wait 1500;
+
+
+	Opaque("津名川", 500, 1000, false);
+
+	wait 800;
+
+	CreateFrame( "透花", 100, 80, 160, "I04/4-20-3.bmp" );
+	Opaque("透花", 0, 0, false);
+	Opaque("透花", 500, 1000, false);
+	
+	wait 500;
+
+	CreateFrame( "エマ", 100, 470, 310, "I04/4-20-4.bmp" );
+	Opaque("エマ", 0, 0, false);
+	Opaque("エマ", 500, 1000, false);
+	
+	wait 500;
+
+	Opaque("津名川", 300, 0, true);
+	Delete( "津名川" );
+
+	CreateFrame( "沙友", 100, 440, 0, "I04/4-20-5.bmp" );
+	Opaque("沙友", 0, 0, false);
+	Opaque("沙友", 500, 1000, false);
+	
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇ずっと", 101, 225, 77, 300, 130, "PolyRect", invalid, 
+	"ずっと<BR>居てくれたのか<TYPE interval=30>･･････" );
+	WaitAction( "*" );
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇ただの", 101, 380, 210, 260, 140, "PolyRect", invalid, 
+	"ただの風邪だって<BR>いってるのに" );
+	WaitAction( "*" );
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇ずいぶん", 101, 283, 370, 232, 125, "FlickerRect", invalid, 
+	"ずいぶん<BR>楽になった" );
+	WaitAction( "*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque( "*ずっと", 300, 0, false );
+	wait 50;
+	Opaque( "*ただの", 300, 0, false );
+	wait 50;
+	Opaque( "*ずいぶん", 300, 0, false );
+	Delete("*セ*");
+	wait 30;
+
+	CreateBalloon( "津名川セリフ◇今日は", 101, 300, 322, 270, 133, "PolyRect", invalid, 
+	"今日はゆっくり<BR>お休み" );
+	WaitAction( "*" );
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇ほんとに", 101, 190, 440, 310, 140, "FlickerRect", invalid, 
+	"ほんとに<TYPE interval=30>･･････</TYPE>...僕には<BR>もったいない娘達だよ" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	wait 50;
+	Opaque( "*今日は", 300, 0, false );
+	wait 50;
+	Opaque( "*ほんとに", 300, 0, true );
+	
+	Opaque( "津名川", 300, 0, false );
+	Opaque( "透花", 300, 0, false );
+	Opaque( "エマ", 300, 0, false );
+	Opaque( "沙友", 300, 0, true );
+
+	Delete( "津名川*" );
+	Delete( "透花" );
+	Delete( "エマ" );
+	Delete( "沙友" );
+
+// メモに気付く。
+
+	CreateFrameEx( "メモ", 100, 100, 50, "I04/4-20-6.bmp", "Fade", #886644, 8 );
+	Opaque("メモ", 0, 0, false);
+	Opaque("メモ", 500, 1000, false);
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇筒井さん", 101, 332, 202, 270, 140, "PolyRect", invalid, 
+	"筒井さん,<BR>そうか　,忘れてたよ" );
+	Request("津名川セリフ◇筒井さん","Enter");
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+
+
+	CreateColor( "黒", -20, 0, 0, 800, 600, #000000 );
+	wait 400;
+
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("メモ", 300, 0, false);
+	Opaque("背景", 1000, 0, false);	
+	
+	SoundVolume( BGM0, 2000, 400);
+	wait 2000;
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

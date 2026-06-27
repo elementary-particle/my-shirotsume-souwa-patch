@@ -1,0 +1,402 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+class Attack01
+{
+method Main
+{
+	CreateWindow("戦闘⑱窓", 100, 420, -140, 340, 160, true);
+	CreateOutlineEx("戦闘⑱窓枠", 100, 420, -140, 340, 160, "Vivide", #ffffff, 2);
+	CreateNode("戦闘⑱窓/中心", 100, center, middle);
+	CreateImage("戦闘⑱窓/中心/⑱", 100, center, middle, "I03/3-24-18.bmp");
+	Zoom("戦闘⑱窓/中心", 0, 780, false);
+	Opaque("戦闘⑱窓*", 0, 0, false);
+}
+
+method punch
+{
+	Opaque("戦闘⑱窓*", 300, 1000, false);
+	Zoom("戦闘⑱窓/中心", 300, 680, false);
+	MoveEx("戦闘⑱窓*", 300, @0, 80, true, "Acc4");
+	ZoomEx("戦闘⑱窓/中心", 150, 980,980, false,"Acc3");
+	MoveEx("戦闘⑱窓/中心", 300, @5, @-10, false, "Acc4");
+	wait 100;
+	ShakeMove("戦闘⑱窓/中心", 300, @0, @00, 10, 0, 30, 10, false);
+
+}
+}
+//------------------------------------------------------------------------------------------------------------------------------------------
+class Attack02
+{
+method Main
+{
+	CreateImage("画像◇戦闘⑰", 100, 380, 180, "I03/3-24-17.png");
+	Opaque("画像◇戦闘⑰", 0, 0, false);
+
+}
+
+method fly
+{
+
+	//変更
+	SoundPlayEx( SE1, "K/鉄板殴りori２.wav", 1000, 0, 1000, false);
+	wait 100;
+	SoundPlayEx( SE9, "K/ババッ.wav", 1000, 0, 1000, false);
+
+	MoveEx("画像◇戦闘⑰", 250, 470, 260, false, "Acc3");
+	Opaque("画像◇戦闘⑰", 100, 1000, false);
+	DrawEffectEx("画像◇戦闘⑰", 100, "ShakeVLine", 500, 0, "Dec3");
+	wait 250;
+	ShakeMove("画像◇戦闘⑰", 200, @0, @0, 10, 15, 30, 0, false);
+	wait 350;
+	Opaque("画像◇戦闘⑰", 150, 0, false);
+	DrawEffectEx("画像◇戦闘⑰", 200, "ShakeHLine", 0, 1000, "Dec3");
+	MoveEx("画像◇戦闘⑰", 150, 300, @-20, false, "Acc3");
+
+
+}
+}
+//------------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// BGM
+	SoundContinueEx( BGM0, "M/BGM_26.ogg", 950, 0, 1000, true);
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/black.bmp");
+
+	// ２４．エクストラたちの判断。
+	CreateColor("back", -10, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 40 );
+
+
+//	Opaque("背景", 0, 0, false);
+//	Opaque("背景", 2000, 1000, false);
+
+	CreateImage("画像◇エマ⑩", 100, 180, -65, "I03/3-24-10.bmp");
+	Opaque("画像◇エマ⑩", 0, 0, false);
+
+	CreateFrameEx("画像◇透花⑪", 99, 180, 160, "I03/3-24-11.bmp", "Vivide", #ffffff,2);
+	Opaque("画像◇透花⑪", 0, 0, false);
+
+	CreateFrameEx("画像◇沙友⑫", 100, -30, 270, "I03/3-24-12.bmp", "Vivide", #886644,2);
+	Opaque("画像◇沙友⑫", 0, 0, false);
+
+	wait 500;
+
+
+	CreateBalloon("エマセリフ◇私", 101, 430, 27, 285, 130, "Pentagon", 210, "<FONT size=18><TYPE interval=40><FONT size='18' face='ＭＳ ゴシック'>我……要上了！");
+	Request("エマセリフ◇私","BoundEnter");
+	wait 400;
+
+
+	MoveEx("画像◇エマ⑩", 200, 70, 0, false, "Dec3");
+	Opaque("画像◇エマ⑩", 100, 1000, false);
+	DrawEffectEx("画像◇エマ⑩", 250, "RectCenter", 600, 0, "Dec3");
+	WaitAction("エマセリフ◇*");
+
+	CreateBalloon("透花セリフ◇うん", 101, 600, 375, 188, 100, "Ellipse", 115, "<FONT size=18><TYPE interval=70><FONT size='17' face='ＭＳ ゴシック'>");
+//	Request("透花セリフ◇うん","BoundEnter");
+	wait 300;
+  	MoveEx("画像◇透花⑪", 500, 210, @0, false, "Dec3");
+	Opaque("画像◇透花⑪", 300, 1000, false);
+	WaitAction("透花セリフ◇*");
+	wait 300;
+
+	CreateBalloon("沙友セリフ◇さゆ", 101, 327, 420, 260, 127, "FatStar", 60, "<FONT size='20' face='ＭＳ ゴシック'><TYPE interval=20>沙友<FONT size=18>也要！");
+	Request("沙友セリフ◇さゆ","ShockEnter");
+	wait 500;
+	MoveEx("画像◇沙友⑫", 200, @0, 325, false, "Dec3");
+  	Opaque("画像◇沙友⑫", 200, 1000, false);
+	WaitAction("沙友セリフ◇*");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇エレン⑬", 100, 60, -50, "I03/3-24-13.bmp", "Vivide", #886644,2);
+	Opaque("画像◇エレン⑬", 0, 0, false);
+
+	CreateFrameEx("画像◇知佳知登⑭", 99, 620, 135, "I03/3-24-14.bmp", "Fade", #ffffff,5);
+	Opaque("画像◇知佳知登⑭", 0, 0, false);
+
+	CreateFrameEx("画像◇知佳知登⑮", 100, 450, 190, "I03/3-24-15.bmp", "Fade", #ffffff,5);
+	Opaque("画像◇知佳知登⑮", 0, 0, false);
+
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("画像◇エマ⑩", 500, 0, false);
+	Opaque("画像◇透花⑪", 500, 0, false);
+	Opaque("画像◇沙友⑫", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇エマ⑩");
+	Delete("画像◇透花⑪");
+	Delete("画像◇沙友⑫");
+	wait 200;
+
+
+	Move("画像◇エレン⑬", 2000, @0, 0,false);
+	Opaque("画像◇エレン⑬", 500, 1000, false);
+
+
+	CreateBalloon("エレンセリフ◇素直", 101, 255, 220, 252, 115, "Ellipse", 160, "<TYPE interval=60>真是群听的孩子<TYPE interval=45>……");
+  	WaitAction("エレンセリフ◇*");
+	wait 300;
+
+	CreateBalloon("エレンセリフ◇知佳", 101, 175, 357, 225, 115, "Ellipse", invalid, "<TYPE interval=60>知佳、知登<BR>打倒");
+  	WaitAction("エレンセリフ◇*");
+
+	Opaque("画像◇知佳知登⑭", 800, 1000, false);
+	Opaque("画像◇知佳知登⑮", 800, 1000, false);
+	wait 500;
+
+	CreateBalloon("エレンセリフ◇殺", 101, 218, 435, 227, 108, "Ellipse", invalid, "<TYPE interval=60>了哦");
+  	WaitAction("エレンセリフ◇*");
+	wait 200;
+
+	CreateBalloon("知登セリフ◇ハイ", 101, 585, 417, 160, 75, "Pentagon", invalid, "<TYPE interval=80>是");
+	CreateBalloon("知佳セリフ◇ハイ", 101, 545, 461, 160, 77, "Pentagon", invalid, "<TYPE interval=80>是");
+ 	Request("知*セリフ◇*","BoundEnter");
+ 	WaitAction("知*セリフ◇*");
+
+	WaitKey();
+
+
+	CreateImage("画像◇戦闘⑯", 100, -60, 200, "I03/3-24-16.bmp");
+	Opaque("画像◇戦闘⑯", 0, 0, false);
+
+	CreateWindow("戦闘⑯窓", 100, 440, 0, 200, 268, true);
+	CreateOutlineEx("戦闘⑯窓枠", 100, 440, 0, 200, 268, "Vivide", "white", 2);
+	CreateImage("戦闘⑯窓/①", 100, 0, 0, "I03/3-24-16a.bmp");
+	CreateImage("戦闘⑯窓/②", 100, 0, 0, "I03/3-24-16b.bmp");
+	CreateImage("戦闘⑯窓/③", 100, 0, 0, "I03/3-24-16c.bmp");
+	Opaque("戦闘⑯窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("画像◇エレン⑬", 500, 0, false);
+	Opaque("画像◇知佳知登⑭", 500, 0, false);
+	Opaque("画像◇知佳知登⑮", 500, 0, true);
+
+	Delete("*セ*");
+	Delete("画像◇エマ⑩");
+	Delete("画像◇透花⑪");
+	Delete("画像◇沙友⑫");
+	Delete("画像◇エレン⑬");
+	Delete("画像◇知佳知登⑭");
+	Delete("画像◇知佳知登⑮");
+	wait 200;
+
+
+	//変更
+	SoundPlayEx( SE9, "K/気合LP.wav", 600, 0, 1000, true);
+	SoundVolume( SE9, 3000, 900 );
+
+
+	MoveEx("画像◇戦闘⑯", 800, @60, @0, false, "Dec2");
+	Opaque("画像◇戦闘⑯", 800, 1000, true);
+
+	Opaque("戦闘⑯窓*", 300, 1000, false);
+	Opaque("戦闘⑯窓/②", 0, 0, false);
+	Opaque("戦闘⑯窓/③", 0, 0, false);
+	wait 500;
+	Opaque("画像◇戦闘⑯", 1600, 0, false);
+	Opaque("戦闘⑯窓/②", 800, 1000, true);
+	wait 200;
+	Opaque("戦闘⑯窓/③", 400, 1000, true);
+
+	wait 400;
+
+	Delete("画像◇戦闘⑯");
+	Delete("戦闘⑯窓/①");
+	Delete("戦闘⑯窓/②");
+
+	WaitKey();
+
+	CreateImage("画像◇戦闘⑲", 100, 0, 80, "I03/3-24-19.png");
+	Opaque("画像◇戦闘⑲", 0, 0, false);
+
+	CreateClass("パンチ01", 100, 0, 0, "Attack01");
+	CreateClass("ダッシュ01", 100, 0, 0, "Attack02");
+
+	wait 300;
+
+	Opaque("戦闘⑯窓*", 200, 0, true);
+	Delete("戦闘⑯窓*");
+	wait 200;
+
+	Request("ダッシュ01","fly");
+	wait 500;
+	Request("パンチ01","punch");
+	wait 500;
+
+	Opaque("画像◇戦闘⑲", 0, 1000, false);
+	MoveEx("画像◇戦闘⑲", 200, @0, 160, true, "Dec4");
+
+	Opaque("画像◇戦闘⑲", 300, 1000, false);
+	CreateBalloon("エマセリフ◇え", 101, 245, 442, 375, 167, "FatStar", invalid, "<FONT size='18' face='ＭＳ ゴシック'><TYPE interval=10>……<TYPE interval=25><TYPE interval=20>看招！！");
+	Request("エマセリフ◇え","ShockEnter");
+  	WaitAction("エマセリフ◇*");
+
+	WaitKey();
+
+	CreateImage("画像◇戦闘21", 100, 100, 80, "I03/3-24-21.png");
+	Opaque("画像◇戦闘21", 0, 0, false);
+
+	CreateImage("画像◇戦闘22", 100, 340, 270, "I03/3-24-22.png");
+	Opaque("画像◇戦闘22", 0, 0, false);
+
+	CreateFrameEx("画像◇戦闘23", 101, 500, -50, "I03/3-24-23.bmp","Vivide", #ffffff, 2);
+	Opaque("画像◇戦闘23", 0, 0, false);
+
+	CreateWindow("戦闘24窓", 100, 300, 300, 500, 240, true);
+	CreateOutlineEx("戦闘24窓枠", 100, 300, 300, 500, 240, "Vivide", #ffffff, 2);
+	CreateImage("戦闘24窓/24", 100, 0, 0, "I03/3-24-24.bmp");
+	Opaque("戦闘24窓*", 0, 0, false);
+
+
+	wait 300;
+
+	DrawEffectEx("画像◇戦闘⑲", 400, "BoxCenter", 0, 1000, "Acc2");
+	Opaque("画像◇戦闘⑲", 300, 1000, false);
+	Opaque("パンチ01", 100, 0, true);
+	Opaque("エマセリフ◇え", 300, 0, true);
+
+	MoveEx("画像◇戦闘21", 400, @50, @0, false, "Dec3");
+	Opaque("画像◇戦闘21", 200, 1000, false);
+	MoveEx("画像◇戦闘22", 400, @-50, @0, false,"Dec3");
+	Opaque("画像◇戦闘22", 200, 1000, false);
+	ShakeMove("画像◇戦闘2*", 500, @0, @0, 10, 0, 5, 2, false);
+
+	CreateBalloon("知佳知登セリフ◇あ", 101, 327, 75, 250, 100, "Pentagon", invalid, "<TYPE interval=10>……<TYPE interval=0>！");
+	CreateBalloon("エマセリフ◇き", 101, 170, 332, 253, 130, "Pentagon", invalid, "<TYPE interval=0>呀！！");
+
+
+	//変更
+	SoundPlayEx( SE1, "K/パンチかすり.wav", 1000,  1000, 600, false);
+	wait 100;
+	SoundPlayEx( SE0, "K/パンチかすり.wav", 1000, -1000, 750, false);
+
+
+	Request("知佳知登セリフ◇あ","ShockEnter");
+	Request("エマセリフ◇き","ShockEnter");
+	WaitAction("*セリフ◇*");
+
+//	ShakeMove("画像◇戦闘2*", 300, @0, @0, 20, 0, 35, 2, false);
+//	DrawEffectEx("画像◇戦闘2*", 600, "ShakeHLine", 0, 1000, "Acc2");
+
+	Delete("パンチ01");
+	Delete("ダッシュ01");
+	Delete("画像◇戦闘⑲");
+
+	wait 100;
+	Draw();
+
+	MoveEx("画像◇戦闘21", 400, @-700, @0, false, "Dec4");
+	MoveEx("画像◇戦闘22", 400, @600, @0, false,"Dec4");
+	Opaque("画像◇戦闘21", 200, 0, false);
+	Opaque("画像◇戦闘22", 200, 0, true);
+	
+	Move("画像◇戦闘23", 500, @0, 0, false);
+	Opaque("画像◇戦闘23", 300, 1000, false);
+	Opaque("*セリフ*", 300, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("透花セリフ◇す", 101, 367, 175, 200, 100, "Dumpling", 50, "<TYPE interval=60>好害");
+	Request("透花セリフ◇す","Erase");
+
+	CreateBalloon("エマセリフ◇こ", 101, 150, 315, 270, 165, "Cloud", 320, "<FONT size='20' face='ＭＳ ゴシック'><TYPE interval=40>～！");
+	Request("エマセリフ◇こ","Erase");
+
+	wait 100;
+
+ 	Request("透花セリフ◇す","Enter");
+	WaitAction("透花*");
+	wait 300;
+
+ 	Request("エマセリフ◇こ","BoundEnter");
+ 	wait 300;
+
+	MoveEx("戦闘24窓/24", 300, @-100, @0, false, "Dec3");
+	Opaque("戦闘24窓*", 500, 1000, false);
+	WaitAction("エマセリフ◇*");
+
+
+	wait 300;
+	Delete("画像◇戦闘21");
+	Delete("画像◇戦闘22");
+
+	WaitKey();
+
+	CreateWindow("戦闘25窓", 100, 160, 130, 600, 260, true);
+	CreateOutlineEx("戦闘25窓枠", 100, 160, 130, 600, 260, "Vivide", #ffffff, 2);
+	CreateImage("戦闘25窓/25", 100, -40, -20, "I03/3-24-25.bmp");
+	Opaque("戦闘25窓*", 0, 0, false);
+
+	CreateFrameEx("画像◇エレン26", 101, 30, 30, "I03/3-24-26.bmp","Vivide", #886644, 2);
+	Opaque("画像◇エレン26", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川27", 101, 400, 347, "I03/3-24-27.bmp","Vivide", #886644, 2);
+	Opaque("画像◇津名川27", 0, 0, false);
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, false);
+	Opaque("画像◇戦闘23", 200, 0, false);
+	Opaque("戦闘24窓*", 200, 0, true);
+	Delete("*セ*");
+
+
+	//変更
+	SoundPlayEx( SE2, "K/乱闘.wav", 1000, 0, 1000, false);
+
+
+	Opaque("戦闘25窓*", 300, 1000, false);
+	ShakeMove("戦闘25窓/25*", 300, @0, @0, 2, 25, -2, 2, true);
+
+	CreateBalloon("エレンセリフ◇へ", 101, 340, 137, 289, 135, "Ellipse", 180, "<TYPE interval=60>哦<TYPE interval=45>……<BR><TYPE interval=60>比想象中能干嘛<TYPE interval=45>……");
+	Request("エレンセリフ◇へ","Erase");
+	wait 500;
+
+
+  	Request("エレンセリフ◇へ","TapEnter");
+	wait 300;
+
+	Opaque("画像◇エレン26", 800, 1000, false);
+	WaitAction("エレンセリフ◇*");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇！", 101, 295, 447, 215, 113, "PolyRect", 0, "<TYPE interval=45>……！");
+  	wait 300;
+
+	Opaque("画像◇津名川27", 300, 1000, false);
+	WaitAction("津名川セリフ◇*");
+	wait 300;
+
+	CreateColor("white", -5, 0,0,800, 600, "white");
+	Opaque("white", 0, 0, false);
+
+	WaitKey();
+
+	// BGM消え
+	//変更（↓BGM1から0に）
+	SoundVolume( BGM0, 6000, 0);
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, false);
+	Opaque("*窓*", 500, 0,false);
+	Opaque("*画像*", 500, 0, true);
+
+	Opaque("white", 300, 1000, false);
+	DrawEffect("white", 300, "CircleCenter", 1000, 0);
+	wait 500;
+
+
+	Delete("*");
+
+
+}
+
+

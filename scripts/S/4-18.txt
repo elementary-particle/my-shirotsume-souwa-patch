@@ -1,0 +1,284 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// １８．熱の中のまどろみ
+	SetBaseTextInterval( 60 );
+
+// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/room.bmp" );
+	Opaque( "背景", 0, 0, true );
+
+	CreateColor( "背", -20, 0, 0, 800, 600, #000000 );
+
+	CreateImage( "津名川アップ", 100, 80, 40, "I04/4-18-1.bmp" );
+	Opaque( "津名川アップ", 0, 0, true );
+
+
+	CreateBalloon( "津名川セリフ◇う･･････", 101, 453, 50, 210, 100, "Clay", 225, 
+	"<TYPE interval=30>……" );
+	Request("津名川セリフ◇う･･････","Erase");
+
+	wait 1000;
+  
+
+
+	Opaque( "津名川アップ", 1000, 1000, false );
+	DrawEffect("津名川アップ", 1500, "RectCenter", 1000, 0);
+
+	wait 1000;
+
+
+	Request("津名川セリフ◇う･･････","Enter");
+	WaitAction("*");
+
+	wait 200;
+	WaitKey();
+	wait 400;
+
+	Opaque( "*う･･････", 300, 0, true );
+	Delete("*セ*");
+	
+	Opaque("沙友", 0, 0, false);
+	Opaque("沙友", 500, 1000, false);
+	
+	CreateBalloon( "津名川セリフ◇つめた", 101, 347, 327, 260, 110, "PolyRect", 110, 
+	"凉凉的<TYPE interval=30>……" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+
+	CreateFrame( "沙友", 100, 450, 180, "I04/4-18-2.bmp" );
+	Opaque("沙友", 0, 0, false);
+ 
+	CreateFrame( "津名川２", 100, 0, 40, "I04/4-13-5.bmp" );
+	Opaque("津名川２", 0, 0, false);
+
+
+	wait 300;	
+
+	Opaque( "*つめた", 300, 0, false );
+	Opaque( "津名川アップ", 300, 0, true );
+
+	Delete( "津名川アップ" );
+	Delete( "津名川セリフ*" );
+
+	Opaque( "背景", 2000, 1000, false );
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_07.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 4000, 950 );
+	wait 2000;
+
+	CreateBalloon( "沙友セリフ◇せんせ", 101, 370, 40, 345, 182, "Cloud", 280, 
+	"老……凉凉的？……<BR>毛巾……不敷比好？" );
+	wait 300;
+
+	Opaque("沙友", 500, 1000, false);
+	WaitAction( "*" );
+	wait 500;
+
+
+	CreateBalloon("津名川セリフ◇気持ちいいよ", 101, 27, 265, 280, 125, "PolyRect", 70, 
+	"凉凉的<BR>很舒服哦" );
+	wait 300;
+
+	Opaque("津名川２", 500, 1000, false);
+	WaitAction( "*" );
+
+	wait 200;
+	
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque( "*せんせ", 300, 0, false );
+	wait 50;
+	Opaque( "*タオル", 300, 0, false );
+	wait 50;
+	Opaque( "津名川セリフ*", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "沙友セリフ◇せんせ", 101, 327, 110, 310, 120, "RippleEllipse", invalid, 
+	"<FONT size=15>老好像很受<TYPE interval=30>……" );
+	WaitAction( "*" );
+
+	wait 700;
+
+	CreateBalloon("津名川セリフ◇うん･･････", 100, 95, 287, 340, 150, "Clay", 110, 
+	"<TYPE interval=30>……</TYPE>沙友……要是<BR><TYPE interval=30>……</TYPE>没……没什" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 300;
+	
+
+	Opaque( "沙友セリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "津名川セリフ*", 300, 0, true );
+	Opaque( "沙友", 500, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	CreateFrame( "津名川", 90, 400, 200, "I04/4-18-4.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+	
+	                       
+	CreateBalloon( "沙友セリフ◇や", 101, 430, 100, 200, 95, "RippleEllipse", invalid, "<TYPE interval=30>……</TYPE>呀" );
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "沙友セリフ◇しんじゃ", 101, 489, 140, 300, 150, "RippleEllipse", 250, 
+	"<TYPE interval=30>……</TYPE>老<TYPE interval=30>……</TYPE><BR><TYPE interval=30>……</TYPE>
+	不要死<TYPE interval=30>……</TYPE>呀" );
+	WaitAction( "*" );
+
+	wait 700;
+
+	CreateBalloon("津名川セリフ◇沙友", 100, 287, 245, 200, 110, "Clay", 115, "沙友<TYPE interval=30>……" );
+	Request("津名川セリフ◇沙友","Enter");
+	WaitAction("*");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇大丈夫", 101, 27, 265, 280, 125, "PolyRect", invalid, 
+	"没事的……<BR>上就会好起来的" );
+	WaitAction("*");
+
+	wait 500;
+
+	
+/*
+//選択肢
+	CreateColor( "黒", 200, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 1000, 250, true );
+
+	CreateBalloonBie( "選択肢◇大丈夫", 201, 385, 290, 295, 135, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>大丈夫　だよ<BR>すぐに　よくなるから</FONT>" );
+	CreateBalloonBie( "選択肢◇先生の", 201, 135, 425, 330, 140, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>先生のこと　･･･ずうっと<BR>･･･覚えておいてくれるかい？</FONT>" );
+	
+	Request( "選択肢*", "Show");
+	Request( "選択肢*", "Soft");
+	Opaque( "選択肢*", 0, 0, false );
+	Opaque( "選択肢*", 800, 1000, true );
+	
+	select
+	{
+		case "選択肢◇大丈夫":
+		{
+			call 大丈夫;
+		}
+		case "選択肢◇先生の":
+		{
+			call 先生の;
+		}
+	}
+}
+
+//18a.=======================================
+page 大丈夫
+{	
+
+
+
+*/
+
+	WaitKey();
+	Opaque("*セリフ*", 300, 0, true);
+
+	Delete("*セリフ*");
+
+
+	CreateFrame( "画像◇⑱", 90, 400, 200, "I04/4-18-a.bmp" );
+	Opaque("画像◇⑱", 0, 0, false);
+
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("黒", 1000, 0, true);
+	
+	Delete("黒");
+	
+	CreateBalloon( "沙友セリフ◇ほんと", 101, 320, 145, 257, 135, "RippleEllipse", 300, "真的？" );
+	Request("沙友セリフ◇ほんと","Enter");
+	WaitAction( "*" );
+	
+	wait 700;
+
+	CreateBalloon("津名川セリフ◇ああ", 100, 10, 323, 310, 140, "PolyRect", 95, "，所以……看……<BR>振作一点" );
+	WaitAction("*");
+	
+	wait 500;
+	
+	CreateBalloon("津名川セリフ◇沙友が", 100, 115, 420, 330, 150, "PolyRect", invalid, "沙友要是打起精神……老也会上好起来的哦" );
+	WaitAction("*");
+
+	wait 500;
+	WaitKey();
+	
+	Opaque("沙友セリフ◇ほん*", 300, 0, true);
+	Opaque("津名川", 500, 0, true);
+	
+	wait 500;
+
+	CreateBalloon( "沙友セリフ◇えぁは", 101, 510, 405, 212, 125, "Ellipse", 103, "<TYPE interval=30>……</TYPE>呀哈" );
+	wait 300;
+
+	Opaque("画像◇⑱", 300, 1000, false);
+	WaitAction( "*" );
+
+	wait 300;
+	WaitKey();
+	
+	shift 選択後;
+}
+
+
+/*カット？
+
+
+//18b.=======================================
+page 先生の
+{	
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("黒", 1000, 0, true);
+	
+	Delete("黒");
+	
+	CreateBalloon( "沙友セリフ◇や！", 101, 435, 70, 300, 150, "Ellipse", 250, 
+	"や！<TYPE interval=30>･････</TYPE>せんせ！..や！" );
+	WaitAction( "*" );
+
+	CreateBalloon( "沙友セリフ◇キス", 101, 435, 70, 240, 120, "Ellipse", 250, "ん　..ぅう" );
+	WaitAction( "*" );
+	
+	WaitKey();
+	shift 選択後;
+}
+
+	
+*/
+//選択後==================================
+page 選択後
+{
+	
+	wait 500;
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像◇⑱", 800, 0, false);
+	Opaque("津名川２", 800, 0, false);
+	Opaque("背景", 2000, 0, false);
+
+	SoundVolume( BGM0, 2000, 400);
+	wait 2000;
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

@@ -1,0 +1,268 @@
+//8-12. これからどうするかということを考える津名川
+
+#base_path "../"
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：真っ黒
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_17.ogg", 600, 0, 1000, true);
+	SoundVolume( BGM0, 3000, 950 );
+
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ1-1,2
+	
+	CreateImage( "石段", 100, 100, 0, "I08/8-01-1.bmp" );
+	Opaque( "石段", 0, 0, false );
+	
+	Opaque( "石段", 800, 1000, false );
+	Move( "石段", 6000, @0, -340, true );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇これから", 101, 440, 170, 280, 140, "PolyRect", invalid, 
+		"これからどうするか<TYPE interval=40>･･･</TYPE>,<BR>か<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*これから", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇ここに", 101, 350, 110, 300, 150, "FlickerRect", invalid, "ここにいる間..　ずっと<BR>問い続けてきた問題だ" );
+	Request( "*ここに", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇古痕", 101, 470, 250, 220, 120, "FlickerRect", invalid, "古痕...　そして軍" );
+	Request( "*古痕", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇両方から", 101, 290, 370, 300, 160, "FlickerRect", invalid, 
+		"両方から追われれば..<BR>いずれどこかで追い詰め<BR>られるだろう" );
+	Request( "*両方から", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*ここに", 300, 0, false );
+	wait 50;
+	Opaque( "*古痕", 300, 0, false );
+	wait 50;
+	Opaque( "*両方から", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇だが", 101, 400, 260, 380, 160, "FlickerRect", invalid, 
+		"だが　それでもいいのかもしれない,..<BR>彼女たちを戦わせないための戦いなのだ" );
+	Request( "*だが", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*だが", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇その", 101, 100, 100, 300, 150, "PolyRect", invalid, 
+		"<TYPE interval=30>･･････</TYPE>その選択に<BR>悔いはないだろうか" );
+	WaitEffect( "*" );
+	
+	Operate( @88 = 0 );
+	
+	//２週目でかつ全員とＨしているか
+	if( @116 == 1 && @117 == 1 && @118 == 1 && @119 == 1 )
+	{
+		wait 1000;
+		
+		CreateColor( "黒", 200, 0, 0, 800, 600, black );
+		Opaque( "黒", 0, 0, false );
+		Opaque( "黒", 1000, 250, true );
+		
+		//選択肢
+		CreateBalloonBie( "選択肢◇いや", 201, 350, 240, 380, 120, "PolyRect", invalid, 
+			"<FONT color=red><TYPE interval=0>“いや･･････僕がどうするか　じゃない”" );
+		CreateBalloonBie( "選択肢◇なぜ", 201, 350, 400, 380, 120, "PolyRect", invalid, 
+			"<FONT color=red><TYPE interval=0>“なぜ僕は決断できないんだろう“" );
+
+		Request( "選択肢*", "Show");
+		Request( "選択肢*", "Soft" );
+		Opaque( "選択肢*", 0, 0, false );
+		Opaque( "選択肢*", 800, 1000, true );
+		
+		select
+		{
+			case "選択肢◇いや":
+			{
+				//アクエリアム・パラダイスフラグオン
+				Operate( @88 = 1 );
+				shift 開き直る;
+			}
+			case "選択肢◇なぜ":
+			{
+				wait 500;
+				Opaque( "黒", 1000, 0, true );
+			}
+		}
+	}
+	else{
+		wait 300;
+		
+		
+		//-----
+		WaitKey();
+	}
+	
+	Opaque( "*その", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇自分の", 101, 280, 220, 300, 150, "PolyRect", invalid, 
+		"自分の立場...　自分の望み....<BR>自分のなすべき事<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "津名川◇また", 101, 360, 320, 300, 150, "PolyRect", invalid, 
+		"また<TYPE interval=40>･･･</TYPE>..<BR>どうどうめぐりか<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*自分の", 300, 0, false );
+	wait 50;
+	Opaque( "*また", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "津名川", 100, 80, 60, "I08/8-12-3.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	Draw();
+	
+	wait 300;
+	
+	Opaque( "津名川", 500, 1000, false );
+	MoveEx( "津名川", 1000, @20, @0, true, Dec2 );
+	
+	wait 200;
+	
+	CreateBalloon( "津名川◇ん", 101, 320, 200, 180, 100, "PolyRect", invalid, "ん？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇こんな", 101, 350, 330, 330, 150, "NoiseEllipse", invalid, 
+		"こんな寺に誰だろうか...<BR>住職の知り合いかな<TYPE interval=40>･･････</TYPE>？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+
+
+	//変更
+	SoundVolume( BGM0, 7000, 0 );
+
+
+	Opaque( "*ん", 300, 0, false );
+	wait 50;
+	Opaque( "津名川", 300, 0, false );
+	wait 50;
+	Opaque( "*こんな", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 2000;
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+	
+}
+
+
+//===================================================
+page 開き直る
+{
+	//「いや･･････僕がどうするか、じゃない」を選んだ場合
+	//いざゆかん！魅惑の地アクエリアム・パラダイスへ！！
+	
+	wait 500;
+	Opaque( "黒", 1000, 0, true );
+	
+	Opaque( "*その", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateBalloon( "津名川◇そうだ", 101, 100, 100, 200, 100, "PolyRect", invalid, "そうだ<TYPE interval=40>･･････</TYPE>" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇あの子", 101, 160, 190, 300, 160, "PolyRect", invalid, 
+		"あの子達に対する責任と..<BR>自分の立場を秤にかけちゃ<BR>いけないんだ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇あの子達", 101, 290, 370, 220, 120, "PolyRect", invalid, "あの子達のために" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque( "*そうだ", 300, 0, false );
+	wait 100;
+	Opaque( "*あの子", 300, 0, false );
+	wait 100;
+	Opaque( "*あの子達", 700, 0, true );
+	Opaque( "石段", 1000, 0, true );
+	Delete( "*◇*" );
+
+	wait 2000;
+	
+	Delete( "*" );
+}

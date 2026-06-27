@@ -1,0 +1,101 @@
+//6-23. 一人夜空を見上げる品藤
+
+#base_path "../"
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：黒
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+	
+	//BGMなしで
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	//プリクリ
+	CreateBalloon( "品藤◇元気で", 101, 450, 130, 280, 150, "Ellipse", invalid, "<TYPE interval=80>要好好的<BR>加油……" );
+	CreateBalloon( "品藤◇結局", 101, 390, 290, 330, 170, "Ellipse", invalid, 
+		"到来……看似明白<BR>其可能什都不知道……那个人<TYPE interval=40>……" );
+	Request( "*◇*", "Erase" );
+	
+	
+	CreateColorEx( "白減算", 101, 180, 0, 280, 600, white, "Sub" );
+	CreateImage( "夜空", 98, 180, -255, "I06/6-23-1a.bmp" );
+	CreateImage( "樹木", 99, 180, -115, "I06/6-23-1b.png" );
+	CreateImage( "品藤", 100, 180, 150, "I06/6-23-1c.png" );
+	
+	Opaque( "白減算", 1000, 0, false );
+	
+	Move( "夜空", 6000, @0, 0, false );
+	Move( "樹木", 6000, @0, @215, false );
+	Move( "品藤", 6000, @0, 320, false );
+	
+	wait 1000;
+	
+	Request( "*元気で", "TapEnter" );
+	WaitEffect( "*元気で" );
+	
+	wait 500;
+	
+	Request( "*結局", "TapEnter" );
+	WaitEffect( "*結局" );
+	
+	WaitMove( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	System( "DisableControl" );
+	SoundPlayEx( BGM0, "M/BGM_35.ogg", 1000, 0, 1000, false );
+	
+	Opaque( "*元気で", 300, 0, false );
+	wait 50;
+	Opaque( "*結局", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "白減算" );
+	
+	CreateColor( "黒", 101, 180, 0, 280, 600, black );
+	Opaque( "黒", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "品藤◇でも", 103, 300, 410, 330, 170, "Ellipse", 150, 
+		"但是，或正是一点<BR>我……中意<TYPE interval=40>……" );
+	Request( "*でも", "Erase" );
+	
+	CreateWindow( "品藤窓", 102, 40, 240, 400, 240, true );
+	CreateImage( "品藤窓/bg", 99, 0, 0, "I06/6-23-2a.bmp" );
+	CreateImage( "品藤窓/Image", 100, 20, 0, "I06/6-23-2b.png" );
+	CreateOutlineEx( "品藤窓枠", 102, 40, 240, 400, 240, "Fade", #D0B0FF, 12 );
+	Opaque( "品藤窓*", 0, 0, false );
+	
+	Opaque( "黒", 800, 1000, false );
+	Opaque( "品藤窓*", 800, 1000, false );
+	Move( "品藤窓/bg", 3500, -59, @0, false );
+	Move( "品藤窓/Image", 3500, -20, @0, false );
+	
+	wait 1000;
+	
+	Request( "*でも", "TapEnter" );
+	WaitEffect( "*でも" );
+	
+	wait 300;
+	wait 1000;
+	//-----
+//	WaitKey();
+	
+	
+	Delete( "夜空" );
+	Delete( "樹木" );
+	Delete( "品藤" );
+	Delete ( "黒" );
+	CreateColor( "黒", 200, 0, 0, 800, 600, black );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 2000, 1000, true );
+	
+	Delete( "*" );
+}

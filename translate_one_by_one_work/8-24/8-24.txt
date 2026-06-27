@@ -1,0 +1,436 @@
+//8-24. だが来たのは津名川ではなくマーチだった
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：真っ黒
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+	
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ1-1 ～ 2-1
+	
+	CreateWindow( "パン窓", 100, 0, 100, 660, 440, true );
+	CreateImage( "パン窓/Image", 100, 0, 0, "I08/8-24-1.bmp" );
+	
+	CreateWindow( "パン窓２", 100, 140, 100, 660, 440, true );
+	CreateImage( "パン窓２/Image", 100, -140, 0, "I08/8-24-2.bmp" );
+	Opaque( "パン窓*", 0, 0, false );
+	
+	CreateColorEx( "減算白", 99, 0, 200, 800, 200, white, "Sub" );
+	CreateImage( "品藤", 98, -100, 200, "I08/8-24-3.bmp" );
+	
+	CreateBalloon( "赤目◇品藤", 101, 520, 420, 200, 120, "PolyRect", invalid, "品藤" );
+	Request( "赤目◇品藤", "Erase" );
+
+
+	//SE: 風の音
+	//変更
+	SoundPlayEx( SE0, "K/草原を渡る風２.wav", 600, 0, 800, true );
+	SoundVolume( SE0, 3000, 950 );
+
+
+	Draw();
+
+	Opaque( "パン窓", 800, 1000, false );
+	Move( "パン窓/Image", 3500, -140, @0, false );
+	
+	wait 2700;
+	
+	Opaque( "パン窓", 800, 0, true );
+	Delete( "パン窓" );
+	
+	Opaque( "パン窓２", 800, 1000, false );
+	Move( "パン窓２/Image", 3500, 0, @0, false );
+	
+	wait 2700;
+	
+	Opaque( "パン窓２", 800, 0, true );
+	Delete( "パン窓２" );
+	
+	Opaque( "減算白", 800, 0, false );
+	Move( "品藤", 3500, 0, @0, false );
+	
+	wait 3300;
+
+
+	//変更
+	SoundVolume( SE0, 8000, 0 );
+	SoundPlayEx( SE2, "K/荒山足音３.wav", 1000, 0, 1000, false );
+	WaitPlay( SE2 );
+
+
+	Request( "赤目◇品藤", "TapEnter" );
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+		
+//---------------------------------------------------
+//コンテ2-2
+
+	Opaque( "赤目◇品藤", 200, 0, true );
+	Delete( "*◇*" );
+	Delete( "減算白" );
+	
+	CreateImage( "品藤２", 100, 200, 0, "I08/8-24-4.bmp" );
+	Opaque( "品藤２", 0, 0, false );
+
+
+	CreateBalloon( "品藤◇津名", 101, 100, 400, 260, 120, "Ellipse", invalid, 
+		"<TYPE interval=40>津名<TYPE interval=20>･･･</TYPE>か<TYPE interval=30>･･･</TYPE>！？</TYPE>" );
+	wait 100;
+	
+	Opaque( "品藤２", 500, 1000, false );
+	
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	SoundVolume( SE2, 3000, 0 );
+	
+//---------------------------------------------------
+//コンテ2-3
+	
+	Opaque( "*◇津名", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "赤目", 100, 400, 0, "I08/8-24-5.bmp" );
+	Opaque( "赤目", 0, 0, false );
+	
+	CreateBalloon( "品藤◇マーチ", 101, 200, 400, 240, 120, "Ice", invalid, "マーチ<TYPE interval=40>･･･" );
+	Request( "品藤◇マーチ", "Erase" );
+	
+	Draw();
+	
+	wait 100;
+	
+	Opaque( "赤目", 500, 1000, false );
+	MoveEx( "赤目", 800, @0, -100, false, Dec2 );
+	
+	MoveEx( "品藤２", 800, @0, 100, false, Dec2 );
+	
+	wait 400;
+	Opaque( "品藤２", 400, 0,false );
+	
+	Request( "品藤◇マーチ", "ShockEnter" );
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-1
+	
+	CreateColor( "黒", 200, 0, 0, 800, 600, black );
+	Opaque( "黒", 0, 0, false );
+	
+	Opaque( "*◇マーチ", 300, 0, false );
+	Opaque( "黒", 100, 1000, true );
+	Delete( "品藤*" );
+	Delete( "赤目" );
+	
+	CreateImageEx( "品藤", 100, -50, 140, "I08/8-24-6.bmp", "Multiply" );
+	CreateColor( "赤色", 99, 0, 140, 800, 320, red );
+	Opaque( "赤色", 0, 0, false );
+	
+	Opaque( "黒", 0, 0, false );
+
+
+	//SE: 銃声一発
+	//変更
+	SoundPlayEx( SE1, "K/１０話とどめ銃.wav", 1000, 0, 1000, false );
+
+
+	wait 100;
+	
+	CreateColor( "黒色", 101, 0, 140, 800, 320, black );
+	DrawEffectEx( "黒色", 200, "LinearRight", 0, 1000, Acc4 );
+	CreateColor( "白色", 98, 0, 140, 800, 320, white );
+	Draw();
+	MoveEx( "品藤", 1400, 0, @0, false, Dec3 );
+	wait 150;
+	Opaque( "赤色", 700, 1000, false );
+	
+	WaitAction( "*" );
+	
+	DrawEffect( "黒色", 0, "LinearLeft", 1000, 0 );
+	Opaque( "黒色", 0, 0, false );
+	Opaque( "黒色", 2000, 1000, true );
+	
+	
+	//-----
+//	WaitKey();
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ3-2
+	
+	Delete( "品藤" );
+	Delete( "*色" );
+	Delete( "黒" );
+	
+	CreateWindow( "品藤窓", 100, 400, 140, 320, 280, true );
+	CreateImage( "品藤窓/Image", 100, 0, 0, "I08/8-24-7.bmp" );
+	Opaque( "品藤窓", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "品藤◇ぐ", 101, 210, 150, 230, 110, "RippleEllipse", invalid, 
+		"<TYPE style='Fade'>ぐっ<TYPE interval=30>･･･</TYPE>...あ<TYPE interval=30>･･･</TYPE>..う<TYPE interval=30>･･･</TYPE>" );
+	Request( "品藤◇ぐ", "Erase" );
+	
+	Draw();
+	
+	Opaque( "品藤窓", 500, 1000, false );
+	Move( "品藤窓/Image", 2500, @0, -60, false );
+	
+	wait 700;
+	
+	Request( "品藤◇ぐ", "Enter" );
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-3
+	
+	Opaque( "*ぐ", 300, 0, true );
+	Delete( "*ぐ" );
+	
+	CreateImage( "赤目", 100, 100, -80, "I08/8-24-5.bmp" );
+	Opaque( "赤目", 0, 0, false );
+	
+	Opaque( "赤目", 500, 1000, false );
+	
+	CreateBalloon( "赤目◇ご苦労", 101, 270, 100, 220, 120, "PolyRect", 160, "ご苦労さん" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+//	CreateBalloon( "品藤◇さ", 101, 360, 310, 260, 130, "Ellipse", invalid, 
+//		"<FONT size=14>さ..　最後の仕事って<TYPE interval=30>･･･" );
+//	WaitEffect( "*" );
+	
+	CreateBalloon( "品藤◇なぜ", 101, 310, 270, 220, 120, "Ellipse", invalid, "<FONT size=14><TYPE style='Fade'>なぜ<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "赤目◇最後の", 101, 90, 360, 300, 120, "PolyRect", invalid, "“最後の大仕事”ってやつさ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "赤目◇全てを", 101, 200, 440, 300, 150, "PolyRect", invalid, 
+		"全てを消すんだよ...<BR>君の大好きな津名川くんのね" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-1
+	
+	Opaque( "*ご苦労", 300, 0, false );
+	wait 50;
+	Opaque( "*なぜ", 300, 0, false );
+	wait 50;
+	Opaque( "*最後の", 300, 0, false );
+	wait 50;
+	Opaque( "*全てを", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇くっ", 101, 560, 65, 220, 120, "Ellipse", invalid, 
+		"<FONT size=14><TYPE style='Fade'>くっ<TYPE interval=30>･･･</TYPE></TYPE>" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "赤目◇惜しい", 101, 200, 280, 250, 150, "PolyRect", invalid, 
+		"惜しい<TYPE interval=30>･･･</TYPE>....<BR>本当に惜しいよ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "赤目◇オレ", 101, 250, 380, 270, 150, "PolyRect", invalid, "オレも君はお気に入り<BR>だったんだ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*くっ", 300, 0, false );
+	wait 50;
+	Opaque( "*惜しい", 300, 0, false );
+	wait 50;
+	Opaque( "*オレ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateBalloon( "赤目◇だが", 101, 190, 270, 250, 140, "PolyRect", invalid, 
+		"だが君は自分勝手に<BR>動きすぎた" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "赤目◇お人形", 101, 250, 410, 300, 150, "PolyRect", invalid, 
+		"お人形はお人形のままで<BR>いればよかったんだ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-2,3
+	
+	Opaque( "*だが", 300, 0, false );
+	wait 50;
+	Opaque( "*お人形", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateColorEx( "白加算", 200, 0, 0, 800, 600, white, "Add" );
+	Opaque( "白加算", 0, 0, false );
+	
+	wait 300;
+	
+	//SE: 銃声・二、三発
+	//変更
+	SoundPlayEx( SE1, "K/１０話とどめ銃２.wav", 1000, 0, 1000, false );
+
+	Opaque( "白加算", 200, 1000, true );
+	Delete( "品藤窓" );
+	Delete( "赤目" );
+	
+	//銃声分だけ待つ
+	wait 2000;
+	
+	
+	//SE: 品藤の倒れる音
+	//変更
+	SoundPlayEx( SE2, "K/１０話倒れこむ２.wav", 1000, 0, 900, false );
+
+	
+	CreateImage( "品藤", 100, 260, 140, "I08/8-24-9.bmp" );
+	Opaque( "品藤", 0, 0, false );
+	
+	CreateFrameEx( "赤目", 100, 40, 40, "I08/8-24-10.bmp", "Vivide", #504070, 2 );
+	Opaque( "赤目", 0, 0, false );
+	
+	CreateFrameEx( "津名川", 100, 800, 280, "I08/8-24-11.bmp", "Vivide", #504070, 2 );
+	Opaque( "津名川", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "津名川◇品藤", 101, 330, 350, 250, 130, "Ice", invalid, "<FONT face='G' size=26>品藤！" );
+	Request( "*◇品藤", "Erase" );
+	
+	CreateColor( "白", 200, 0, 0, 800, 600, white );
+	Delete( "白加算" );
+	
+	Draw();
+	
+	Opaque( "白", 1500, 0, false );
+	
+	wait 700;
+	
+	Opaque( "品藤", 1200, 1000, true );
+
+//---------------------------------------------------
+//コンテ5-1,2
+	
+	wait 500;
+	
+	Opaque( "赤目", 500, 1000, false );
+	
+	wait 300;
+	
+	CreateBalloon( "兎◇ふふふ", 101, 220, 40, 300, 150, "PolyRect", invalid, 
+		"<FONT size=16>ふ</FONT><FONT size=18>ふ</FONT><FONT size=20>ふ</FONT><TYPE interval=30>･･････</TYPE>....<BR><FONT size=24>ははは！！！" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+
+	//SE: 駆け足の音
+	//変更
+	SoundPlayEx( SE3, "K/１０話つめより.wav", 1000, 0, 1000, false );
+
+
+	wait 1500;
+	
+	Opaque( "津名川", 300, 1000, false );
+	MoveEx( "津名川", 600, 550, @0, false, Dec3 );
+	
+	wait 500;
+	
+	Request( "*◇品藤", "ShockEnter" );
+	
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*ふふふ", 300, 0, false );
+	wait 50;
+	Opaque( "*◇品藤", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "赤目◇おっと", 101, 50, 250, 300, 150, "PolyRect", invalid, 
+		"おっと..　ようやく主賓が<BR>到着したようだね<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*おっと", 300, 0, false );
+	wait 50;
+	Opaque( "赤目", 300, 0, true );
+	Delete( "*◇*" );
+	
+	SoundStop( SE0 );
+	
+	Delete( "*" );
+}

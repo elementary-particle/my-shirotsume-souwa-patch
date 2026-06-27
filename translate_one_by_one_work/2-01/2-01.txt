@@ -1,0 +1,392 @@
+// 2-1. 前回のまとめ　モノローグ
+
+#base_path "../"
+
+//===================================================
+class Battle1
+{
+	method Main
+	{
+		CreateNode( "箱", 100, 80, 50 );
+		CreateWindow( "箱/窓", 100, 0, 135, 300, 2, false );
+		CreateImage( "箱/窓/Image", 100, 0, 0, "I02/2-01-1.bmp" );
+		CreateImage( "箱/I02", 99, 0, 0, "I02/2-01-1b.bmp" );
+		Opaque( "箱/窓/Image", 0, 0, false );
+		Opaque( "箱/I02", 0, 0, true );
+		
+		Opaque( "箱/I02", 1500, 1000, false );
+		Move( "箱", 8000, @0, @100, false );
+		
+		wait 2000;
+		
+		ZoomEx( "箱/窓", 1500, 1000, 135000, false, "Acc2" );
+		MoveEx( "箱/窓", 1500, @0, @-135, false, "Acc2" );
+		Opaque( "箱/窓/Image", 2000, 1000, false );
+		
+		wait 4000;
+		
+		Opaque( "箱/I02", 0, 0, false );
+		Opaque( "箱/窓/Image", 1500, 0, true );
+		
+		Delete( "箱" );
+	}
+}
+
+
+//===================================================
+class Battle2
+{
+	method Main
+	{
+		CreateImage( "Image", 100, 380, 220, "I02/2-01-2.bmp" );
+		Opaque( "Image", 0, 0, false );
+		Opaque( "Image", 1500, 1000, false );
+		Move( "Image", 7000, 300, @0, false );
+		wait 5500;
+		Opaque( "Image", 1500, 0, true );
+		Delete( "Image" );
+	}
+}
+
+
+//===================================================
+class Battle3
+{
+	method Main
+	{
+		CreateImage( "Image", 100, 480, 300, "I02/2-01-3.bmp" );
+		Opaque( "Image", 0, 0, false );
+		Opaque( "Image", 1500, 1000, false );
+		Move( "Image", 7000, @0, 200, false );
+		wait 5500;
+		Opaque( "Image", 1500, 0, true );
+		Delete( "Image" );
+	}
+}
+
+
+//===================================================
+class Battle4
+{
+	method Main
+	{
+		CreateWindow( "窓", 100, 60, 300, 400, 60, true );
+		CreateImage( "窓/Image", 100, 0, -120, "I02/2-01-4.bmp" );
+		Opaque( "窓", 0, 0, false );
+		Opaque( "窓", 1500, 1000, false );
+		Move( "窓/Image", 6000, @0, @120, false );
+		wait 4500;
+		Opaque( "窓", 1500, 0, true );
+		Delete( "窓" );
+	}
+}
+
+
+//===================================================
+class Battle5
+{
+	method Main
+	{
+		CreateImage( "Image", 100, 470, 90, "I02/2-01-5.bmp" );
+		Opaque( "Image", 0, 0, false );
+		Opaque( "Image", 1500, 1000, false );
+		Move( "Image", 6000, 370, @0, false );
+		wait 4500;
+		Opaque( "Image", 1500, 0, true );
+		Delete( "Image" );
+	}
+}
+
+
+//===================================================
+class Battle6
+{
+	method Main
+	{
+		CreateImage( "Image", 100, 40, 270, "I02/2-01-6.bmp" );
+		Opaque( "Image", 0, 0, false );
+		Opaque( "Image", 1500, 1000, false );
+		Move( "Image", 6000, 120, @0, false );
+		wait 4500;
+		Opaque( "Image", 1500, 0, true );
+		Delete( "Image" );
+	}
+}
+
+
+//===================================================
+class Battle7
+{
+	method Main
+	{
+		CreateImage( "Image", 100, 600, 100, "I02/2-01-7.bmp" );
+		Opaque( "Image", 0, 0, false );
+		Opaque( "Image", 1500, 1000, false );
+		Move( "Image", 6000, 460, @0, false );
+		wait 4500;
+		Opaque( "Image", 1500, 0, true );
+		Delete( "Image" );
+	}
+}
+
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	// 背景黒
+	CreateColor( "黒", 0, 0, 0, 800, 600, "black" );
+	
+	wait 1000;
+	
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_18.ogg", 1000, 0, 1000, true );
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	//バルーンプリクリエイト
+	CreateBalloon( "津名川セリフ◇あの", 101, 220, 50, 360, 150, "FlickerRect", invalid, 
+		"あの事故から３日,<BR>徐々にいろんなことが分かってきた" );
+	CreateBalloon( "津名川セリフ◇例の", 101, 380, 320, 350, 140, "FlickerRect", invalid, 
+		"例のロボットはロビーに<BR>居合わせた所員２４名を殺害" );
+	CreateBalloon( "津名川セリフ◇戦闘", 101, 170, 430, 400, 150, "FlickerRect", invalid, 
+		"戦闘後の自爆....　それに伴う火災によって...<BR>研究所セクタはほぼ全壊した" );
+	CreateBalloon( "津名川セリフ◇そして", 101, 30, 30, 300, 150, "FlickerRect", invalid, 
+		"そして昨日....　その残骸から<BR>ロボットの正体がほぼ判明" );
+	CreateBalloon( "津名川セリフ◇ARIJ55X", 101, 60, 180, 200, 150, "FlickerRect", invalid, "ARIJ55X" );
+	CreateBalloon( "津名川セリフ◇ＥＵ軍", 101, 345, 280, 300, 150, "FlickerRect", invalid, "ＥＵ軍に最新配備の<BR>局所戦闘用ロボット" );
+	CreateBalloon( "津名川セリフ◇ＥＵの", 101, 500, 397, 300, 150, "FlickerRect", invalid, "ＥＵの回答は当然...<BR>「我々ではない」" );
+	Request( "*セリフ*", "Erase" );
+	
+	// モノローグとともに前回のフラッシュバック
+	Request( "*あの", "Enter" );
+	WaitEffect( "*あの" );
+	
+	wait 100;
+	
+	CreateClass( "戦闘１", 100, 0, 0, "Battle1" );
+	
+	wait 1100;
+	
+	Request( "*例の", "Enter" );
+	WaitEffect( "*例の" );
+	
+	wait 500;
+	
+	Request( "*◇戦闘", "Enter" );
+	
+	wait 1500;
+
+	CreateClass( "戦闘２", 100, 0, 0, "Battle2" );
+
+	WaitEffect( "*戦闘" );
+	
+	wait 700;
+	
+	Request( "*あの", "Vanish" );
+	wait 100;
+	Request( "*例の", "Vanish" );
+	wait 100;
+	Request( "*戦闘", "Vanish" );
+	
+	wait 1500;
+	
+	Delete( "戦闘１" );
+	
+	Request( "*そして", "Enter" );
+	
+	wait 1500;
+	
+	CreateClass( "戦闘３", 100, 0, 0, "Battle3" );
+	
+	WaitEffect( "*セリフ*" );
+	
+	
+	wait 500;
+	
+	Request( "*ARIJ55X", "Enter" );
+	
+	wait 600;
+	
+	CreateClass( "戦闘４", 100, 0, 0, "Battle4" );
+	
+	WaitEffect( "*ARIJ55X" );
+	
+	wait 800;
+	
+	
+	Request( "*ＥＵ軍", "Enter" );
+	WaitEffect( "*ＥＵ軍" );
+	
+	wait 500;
+	
+	Request( "*ＥＵの", "Enter" );
+	WaitEffect( "*ＥＵの" );
+	
+	wait 500;
+	
+	Request( "*そして", "Vanish" );
+	wait 100;
+	Request( "*ARIJ55X", "Vanish" );
+	wait 100;
+	Request( "*ＥＵ軍", "Vanish" );
+	wait 100;
+	Request( "*ＥＵの", "Vanish" );
+	
+	wait 1600;
+	
+	CreateClass( "戦闘５", 100, 0, 0, "Battle5" );
+	
+	//バルーンプリクリエイト
+	CreateBalloon( "津名川セリフ◇内容の", 101, 140, 150, 400, 150, "FlickerRect", invalid, 
+		"事態の異常性および　研究所の特殊性から...<BR>公での発表は「原因不明の火事」" );
+	CreateBalloon( "津名川セリフ◇研究所が", 101, 70, 60, 400, 150, "FlickerRect", invalid, 
+		"研究所がなくなってしまったおかげで<BR>テストはとりあえず中断" );
+	CreateBalloon( "津名川セリフ◇機材", 101, 190, 340, 350, 150, "FlickerRect", invalid, "機材　環境がそろうまでに<BR>３０日はかかるということだ" );
+	Request( "*セリフ*", "Erase" );
+	wait 300;
+	
+	Delete( "戦闘２" );
+	Delete( "戦闘３" );
+	Delete( "戦闘４" );
+	
+	
+	Request( "*内容の", "Enter" );
+	WaitEffect( "*内容の" );
+	
+	wait 1000;
+	
+	CreateClass( "戦闘６", 100, 0, 0, "Battle6" );
+	
+	Request( "*死亡した", "Enter" );
+	WaitEffect( "*死亡した" );
+	
+	
+	wait 2500;
+	
+	CreateClass( "戦闘７", 100, 0, 0, "Battle7" );
+	
+	wait 500;
+	
+	Request( "*内容の", "Vanish" );
+	wait 100;
+	Request( "*死亡した", "Vanish" );
+	
+	
+	
+	wait 1500;
+	
+	Delete( "戦闘５" );
+	
+	
+	Request( "*研究所が", "Enter" );
+	
+	wait 1500;
+	Delete( "戦闘６" );
+	
+	CreateImage( "残骸", 100, 220, 180, "I02/2-01-8.bmp" );
+	DrawEffect( "残骸", 4000, "TerecoH", 1000, 0 );
+	
+	WaitEffect( "*研究所が" );
+	
+	wait 700;
+	
+	Request( "*機材", "Enter" );
+	WaitEffect( "*機材" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Request( "*研究所が", "Vanish" );
+	wait 100;
+	Request( "*機材", "Vanish" );
+	
+	Delete( "戦闘*" );
+	
+	wait 1500;
+	
+	Opaque( "残骸", 1000, 0, true );
+	
+	Delete( "残骸" );
+	
+	CreateBalloon( "津名川セリフ◇しかし", 101, 200, 100, 400, 150, "FlickerRect", invalid, 
+		"<TYPE interval=0>しかし..この事件で一番重要なのは･･････" );
+	Opaque( "津名川セリフ*", 0, 0, false );
+	WaitEffect( "*しかし" );
+	Opaque( "津名川セリフ*", 1000, 1000, true );
+	
+	wait 800;
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	CreateWindow( "ワイプ窓", 100, 399, 0, 2, 600, false );
+	//CreateImage( "ワイプ窓/戦闘終了", 100, 250, 0, "I02/2-01-9.bmp" );
+	CreateNode( "ワイプ窓/中心", 100, 400, 400 );
+	CreateImage( "ワイプ窓/中心/戦闘終了", 100, -225, -600, "I02/2-01-9.bmp" );
+	Zoom( "ワイプ窓/中心", 0, 666, false );
+	
+	
+	ZoomEx( "ワイプ窓", 6000, 150000, 1000, false, "Acc3" );
+	MoveEx( "ワイプ窓", 6000, @-149, @0, false, "Acc3" );
+	ZoomEx( "ワイプ窓/中心", 6000, 1000, 1000, false, "Acc3" );
+	
+	wait 1800;
+	
+	Opaque( "*しかし", 800, 0, false );
+	
+	WaitAction( "*" );
+	
+	
+	wait 900;
+
+	
+	CreateBalloon( "津名川セリフ◇エクス", 101, 210, 90, 400, 150, "FlickerRect", invalid, 
+		"<TYPE interval=0>『エクストラが実戦で使える』..と<BR>　証明してしまったことだ" );
+	Opaque( "*エクス", 0, 0, false );
+	WaitEffect( "*" );
+	Opaque( "*エクス", 1300, 1000, true );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "津名川*", 1000, 0, false );
+	
+	//BGMフェードアウト
+	SoundVolume( BGM0, 6000, 400 );
+	
+	wait 1000;
+
+//---------------------------------------------------
+//コンテ1-3
+	
+	CreateColorEx( "白加算", 200, 0, 0, 800, 600, "white", "Add" );
+	Opaque( "白加算", 0, 0, false );
+	Opaque( "白加算", 2000, 1000, true );
+	
+	//Opaque( "ワイプ窓/戦闘終了", 3000, 0, true );
+	
+	Delete( "ワイプ窓" );
+	Delete( "*セリフ*" );
+	
+	wait 2000;
+	
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+
+
+}
+

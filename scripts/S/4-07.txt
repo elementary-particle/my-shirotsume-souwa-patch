@@ -1,0 +1,149 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// ７．筒井さんの店
+
+	SetBaseTextInterval( 60 );
+	CreateColor( "背", -20, 0, 0, 800, 600, "white" );
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/tutui2.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+	//追加
+	SoundPlayEx( SE1, "K/小雨.wav", 850, 0, 1000, true );
+
+/*
+新宿の外れ。何かの公共施設のような建物の植え込みにそばの段に座ってる二人。
+目の前を短めのスカートをはいた女の子がとおり、目を泳がせる筒井。倉巳は
+食ういるように写真を見てる
+*/
+
+	wait 1000;
+
+	CreateFrame( "筒井", 100, 450, 40, "I04/4-7-1.bmp" );
+	Opaque("筒井", 0, 0, false);
+	Opaque("筒井", 500, 1000, false);
+
+	WaitAction("*");
+	
+	CreateBalloon("筒井セリフ◇今日は", 101, 110, 70, 330, 130, "FlickerRect", "invalid", 
+	"<TYPE interval=30>……</TYPE><TYPE interval=80>今天没客人……<BR>");
+	Request("筒井セリフ◇今日は","Enter");
+	WaitAction("*");
+
+	wait 500;
+
+	CreateBalloon("筒井セリフ◇･･････", 101, 280, 200, 200, 100, "FlickerEllipse", invalid, "<TYPE interval=30>……");
+	Request("筒井セリフ◇･･････","Enter");
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon("筒井セリフ◇コーヒー", 101, 330, 255, 300, 120, "FlickerEllipse", invalid, "泡杯");
+	WaitAction("*");
+	
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*今日は", 300, 0, false );
+	wait 150;
+	Opaque( "*･･････", 300, 0, false );
+	wait 150;
+	Opaque( "*コーヒー", 300, 0, true );
+
+	Opaque( "筒井", 300, 0, true );
+	
+	Delete( "筒井" );
+	
+	wait 300;
+
+	CreateFrameEx( "本", 100, 320, 80, "I04/4-7-2.bmp", "Fade", #886644, 6 );
+	Opaque("本", 0, 0, false);
+	Opaque("本", 500, 1000, false);
+
+	CreateBalloon("筒井セリフ◇こんな日は", 101, 80, 200, 340, 130, "FlickerEllipse", invalid, 
+	"日子就");
+	WaitAction("*");
+
+	//wait 1000;
+	wait 500;
+
+	//追加
+	SoundPlayEx( SE0, "K/革靴からドアばたん.wav", 950, -500, 1000, false );
+	SoundPan( SE0, 6000, 500 );
+	WaitPlay( SE0 );
+
+// 「パタン」と店じまい。
+	CreateFrameEx( "閉店", 100, 260, 360, "I04/4-7-3.bmp", "Fade", #886644, 6 );
+	Opaque("閉店", 0, 0, false);
+	Opaque("閉店", 500, 1000, false);
+	
+	//追加
+	
+	wait 800;
+
+	
+	WaitKey();
+   	CreateColor( "black", -15, 0, 0, 800, 600, "black" );
+
+	wait 200;	
+	
+	Opaque( "筒井セリフ*", 300, 0, true );
+	Opaque( "本", 300, 0, false );
+	Opaque( "閉店", 300, 0, true );
+
+	Delete( "本" );
+	Delete( "閉店" );
+	
+	Opaque("背景", 2000, 0, false);
+	DrawEffect("背景", 2000, "CurtainDown", 0, 1000);
+	wait 1500;
+
+	SoundVolume( SE0, 2000, 0 );
+	wait 1000;
+	SoundStop( SE0 );
+
+	CreateFrame( "倉巳", 100, 80, 40, "I04/4-7-4.bmp" );
+	Opaque("倉巳", 0, 0, false);
+	Opaque("倉巳", 800, 1000, false);
+
+	CreateWindow( "窓", 100, 400, 300, 800, 200, true );
+	CreateImage( "窓/Image", 98, 0, 0, "I04/4-1-1.bmp" );
+	CreateEffect("窓/雨", 101, 0, 0, 300, 200, "Rain"); 
+	CreateOutlineEx("窓枠", 100, 400, 300, 300, 200, "Vivide", white, 2);
+	
+	Opaque("窓*", 0, 0, false);
+	Opaque("窓*", 800, 1000, false);
+
+	//追加
+	SoundVolume( SE1, 1000, 900 );
+
+	wait 1000;
+
+	CreateBalloon("倉巳セリフ◇それを見ている倉巳", 101, 320, 90, 250, 110, "Ellipse", 230, 
+	"<TYPE interval=30>……");
+	Request("倉巳セリフ◇それを見ている倉巳","Enter");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("窓*", 500, 0, false);
+	Opaque("倉巳", 500, 0, true);	
+
+	//追加
+	SoundVolume( SE1, 2000, 0 );
+	wait 1000;
+	SoundStop( SE1 );
+	
+	Delete("*");
+}

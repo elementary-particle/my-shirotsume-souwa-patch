@@ -1,0 +1,582 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+
+	// 21-2 エマ
+	CreateColor("black", -15, 0, 0, 800, 600, #000000);
+	SetBaseTextInterval( 80 );
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/ema2.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+
+	//追加
+	SoundPlayEx( BGM1, "M/BGM_10.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM1, 4000, 950 );
+	//SoundStop( BGM0 );
+
+
+	CreateFrameEx("画像◇エマ①", 101, 120, 120, "I05/5-21-1.bmp","Fade", #886644, 6);
+	Opaque("画像◇エマ①", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑩", 101, 460, 40, "I05/5-21-10.bmp","Fade", #886644, 6);
+	Opaque("画像◇津名川⑩", 0, 0, false);
+
+	wait 1000;
+
+	Opaque("画像◇エマ①", 1000, 1000, true);
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇おやす", 110, 277, 62, 240, 125, "PolyRect", 0, "おやす<TYPE interval=45>･･････<BR>,<TYPE interval=85>ん？");
+	wait 500;
+
+	Opaque("画像◇津名川⑩", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	
+	CreateBalloon("津名川セリフ◇どうした", 110, 560, 280, 230, 120, "PolyRect", invalid, "どうした？　エマ");
+	WaitEffect("津名川セリフ◇*");
+	Opaque("画像◇津名川⑪", 1000, 1000, false);
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("津名川セリフ◇おやす", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇どうした", 300, 0, true);
+	Opaque("画像◇津名川⑩", 800, 0, true);
+	Delete("画像◇津名川⑩");
+	Delete("*セ*");
+	wait 300;
+
+	CreateBalloon("エマセリフ◇宗慈さん", 110, 55, 290, 215, 105, "Ellipse", invalid, "宗慈さん<TYPE interval=45>･･････");
+	WaitEffect("エマセリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇ん", 110, 400, 355, 170, 95, "PolyRect", invalid, "ん？");
+	WaitEffect("津名川セリフ◇*");
+	wait 600;
+
+
+	CreateBalloon("エマセリフ◇だめだ", 110, 237, 480, 245, 110, "Ellipse", invalid, "だめだったね･･････");
+	WaitEffect("エマセリフ◇*");
+	wait 400;
+
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("エマセリフ◇宗慈さん", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇ん", 300, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇だめだ", 300, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("津名川セリフ◇エマは", 110, 540, 137, 263, 140, "PolyRect", invalid, "エマは頑張ったよ");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇悪い", 110, 450, 250, 265, 120, "PolyRect", invalid, "悪いのは自分さ<TYPE interval=65>･･････");
+	WaitEffect("津名川セリフ◇*");
+	wait 600;
+
+	CreateBalloon("エマセリフ◇宗慈", 110, 80, 340, 270, 115, "Ellipse", invalid, "<FONT size=15>宗慈さんは<BR>悪くないよ<TYPE interval=65>･･････");
+	WaitEffect("エマセリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇ありがとう", 110, 366, 475, 223, 115, "PolyRect", invalid, "ありがとう　エマ");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("津名川セリフ◇エマは", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇悪い", 300, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇宗慈", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇ありがとう", 300, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("津名川セリフ◇まあ今日", 110, 515, 222, 300, 140, "PolyRect", invalid, "まあ今日は<BR>..これくらいでおやすみ");
+	WaitEffect("津名川セリフ◇*");
+	wait 600;
+	
+	CreateBalloon("エマセリフ◇うん", 110, 350, 345, 200, 95, "Ellipse", invalid, "うん<TYPE interval=45>･･････");
+	WaitEffect("エマセリフ◇うん");
+	wait 400;
+
+	WaitKey();
+
+
+	CreateFrameEx("画像◇津名川⑦", 100, 460, 40, "I05/5-21-7.bmp","Fade", #886644, 6);
+	Opaque("画像◇津名川⑦", 0, 0, false);
+
+	CreateFrameEx("画像◇エマ⑫", 100, 25, 272, "I05/5-21-12.bmp","Fade", #886644, 6);
+	Opaque("画像◇エマ⑫", 0, 0, false);
+
+	wait 400;
+
+	Opaque("津名川セリフ◇まあ今日", 300, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇うん", 300, 0, true);
+	Opaque("画像◇エマ①", 800, 0, false);
+	Delete("*セ*");
+	wait 300;
+
+	CreateBalloon("エマセリフ◇あ", 110, 215, 175, 256, 120, "Ellipse", 250, "あ　..宗慈さん<TYPE interval=65>･･････");
+	wait 30;
+
+	Opaque("画像◇エマ⑫", 500, 1000, false);
+	WaitEffect("エマセリフ◇*");
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇ん？", 110, 520, 312, 222, 111, "PolyRect", invalid, "ん？");
+	wait 300;
+
+	Opaque("画像◇津名川⑦", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	Opaque("エマセリフ◇あ", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇ん？", 300, 0, true);
+	Opaque("画像◇津名川⑦", 500, 0, false);
+	Opaque("画像◇エマ⑫", 500, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("エマセリフ◇･･････ごめん", 110, 162, 272, 220, 95, "Ellipse", invalid, "<FONT size=15>ごめん<TYPE interval=65>･･････");
+	Request("エマセリフ◇･･････ごめん","Enter");
+	WaitEffect("エマセリフ◇*");
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇……", 110, 427, 317, 190, 100, "PolyRect", invalid, "･･････");
+	Request("津名川セリフ◇……","Enter");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateColor("bo", -1, 0, 0, 800, 600, "black");
+	Opaque("bo", 0, 0, false);
+
+	wait 400;
+
+	Opaque("*セリフ*", 500, 0, true);
+	Delete("*セ*");
+
+	Opaque("bo", 1500, 1000, true);
+
+	//追加
+	SoundVolume( BGM1, 4000, 0 );
+	wait 500;
+	Delete("*");
+
+	//仮のフラグ
+//	Operate( @116 = 1 );
+//	Operate( @117 = 1 );
+
+//２周目なら分岐-----------------------------------------------------------------------------------------------------------------------------------------
+//初エッチフラグが立っていると分岐。
+
+	if( @116 == 1 && @117 == 1)
+
+	{
+
+	CreateImage( "img1", 100, 0, 55, "Er/emaroom5_21.bmp" );
+	Opaque( "img1", 0, 0, false );
+	
+
+	CreateColor( "黒", 200, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 1000, 250, false );
+
+	//選択肢
+	CreateBalloonBie( "選択肢◇エマは", 201, 267, 236, 263, 115, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>エマは悪くないよ</FONT>" );
+	CreateBalloonBie( "選択肢◇一緒に", 201, 352, 410, 280, 120, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>･･････一緒に寝ようか？</FONT>" );
+
+	Request( "選択*", "Show");
+	Request( "選択*", "Soft");
+	Opaque( "選択*", 0, 0, false );
+	Opaque( "選択*", 1200, 1000, true );
+
+	wait 1500;
+	select
+	{
+		case "選択肢◇エマは":
+		{
+			Opaque("黒", 800, 0, true);
+			call エマは;
+		}
+		case "選択肢◇一緒に":
+		{
+			Opaque("黒", 800, 0, true);
+			call 一緒に;
+		}
+
+	}
+
+
+
+}
+
+	Delete("*");
+}
+
+
+//===========================================
+page 一緒に
+{
+
+	wait 1000;
+	Delete("黒");
+	Delete("*◇*");
+
+	Opaque( "img1", 1000, 1000, true );
+
+	CreateBalloon( "津名川◇今日は", 101, 390, 90, 270, 125, "PolyRect", invalid, 
+	"<TYPE interval=60>･･････</TYPE>今日は..一緒に<BR>寝ようか？" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマ◇え", 101, 135, 305, 230, 120, "Ellipse", invalid, 
+	"え<TYPE interval=60>･･････</TYPE>,<BR>ほんとに？" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川◇エマの", 101, 275, 370, 260, 123, "PolyRect", invalid, 
+	"エマのこと,<BR>心配だしね" );
+	WaitEffect( "*" );
+
+	wait 500;
+	WaitKey();
+
+	Opaque( "*今日は", 300, 0, false );
+	wait 100;
+	Opaque( "*え", 300, 0, false );
+	wait 100;
+	Opaque( "*エマの", 300, 0, true );
+
+	Delete("*◇*");
+
+
+	CreateBalloon( "エマ◇沈黙", 101, 80, 150, 175, 85, "Ellipse", invalid, 
+	"<FONT size=15><TYPE interval=60>･･････</TYPE>" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマ◇宗慈", 101, 115, 233, 285, 120, "Dumpling", invalid, 
+	"<FONT size=15>宗慈さんてば<TYPE interval=40>･･････</TYPE><BR>優しい<TYPE interval=40>･･････</TYPE>" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+//	WaitKey();
+
+	CreateColor( "黒", 200, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 1000, 250, false );
+
+//選択肢
+
+	CreateBalloonBie( "選択肢◇寝る", 201, 292, 405, 250, 125, "RoundRect", invalid, 
+	"<TYPE interval=0><FONT color=red><FONT size=18 face=\"MS ゴシック\><B>このまま寝る</FONT>" );
+	CreateBalloonBie( "選択肢◇キス", 201, 456, 234, 230, 125, "RoundRect", invalid, 
+	"<TYPE interval=0><FONT color=red><FONT size=18 face=\"MS ゴシック\><B>キスする</FONT>" );
+
+	Request( "選択*", "Show");
+	Request( "選択*", "Soft");
+	Opaque( "選択*", 0, 0, false );
+	Opaque( "選択*", 1200, 1000, true );
+
+	select
+	{
+		case "選択肢◇寝る":
+		{
+			wait 500;
+			Opaque("エマ*", 500, 0, true);
+			Opaque("黒", 800, 0, true);
+			Delete("*◇*");
+			call 寝る;
+		}
+		case "選択肢◇キス":
+		{
+			wait 500;
+			Opaque("エマ*", 500, 0, true);
+			Opaque("黒", 800, 0, true);
+			Delete("*◇*");
+			call キス;
+		}
+	}
+}
+//=======================================
+page エマは
+{
+	wait 1000;
+	Delete("黒");
+	Delete("*◇*");
+	CreateBalloon( "津名川◇エマは", 101, 323, 265, 252, 115, "PolyRect", invalid, 
+	"エマは悪くないよ" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマ◇うん", 101, 220, 405, 188, 100, "Ellipse", invalid, 
+	"<FONT size=15>うん<TYPE interval=40>･･････</TYPE>" );
+	Request("エマ◇うん","Enter");
+	WaitEffect( "*" );
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque( "*◇*", 500, 0, true );
+	Delete("*");
+}
+//=======================================
+page 寝る
+{
+	wait 1000;
+	Delete("黒");
+
+	CreateBalloon( "津名川◇じゃあ", 101, 400, 185, 262, 130, "PolyRect", invalid, 
+	"じゃあ　おやすみ<BR>..エマ" );
+	Request("津名川◇じゃあ","Enter");
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマ◇えへ", 101, 185, 375, 283, 127, "Dumpling", invalid, 
+	"<FONT size=15>えへ<TYPE interval=40>･･････</TYPE>,宗慈さんの<BR>匂いがする<TYPE interval=40>･･････</TYPE>" );
+	Request("エマ◇えへ","Enter");
+	WaitEffect( "*" );
+
+	wait 500;
+	WaitKey();
+
+	wait 300;
+
+	Opaque( "*◇*", 500, 0, false );
+	Opaque( "img*", 800, 0, true );
+	Delete("*");
+}
+//=======================================
+page キス
+{
+	wait 1000;
+	Delete("黒");
+
+	CreateBalloon( "エマ◇ん", 101, 27, 233, 253, 112, "Dumpling", invalid, 
+	"<TYPE interval=80 style=Fade><FONT size=14>ん･･････<BR>,ん･･････</TYPE>" );
+	Request("エマ◇ん","Enter");
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマ◇宗慈", 101, 115, 300, 267, 110, "Dumpling", invalid, 
+	"<TYPE interval=80 style=Fade><FONT size=15>宗慈さ･･････<BR>,わたし･･････</TYPE>" );
+	Request("エマ◇宗慈","Enter");
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川◇ん", 101, 423, 345, 240, 125, "PolyRect", invalid, 
+	"ん<TYPE interval=40>･･････</TYPE>？" );
+	Request("津名川◇ん","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("*◇*", 500, 0, true);
+	Delete("*◇*");
+
+	CreateBalloon( "エマ◇えっち", 101, 173, 300, 275, 117, "Dumpling", invalid, 
+	"<FONT size=15><TYPE interval=70>･･････</TYPE>えっち<TYPE interval=78>･･････</TYPE><BR>した<TYPE interval=80>･･････</TYPE>い" );
+	Request("エマ◇えっち","Enter");
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川◇したい", 101, 445, 352, 260, 125, "PolyRect", invalid, 
+	"<TYPE interval=60>･･････</TYPE>したいのか？" );
+	Request("津名川◇したい","Enter");
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマ◇うん", 101, 111, 432, 200, 90, "Dumpling", invalid, 
+	"<FONT size=15><TYPE interval=80 style=Fade>･･････うん" );
+	Request("エマ◇うん","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("*◇*", 500, 0, true);
+	Delete("*◇*");
+
+	CreateBalloon( "津名川◇宗慈", 101, 75, 150, 300, 130, "Ellipse", invalid, 
+	"<FONT size=15>宗慈さんの<TYPE interval=40>･･････</TYPE>におい<BR>,嗅いでたら<TYPE interval=40>･･････</TYPE>" );
+	Request("津名川◇宗慈","Enter");
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川◇そんな", 101, 400, 255, 300, 130, "PolyRect", invalid, 
+	"そんな気分になった？" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマ◇うん", 101, 147, 350, 240, 105, "Dumpling", invalid, 
+	"<TYPE interval=70 style=Fade><FONT size=15>･･･うん･･････</TYPE>" );
+	Request("エマ◇うん","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*◇*", 500, 0, true);
+	Delete("*◇*");
+
+	CreateBalloon( "エマ◇だめ", 101, 417, 125, 233, 100, "Dumpling", invalid, 
+	"<FONT size=15>だめかな･･････</TYPE>" );
+	Request("エマ◇うん","Enter");
+	WaitEffect( "*" );
+
+	wait 500;
+
+
+	CreateColor( "黒", 200, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 1000, 250, true );
+
+
+//===============================================
+//選択肢
+	
+	CreateBalloonBie( "選択肢◇怪我", 201, 160, 285, 310, 130, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>怪我してるからね<TYPE interval=40>･･････</TYPE></FONT>" );
+	CreateBalloonBie( "選択肢◇いいよ", 201, 405, 425, 213, 110, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>いいよ</FONT>" );
+
+	Request( "選択*", "Show");
+	Request( "選択*", "Soft");
+	Opaque( "選択*", 0, 0, false );
+	Opaque( "選択*", 1200, 1000, true );
+
+	select
+	{
+		case "選択肢◇怪我":
+		{
+			wait 500;
+			Opaque("エマ*", 500, 0, true);
+			Opaque("黒", 800, 0, true);
+			Delete("*◇*");
+			Delete("黒");
+
+			call 怪我;
+
+		}
+
+		case "選択肢◇いいよ":
+		{
+
+			wait 500;
+			Opaque( "*◇*", 500, 0, false );
+			Opaque( "img*", 800, 0, true );
+			Opaque("黒", 800, 0, true);
+			Delete("*◇*");
+			Delete("黒");
+
+			call いいよ;
+
+		}
+	}
+}
+
+//=========================================
+page 怪我
+{
+
+	wait 500;
+
+	CreateBalloon( "津名川◇怪我", 101, 373, 180, 300, 130, "PolyRect", invalid, 
+	"怪我してる<BR>..からね<TYPE interval=40>･･････</TYPE>" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川◇治ったら", 101, 450, 310, 280, 130, "PolyRect", invalid, 
+	"治ったら<BR>..してあげるよ" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマ◇うん", 101, 190, 427, 240, 100, "Dumpling", invalid, 
+	"<TYPE interval=80><FONT size=14>･･････う･･････ん</TYPE>" );
+	Request("エマ◇うん","Enter");
+	WaitEffect( "*" );
+
+	wait 500;
+
+	WaitKey();
+	wait 300;	
+
+	Opaque( "*◇*", 500, 0, false );
+	Opaque( "img*", 800, 0, true );
+	Delete("*");
+	Delete("*");
+}
+
+//=======================================
+page いいよ
+{
+	wait 500;
+
+	//エマチャイナドレスHシーンへ。
+	//エマ好感度フラグプラス1
+	Operate( @110 += 1 );
+
+
+	Delete("*");
+	far_call "S/5-21-eH.txt", Main;
+
+	wait 500;
+	Delete("*"); 
+}

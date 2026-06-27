@@ -1,0 +1,955 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+
+	//6.津名川と品藤の会話。荒山からのコンタクト。
+	CreateColor("黒", -15, 0, 0, 800, 600,"black");
+	SetBaseTextInterval( 70 );	
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/tunaken.bmp");
+	Opaque("背景", 0, 0, false);
+
+
+
+	wait 1000;
+
+
+	//追加
+	//自販機でコーヒーを買う津名川。ガコン。
+	SoundPlayEx( SE0, "K/自動販売機ジュース.wav", 1000, 0, 800, false );
+	wait 400;
+
+
+	//品藤が偶然そこに。
+	CreateBalloon("品藤セリフ◇あら", 110, 150, 170, 220, 120, "Ellipse", invalid, "<TYPE interval=74>呀……津名川君");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	//追加
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_11.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 4000, 950 );
+	SoundStop( BGM1 );
+
+
+	CreateWindow("品藤窓①", 99, 120, 80, 220, 280, true);
+	CreateOutlineEx("品藤窓枠①", 99, 120, 80, 220, 280, "Fade", gray, 8);
+	CreateImage("品藤窓①/品藤①", 100, 0, 0, "I05/5-6-2.bmp");
+	Opaque("品藤窓*", 0, 0, false);
+
+
+	CreateWindow("津名川窓②", 99, 480, 240, 220, 280, true);
+	CreateOutlineEx("津名川窓枠③", 99, 480, 240, 220, 280, "Fade", gray, 8);
+	CreateImage("津名川窓②/津名川②", 100, 0, 0, "I05/5-6-3.bmp");
+	Opaque("津名川窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainUp", 1000, 0);
+
+	wait 2000;
+
+	CreateBalloon("品藤セリフ◇もう", 110, 280, 90, 250, 130, "Ellipse", 180, "<TYPE interval=66>已<BR>束了？");
+	wait 300;
+
+	Opaque("品藤窓*", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇テストは", 110, 235, 290,270, 140, "PolyRect", 0, "<TYPE interval=65>倒是束了……<BR>在要行后");
+	wait 300;
+
+	Opaque("津名川窓*", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("品藤セリフ◇そう", 110, 165, 405, 165, 100, "Ellipse", invalid, "是");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	wait 300;
+
+	WaitKey();
+
+
+
+	wait 300;
+
+	Opaque("品藤セリフ◇もう", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇テストは", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇そう", 200, 0, true);
+	Delete("*セ*");
+	wait 50;
+
+
+
+	CreateBalloon("品藤セリフ◇３人の調子", 110, 238, 230, 228, 127, "Ellipse", 110, "<TYPE interval=65>三个的状<BR>如何？");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇元気", 110,327, 432, 290, 153, "PolyRect", 70, "<TYPE interval=65>状很好算是……<BR>比想中<BR>要好得多");
+	WaitEffect("津名川セリフ◇*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("津名川⑤", 100, 480, 320, "I05/5-6-5.bmp", "Fade", gray, 6);
+	Opaque("津名川⑤", 0, 0, true);
+
+	CreateFrameEx("品藤④", 100, -10, 75, "I05/5-6-4.bmp", "Fade", gray, 6);
+    	Opaque("品藤④", 0, 0, true);
+
+	wait 300;
+
+
+	Opaque("*セリフ◇*", 300, 0, true);
+    	Opaque("品藤窓*", 300, 0, false);
+    	Opaque("津名川窓*", 300, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("品藤セリフ◇でも高宮研", 110, 283, 75, 354, 150, "Ellipse", 220, 
+	"<TYPE interval=45>但是……跟高研的Extra比起来……<BR>可能是比不");
+	wait 300;
+
+    	Opaque("品藤④", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+
+
+	CreateBalloon("津名川セリフ◇！", 110, 297,335, 235, 100, "Ice", 330, 
+	"<TYPE interval=25>……！");
+	Request("津名川セリフ◇！","BoundEnter");
+	wait 300;
+
+	Opaque("津名川⑤", 300, 1000, true);
+	WaitEffect("津名川セリフ◇*");
+	wait 800;
+
+	WaitKey();
+
+	CreateFrameEx("津名川⑦", 100, 463, 280, "I05/5-6-7.bmp", "Fade", gray, 6);
+	Opaque("津名川⑦", 0, 0, true);
+
+	CreateFrameEx("品藤⑥", 100, 70, 120, "I05/5-6-6.bmp", "Fade", gray, 6);
+    	Opaque("品藤⑥", 0, 0, true);
+
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("品藤④", 300, 0, true);
+	Delete("*品藤④");
+	Delete("*セ*");
+	wait 300;
+
+
+	//一息ついて（津名川はちょっと驚いている顔をみせて
+
+	CreateBalloon("品藤セリフ◇なんて", 110,2, 307, 270, 135, "Ellipse", 65, "<TYPE interval=60>心里是想的<BR>？");
+   	wait 300;
+
+ 	Opaque("品藤⑥", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 500;
+
+	Opaque("津名川⑤", 300, 0, true);
+
+	CreateBalloon("津名川セリフ◇今の時点", 110, 280, 375, 250, 125, "PolyRect", 356, "<TYPE interval=67>段的果<BR>也是没法的事");
+	wait 300;
+
+	Opaque("津名川⑦", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇自分は", 110, 347, 485, 247, 120, "PolyRect", invalid, "<TYPE interval=65>我是的");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	Delete("津名川⑤");
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("品藤セリフ◇*", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇*", 300, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("品藤セリフ◇でもそれは", 110, 46, 292, 230, 130, "Ellipse", 65, "<TYPE interval=55>但那只是<BR>的想法");
+	WaitEffect("品藤セリフ◇*");
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇他の人", 110, 130, 363, 367, 178, "Ellipse", invalid, 
+	"<TYPE interval=62>在人看来<BR>……“高的Extra<BR> 性能更一”<BR>……会得");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("津名川⑧", 100, 490, 175, "I05/5-6-8.bmp", "Fade", gray, 6);
+	Opaque("津名川⑧", 0, 0, true);
+
+	wait 300;
+
+	Opaque("品藤セリフ◇でもそれは", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇他の人", 200, 0, true);
+	Opaque("津名川⑦", 500, 0, true);
+	Delete("*セ*");
+	Delete("津名川⑦");
+	wait 300;
+
+
+	CreateBalloon("津名川セリフ◇単にデータ", 110, 195, 318, 315, 140, "PolyRect", 345, 
+	"<TYPE interval=65>我的手<BR>不是那只看数据的人");
+	wait 300;
+
+	Opaque("津名川⑧", 300, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇きっと高宮", 110, 260, 450, 330, 150, "PolyRect", invalid, 
+	"<TYPE interval=55>如果把高的Extra<BR>和的放在一起比……<BR>我想能看出区……");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇単にデータ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇きっと高宮", 200, 0, true);
+	Delete("*セ*");
+	wait 300;
+
+
+	CreateBalloon("品藤セリフ◇でも貴方", 110, 230, 17, 322, 160, "Dumpling", 250, 
+	"<TYPE interval=65>但如果有人告<BR>珍的西<BR>毫无用？");
+	WaitEffect("品藤セリフ◇*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇……", 110, 260, 368, 220, 105, "PolyRect", invalid, "<TYPE interval=40>……");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("津名川⑦", 100, 460, 275, "I05/5-6-7.bmp", "Fade", gray, 6);
+	Opaque("津名川⑦", 0, 0, true);
+
+	wait 500;
+
+	Opaque("品藤セリフ◇*", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇*", 300, 0, true);
+	Opaque("津名川⑧", 300, 0, false);
+	Opaque("品藤⑥", 300, 0, true);
+
+	Delete("津名川⑧");
+	Delete("品藤⑥");
+	Delete("*セ*");
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇うふふ", 110, -5, 300, 335, 175, "Ellipse", 75, 
+	"<TYPE interval=35>呵呵，<BR><TYPE interval=55>算了，不用担心……<BR>目前没出那意");
+	wait 300;
+
+	Opaque("品藤窓*", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇……ふう", 110, 286, 375, 286, 125, "PolyRect", 0, 
+	"<TYPE interval=40>……</TYPE><TYPE interval=65>呼……<BR>品藤就是点人害怕");
+	wait 500;
+
+	Opaque("津名川⑦", 500, 1000, true);
+	WaitEffect("津名川セリフ◇*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇この", 110,370, 475, 266, 120, "PolyRect", invalid, 
+	"<TYPE interval=55>里的女将<BR>真是人吃不消");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("品藤セリフ◇*", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇……ふう", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇この", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloon("品藤セリフ◇なんですって", 110, 270, 15, 255, 140, "Dumpling", 235, "<TYPE interval=65>什？");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇はは", 110, 335, 185, 262, 130, "PolyRect", 300, "<TYPE interval=55>哈哈 多的<BR>……一血");
+	WaitEffect("津名川セリフ◇*");
+	wait 200;
+
+	CreateBalloon("品藤セリフ◇もっと", 110, 0, 322, 300, 140, "Dumpling", 75, "<TYPE interval=65>需要我再<BR>多吐槽几句？");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇いや", 110, 260, 430, 275, 130, "PolyRect", invalid, "<TYPE interval=55>不 ……今天就<BR>免了");
+	WaitEffect("津名川セリフ◇*");
+
+
+	wait 300;
+
+	WaitKey();
+
+
+	CreateFrameEx("津名川③b", 100, 470, 220, "I05/5-6-3b.bmp", "Fade", gray, 6);
+	Opaque("津名川③b", 0, 0, true);
+
+	CreateFrameEx("品藤②b", 100, 80, 80, "I05/5-6-2b.bmp", "Fade", gray, 6);
+	Opaque("品藤②b", 0, 0, true);
+
+
+	CreateImage("背景②", -10, 0, 0, "B/passage.bmp");
+
+	wait 300;
+
+	Opaque("品藤セリフ◇*", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇はは", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇もっと", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇いや", 200, 0, true);
+	Opaque("品藤窓*", 500, 0, false);
+	Opaque("津名川⑦", 500, 0, true);
+
+	Delete("*セ*");
+	Delete("津名川窓②*");
+	Delete("津名川⑦");
+	Delete("品藤窓*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇まあ", 110, 337, 142, 260, 127, "PolyRect", 280, "<TYPE interval=65>嘛……接下来只要<BR>力追上去就行了");
+	wait 300;
+
+	Opaque("津名川③b", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	CreateBalloon("品藤セリフ◇言うのは", 110, 205, 265, 217, 118, "Dumpling", 107, "<TYPE interval=55>起来容易");
+	wait 300;
+
+	Opaque("品藤②b", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇勿論", 110, 375, 380, 165, 95, "PolyRect", invalid, "当然");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("津名川セリフ◇でも", 110, 422, 433, 270, 130, "PolyRect", invalid, "<TYPE interval=65>但是…… 不出来的……<BR>就无从始");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇まあ", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ*", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇勿論", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇でも", 200, 0, true);
+	Opaque("津名川③*", 500, 0, false);
+	Opaque("品藤②*", 500, 0, true);
+
+	Delete("*セ*");
+	Delete("津名川窓*");
+	Delete("品藤窓*");
+	wait 200;
+
+	CreateWindow("津名川窓", 99, 130, 0, 240, 380, true);
+	CreateOutlineEx("津名川窓枠", 99, 130, 0, 240, 380, "Fade", "white", 5);
+	CreateImage("津名川窓/津名川", 100, 0, @-50, "I05/5-6-12.bmp");
+	Opaque("津名川窓*", 0, 0, false);
+	//区切
+
+
+	//しばらく並んで廊下を歩いたあと。
+	Opaque("背景", 2000, 0, false);
+	DrawEffect("背景", 2000, "CurtainDown", 0, 1000);
+
+
+	//先読み
+	CreateBalloon("津名川セリフ◇ああ", 110, 65, 310, 300, 133, "PolyRect", 100, "<TYPE interval=70> ……会怎？……<BR>听方那施加了力");
+	Request("*セ*","Erase");
+	wait 2500;
+
+
+	CreateBalloon("品藤セリフ◇そういえば", 110, 325, 35, 335, 165, "Dumpling", invalid, "<TYPE interval=40>……</TYPE><TYPE interval=66>起来……<BR>于的事……");
+	WaitEffect("品藤セリフ◇そういえば");
+
+	Opaque("津名川窓*", 500, 1000, true);
+	Move("津名川窓/津名川", 3000, @0, @50, false);
+	wait 200;
+
+	Request("津名川セリフ◇ああ","TapEnter");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 200;
+	
+	CreateBalloon("品藤セリフ◇オフレコ", 110, 355, 335, 330, 160, "Dumpling", invalid, "<TYPE interval=70>只限私下……<BR>我正在想法<BR>中止");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇そうか", 110, 488, 450, 210, 120, "PolyRect", invalid, "<TYPE interval=88>是……大忙了");
+	WaitEffect("津名川セリフ◇*");
+	
+	wait 300;
+
+	Delete("背景");
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("品藤セリフ◇そういえば", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ああ", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇オフレコ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ*", 200, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("品藤セリフ◇言うと", 110, 310, 110, 203, 115, "Dumpling", invalid, "<TYPE interval=80>我就知道会");
+	WaitEffect("品藤セリフ◇*");
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇はは", 110, 150, 325, 290, 135, "PolyRect", invalid, "<TYPE interval=68>哈哈，但我可并不是<BR>因不想才的");
+	WaitEffect("津名川セリフ◇*");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇僕", 110, 283, 443, 290, 120, "PolyRect", invalid, "<TYPE interval=65>我所想的是<TYPE interval=45>……");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrame("画像◇背景⑩", 99, 100, 40, "I05/5-6-10.bmp");
+	Opaque("画像◇背景⑩", 0, 0, false);
+
+
+	wait 300;
+
+	Opaque("品藤セリフ◇言うと", 200, 0, false);
+	Opaque("津名川セリフ◇はは", 200, 0, false);
+	Opaque("津名川セリフ◇僕", 200, 0, true);
+	Opaque("津名川窓*",500, 0, true);
+	Delete("津名川窓*");
+	Delete("*セ*");
+
+	Opaque("背景②", 500, 0, true);
+	//追加
+	//SE	携帯電話音（品藤）
+	SoundPlayEx( SE0, "K/携帯着信.wav", 1000, -200, 1000, false );
+
+
+	//携帯か何かに通信が入る品藤。
+	wait 1000;
+	Opaque("画像◇背景⑩", 1000, 1000, true);
+
+	CreateBalloon("品藤セリフ◇誰かしら", 110, 203, 155, 186, 101, "Ellipse", invalid, "<TYPE interval=88>是");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇ちょっと", 110, 300, 237, 235, 127, "Ellipse", invalid, "<TYPE interval=70>稍等一下<BR>抱歉");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇ああ", 110, 480, 377, 165, 90, "PolyRect", invalid, "");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇品藤背中", 100, 180, 100, "I05/5-6-15.bmp", "Fade", gray, 6);
+	Opaque("画像◇品藤背中", 0, 0, false);
+
+	wait 300;
+
+
+
+	Opaque("品藤セリフ◇誰*", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇ちょ*", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ああ", 200, 0, true);
+	Opaque("画像◇品藤", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇品藤");
+
+	Opaque("画像◇品藤背中", 500, 1000,true);
+
+
+	//追加
+	SoundPlayEx( SE0, "K/携帯操作音.wav", 1000, 0, 1000, false );
+
+
+	CreateBalloon("品藤セリフ◇はい", 110, 133, 335, 153, 85, "Ellipse", invalid, "");
+	Request("品藤セリフ◇はい","Enter");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇もしもし", 110, 315, 413, 215, 95, "Ellipse", invalid, "……");
+	Request("品藤セリフ◇もしもし","Enter");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇品藤⑯", 100, 45, 120, "I05/5-6-16.bmp", "Fade", gray, 6);
+	Opaque("画像◇品藤⑯", 0, 0, false);
+
+	wait 300;
+
+	Opaque("品藤セリフ◇は*", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇も*", 200, 0, true);
+	Opaque("画像◇品藤背中", 200, 0, true);
+	Delete("画像◇品藤背中");
+	Delete("*セ*");
+
+
+	//変更（↓まず音消え）
+	//追加
+	//SoundPlayEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true );
+	SoundVolume( BGM0, 2000, 0 );
+
+
+	CreateBalloon("品藤セリフ◇！！", 110, 280, 145, 150, 135, "FatStar", invalid, "<FONT size='18' face='ＭＳ ゴシック'>！！");
+	Request("品藤セリフ◇！！","ShockEnter");
+	wait 300;
+
+	MoveEx("画像◇品藤⑯", 100, @5, @0, false, "Dec2");
+	Opaque("画像◇品藤⑯", 100, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("品藤セリフ◇……ら", 110, 270, 345, 250, 120, "Clay", invalid, 
+	"<TYPE interval=60>……</TYPE>……<BR>……嘛<TYPE interval=60>……");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 400;
+
+
+	WaitKey();
+
+	CreateWindow("荒山窓", 100, 500, 220, 300, 300,true);
+//	CreateOutlineEx("荒山窓枠", 100, 500, 360, 300, 140, "Fade", "white", 5);
+	CreateImage("荒山窓/荒山", 100, 0, -150, "I05/5-6-18.bmp");
+	Opaque("荒山窓*", 0, 0, false);
+	Opaque("荒山窓/荒山", 0, 0, false);
+
+
+
+	wait 300;
+
+	Opaque("品藤セリフ◇！！", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇……ら", 200, 0, true);
+	Delete("*セ*");
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true );
+
+
+
+	Opaque("荒山窓*", 1000, 1000, false);
+	Opaque("荒山窓/荒山", 1000, 1000, true);
+
+	//電話の向こうの荒山
+
+	CreateBalloon("荒山セリフ◇懐かしい", 110, 260, 270, 325, 157, "Rock", invalid, 
+	"<TYPE interval=65>真是令人念的声音……<BR>明明都已近在咫尺了");
+	WaitEffect("荒山セリフ◇*");
+
+
+	wait 300;
+
+	CreateBalloon("荒山セリフ◇ち", 110, 380, 410, 272, 133, "Rock", invalid, 
+	"<TYPE interval=77>能<BR>出来一下");
+	WaitEffect("荒山セリフ◇*");
+
+	wait 300;
+
+
+
+	WaitKey();
+
+	CreateFrameEx("画像◇品⑲", 100, 60, 100, "I05/5-6-19.bmp", "Vivide", #ffffff, 2);
+	Opaque("画像◇品⑲", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("荒山セリフ◇懐かしい", 300, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇ち", 300, 0, true);
+	Opaque("画像◇品藤⑯", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇品藤⑯");
+
+	Opaque("画像◇背景⑩", 1000, 0, true);
+	//区切
+
+	CreateBalloon("品藤セリフ◇いきなり", 110, 210, 70, 280, 125, "Ice", invalid, 
+	"<TYPE interval=55>突然<BR>在什？");
+	wait 300;
+
+	Opaque("画像◇品⑲", 500, 1000, false);
+	WaitEffect("品藤セリフ◇いきなり");
+	wait 200;
+
+	CreateBalloon("品藤セリフ◇今", 110, 215, 340, 333, 140, "Ice", 160, 
+	"<TYPE interval=66>在……<BR>道不知道研究所<BR>是什？");
+	WaitEffect("品藤セリフ◇今");
+	wait 800;
+
+	CreateBalloon("品藤セリフ◇殺", 110, 145, 475, 210, 105, "Ice", invalid, 
+	"<TYPE interval=55>会被的哦");
+	WaitEffect("品藤セリフ◇殺");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("品藤セリフ◇いきなり", 300, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇今", 300, 0, false);                          
+	wait 50;
+	Opaque("品藤セリフ◇殺", 300, 0, true);
+	Delete("*セ*");
+
+	// 先読み
+	CreateBalloon("荒山セリフ◇どう", 110, 370, 170, 220, 125, "Rock", 290, 
+	"怎？");
+
+	CreateBalloon("荒山セリフ◇ど", 110, 260, 345, 290, 140, "Rock", invalid, 
+	"究竟要什<BR>才能得了我？");
+
+	CreateBalloon("荒山セリフ◇こ", 110, 356, 455, 270, 130, "Rock", invalid, 
+	"要不要我主<BR>出去一？");
+	Request("*セ*","Erase");
+
+
+	wait 300;
+
+	MoveEx("荒山窓/荒山", 5000, @0,@150, false, "Linear");
+	wait 500;
+
+	Request("荒山セリフ◇どう","TapEnter");
+	WaitEffect("荒山セリフ◇*");
+
+	wait 200;
+
+	Request("荒山セリフ◇ど","TapEnter");
+	WaitEffect("荒山セリフ◇*");
+
+	wait 600;
+
+	Request("荒山セリフ◇こ","TapEnter");
+	WaitEffect("荒山セリフ◇こ");
+
+	wait 500;
+
+
+	WaitKey();
+
+	CreateFrame("画像◇津名川", 100, 455, 150, "I05/5-6-20.bmp");
+	Opaque("画像◇津名川", 0, 0, false);
+
+
+	wait 300;
+
+
+	Opaque("荒山セリフ◇どう", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇ど", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇こ", 200, 0, true);
+
+	Opaque("荒山窓*", 500, 0, false);
+	Opaque("荒山窓/荒山", 500, 0, true);
+
+	Delete("*セ*");
+	Delete("荒山窓*");
+	Delete("荒山窓/荒山");
+
+
+	CreateBalloon("品藤セリフ◇やめて", 110, 240, 90, 285, 145, "Ellipse", invalid, 
+	"……<BR><TYPE interval=60>……</TYPE>我知道了，<BR>我去就是了");
+	wait 300;
+
+	Opaque("画像◇品藤", 500, 1000, false);
+	WaitEffect("品藤セリフ◇やめて");
+
+	wait 400;	
+	Opaque("画像◇津名川", 500, 1000, true);
+
+
+	//変更
+	SoundPlayEx( SE0, "K/携帯操作音.wav", 1000, 0, 1000, false );
+
+
+	CreateBalloon("津名川セリフ◇どうした？", 110, 300, 305, 275, 125, "PolyRect", 75, 
+	"<TYPE interval=67>怎了？……<BR>方是？……");
+	wait 300;
+
+	Opaque("画像◇津名川", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 400;
+
+	CreateBalloon("品藤セリフ◇……", 110, 143, 430, 217, 103, "Ellipse", invalid, "<TYPE interval=60>……");
+	Request("津名川セリフ◇……","Enter");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 300;
+
+
+	WaitKey();
+
+
+	CreateFrame("画像◇品藤", 100, 0, 70, "I05/5-6-21.bmp");
+	Opaque("画像◇品藤", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("品藤セリフ◇やめて", 300, 0, false);
+	wait 50;
+	Opaque("津名川*", 300, 0, false);
+	wait 50;
+	Opaque("品藤*", 300, 0, true);
+	Opaque("画像◇品⑲", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇品⑲");
+
+
+	Opaque("背景②", 1500, 1000, true);
+	wait 300;
+
+	//区切
+
+	CreateBalloon("品藤セリフ◇ちょっと出", 110, 7, 205, 275, 140, "Clay", 75, "<TYPE interval=77>我稍微<BR>……出去一下");
+	wait 300;
+
+	Opaque("画像◇品藤", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇穏やかじゃ", 110, 290, 285, 285, 135, "PolyRect", 75, 
+	"<TYPE interval=68>看来事不……<BR>我也跟去");
+	WaitEffect("津名川セリフ◇*");
+	
+
+	wait 300;
+	CreateBalloon("品藤セリフ◇大丈夫よ", 110, 90, 350, 310, 135, "Clay", invalid, "<TYPE interval=68>没事的……<BR>是私事");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇人に頼る", 110, 315, 442, 372, 154, "PolyRect", invalid, 
+	"<TYPE interval=76>我知道不喜依人……<BR>但看才那子……<BR>我没法置之不理");
+	WaitEffect("津名川セリフ◇*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrame("画像◇品藤22", 100, 0,105, "I05/5-6-22.bmp");
+	Opaque("画像◇品藤22", 0, 0, false);
+
+	CreateFrame("画像◇津名川23", 100, 365, 350, "I05/5-6-23.bmp");
+	Opaque("画像◇津名川23", 0, 0, false);
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, true);
+	Opaque("画像◇品藤", 300, 0, false);
+	Opaque("画像◇津名川", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇品藤");
+	Delete("画像◇津名川");
+	wait 300;
+
+
+	CreateBalloon("品藤セリフ◇人として？", 110, 362, 120, 245, 130, "Ellipse", 180, "<TYPE interval=88>出于人道？");
+	wait 300;
+
+	Opaque("画像◇品藤22", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("津名川セリフ◇……友人", 110, 175, 430, 275, 130, "PolyRect", 53, 
+	"<TYPE interval=40>……</TYPE><TYPE interval=88>是作朋友");
+	wait 300;
+
+	Opaque("画像◇津名川23", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("品藤セリフ◇*", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇*", 300, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("品藤セリフ◇……とても", 110, 300, 190, 290, 130, "Ellipse", invalid, 
+	"<TYPE interval=45>……</TYPE><TYPE interval=60>方可是<BR>非常危的人物哦");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("品藤セリフ◇さら", 110, 135, 280, 280, 135, "Ellipse", invalid, 
+	"不能<BR>陷入危");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇そんな説明", 110, 368, 470, 260, 125, "PolyRect", invalid, "那解<BR>我可没法接受");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇品藤24", 100, 100,5, "I05/5-6-24.bmp", "Vivide", #ffffff, 2);
+	Opaque("画像◇品藤24", 0, 0, false);
+
+
+	wait 300;
+
+	Opaque("品藤*", 300, 0, false);
+	Opaque("津名川*", 300, 0, true);
+	Opaque("画像◇品藤22", 300, 0, false);
+	Opaque("画像◇津名川23", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇品藤22");
+	Delete("画像◇津名川23");
+	wait 200;
+
+	CreateBalloon("品藤セリフ◇じゃあ", 110, 315, 70, 260, 132, "Ellipse", invalid, "<TYPE interval=88>那……<BR>……我就告");
+	wait 300;
+
+	Opaque("画像◇品藤24",500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+
+	CreateBalloon("品藤セリフ◇電話", 110, 430, 180, 273, 130, "Ellipse", invalid, "<TYPE interval=65>那……<BR>是荒山人");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇エ", 110, 157 ,375, 330, 140, "Ellipse", 110, "<TYPE interval=65>Extra目的……<BR>初期成哦");
+	WaitEffect("品藤セリフ◇エ");
+
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+ 	Opaque("品藤*", 300, 0, false);
+	Opaque("津名川*", 300, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("津名川セリフ◇なに……", 110, 440, 210, 220, 120, "Clay", invalid, "什<TYPE interval=60>……");
+	WaitEffect("津名川セリフ◇なに……");
+	wait 400;
+
+	CreateBalloon("品藤セリフ◇今は国家", 110, 283, 320, 282, 144, "Ellipse", 150, "在是国家公安委会的<BR>A特工");
+	WaitEffect("品藤セリフ◇*");
+	wait 600;
+	//区切
+
+	CreateBalloon("津名川セリフ◇公安だって", 110, 320, 440, 363, 150, "Clay", invalid, "公安？……<BR>什那男人会和<TYPE interval=60>……");
+	WaitEffect("津名川セリフ◇*");
+
+
+	wait 300;
+
+
+	WaitKey();
+
+	CreateFrameEx("画像◇品藤25", 100, 50, 115, "I05/5-6-25.bmp", "Fade", #ffffff, 6);
+	Opaque("画像◇品藤25", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇な*", 300, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇今*", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇公安*", 300, 0, true);
+	Opaque("画像◇品藤24", 800, 0, true);
+	Delete("*セ*");
+	Delete("画像◇品藤24");
+	wait  200;	
+
+	Opaque("背景②", 2000, 0, true);
+	wait 200;
+
+	CreateBalloon("品藤セリフ◇昔…", 110, 340, 300, 280, 140, "Dumpling", invalid, "以前<TYPE interval=45>……<BR></TYPE><TYPE interval=75>有点渊源<TYPE interval=45>……");
+	Request("品藤セリフ◇昔…","Enter");
+	wait 300;
+
+	Opaque("画像◇品藤25", 500, 1000, false);
+	WaitAction("品藤セリフ◇*");
+	wait 500;
+
+	WaitKey();
+
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("画像◇*", 800, 0, true);
+	wait 2000;
+
+	Delete("*");
+}

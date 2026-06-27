@@ -1,0 +1,490 @@
+//1-3. シミュレータテスト立ち上げシーン
+
+#base_path "../"
+
+class TitleCall
+{
+	method Main
+	{
+		// 画像準備
+		// -100pix からスタート。
+		CreateImage("titlecall_A01",0, 568,362,"I01/第1話.png");
+		CreateImage("titlecall_A02",0, 548,469,"I01/episode_1.png");
+		// 位置そのまま。
+		CreateImage("titlecall_B01_2",0,510,393,"I01/少女計画.png");
+		// CreateImageEx("titlecall_B01",0,510,393,"少女計画.png", "Add");
+		CreateImage("titlecall_B02",0,652,494,"I01/Extra program.png");
+		Opaque("titlecall*", 0, 0, false);
+		
+		// 移動しながらFI
+		Opaque("titlecall_A*", 300, 1000, false);
+		MoveEx("titlecall_A*", 60, @10, @0, false, "Dec4");
+		wait 50;
+		MoveEx("titlecall_A*", 300, @110, @0, false, "Dec4");
+		wait 120;
+		Move("titlecall_A*", 2500, @40, @0, false);
+		wait 1000;
+		
+		// そのままFI
+		Opaque("titlecall_B*", 500, 1000, false);
+		wait 500;
+		// Opaque("titlecall_B01", 1000, 0, false);
+		
+		// 開始から2050秒後に全てFO
+		wait 1150;
+		Opaque("titlecall*", 500, 0, true);
+	}
+}
+
+
+//===================================================
+page Main
+{
+	// ３．シミュレータ立上げシーン
+	
+	// 背景：古痕オペレーションルーム
+	CreateImage("背景", -10, 0, 0, "B/ope2.bmp");
+	CreateColor( "黒", -5, 0, 0, 800, 600, "black" );
+
+
+	// 吹き出し先読み
+	CreateBalloon("津名川セリフ◇３人とも", 101, 370, 215, 250, 135, "PolyRect", "invalid", 
+		"<TYPE interval=84>三个……<BR>听得到……");
+	Request("津名川セリフ◇３人とも", "Erase");
+	
+	Opaque( "黒", 1500, 0, false );
+	
+
+//---------------------------------------------------
+//コマ1-1
+
+	//SE: 冷却室のファン
+	SoundPlayEx(SE0, "K/エアコンslowcut.wav", 700, 0, 1000, false );
+	SoundVolume( SE0, 1500, 1000 );
+	wait 1500;
+	
+	CreateClass( "タイトル", 100, 0, 0, "TitleCall" );
+	wait 1000;
+	
+	CreateFrame("画像◇指⑤", 100, 520, 35, "I01/1-3-5.bmp");
+	Opaque("画像◇指⑤", 0, 0, false);
+	Opaque("画像◇指⑤", 500, 1000, false);
+	
+	//SE: スピーカーのスイッチ？
+	SoundPlayEx(SE1, "K/タンブラースイッチ２fast.wav", 950, 0, 1000, false );
+	WaitPlay( SE1 );
+	
+	wait 500;
+	
+	Request("津名川セリフ◇３人とも", "Enter");
+
+	SoundVolume( SE0, 35000, 0 ); 
+	
+	WaitAction( "*" );
+	wait 300;
+	
+	
+	WaitKey();
+	
+
+
+//---------------------------------------------------
+//コマ1-2
+
+	
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_18.ogg", 600, 0, 1000, true );
+	SoundVolume( BGM0, 5000, 1000 );
+	
+	Opaque("津名川セリフ◇３人とも", 300, 0, false );
+	
+	wait 1300;
+
+	Delete( "*セリフ*" );
+
+	CreateBalloon("文セリフ◇反応", 102, 100, 110, 290, 160, "Ellipse", 310, "<TYPE interval=60>有反了");
+	wait 300;
+	
+	CreateFrame("画像◇研究員２人⑥", 100, 160, 220, "I01/1-3-6a.bmp");
+	Opaque("画像◇研究員２人⑥", 0, 0, false);
+	Opaque("画像◇研究員２人⑥", 500, 1000, false);
+	WaitAction("画像◇研究員２人⑥");
+
+	wait 300;
+
+	CreateBalloon("文セリフ◇大丈夫", 102, 175, 395, 243, 137, "Ellipse", invalid, "<TYPE interval=70>没");
+	WaitAction("文セリフ◇大丈夫");
+
+
+	wait 300;
+	
+
+	
+	WaitKey();
+	
+	SoundStop(SE0);
+	SoundStop(SE1);
+
+	Delete("タイトル");
+
+//---------------------------------------------------
+//コマ1-3
+	
+	wait 300;
+	
+
+	Opaque("文セリフ◇反応", 200, 0, false);
+	Opaque("文セリフ◇大丈夫", 200, 0, false);
+	Opaque("画像◇指⑤", 300, 0, false);
+	Opaque("画像◇研究員２人⑥", 300, 0, true);
+
+
+	Delete( "*セリフ*" );
+	Delete( "画像*" );
+	
+	//プリクリエイト
+	CreateBalloon("鄭セリフ◇各セクタ", 102, 455, 420, 298, 145, "Ellipse", "invalid", 
+		"<TYPE interval=50>……</TYPE><TYPE interval=70>各扇区……<BR>始程序");
+	Request( "*各セクタ", "Erase" );
+	
+	SoundStop( SE0 );
+
+	CreateImage("画像◇津名川⑧", 100, 385, 135, "I01/1-3-8b.bmp");
+	Opaque("画像◇津名川⑧", 0, 0, false);
+
+	CreateBalloon("津名川セリフ◇そうか", 102, 627, 62, 178, 102, "PolyRect", 247, "<TYPE interval=70>");
+	wait 300;
+
+	DrawEffect( "画像◇津名川⑧", 800, "CurtainLeft", 1000, 0 );
+	Opaque("画像◇津名川⑧", 800, 1000, false);
+	WaitAction("津名川セリフ◇そうか");
+
+
+	wait 500;
+
+
+	CreateBalloon("津名川セリフ◇プログラムの", 102, 183, 257, 282, 142, "PolyRect", invalid, 
+		"<TYPE interval=80>那……<BR>准程序");
+	wait 300;
+
+	CreateFrameEx("画像◇グラフ⑦", 100, 90, 35, "I01/1-3-7.bmp","Shadow", black, 2);
+	Move("画像◇グラフ⑦", 1600, @30, @0, false );
+	Opaque("画像◇グラフ⑦", 0, 0, false);
+	Opaque("画像◇グラフ⑦", 500, 1000, false);
+	WaitAction("津名川セリフ◇プログラムの");
+
+	wait 800;
+
+	CreateFrameEx("画像◇モニタ⑨", 101, 0, 430, "I01/1-3-9.bmp","Fade", white, 6);
+	Opaque("画像◇モニタ⑨", 0, 0, false);
+	
+	MoveEx("画像◇モニタ⑨", 3000, @0, @60, false, "DecSin");
+	Opaque("画像◇モニタ⑨", 500, 1000, false);
+	
+	Request( "*各セクタ", "TapEnter" );
+	
+	WaitAction("鄭セリフ◇各セクタ");
+	WaitMove( "*" );
+
+	wait 300;
+
+	
+	WaitKey();
+	
+
+
+//---------------------------------------------------
+//コマ2-1
+
+
+	wait 300;
+
+	Opaque("津名川セリフ◇そうか", 300, 0, false);
+	Opaque("津名川セリフ◇プログラムの", 300, 0, false);
+	Opaque("鄭セリフ◇各セクタ", 300, 0, true);
+
+	
+	Delete( "画像*" );
+	Delete( "*セリフ*" );
+	
+	//プリクリエイト
+	CreateBalloon("鄭②セリフ◇テストプログラム", 102, -3, 52, 280, 135, "Ellipse", "invalid", 
+		"<TYPE interval=70><FONT size=15>程序……<BR>半自行");
+	CreateBalloon("鄭②セリフ◇センターフレーム", 102, 58, 142, 310, 155, "Ellipse", "invalid", 
+		"<TYPE interval=54><FONT size=15>向中心框架<BR>申限");
+	CreateBalloon("文②セリフ◇生体制御システム", 102, 485, 239, 315, 150, "Ellipse", "invalid", 
+		"<TYPE interval=55><FONT size=15>生体控制系正常……<BR>凝311&.66文，状定");
+	CreateBalloon("文②セリフ◇生体温度差", 102, 433, 348, 390, 165, "Ellipse", "invalid", 
+		"<TYPE interval=55><FONT size=15>生体温度差±0&.2度…… 定等A，<BR>高速神网…… 切");
+	CreateBalloon("文③セリフ◇シグナルパルス", 102, 4, 335, 330, 178, "Ellipse", "invalid", 
+		"<TYPE interval=55><FONT size=15>信号脉冲……<BR>率从10KHz至<BR>20KHz半固定定");
+	CreateBalloon("文③セリフ◇１番から", 102, 80, 463, 366, 150, "Ellipse", "invalid", 
+		"<TYPE interval=55><FONT size=15>1至64号…… 65至128号……<BR>S1至S6…… 定完成");
+	Request( "*セリフ*", "Erase" );
+	
+
+	CreateWindow("透花窓⑩", 100, 370, 0, 210, 600, true);
+	CreateOutlineEx("透花窓枠⑩", 100, 370, 0, 210, 600, "Vivide", "black", "2");
+	CreateImage("透花窓⑩/透花⑩", 100, 0, -50, "I01/1-3-10.bmp");
+	CreateEffect("透花窓⑩/泡効果", 100, 0, 0, 210, 600, "Bubble");
+	Opaque("透花窓*⑩*", 0, 0, false);
+
+	//SE: 計測機器のアラーム？
+	SoundPlayEx( SE0, "K/アラームfast.wav", 1000, 0, 800, false );
+	
+	Request( "*テストプログラム", "TapEnter" );
+
+	Opaque("透花窓*⑩*", 500, 1000, false);
+	Opaque("テレビ効果", 500, 1000, false);
+	Opaque("泡効果", 500, 1000, false);
+	
+	Opaque("枠", 500, 1000, false); 
+	
+	wait 1300;
+	
+
+	Move("透花窓⑩/透花⑩", 10000, @0, @50, false);
+	
+	WaitAction("鄭②セリフ◇テストプログラム");
+ 
+	wait 300;
+	
+	//SE: ゲルの泡
+	SoundPlayEx( SE0, "K/大きな泡５個slow.wav", 1000, 0, 600, false );
+	SoundPlayEx( SE1, "K/大きな泡１個.wav", 1000, 0, 600, false );
+
+//	Request( "*センターフレーム", "TapEnter" );
+	Request( "*◇センターフレーム", "TapEnter" );
+	WaitEffect( "鄭②セリフ◇センターフレーム" );
+	
+	//SE: ゲルの泡
+	SoundPlayEx( SE2, "K/大きな泡２個.wav", 1000, 0, 600, false );
+
+	wait 300;
+
+	Request( "*生体制御システム", "TapEnter" );
+	
+	wait 200;
+	
+	//SE: ゲルの泡
+	SoundPlayEx( SE1, "K/大きな泡１個.wav", 1000, 0, 600, false );
+	
+	WaitAction("文②セリフ◇生体制御システム");
+	
+	wait 200;
+
+	Request( "*生体温度差", "TapEnter" );
+	WaitAction("文②セリフ◇生体温度差");
+
+	wait 400;
+
+	Request( "*シグナルパルス", "TapEnter" );
+	WaitAction("文③セリフ◇シグナルパルス");
+	
+	wait 200;
+
+	Request( "*１番から", "TapEnter" );
+	WaitAction("文③セリフ◇１番から");
+	
+	
+	wait 300;
+
+	
+	WaitKey();
+	
+
+//---------------------------------------------------
+//コマ2-2
+
+
+	CreateFrameEx("津名川⑪", 100, -88, 85, "I01/1-3-11.bmp", "Shadow", "white", 8);
+	Opaque("津名川⑪", 0, 0, false);
+
+	CreateFrameEx("鄭⑫", 100, 545, 158, "I01/1-3-12.bmp","Vivide", "white", 1);
+	Opaque("鄭⑫", 0, 0, false);
+
+	CreateFrameEx("文⑬", 100, 130, 357, "I01/1-3-13.bmp","Vivide", "white", 1);
+	Opaque("文⑬", 0, 0, false);
+
+	wait 300;
+	
+	Opaque( "鄭②セリフ*", 300, 0, false );
+	wait 100;
+	Opaque( "文②セリフ*", 300, 0, false );
+	wait 100;
+	Opaque( "文③セリフ*", 300, 0, true );
+	Delete( "*セリフ*" );
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇･･････", 102, 215, 10, 210, 110, "Ellipse", "invalid", "<TYPE interval=50>……");
+	wait 300;
+
+	Opaque("津名川⑪", 500, 1000, false);
+	WaitAction("津名川セリフ◇･･････");
+
+
+	CreateBalloon("鄭セリフ◇視覚", 102, 403, 255, 243, 133, "PolyRect", 15, 
+		"<FONT size=15><TYPE interval=70><BR>主示器……1至3");
+	wait 300;
+
+	Opaque("鄭⑫", 500, 1000, false);
+	WaitAction("鄭セリフ◇視覚");
+
+	wait 300;
+        
+	SoundPlayEx( SE2, "K/アラームfast.wav", 1000, 0, 800, false );
+	
+	CreateBalloon("鄭セリフ◇脳波", 102, 489, 345, 315, 150, "PolyRect", "invalid", 
+		"<FONT size=15><TYPE interval=70>波模式α、β、γ……<BR>副示器12至21号……<BR>依次接入");
+ 	WaitAction("鄭セリフ◇脳波");
+
+	wait 300;
+
+	CreateBalloon("文セリフ◇シミュレー", 102, 237, 475, 288, 145, "Ellipse", 125, 
+		"<FONT size=15><TYPE interval=60>模器程序……<BR>所有控制定");                             
+	wait 300;
+
+	Opaque("文⑬", 500, 1000, false);
+	WaitAction("文セリフ◇シミュレー");
+
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+
+
+//---------------------------------------------------
+//コマ2-3
+
+
+	CreateFrameEx("画像◇心臓⑭", 100, 415, 40, "I01/1-3-14.bmp", "Round", black, 2);
+	Opaque("画像◇心臓⑭", 0, 0, false);
+
+	wait 300;
+
+
+
+	Opaque("津名川セリフ◇･･････", 200, 0, false);
+	Opaque("鄭セリフ◇視覚", 200, 0, false);
+	Opaque("鄭セリフ◇脳波", 200, 0, false);
+	Opaque("文セリフ◇シミュレー", 200, 0, true);
+
+	Opaque("津名川⑪", 300, 0, false);
+	Opaque("鄭⑫", 300, 0, false);
+	Opaque("文⑬", 300, 0, true);
+
+
+	Delete( "津名川⑪" );
+	Delete( "鄭⑫" );
+	Delete( "文⑬" );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon("鄭セリフ◇パーミッション", 102, 45, 182, 300, 173, "Ellipse", "invalid", 
+		"<FONT size=15><TYPE interval=70>中心框架的<BR>限已下，<TYPE interval=90><BR>随可以始");
+	Request( "*パーミッション", "Erase" );
+	
+	CreateBalloon("鄭セリフ◇心拍", 102, 530, 5, 270, 140, "PolyRect", "invalid", "<TYPE interval=80>心率…… 血…… 其他……<BR>无常");
+	wait 300;
+
+	//SE: 心拍モニターの音
+	SoundPlayEx(SE1, "K/heart01.wav", 1000, 0, 800, true);
+	
+	Move("画像◇心臓⑭", 6000, @0, 233, false);
+	Opaque("画像◇心臓⑭", 500, 1000, false);
+	WaitAction("鄭セリフ◇心拍");
+
+	wait 500;
+
+	//SE: パーミッションチェックの音
+	SoundPlayEx( SE2, "K/アラーム２fast.wav", 1000, 0, 800, false );
+	
+//	CreateBalloon("鄭セリフ◇パーミッション", 102, 45, 182, 300, 173, "Ellipse", "invalid", 
+//		"<FONT size=15><TYPE interval=70>センターフレームの<BR>パーミッション来ました,<TYPE interval=90><BR>いつでもいけます");
+	Request( "*パーミッション", "TapEnter" );
+	wait 300;
+//	Opaque("画像◇津名川正面⑮", 1000, 1000, false);
+	WaitAction("鄭セリフ◇パーミッション");
+
+
+	Opaque("鄭セリフ◇心拍", 300, 0, false);
+	Opaque("画像◇心臓⑭/Outline", 200, 0, false);
+	Opaque("画像◇心臓⑭", 1000, 0, false);
+	DrawEffect( "画像◇心臓⑭", 1500, "CurtainDown", 0, 1000 );
+	wait 1000;
+
+	CreateBalloon("津名川セリフ◇よし", 102, 500, 270, 145, 100, "PolyRect", "invalid", "好");
+	WaitAction("*セリフ*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇はじめよう", 102, 550, 325, 215, 120, "PolyRect", "invalid", "始");
+	WaitAction("*セリフ*");
+
+	Opaque("鄭セリフ◇パーミッション", 500, 0, false);
+	wait 500;
+
+
+	CreateBalloon("津名川セリフ◇レベル", 102, 385, 456, 250, 130, "PolyRect", "invalid",
+		"等4");
+	WaitAction("*セリフ*");
+
+	wait 300;
+                                 
+
+	
+	WaitKey();
+	
+	
+
+	wait 300;
+
+
+//---------------------------------------------------
+//シーン終了
+
+
+
+	SoundVolume( BGM0, 9000, 0 );
+	SoundVolume( SE1, 9000, 0 );
+
+	Opaque("画像*", 500, 0, false);
+	wait 100;
+//	Opaque("テレビ効果", 500, 0, false);
+//	Opaque( "泡効果", 700, 0, false );
+//	Opaque("黄減算", 700, 0, false);
+	Opaque("透花窓⑩/テレビ効果", 500, 0, false);
+	Opaque("透花*", 700, 0, false);
+	Opaque("枠", 700, 0, false);
+	Opaque("*セリフ*心拍", 300, 0, false);
+	wait 150;
+	Opaque("*セリフ*パーミッション", 300, 0, false);
+	wait 150;
+	Opaque("津名川セリフ*", 300, 0, false);
+	
+	CreateColor( "bo", -20, 0, 0, 800, 600, "black" );
+	wait 1000;
+	
+	Delete( "*セリフ*" );
+	Delete( "*効果" );
+//	Delete( "黄減算" );
+	Delete( "画像*" );
+	Delete( "透花⑩" );
+	Delete( "枠" );
+	
+	DrawEffect( "黒", 1800, "FanCenter", 1000, 0 );
+	Opaque( "黒", 0, 1000, true );
+	
+	wait 1000;
+
+	SoundStop( SE1 );
+	SoundStop( BGM0 );
+
+	WaitEffect( "黒" );
+	Draw();
+	
+	Delete( "*" );
+}

@@ -1,0 +1,293 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// ９．倉巳、手をひくか悩む
+	CreateColor( "back", -15, 0, 0, 800, 600, #000000 );
+	SetBaseTextInterval( 60 );
+
+
+	CreateFrameEx("画像◇倉巳①", 100, 0, 40, "I07/7-9-1.bmp", "None", gray,8);
+	Opaque("画像◇倉巳①", 0, 0, false);
+
+	CreateWindow("倉巳②窓", 100, 500, 200, 220, 400, true);
+//	CreateOutlineEx("倉巳②窓枠", 100, 500, 200, 220, 400, "Fade", gray, 8);
+	CreateImage("倉巳②窓/倉巳", 100, 0, -40, "I07/7-9-2.bmp");
+	Opaque("倉巳②窓*", 0, 0, false);
+
+	CreateBalloon("倉巳セリフ◇くそ", 101, 305, 423, 295, 130, "PolyRect", 55, 
+	"くそ<BR>,こんなとこで<TYPE interval=65>･･････");
+	Request("*セ*","Erase");
+	wait 1000;
+
+	Opaque("画像◇倉巳①", 800, 1000, true);
+
+	CreateBalloon("倉巳セリフ◇沈黙", 101, 67, 300, 223, 97, "Clay", invalid, "<TYPE interval=65>･･････");
+	Request("倉巳セリフ◇沈黙","Enter");
+	WaitAction("*セ*");
+	wait 500;
+
+	MoveEx("倉巳②窓/倉巳", 2000, @0, @40, false, "Dec2");
+	Opaque("倉巳②窓*", 500, 1000, false);
+	wait 1000;
+
+
+	Request("倉巳セリフ◇くそ","TapEnter");
+	WaitAction("*セ*");
+	
+	wait 1200;
+	Opaque("*セリフ*", 800, 0, false);
+	Opaque("画像◇倉巳①", 800, 0, false);
+	Opaque("倉巳②窓*", 800, 0, false);
+	wait 500;
+
+
+	CreateBalloon("倉巳セリフ◇こんなとこ", 101, 270, 150, 390, 180, "Mist", invalid, 
+	"<TYPE interval=30>こんなとこで引けるか...<BR>バカヤロウ");
+	Request("倉巳セリフ◇こんなとこ","BoundEnter");
+	WaitAction("*セ*");
+
+	wait 500;
+
+
+	//変更
+	//SoundPlayEx( SE0, "K/サーッ（フラッシュバック）.wav", 950, 0, 1000, false );
+
+
+	WaitKey();
+
+	Delete("倉巳セリフ◇沈黙");
+	Delete("倉巳セリフ◇くそ");
+	Delete("倉巳②窓*");
+	Delete("画像◇倉巳①");
+
+	CreateFrameEx("画像◇荒山③", 100, 300, 80, "I07/7-9-3.bmp", "None", #886644, 2);
+	CreateEffect("画像◇荒山③/ノイズ", 110, 0, 0, 500,193, "LightNoise");
+	Opaque("画像◇荒山③", 0, 0, false);
+
+	CreateWindow("倉巳④窓", 100, 300, 80, 220, 540, true);
+//	CreateOutlineEx("倉巳④窓枠", 100, 300, 80, 220, 540, "Fade", "white", 6);
+	CreateImage("倉巳④窓/津名川", 100, -80, 0, "I07/7-9-4.bmp");
+	CreateEffect("倉巳④窓/ノイズ", 110, 0, 0, 220,500, "LightNoise");
+	Opaque("倉巳④窓*", 0, 0, false);
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_25.ogg", 950, 0, 1000, true );
+	//SoundVolume( BGM0, 6000, 950 );
+
+
+	//過去シーン============================
+	wait 400;
+
+	Opaque("*セリフ*", 500, 0, true);
+	wait 500;
+
+	Opaque("画像◇荒山③", 500, 1000, true);
+	CreateBalloon("荒山セリフ◇指導だよ", 101, 280, 230, 228, 110, "Rock", 70, "指導だよ");
+	WaitAction("*セ*");
+
+	wait 1200;
+	Opaque("荒山セリフ◇指導だよ", 500, 0, false);
+	Opaque("画像◇荒山③", 800, 0, false);
+
+	CreateBalloon("荒山セリフ◇普通の", 101, 30, 160, 313, 145, "Rock", invalid, 
+	"普通の人間がこれ以上<BR>立ち入れば,　確実に死ぬ");
+	wait 400;
+
+	MoveEx("倉巳④窓/津名川", 5000, @70, @0, false, "Dec2");
+	Opaque("倉巳④窓*", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+
+	CreateBalloon("荒山セリフ◇俺が", 101, 143, 365, 270, 135, "Rock", invalid, "俺が手を下さずともな");
+	WaitAction("*セ*");
+	
+	wait 500;
+	
+	WaitKey();
+	
+	wait 300;
+
+	Opaque("荒山セリフ◇普通の", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇俺が", 200, 0, true);
+	Delete("*セ*");
+	wait 250;
+
+	CreateBalloon("荒山セリフ◇素人に", 101, 507, 257, 273, 140, "Rock", invalid, 
+	"素人にうろちょろ<BR>されるのは.目障りだ");
+	WaitAction("*セ*");
+
+	wait 500;
+
+	CreateBalloon("荒山セリフ◇お", 101, 340, 425, 365, 150, "Rock", invalid, 
+	"おとなしく帰って..くだらん<BR>三文記事でも書いてるがいい");
+	WaitAction("*セ*");
+
+	wait 400;
+	
+	WaitKey();
+	
+	CreateImage("画像◇荒山⑤", 100, 320, 30, "I07/7-9-5.bmp");
+	CreateEffect("画像◇荒山⑤/ノイズ", 110, 0, 0, 480,180, "LightNoise");
+	Opaque("画像◇荒山⑤", 0, 0, false);
+
+	CreateImage("画像◇倉巳⑥", 100, 0, 295, "I07/7-9-6.bmp");
+	CreateEffect("画像◇倉巳⑥/ノイズ", 110, 0, 0, 360,200, "LightNoise");
+	Opaque("画像◇倉巳⑥", 0, 0, false);
+
+	wait 300;
+
+	Opaque("荒山セリフ◇素人に", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇お", 200, 0, true);
+	Opaque("倉巳④窓*", 500, 0, true);
+	Delete("*セ*");
+	Delete("倉巳④窓*");
+	wait 250;
+
+	CreateBalloon("荒山セリフ◇貴様の", 101, 180, 212, 295, 145, "Rock", 60, "貴様のその<BR>正義とやらをな");
+	wait 300;
+
+	Opaque("画像◇荒山⑤", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+
+	CreateBalloon("倉巳セリフ◇！", 101, 267, 435, 210, 100, "Ice", invalid, 
+	"<TYPE interval=45>･･････</TYPE>！");
+	Request("倉巳セリフ◇！","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇倉巳⑥", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 400;
+	
+	WaitKey();
+
+	CreateColor( "white", -15, 0, 0, 800, 600, #ffffff );
+	Opaque("white", 0, 0, false);
+
+	CreateWindow("倉巳⑦窓", 100, 200, 100, 240, 400, true);
+//	CreateOutlineEx("倉巳⑦窓枠", 100, 200, 100, 240, 400, "Fade", "white", 6);
+	CreateImage("倉巳⑦窓/津名川", 100, 0, 0, "I07/7-9-7.bmp");
+	CreateEffect("倉巳⑦窓/ノイズ", 110, 0, 0,240, 400, "LightNoise");
+	Opaque("倉巳⑦窓*", 0, 0, false);
+
+	wait 400;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/叩きのめす.wav", 1000, 0, 1000, false );
+
+
+	OpaqueEx("white", 300, 1000, false, "Acc4");
+	DrawEffectEx("white", 200, "CircleCenter", 500, 0, "Acc4");
+
+	Opaque("*セリフ*", 100, 0, false);
+	Opaque("画像◇荒山⑤", 200, 0, false);
+	Opaque("画像◇倉巳⑥", 200, 0, true);
+	Delete("画像◇荒山⑤");
+	Delete("画像◇倉巳⑥");
+	Delete("*セ*");
+	wait 250;
+
+
+	CreateBalloon("倉巳セリフ◇グぁ", 101, 390, 270, 263, 130, "Pentagon", invalid, "<TYPE interval=20><FONT size=20 face=\"MS ゴシック\">グ<FONT size=18 face=\"MS ゴシック\">ぁっ！！");
+	Request("倉巳セリフ◇グぁ","ShockEnter");
+	WaitAction("*セ*");
+	Opaque("倉巳⑦窓*", 500, 1000, false);
+	MoveEx("倉巳⑦窓/津名川", 300, @-50, @0, false, "Dec4");
+	Opaque("white", 500, 0, true);
+	wait 300;
+
+//	WaitKey();
+
+	wait 300;
+
+	Opaque("倉巳セリフ◇グぁ", 300, 0, false);
+	Opaque("倉巳⑦窓*", 300, 0, true);
+	Delete("*セ*");
+	Delete("倉巳⑦窓*");
+	wait 250;
+
+	//変更
+	wait 500;
+	SoundPlayEx( SE1, "K/倒れるmix.wav", 950, 0, 700, false );
+
+
+	CreateBalloon("荒山セリフ◇所詮", 101, 253, 263, 280, 130, "Rock", invalid, 
+	"所詮　..野良犬は<BR>野良犬だ");
+	wait 300;
+
+	Opaque("画像◇荒山③", 500, 1000, false);
+	WaitAction("*セ*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("荒山セリフ◇所詮", 300, 0, false);
+	Opaque("画像◇荒山③", 500, 0, false);
+
+
+	CreateBalloon("荒山セリフ◇残飯", 101, 210, 140, 330, 150, "Rock", invalid, 
+	"残飯漁りが..猟犬の真似事など<BR>やるからこうなる");
+	WaitAction("*セ*");
+
+
+	wait 500;
+	
+	WaitKey();
+
+	//現在に戻って転がったまま何かを凝視するような表情。
+
+
+	//変更
+	SoundVolume( BGM0, 6000, 0 );
+
+
+	CreateFrameEx("画像◇倉巳①b", 100, 200, 340, "I07/7-9-1.bmp", "Fade", gray,6);
+	Opaque("画像◇倉巳①b", 0, 0, false);
+
+	wait 400;
+
+	Opaque("*セリフ*", 300, 0, true);
+	Delete("*セ*");
+	wait 300;
+
+	CreateBalloon("倉巳セリフ◇沈黙", 101, 434, 180, 250, 115, "Clay", invalid, 
+	"<TYPE interval=45>････････････");
+	Request("倉巳セリフ◇沈黙","Enter");
+	wait 300;
+
+	Opaque("画像◇倉巳①b", 800, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+	
+ 	CreateColor( "wo", -20, 0, 0, 800, 600, #ffffff );
+
+	wait 400;
+
+
+	Opaque( "*セ*", 300, 0, true );
+	Opaque("画像◇*", 500, 0, true);
+
+	WaitAction("*セ*");
+	
+	SoundVolume( BGM0, 2000, 400);
+	wait 2000;
+	SoundStop( BGM0 );
+
+	Opaque("back", 1500, 0, true);
+
+	Delete("*");
+}

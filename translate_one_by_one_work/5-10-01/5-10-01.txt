@@ -1,0 +1,203 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	//10.朝起きてくる津名川。そこには……
+	CreateColor("back", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 70 );
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/room1.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainUp", 1000, 0);
+
+	//ＳＥ スズメの鳴き声
+	//追加
+	SoundPlayEx( SE0, "K/森の朝cut3.wav", 800, 0, 1000, false );
+	SoundVolume( SE0, 4000, 1000);
+
+
+	CreateWindow("背景①窓", 99, 0, 40, 360, 220, true);
+	CreateOutlineEx("背景①窓枠", 99, 0, 40, 360, 220, "Fade", gray, 6);
+	CreateImage("背景①窓/背景", 100, @-100, 0, "I05/5-10-1-1.bmp");
+	Opaque("背景①窓*", 0, 0, false);
+
+	CreateWindow("背景②窓", 99, 450, 320, 240, 160, true);
+	CreateOutlineEx("背景②窓枠", 99, 450, 320, 240, 160, "Fade", gray, 6);
+	CreateImage("背景②窓/背景", 100, 0, 0, "I05/5-10-1-2.bmp");
+	Opaque("背景②窓*", 0, 0, false);
+
+
+	CreateBalloon("津名川セリフ◇ん…", 110, 210, 370, 212, 102, "Clay", invalid, "ん<TYPE interval=60>･･････");
+	Request("津名川セリフ◇ん…","Erase");
+	wait 2000;
+
+	//朝。天気はくもり。
+	Opaque("背景①窓*", 500, 1000,false);
+	Move("背景①窓/背景", 3500, @100, @0, false);
+
+	Opaque("背景②窓*", 500, 1000, false);
+	Move("背景②窓/背景", 3500, @-100, @0, false);
+	wait 2500;
+	
+	Request("津名川セリフ◇ん…","Enter");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+	
+	WaitKey();
+
+	CreateFrameEx("画像◇荒山③", 100, 45, 60, "I05/5-10-1-3.bmp", "Vivide", #000000,2);
+	Opaque("画像◇荒山③", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇ん…", 300, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	Opaque("背景", 1000, 500, true);
+	Opaque("背景*窓*", 500, 0, false);
+	
+
+	CreateBalloon("津名川セリフ◇昨日は", 110, 195, 227, 244, 120, "FlickerRect", invalid, "昨日は･･････<BR>,色々あったな");
+	Request("津名川セリフ◇昨日は","Enter");
+	WaitEffect("津名川セリフ◇*");
+	wait 1000;
+
+	Opaque("津名川セリフ◇昨日は", 800, 0, true);
+
+
+
+	/*（回想シーン）
+	
+	CreateBalloon("品藤◇昔…", 110, 145, 65, 250, 140, "PolyRect", invalid, "昔…ちょっと…ね");
+	WaitEffect("品藤◇*");
+	wait 400;
+
+*/
+	//区切
+	
+	CreateBalloon("荒山セリフ◇研究を", 110, 300, 115, 350, 150, "StepEllipse", 180, "研究を止めろ,<BR>俺も　話してわかる相手と<BR>戦争するほど馬鹿ではない");
+	Request("荒山セリフ◇研究を","Enter");
+	wait 300;
+
+	Opaque("画像◇荒山③", 500, 1000, false);
+	WaitEffect("荒山セリフ◇研究を");
+	wait 400;
+
+	
+	CreateBalloon("津名川セリフ◇品藤と", 110, 188, 340, 272, 120, "FlickerRect", invalid, "品藤と荒山･･･<BR>知り合いだったのか");
+	Request("津名川セリフ◇品藤と","Enter");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川④", 100, 480, 160, "I05/5-10-1-4.bmp", "Vivide", #000000,2);
+	Opaque("画像◇津名川④", 0, 0, false);
+
+	wait 400;
+
+	Opaque("荒山セリフ◇研究を", 500, 0, false);
+	Opaque("津名川セリフ◇品藤と", 500, 0, true);
+	Delete("背景*窓*");
+	Delete("*セ*");
+
+
+	CreateBalloon("津名川セリフ◇品藤が言葉", 110, 250, 300, 280, 130, "FlickerRect", invalid, "品藤が言葉を濁すなんて<BR>めずらしいよな･･･");
+	Request("津名川セリフ◇品藤が言葉","Enter");
+	wait 300;
+
+	Opaque("画像◇津名川④", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 600;
+
+	
+	CreateBalloon("津名川セリフ◇………", 110, 117, 433, 200, 100, "FlickerRect", invalid, "<TYPE interval=60>･････････");
+	Request("津名川セリフ◇………","Enter");
+	WaitEffect("津名川セリフ◇………");
+	wait 400;
+	
+	//区切
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川⑤", 100, 360, 350, "I05/5-10-1-5.bmp", "Fade", gray,6);
+	Opaque("画像◇津名川⑤", 0, 0, false);
+
+	wait 300;
+
+	Opaque("*セリフ*", 500, 0, true);
+	Opaque("画像◇荒山③", 800, 0, false);
+	Opaque("画像◇津名川④", 800, 0, true);
+	Delete("*セ*");
+	Delete("画像◇荒山③");
+	Delete("画像◇津名川④");
+	wait 200;
+
+	Opaque("背景", 1000, 1000, true);
+	wait 500;
+	
+	CreateBalloon("津名川セリフ◇とりあえず", 110, 222, 260, 273, 130, "PolyRect", 280, "とりあえず<BR><TYPE interval=60>･･････</TYPE>風呂か");
+	Request("津名川セリフ◇とりあえず","Enter");
+	wait 300;
+
+	Opaque("画像◇津名川⑤", 800, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateWindow("津名川⑥窓", 99, 200, 100, 340, 240, true);
+	CreateOutlineEx("津名川⑥窓枠", 99, 200, 100, 340, 240, "Fade", "white", 6);
+	CreateImage("津名川⑥窓/津名川", 100, 0, 0, "I05/5-10-1-6.bmp");
+	Opaque("津名川⑥窓*", 0, 0, false);
+
+	CreateColor("black01", -5, -400, 0, 400, 600, "black");
+	CreateColor("black02", -5, 800, 0, 400, 600, "black");
+
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像◇津名川⑤", 800, 0, true);
+	Delete("*セリフ*");
+	wait 300;
+
+	Move("black01", 2000, @400, @0, false);
+	Move("black02", 2000, @-400, @0, true);
+	wait 1000;
+
+	//シャワーの音。ザー…
+	SoundPlayEx( SE0, "K/シャワーcut.wav", 1000, 0, 1000, false );
+
+
+ 	Opaque("津名川⑥窓*", 500, 1000, false);
+	Move("津名川⑥窓/津名川", 2000, @-80, @0, true);
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇……ふう", 110, 266, 330, 245, 107, "PolyRect", 110, "<TYPE interval=60>･･････</TYPE>ふう");
+	Request("津名川セリフ◇……ふう","Enter");
+	WaitEffect("津名川セリフ◇……ふう");
+	wait 400;
+
+	WaitKey();
+
+
+	wait 500;
+
+	//追加
+	//扉の音。カチャ…
+	SoundPlayEx( SE1, "K/風呂場の戸あける.wav", 1000, 0, 1000, false );
+
+
+	Opaque("*セリフ*", 300, 0, false);
+	wait 100;
+	Opaque("津名川⑥窓*", 300, 0, true);
+	wait 300;
+
+
+
+	Delete("*");
+}

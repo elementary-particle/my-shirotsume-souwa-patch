@@ -1,0 +1,228 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+class SlidePan
+{
+	//フレームのスライド後にパンする
+	method Main
+	{
+		CreateWindow( "パン窓", 100, 640, 40, 580, 260, false );
+		CreateImage( "パン窓/Image", 100, 220, 40, "I04/4-24-1.bmp" );
+		CreateOutline( "パン枠", 100, 640, 40, 580, 260 );
+		
+		//窓スクロール
+		Move( "パン窓", 16000, 220, @0, false );
+		Move( "パン枠", 16000, 220, @0, false );
+		WaitMove( "パン*" );
+		
+		//窓内パン
+		Move( "パン窓/Image", 22000, 180, @0, false );
+	}
+}
+
+page Main
+{
+	// 24. 荒山顔出し
+	CreateColor( "黒", -20, 0, 0, 800, 600, "black" );	
+	SetBaseTextInterval( 60 );
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true );
+	SoundVolume( BGM0, 6000, 950 );
+
+	//背景：荒山の部屋
+	CreateImage( "背景", -10, 0, 0, "B/arayama.bmp" );
+	Opaque( "背景", 0, 0, true );
+	Opaque( "背景", 2000, 1000, true );
+	
+	CreateClass( "荒山", 100, 0, 0, "SlidePan" );
+	Opaque( "荒山", 0, 0, true );
+	Opaque( "荒山", 2000, 1000, false );
+	
+	wait 2000;
+	
+	CreateBalloon( "荒山セリフ◇どうした", 101, 140, 80, 200, 110, "Ellipse", invalid, 
+	"どうした" );
+	WaitEffect("*どうした");
+	
+	wait 700;
+	
+	CreateBalloon( "荒山セリフ◇なにか", 101, 200, 150, 230, 110, "Ellipse", invalid, 
+	"なにかあったか" );
+	WaitEffect( "*なにか" );
+	
+	wait 500;
+	
+	CreateWindow( "パン窓", 100, 460, 420, 260, 160, false );
+	CreateImage( "パン窓/Image", 100, 380, 340, "I04/4-24-2.bmp" );
+	CreateOutline( "パン枠", 100, 460, 420, 260, 160 );
+	Opaque("パン枠", 0, 0, false);
+	Opaque("パン窓/Image", 0, 0, false);
+	Opaque("パン窓/Image", 500, 1000, false);
+	Opaque("パン枠", 500, 1000, false);
+
+	wait 500;
+	
+	//窓スクロール
+	Move( "パン窓", 28000, @0, 340, false );
+	Move( "パン枠", 28000, @0, 340, false );
+	
+	wait 500;
+	
+	CreateBalloon( "部下１セリフ◇例の", 101, 180, 350, 250, 140, "Ellipse", 350, 
+	"例のＫ２ｎ<BR>なんですが<TYPE interval=30>･･････" );
+	WaitEffect( "*例の" );
+	
+	wait 500;
+	
+	CreateBalloon( "部下１セリフ◇なにか", 101, 240, 450, 250, 140, "Ellipse", invalid, 
+	"なにか嗅ぎ付けた<BR>奴が居るようです" );
+	WaitEffect( "*なにか" );
+	
+	wait 500;
+	
+	Opaque( "*どうした", 300, 0, false );
+	wait 50;
+	Opaque( "荒山セリフ*", 300, 0, true );
+	
+	Delete( "荒山セリフ*" );
+	
+	CreateBalloon( "荒山セリフ◇プロ", 101, 100, 70, 180, 110, "Ellipse", invalid, "プロか？" );
+	WaitEffect( "*プロ" );
+	
+	wait 800;
+	
+	Opaque( "*例の", 300, 0, false );
+	wait 50;
+	Opaque( "*なにか", 300, 0, true );
+	
+	Delete( "部下１セリフ*" );
+	
+	CreateBalloon( "部下１セリフ◇いえ", 101, 290, 320, 170, 100, "Ellipse", 330, 
+	"いえ<TYPE interval=30>･･･" );
+	WaitEffect( "*いえ" );
+	
+	CreateBalloon( "部下１セリフ◇マスコミ", 101, 200, 380, 250, 140, "Ellipse", invalid, 
+	"マスコミ側の<BR>人間のようですが" );
+	WaitEffect( "*マスコミ" );
+	
+	wait 1300;
+	
+	Opaque("*プロ", 300, 0, false);
+	wait 100;
+	Opaque( "*いえ", 300, 0, false );
+	wait 200;
+	Opaque( "*マスコミ", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "部下１セリフ◇どう", 101, 180, 320, 250, 140, "Ellipse", 350, 
+	"どうします<BR><WAIT time=300>上に報告しますか" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	Opaque( "荒山セリフ*", 300, 0, true );
+	Delete( "荒山セリフ*" );
+	
+	CreateBalloon( "荒山セリフ◇なんだ", 101, 40, 130, 150, 110, "Ellipse", invalid, "なんだ" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	Opaque( "*どう", 300, 0, true );
+	Delete( "部下１セリフ*" );
+	
+	CreateBalloon( "荒山セリフ◇ふん", 101, 50, 240, 250, 140, "Ellipse", invalid, 
+	"ふん<TYPE interval=30>･･････</TYPE>,<BR>いつも言ってるだろ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "荒山セリフ◇小物は", 101, 130, 330, 250, 110, "Ellipse", invalid, 
+	"小物はほうっておけ" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "荒山セリフ◇後から", 101, 350, 0, 280, 150, "Ellipse", invalid, 
+	"後からいくらでも<BR>握りつぶせる" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	Opaque( "*なんだ", 300, 0, false );
+	wait 50;
+	Opaque( "*ふん", 300, 0, false );
+	wait 50;
+	Opaque( "*小物は", 300, 0, false );
+	wait 50;
+	Opaque( "*後から", 300, 0, true );
+	
+	Delete( "荒山セリフ*" );
+	
+	CreateBalloon( "荒山セリフ◇問題に", 101, 130, 40, 290, 110, "Ellipse", invalid, 
+	"問題になりそうだったら" );
+	WaitEffect( "*" );
+
+	CreateBalloon( "荒山セリフ◇俺が", 101, 225, 110, 250, 150, "Ellipse", invalid, 
+	"俺がその日のうちに<BR>片付けてやる" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "荒山セリフ◇こんなの", 101, 200, 270, 250, 140, "Ellipse", 40, 
+	"こんなのは<BR>うじゃうじゃいるさ" );
+	WaitEffect( "*" );
+	
+	wait 900;
+	
+	CreateBalloon( "荒山セリフ◇気に", 101, 230, 370, 200, 130, "Ellipse", invalid, 
+	"気にしてたら<BR>始まらん" );
+	WaitEffect( "*" );
+	
+	wait 1500;
+	
+	Opaque( "*問題に", 300, 0, false );
+	wait 50;
+	Opaque( "*俺が", 300, 0, false );
+	wait 50;
+	Opaque("*こんなの", 300, 0, false );
+	wait 50;
+	Opaque( "*気に", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "部下１セリフ◇わかり", 101, 290, 320, 200, 110, "Ellipse", 350, "わかりました" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "部下１セリフ◇それから", 101, 170, 390, 300, 170, "Ellipse", invalid, 
+		"それから<WAIT time=400><BR>少し関連したことで<BR>軍の情報が入ってます" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "荒山セリフ◇見せて", 101, 370, 0, 230, 120, "Ellipse", 350, 
+	"<TYPE interval=30>･･････</TYPE>見せてみろ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("荒山*", 1500, 0, false);
+	Opaque("パン*", 1500, 0, false);
+	Opaque("パン窓/Image", 1500, 0, false);
+	Opaque("背景", 1500, 0, false);
+	
+	
+	SoundVolume( BGM0, 2000, 400);
+	wait 2000;
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

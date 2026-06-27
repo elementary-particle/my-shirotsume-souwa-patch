@@ -1,0 +1,217 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//１０．知佳と知登との戦い。エレンと津名川
+	SetBaseTextInterval( 50 );
+	CreateColor( "背", -20, 0, 0, 800, 600, "black" );
+
+	//変更（↓前シーンからＢＧＭ継続）
+	SoundContinueEx( BGM0, "M/BGM_03.ogg", 950, 0, 1000, true );
+
+	CreateImage( "画像◇①", 100, 0, 80, "I10/10-10-1.bmp" );
+	Opaque("画像◇①", 0, 0, false);
+	wait 300;
+
+	Opaque("画像◇①", 500, 1000, true);
+
+
+	CreateBalloon("セリフ◇待て", 101, 527, 40, 267, 120, "Ice", "invalid", 
+	"待て！.　.高宮！");
+	Request("セリフ◇待て","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇怖気", 101, 130, 235, 332, 150, "Dumpling", 120, 
+	"怖気づいたの　..津名川,<BR>私達は既に不退転の道を<BR>歩いてきたのよ");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇これが", 101, 5, 340, 340, 150, "Dumpling", "invalid", 
+	"これが必然<BR>,これが私達の最後の戦いだわ");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇そして", 101, 300, 445, 300, 130, "Dumpling", "invalid", 
+	"そして私は..<BR>必ず貴方に勝つのよ");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+
+
+	wait 300;
+
+
+	Opaque("セリフ◇*", 200, 0, true);
+	Delete("セリフ◇*");
+	wait 250;
+
+	CreateBalloon("セリフ◇それに", 101, 343, -2, 382, 190, "Ice", "invalid", 
+	"<TYPE interval=40>それにどんな意味がある！<BR>,勝ち負けで全てを決めるなんて<BR>..愚かだ！");
+	Request("セリフ◇それに","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇いえ", 101, 135, 185, 295, 143, "Dumpling", 140, 
+	"いえ　..もう勝ち負けの<BR>問題ではないのよ");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇これは", 101, 7, 277, 312, 150, "Dumpling", "invalid", 
+	"これはどっちの信念が<BR>強かったかのか<BR>..という証明");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇信念", 101, 170, 420, 300, 135, "Dumpling", "invalid", 
+	"信念の強いほうが<BR>..生き残るのよ");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+	wait 300;
+
+
+	Opaque("セリフ◇*", 200, 0, true);
+	Delete("セリフ◇*");
+	wait 250;	
+
+	CreateBalloon("セリフ◇どちらか", 101, 477, 15, 270, 140, "Ice", "invalid", 
+	"<TYPE interval=40>どちらか片方だけが..<BR>生き残るだと<TYPE interval=45>･･････</TYPE>");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇０か", 101,355, 110, 326, 140, "Ice", "invalid", 
+	"<TYPE interval=45>０か１か　...それしか君には<BR>選択が無いのか！");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇そう", 101, 35, 305, 320, 143, "Dumpling", "invalid", 
+	"そう　...私たちの間には<BR>..もともとそれしか<BR>なかったのよ");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇私たち", 101, 147, 395, 295, 170, "Ice", "invalid", 
+	"<TYPE interval=30>私たちは..<BR>おままごとをしていた<BR>わけじゃないわ！");
+	Request("セリフ◇私たち","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+
+	wait 300;
+
+
+	Opaque("セリフ◇*", 200, 0, true);
+	Delete("セ*");
+	wait 200;
+
+
+	CreateBalloon("セリフ◇知佳", 101, 130, 20, 340, 160, "Ice", invalid, 
+	"<TYPE interval=30>知佳　..知登<BR>最後の命令よ...<BR>津名川達を倒しなさい！");
+	Request("セリフ◇知佳","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+
+
+	CreateFrameEx( "画像◇②", 100, 800, 200, "I10/10-10-2.bmp" , "Fade", #000000,4);
+	Opaque("画像◇②", 0, 0, false);
+
+	CreateFrameEx( "画像◇③", 100, -400, 320, "I10/10-10-3.bmp" , "Fade", #000000,4);
+	Opaque("画像◇③", 0, 0, false);
+
+	CreateFrameEx( "画像◇④", 100, 520, 0, "I10/10-10-4.bmp" , "Fade", #000000,4);
+	Opaque("画像◇④", 0, 0, false);
+
+	wait 300;
+
+
+	//変更
+	//SoundVolume( SE0, 2000, 0 );
+	//SoundPlayEx( BGM0, "M/BGM_27.ogg", 950, 0, 1000, true );
+
+
+	Delete("セ*");
+	Opaque("画像◇①", 300, 0, true);
+	wait 100;
+
+
+	Opaque("画像◇②", 500, 1000, false);
+	MoveEx( "画像◇②", 300, 200, @0, false, "Dec2" );
+	
+
+	Opaque("画像◇③", 500, 1000, false);
+	MoveEx( "画像◇③", 300, 200, @0, false, "Dec2" );
+	
+	WaitAction("*");
+	
+//	WaitKey();
+	
+	
+
+	CreateBalloon("セリフ◇くそ", 101, 355, 52, 210, 110, "Ice", "invalid", 
+	"くそっ！");
+	Request("セリフ◇くそ","BoundEnter");
+	wait 300;
+
+	DrawEffect("画像◇④", 200, "ShaveAll", 1000, 0);
+	Opaque("画像◇④", 300, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+	CreateFrameEx( "画像◇⑤", 100, 0, 390, "I10/10-10-5.bmp" , "Fade", #000000,4);
+	Opaque("画像◇⑤", 0, 0, false);
+
+	wait 400;
+
+	Delete("セ*");
+	wait 100;
+
+
+	CreateBalloon("セリフ◇透花", 101, 230, 10, 375, 170, "Ice", "invalid", 
+	"<TYPE interval=20>透花！　..エマ！　..沙友！,..<BR>知佳と知登を<BR>なんとか押さえるんだ！");
+	Request("セリフ◇透花","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇はい", 101, 60, 280, 203, 112, "Ellipse", "invalid", 
+	"<TYPE interval=0>はい！");
+	Request("セリフ◇はい","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇⑤", 300, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ*", 300, 0, false);
+	Opaque("画像◇*", 300, 0, true);
+	wait 1000;
+	
+	Delete("*");
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+}

@@ -1,0 +1,267 @@
+//白詰草話第10話スタッフロール
+
+#base_path "../"
+
+class RollSkip
+{
+	method Main
+	{
+		CreateColor( "黒色", 300, 0, 0, 800, 600, black );
+		Opaque( "黒色", 0, 0, false );
+		WaitKey();
+		SoundVolume( BGM1, 1000, 0 );
+		Opaque( "黒色", 500, 1000, true );
+		SoundStop( BGM1 );
+		System( "EnableControl" );
+		scene_return;
+	}
+}
+
+page Main
+{
+	System( "DisableControl" );
+	
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+	
+	wait 1000;
+	
+//---------------------------------------------------
+//イメージファイルロード
+	
+	CreateImage( "白詰草話", 100, 302, 267, "Sr/白詰草話.bmp" );
+	Opaque( "白詰草話", 0, 0, false );
+	
+	//--------スペースピクセル数
+	//セクションs: 12
+	//名前s: 16
+	//スペース: 48
+	//10話: 30
+	
+	CreateNode( "roll", 100, center, 600 );
+	
+	//シナリオ
+	CreateNode( "roll/a_node", 100, center, 0 );
+	CreateImage( "roll/a_node/原画シナリオ", 100, center, 0, "Sr/原画シナリオ.png" );	//14
+	CreateImage( "roll/a_node/大槍葦人", 100, center, 26, "Sr/大槍葦人.png" );	//48
+	CreateImage( "roll/a_node/シナリオ", 100, center, 122, "Sr/シナリオ.png" );	//13
+	CreateImage( "roll/a_node/古我望", 100, center, 148, "Sr/古我望.png" );		//51
+	//199pix
+	
+	//プログラム
+	CreateNode( "roll/b_node", 100, center, 247 );
+	CreateImage( "roll/b_node/プログラム", 100, center, 0, "Sr/プログラム.png" );	//14
+	CreateImage( "roll/b_node/アザナシ", 100, center, 26, "Sr/アザナシ.png" );		//43
+	//69pix
+	
+	//コンテ
+	CreateNode( "roll/d_node", 100, center, 364 );
+	CreateImage( "roll/d_node/絵コンテ", 100, center, 0, "Sr/絵コンテ.png" );	//14
+	CreateImage( "roll/d_node/伊藤良太", 100, center, 26, "Sr/伊藤良太.png" );	//53
+	CreateImage( "roll/d_node/伊藤良太2", 100, center, 109, "Sr/伊藤良太.png" );	//53
+	CreateImage( "roll/d_node/大槍葦人", 100, center, 178, "Sr/大槍葦人.png" );	//48
+	CreateImage( "roll/d_node/袁藤沖人", 100, center, 242, "Sr/袁藤沖人.png" );	//49
+	CreateImage( "roll/d_node/佐々原憂樹", 100, center, 307, "Sr/佐々原憂樹.png" );		//48
+	CreateImage( "roll/d_node/塩野干支郎次", 100, center, 371, "Sr/塩野干支郎次.png" );	//54
+	CreateImage( "roll/d_node/八樹隼一郎", 100, center, 441, "Sr/八樹隼一郎.png" );		//51
+	//492pxi
+	
+	//グラフィック
+	CreateNode( "roll/e_node", 100, center, 904 );
+	CreateImage( "roll/e_node/グラフィック", 100, center, 0, "Sr/グラフィック.png" );	//14
+	CreateImage( "roll/e_node/上田夢人", 100, center, 26, "Sr/上田夢人.png" );	//54
+	CreateImage( "roll/e_node/袁藤沖人", 100, center, 96, "Sr/袁藤沖人.png" );	//49
+	CreateImage( "roll/e_node/音人", 100, center, 161, "Sr/音人.png" );		//47
+	CreateImage( "roll/e_node/邦親", 100, center, 224, "Sr/邦親.png" );		//44
+	CreateImage( "roll/e_node/近衛乙嗣", 100, center, 284, "Sr/近衛乙嗣.png" );		//49
+	CreateImage( "roll/e_node/佐々原憂樹", 100, center, 349, "Sr/佐々原憂樹.png" );		//48
+	CreateImage( "roll/e_node/塩野干支郎次", 100, center, 413, "Sr/塩野干支郎次.png" );	//54
+	CreateImage( "roll/e_node/simo氏", 100, center, 483, "Sr/simo氏.png" );		//45
+	CreateImage( "roll/e_node/じゅん・Ｋ", 100, center, 544, "Sr/じゅん・Ｋ.png" );		//54
+	CreateImage( "roll/e_node/たかむらたかし", 100, center, 614, "Sr/たかむらたかし.png" );	//46
+	CreateImage( "roll/e_node/ともたま", 100, center, 676, "Sr/ともたま.png" );		//48
+	CreateImage( "roll/e_node/邑澤広士", 100, center, 740, "Sr/邑澤広士.png" );		//51
+	CreateImage( "roll/e_node/八樹隼一郎", 100, center, 807, "Sr/八樹隼一郎.png" );		//51
+	//858pix
+	
+	
+	//メカニックデザイン
+	CreateNode( "roll/g_node", 100, center, 1810 );
+	CreateImage( "roll/g_node/メカニック", 100, center, 0, "Sr/メカニックデザイン.png" );	//14
+	CreateImage( "roll/g_node/CHOCO", 100, center, 26, "Sr/CHOCO.png" );	//45
+	CreateImage( "roll/g_node/SHあRP", 100, center, 83, "Sr/SHあRP.png" );	//48
+	//131pix
+	
+	//音楽
+	CreateNode( "roll/i_node", 100, center, 1989 );
+	CreateImage( "roll/i_node/ミュージック", 100, center, 0,  "Sr/ミュージック.png" );		//13
+	CreateImage( "roll/i_node/yan", 100, center, 25, "Sr/yan.png" );		//42
+	CreateImage( "roll/i_node/ヨーグルト", 100, center, 83, "Sr/ヨーグルト.png" );	//45
+	CreateImage( "roll/i_node/op_ed_theme", 100, center, 176, "Sr/op_ed_theme.png" );	//34
+	CreateImage( "roll/i_node/reset", 100, center, 222, "Sr/reset.png" );		//41
+	CreateImage( "roll/i_node/イメージソング", 100, center, 311, "Sr/イメージソング.png" );	//16
+	CreateImage( "roll/i_node/energyfield", 100, center, 339, "Sr/energyfield.png" );	//16
+	CreateImage( "roll/i_node/細井聡司", 100, center, 367, "Sr/細井聡司.png" );		//50
+	CreateImage( "roll/i_node/kala", 100, center, 433, "Sr/kala.png" );		//47
+	CreateImage( "roll/i_node/竹内純", 100, center, 496, "Sr/竹内純.png" );		//53
+	CreateImage( "roll/i_node/noreason", 100, center, 597, "Sr/イメージソングnoreason.png" );	//16
+	CreateImage( "roll/i_node/桜", 100, center, 625, "Sr/桜.png" );		//49
+	CreateImage( "roll/i_node/marico", 100, center, 690, "Sr/marico.png" );		//48
+	//738pix
+	
+	//サウンドエフェクト
+	CreateNode( "roll/j_node", 100, center, 2775 );
+	CreateImage( "roll/j_node/サウンドエフェクト", 100, center, 0, "Sr/サウンドエフェクト.png" );	//13
+	CreateImage( "roll/j_node/桜井一聖", 100, center, 25, "Sr/桜井一聖.png" );		//50
+	CreateImage( "roll/j_node/飯田和彦", 100, center, 105, "Sr/飯田和彦.png" );	//50
+	CreateImage( "roll/j_node/小池正一", 100, center, 171, "Sr/小池正一.png" );	//53
+	CreateImage( "roll/j_node/桜井一聖2", 100, center, 240, "Sr/桜井一聖.png" );	//50
+	CreateImage( "roll/j_node/山中猛", 100, center, 306,"Sr/山中猛.png" );		//49
+	CreateImage( "roll/j_node/yan", 100, center, 371, "Sr/yan.png" );	//42
+	//413pix
+	
+	//スクリプト
+	CreateNode( "roll/k_node", 100, center, 3236 );
+	CreateImage( "roll/k_node/スクリプト", 100, center, 0, "Sr/スクリプト.png" );	//14
+	CreateImage( "roll/k_node/飯田和彦", 100, center, 26, "Sr/飯田和彦.png" );	//50
+	CreateImage( "roll/k_node/アザナシ", 100, center, 106, "Sr/アザナシ.png" );		//43
+	CreateImage( "roll/k_node/飯田和彦2", 100, center, 165, "Sr/飯田和彦.png" );	//50
+	CreateImage( "roll/k_node/九重九十九", 100, center, 231, "Sr/九重九十九.png" );	//49
+	CreateImage( "roll/k_node/関野広之", 100, center, 296, "Sr/関野広之.png" );	//53
+	//349pix
+	
+	//広報・営業
+	CreateNode( "roll/l_node", 100, center, 3633 );
+	CreateImage( "roll/l_node/広報営業", 100, center, 0, "Sr/広報営業.png" );	//13
+	CreateImage( "roll/l_node/浅野健司", 100, center, 25, "Sr/浅野健司.png" );	//48
+	CreateImage( "roll/l_node/掘江満", 100, center, 89, "Sr/掘江満.png" );	//54
+	CreateImage( "roll/l_node/吉本聖", 100, center, 159, "Sr/吉本聖.png" );	//50
+	//209pix
+	
+	//担当space24pix
+	//ＯＰアニメーション
+	CreateNode( "roll/m_node", 100, center, 3890 );
+	CreateImage( "roll/m_node/ＯＰアニメ", 100, center, 0, "Sr/オープニングアニメーション.png" );	//14
+	CreateImage( "roll/m_node/演出絵コンテ作監", 100,center, 26, "Sr/演出絵コンテ作画監督.png" );	//51
+	CreateImage( "roll/m_node/伊藤良太", 100, center, 89, "Sr/伊藤良太.png" );	//53
+	CreateImage( "roll/m_node/原画", 100, center, 166, "Sr/アニメ原画.png" );	//15固定値
+	CreateImage( "roll/m_node/伊藤良太02", 100, -75, 193, "Sr/伊藤良太02.png" );	//27固定値?
+	CreateImage( "roll/m_node/牧野悌士", 100, 15, 193, "Sr/牧野悌士.png" );		//(26)
+	CreateImage( "roll/m_node/動画", 100, center, 244, "Sr/動画.png" );		//15
+	CreateImage( "roll/m_node/角田惠子", 100, -75, 271, "Sr/角田恵子.png" );	//24
+	CreateImage( "roll/m_node/長牛みゆき", 100, 15, 271, "Sr/長牛みゆき.png" );	//25
+	CreateImage( "roll/m_node/清水由紀子", 100, -75, 312, "Sr/清水由紀子.png" );	//24
+	CreateImage( "roll/m_node/色彩", 100, center, 360, "Sr/色彩.png" );		//14
+	CreateImage( "roll/m_node/甲斐けい子", 100, center, 386, "Sr/甲斐けい子.png" );		//24
+	CreateImage( "roll/m_node/仕上", 100, center, 434, "Sr/仕上.png" );		//14
+	CreateImage( "roll/m_node/百瀬潔子", 100, -75, 460, "Sr/百瀬潔子.png" );	//25
+	CreateImage( "roll/m_node/霧生美奈子", 100, 15, 460, "Sr/霧生美奈子.png" );	//24
+	CreateImage( "roll/m_node/小高千恵子", 100, -75, 501, "Sr/小高千恵子.png" );	//24
+	CreateImage( "roll/m_node/中村美智子", 100, 15, 501, "Sr/中村美智子.png" );		//23
+	CreateImage( "roll/m_node/堀江明美", 100, -75, 541, "Sr/堀江明美.png" );	//24
+	CreateImage( "roll/m_node/飯岡ひとみ", 100, 15, 541, "Sr/飯岡ひとみ.png" );	//24
+	CreateImage( "roll/m_node/柴田文子", 100, -75, 581, "Sr/柴田文子.png" );	//24
+	CreateImage( "roll/m_node/撮影", 100, center, 629, "Sr/撮影.png" );		//15
+	CreateImage( "roll/m_node/横山正彦", 100, -83, 656, "Sr/横山正彦.png" );	//26
+	CreateImage( "roll/m_node/渡部明弘", 100, 15, 656, "Sr/渡部明弘.png" );	//24
+	CreateImage( "roll/m_node/鈴木清崇", 100, -75, 696, "Sr/鈴木清崇.png" );	//26
+	CreateImage( "roll/m_node/CGワークス.png", 100, center, 746, "Sr/CGワークス.png" );	//13
+	CreateImage( "roll/m_node/中嶌隆史", 100, -75, 771, "Sr/中嶌隆史.png" );	//24
+	CreateImage( "roll/m_node/しらいしわたる", 100, 15, 771, "Sr/しらいしわたる.png" );	//24
+	CreateImage( "roll/m_node/編集", 100, center, 819, "Sr/編集.png" );	//15
+	CreateImage( "roll/m_node/中嶌隆史2", 100, center, 846, "Sr/中嶌隆史.png" );	//24
+	CreateImage( "roll/m_node/制作進行", 100, center, 894, "Sr/制作進行.png" );	//14
+	CreateImage( "roll/m_node/秋野悠介", 100, center, 920, "Sr/秋野悠介.png" );	//24
+	CreateImage( "roll/m_node/製作協力", 100, center, 968, "Sr/製作協力.png" );	//14
+	CreateImage( "roll/m_node/タツノコＶＣＲ", 100, center, 994, "Sr/タツノコＶＣＲ.png" );	//27
+	//1021pix
+	
+	//背景
+	CreateNode( "roll/h_node", 100, center, 4959 );
+	CreateImage( "roll/h_node/背景", 100, center, 0, "Sr/背景.png" );		//14
+	CreateImage( "roll/h_node/ロゴ", 100, center, 26, "Sr/草薙.png" );		//90
+	CreateImage( "roll/h_node/ゲーム背景レイアウト", 100, center, 139, "Sr/ゲーム背景レイアウト.png" );	//15
+	CreateImage( "roll/h_node/小林徳光", 100, -75, 166, "Sr/小林徳光.png" );	//26
+	CreateImage( "roll/h_node/山崎敦", 100, 15, 166, "Sr/山崎敦.png" );	//25
+	CreateImage( "roll/h_node/ゲーム背景着彩", 100, center, 215, "Sr/ゲーム背景着彩.png" );	//15
+	CreateImage( "roll/h_node/小倉一男", 100, -75, 242, "Sr/小倉一男.png" );	//27
+	CreateImage( "roll/h_node/木原祐爾", 100, 15, 242, "Sr/木原祐爾.png" );	//27
+	CreateImage( "roll/h_node/緒続学", 100, -75, 285, "Sr/緒続学.png" );	//25
+	CreateImage( "roll/h_node/佐藤寛子", 100, 15, 285, "Sr/佐藤寛子.png" );	//25
+	CreateImage( "roll/h_node/堀壮太郎", 100, -75, 326, "Sr/堀壮太郎.png" );	//25
+	CreateImage( "roll/h_node/赤堀千仁", 100, 15, 326, "Sr/赤堀千仁.png" );		//25
+	CreateImage( "roll/h_node/背景着彩協力", 100, center, 375, "Sr/背景着彩協力.png" );	//14
+	CreateImage( "roll/h_node/田中貞彦", 100, -75, 401, "Sr/田中貞彦.png" );		//25
+	CreateImage( "roll/h_node/近藤康敬", 100, 15, 401, "Sr/近藤康敬.png" );		//25
+	CreateImage( "roll/h_node/背景デジタル加工", 100, center, 450, "Sr/背景デジタル加工.png" );		//15
+	CreateImage( "roll/h_node/須江信人", 100, center, 477, "Sr/須江信人.png" );					//25
+	CreateImage( "roll/h_node/オープニング背景", 100, center, 526, "Sr/オープニング背景.png" );		//15
+	CreateImage( "roll/h_node/美術監督", 100, center, 553, "Sr/美術監督.png" );		//14
+	CreateImage( "roll/h_node/緒続学1", 100, center, 579, "Sr/緒続学.png" );	//25
+	CreateImage( "roll/h_node/背景2", 100, center, 628, "Sr/背景.png" );		//14
+	CreateImage( "roll/h_node/小倉一男2", 100, -75, 654, "Sr/小倉一男.png" );	//27
+	CreateImage( "roll/h_node/新倉怜子", 100, 15, 654, "Sr/新倉怜子.png" );		//25
+	CreateImage( "roll/h_node/佐藤豪志", 100, -75, 695, "Sr/佐藤豪志.png" );	//25
+	CreateImage( "roll/h_node/緒続学2", 100, 15, 695, "Sr/緒続学.png" );		//25
+	CreateImage( "roll/h_node/背景管理", 100, center, 744, "Sr/背景管理.png" );		//15
+	CreateImage( "roll/h_node/草薙0", 100, -60, 771, "Sr/草薙0.png" );		//15
+	CreateImage( "roll/h_node/中座洋次", 100, 15, 771, "Sr/中座洋次.png" );		//27
+	//798pix
+	
+	//スペシャルサンクス
+	CreateNode( "roll/n_node", 100, center, 5805 );
+	CreateImage( "roll/n_node/スペシャルサンクス", 100, center, 0, "Sr/スペシャルサンクス.png" );	//17
+	CreateImage( "roll/n_node/稲垣有", 100, center, 29, "Sr/稲垣有.png" );	//53
+	CreateImage( "roll/n_node/榎本弘之", 100, center, 98, "Sr/榎本弘之.png" );	//53
+	CreateImage( "roll/n_node/ライトニング", 100, center, 175, "Sr/ライトニングスカーレット.png" );	//15
+	CreateImage( "roll/n_node/佐々木伸", 100, center, 202, "Sr/佐々木伸.png" );	//49
+	CreateImage( "roll/n_node/田中義則", 100, center, 267, "Sr/田中義則.png" );	//50
+	//349pix
+	
+	//協力
+	CreateNode( "roll/o_node", 100, center, 6202 );
+	CreateImage( "roll/o_node/協力", 100, center, 0, "Sr/協力.png" );	//14
+	CreateImage( "roll/o_node/株式会社海洋堂", 100, center, 26, "Sr/株式会社海洋堂.png" );		//49
+	CreateImage( "roll/o_node/株式会社サエグサ", 100, center, 91, "Sr/株式会社サエグサ.png" );	//53
+	CreateImage( "roll/o_node/eye-water", 100, center, 164, "Sr/eye-water.png" );	//15
+	CreateImage( "roll/o_node/榎木ともひで", 100, center, 191, "Sr/榎木ともひで.png" );	//50
+	CreateImage( "roll/o_node/大嶋優木", 100, center, 257, "Sr/大嶋優木.png" );	//50
+	CreateImage( "roll/o_node/SIS", 100, center, 331, "Sr/エスアイエスワークス.png" );	//45
+	CreateImage( "roll/o_node/中島えりな", 100, center, 400, "Sr/中島えりな.png" );	//48
+	//448pix
+	
+	//制作・監督
+	CreateNode( "roll/z_node", 100, center, 6698 );
+	CreateImage( "roll/z_node/製作", 100, center, 0, "Sr/製作.png" );		//14
+	CreateImage( "roll/z_node/littlewitch", 100, center, 26, "Sr/littlewitch.png" );	//23
+	CreateImage( "roll/z_node/監督", 100, center, 92, "Sr/監督.png" );		//14
+	CreateImage( "roll/z_node/大槍葦人", 100, center, 118, "Sr/大槍葦人.png" );		//48
+	//166pix
+	
+//---------------------------------------------------
+//スタッフロール開始
+
+	Draw();
+
+	SoundPlayEx( BGM1, "M/BGM_32.ogg", 1000, 0, 1000, false );
+
+	CreateClass( "skip", 1000, 0, 0, "RollSkip" );
+	
+	Opaque( "白詰草話", 400, 1000, false );
+	
+	wait 6000;
+	
+	Opaque( "白詰草話", 2000, 150, false );	
+	
+//	Move( "roll", 180000, @0, -6864, true );
+	Move( "roll", 330000, @0, -6864, true );
+	
+	Opaque( "白詰草話", 500, 0, true );
+	
+	SoundVolume( BGM1, 3000, 0 );
+	wait 3000;
+	
+	SoundStop( BGM1 );
+	System( "EnableControl" );
+	
+	Delete( "*" );
+}

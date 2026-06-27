@@ -1,0 +1,298 @@
+ #base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//２１－１－２．　銃弾を受けるエレン。そしてスパッドを抱くようにして死ぬ。
+	SetBaseTextInterval( 55 );
+	CreateColor( "back", -10, 0, 0, 800, 600, black );	
+
+
+	//変更
+	SoundContinueEx( SE0, "K/地鳴りLP.wav", 900, 0, 1000, true);
+
+
+	CreateWindow( "①窓", 100, 40, 40, 500, 280, true );
+	CreateImage( "①窓/①", 100, -10, -10, "I10/10-21-1-1-1.bmp" );
+	CreateColorEx( "①窓/white", 110, -10, -10, 540, 300, white, "Add" );	
+	CreateOutlineEx("①窓枠", 100, 40, 40, 500, 280, "Fade", #000000, 6);
+	Opaque( "①窓*", 0, 0, false );
+
+	CreateWindow( "②窓", 100, 380, 280, 420, 250, true );
+	CreateImage( "②窓/②", 100, -10, -10, "I10/10-21-1-1-2.bmp" );
+	CreateOutlineEx("②窓枠", 100, 380, 280, 420, 250, "Fade", #000000, 6);
+	Opaque( "②窓*", 0, 0, false );
+
+	CreateBalloon("セリフ◇く", 301, 240, 410, 257, 110, "Ice", "invalid", "<TYPE interval=20><FONT size=22 face=\"MS ゴシック\>くっ！");
+	Request("セリフ◇く","Erase");
+	wait 500;
+
+
+	//変更
+	SoundPlayEx( SE10, "K/１０話とどめ銃２.wav", 1000, 0, 1000, false);
+	SoundVolume( SE0, 12000, 0 );
+
+
+	Opaque( "①窓*", 100, 1000, true );
+	ShakeMove("①窓/①", 200, @0, @0, 0, 0, 16, 16, false);
+	Opaque("①窓/white", 50, 1000, true);
+	Opaque("①窓/white", 50, 0, true);
+	Opaque("①窓/white", 50, 1000, true);
+	Opaque("①窓/white", 50, 0, true);
+	Opaque("①窓/white", 50, 1000, true);
+	Opaque("①窓/white", 50, 0, true);
+
+
+	Request("セリフ◇く","ShockEnter");
+
+	Opaque( "②窓*", 100, 1000, false );
+ 	ShakeMove("②窓/②",400, @0, @0, 15, 12, 2, 1, true);
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+
+	CreateColor( "wo01", -10, 0, 0, 800, 600, white );	
+	CreateColor( "wo02", 110, 0, 0, 800, 600, white );	
+	Opaque( "wo*", 0, 0, false );
+
+	CreateImage( "血①", 200, 385, 207, "I10/10-21-1-1-a.bmp" );
+  	CreateImage( "血②", 200, 195, 390, "I10/10-21-1-1-b.bmp" );
+  	CreateImage( "血③", 200, 507, 44, "I10/10-21-1-1-c.bmp" );
+  	CreateImage( "血④", 200, 100, 33, "I10/10-21-1-1-d.bmp" );
+	Opaque( "血*", 0, 0, true );
+
+	CreateWindow( "③窓", 100, 280, 0, 360, 600, true );
+	CreateImage( "③窓/③", 100, -60, -10, "I10/10-21-1-2-3.bmp" );
+	Opaque( "③窓*", 0, 0, false );
+	wait 300;
+
+	Opaque( "wo*", 0, 1000, true );
+	Delete("セ*");
+	Delete("①窓*");
+	Delete("②窓*");
+
+	CreateBalloon("セリフ◇エ", 301, 550, 300, 275, 137, "Ice", invalid, "<FONT size=18 face=\"MS ゴシック\>エレン！？");
+	Request("セ*","Erase");
+
+	wait 250;
+	Opaque( "血①", 50, 1000, false );
+	wait 30;
+	Opaque( "血②", 50, 1000, false );
+	wait 30;
+	Opaque( "血③", 50, 1000, false );
+	wait 30;
+	Opaque( "血④", 50, 1000, true );
+	wait 300;
+	Opaque("血*",1200, 0, true);
+	Opaque("wo*", 0, 0, true);
+	Opaque( "③窓*", 200, 1000, false );
+	MoveEx("③窓/③", 100, @50, @0, true, "Dec2");
+	Request("セリフ◇エ","BoundEnter");
+	ShakeMove("③窓/③", 500, @0, @0, 5, 2, 0, 0, true);
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	Delete("血*");
+	Delete("wo*");
+
+	CreateFrameEx( "画像◇④", 100, -50, 50, "I10/10-21-1-2-4.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇④", 0, 0, false);
+
+	wait 300;
+
+	Opaque("セリフ◇*", 500, 0, true);
+	Delete("セ*");
+
+	CreateBalloon("セリフ◇馬鹿", 101, 215, 300, 250, 105, "Clay", 60, "馬鹿な男よね<TYPE interval=45>･･････</TYPE>");
+	CreateBalloon("セリフ◇人", 101, 85, 390, 370, 155, "Clay", "invalid", "人のことを考えず,<BR>人のことを愛するなんて...<BR>出来るはずが無いわ<TYPE interval=45>･･････</TYPE>");
+	Request("セ*","Erase");
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_03.ogg", 950, 0, 1000, true );
+
+
+//	MoveEx("③窓*", 5500, @140, @0, false, "Dec2");
+	wait 200;
+
+	Request("セリフ◇馬鹿","Enter");
+
+	WaitAction("セ*");
+
+	wait 600;
+
+	Request("セリフ◇人","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 500, 0, true);
+	Delete("セ*");
+
+
+	CreateBalloon("セリフ◇エレン", 101, 135, 320, 275, 95, "StepEllipse", 120, "<TYPE interval=45>･･････</TYPE>エレ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇エレン","Enter");
+	wait 300;
+
+	Opaque("画像◇④", 500, 1000, false);
+	WaitAction("セ*");
+
+
+	CreateBalloon("セリフ◇･･････", 101, 480, 380, 260, 90, "Clay", 120, "<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇･･････","Enter");
+	WaitAction("セ*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	CreateColor( "bo", 110, 0, 0, 800, 600, black );	
+	Opaque( "bo", 0, 0, false );
+
+	CreateImage( "画像◇⑤", 100, 0, 100, "I10/10-21-1-2-5.bmp" );
+	Opaque("画像◇⑤", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("セリフ◇*", 500, 0, true);
+	Delete("セ*");
+
+	Opaque( "bo", 1000, 1000, true );
+	Delete("画像◇④");
+	Delete("③窓*");
+	wait 500;
+
+	Opaque( "bo", 1000, 0,false );
+	Opaque("画像◇⑤", 0, 1000, false);
+	wait 1500;
+
+	CreateBalloon("セリフ◇さよ", 301, 55, 60, 363, 140, "RippleEllipse", "invalid", "<TYPE interval=85 style=Fade>･･････さようなら･･････,<BR>スパッド･･････");
+	Request("セリフ◇さよ","Enter");
+	WaitAction("セ*");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateColor( "wo01", -10, 0, 0, 800, 600, white );	
+	CreateColor( "wo02", 210, 0, 0, 800, 600, white );	
+	Opaque( "wo*", 0, 0, false );
+
+	wait 200;
+
+	// SE「パァァァン」
+	//変更
+	SoundPlayEx( SE10, "K/１０話とどめ銃３.wav", 900, 0, 1000, false);
+
+
+	Opaque( "セ*", 100, 0, true );
+	Opaque( "wo*", 100, 1000, true );
+	Delete("画像◇*");
+	Delete("セ*");
+
+//	CreateBalloon("セリフ◇あ", 101, 242, 162, 295, 143, "Ice", "invalid", "あっ――");
+//	WaitAction("セ*");
+	wait 2000;
+
+
+	//変更
+	SoundPlayEx( SE11, "K/１０話倒れこむ２.wav", 900, 0, 1000, false);
+
+
+	CreateBalloonEx("セリフ◇愚か", 301, 180, 165, 295, 143, "Ice", "invalid", "<TYPE interval=80 style=Fade>愚かな男･･････","None", clear, gray);
+	Request("セリフ◇愚か","Enter");
+	WaitAction("セ*");
+
+	wait 500;
+
+	CreateBalloonEx("セリフ◇でも", 301, 315, 165, 295, 143, "Ice", "invalid", "<TYPE interval=80 style=Fade>でも･･････</TYPE>","None", clear, gray);
+	Request("セリフ◇でも","Enter");
+	WaitAction("セ*");
+
+	wait 500;
+
+	CreateBalloonEx("セリフ◇愚", 301, 177, 247, 412, 146, "Ice", "invalid", "<TYPE interval=105 style=Fade>この愚かな女には...<BR>お似合いだったのかもね･･････</TYPE>","None", clear, gray);
+	Request("セリフ◇愚","Enter");
+	WaitAction("セ*");
+
+	wait 500;
+
+
+	WaitKey();
+
+ 	CreateFrameEx( "画像◇⑥", 100, 0, 120, "I10/10-21-1-2-6.bmp" , "Fade", gray,6 );
+	Opaque("画像◇⑥", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑦", 100, 400, 50, "I10/10-21-1-2-7.bmp" , "Fade", black,6 );
+	Opaque("画像◇⑦", 0, 0, false);
+
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE11, "K/１０話倒れこむ２.wav", 900, 0, 1000, false);
+
+
+	Opaque("セリフ◇*", 800, 0, true);
+	Delete("セ*");
+
+	Opaque( "wo*", 2000, 0, false );
+	Opaque("画像◇⑥", 0, 1000, false);
+	wait 2500;
+
+	CreateBalloon("セリフ◇エレ", 101, 320, 210, 223, 105, "Clay", 20, "<TYPE interval=70>エレン･･････</TYPE>");
+	Request("セリフ◇エレ","Enter");
+	wait 300;
+
+	Opaque("画像◇⑦", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateWindow( "⑧窓", 100, 0, 100, 800, 300, true );
+	CreateImage( "⑧窓/⑧", 100, 0, 0, "I10/10-21-1-2-8.bmp" );
+	Opaque( "⑧窓*", 0, 0, false );
+
+	wait 500;
+
+	Opaque("セリフ◇*", 500, 0, false);
+	Opaque("画像◇*", 1200, 0, true);
+
+	Opaque( "⑧窓*", 1000, 1000, false );
+	MoveEx("⑧窓/⑧", 8000, @0, @-200, true, "Dec2");
+
+ 	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+
+	//変更
+	SoundVolume( BGM0, 12000, 0 );
+
+
+	Opaque("*窓*", 1200, 0, true);
+	Delete("*窓*");
+
+	wait 1000;
+
+	Delete("*"); 
+
+	//７月３日：エレンが死ななくても真エンドに行けてしまう不具合を修正（小林）
+	Operate( @124 = 1 );
+	
+}

@@ -1,0 +1,346 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	SoundContinueEx( BGM0, "M/BGM_24.ogg", 950, 0, 1000, true );
+	
+	//13.精密機械研にて
+	CreateColor("white", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 65 );	
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/precise.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainLeft", 1000, 0);
+	wait 2500;
+
+	CreateWindow("スタ①窓", 99, 200, 140, 500, 200, true);
+	CreateOutlineEx("スタ①窓枠", 99, 200, 140, 500, 200, "Fade", gray, 8);
+	CreateImage("スタ①窓/スタ①", 100, 0, 0, "I05/5-13-1.bmp");
+	CreateImage("スタ①窓/スタ②", 100, 0, 0, "I05/5-13-1b.bmp");
+	Opaque("スタ①窓*", 0, 0, false);
+
+	wait 1000;
+
+	
+	CreateBalloon("スタッフ２セリフ◇や", 110, 120, 66, 265, 130, "Potato", 310, "や,　伝達ですけど<BR>....上代さんは？");
+	wait 300;
+
+	Opaque("スタ①窓*", 500, 1000, false);
+	Opaque("スタ①窓/スタ②", 0, 0, false);
+	WaitEffect("スタッフ２セリフ◇*");
+	wait 200;
+	
+	CreateBalloon("スタッフ１セリフ◇むこうで", 110, 395, 305, 273, 125, "PolyRect", 75, "むこうで.電話してるよ");
+	WaitEffect("スタッフ１セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("スタッフ２セリフ◇や", 200, 0, false);
+	wait 50;
+	Opaque("スタッフ１セリフ◇むこうで", 200, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+	CreateBalloon("スタッフ２セリフ◇困ったな", 110, 60, 266, 320, 156, "Potato", 30, 
+	"困ったな<TYPE interval=45>･･････,<BR><TYPE interval=60>高宮研からまた..<BR>急ぎの用件がきてるんだよ");
+	wait 300;
+
+	Opaque("スタ①窓/スタ②", 800, 1000, false);
+	WaitEffect("スタッフ２セリフ◇*");
+	wait 400;
+
+	CreateBalloon("スタッフ２セリフ◇あの人", 110, 240, 388, 307, 135, "Potato", invalid, 
+	"あの人　...電話してる時に<BR>じゃますると怒るからなぁ");
+	WaitEffect("スタッフ２セリフ◇*");
+	
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("スタッフ２セリフ◇困ったな", 200, 0, false);
+	wait 50;
+	Opaque("スタッフ２セリフ◇あの人", 200, 0, true);
+	Delete("*セリフ*");
+	Delete("スタ①窓/スタ①");
+	wait 100;
+
+	CreateBalloon("スタッフ２セリフ◇少しだけ", 110, 230, 40, 290, 140, "Potato", 300, 
+	"少しだけでも<BR>話聞いてくれないかな");
+	WaitEffect("スタッフ２セリフ◇*");
+	wait 200;
+
+	CreateBalloon("スタッフ２セリフ◇高", 110, 38, 150, 290, 135, "Potato", invalid, 
+	"高宮研　..今日はなんか<BR>ぴりぴりしててさ");
+	WaitEffect("スタッフ２セリフ◇*");
+	wait 200;
+
+
+	CreateBalloon("スタッフ１セリフ◇無理無理", 110, 300, 310, 352, 147, "PolyRect", 70, 
+	"無理無理　....怒らせちゃったら..<BR>それこそ話にならないってもんだぜ");
+	WaitEffect("スタッフ１セリフ◇*");
+	wait 300;
+
+	CreateBalloon("スタッフ１セリフ◇ここの", 110, 170, 410, 352, 156, "PolyRect", invalid, 
+	"ここのスタッフでも..<BR>電話してる上代さんに...<BR>話しかける馬鹿.<BR>いないんだから");
+	WaitEffect("スタッフ１セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateWindow("背景②窓", 99, 0, 140, 640, 240, true);
+	CreateOutlineEx("背景②窓枠", 99, 0, 140, 640, 240, "Fade", gray, 8);
+	CreateImage("背景②窓/背景", 100, @0, 0, "I05/5-13-2a.bmp");
+	CreateImage("背景②窓/上代", 100, @-60, 0, "I05/5-13-2b.png");
+	Opaque("背景②窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("スタッフ２セリフ◇少しだけ", 200, 0, false);
+	wait 50;
+	Opaque("スタッフ２セリフ◇高", 200, 0, false);
+	wait 50;
+	Opaque("スタッフ１セリフ◇無理無理", 200, 0, false);
+	wait 50;
+	Opaque("スタッフ１セリフ◇ここの", 200, 0, true);
+	Opaque("スタ①窓*", 500, 0, true);
+	Delete("スタ①窓*");
+	Delete("*セリフ*");
+
+	CreateBalloon("上代セリフ◇そう", 110, 380, 70, 310, 138, "Dumpling", invalid, 
+	"そう　..偉い人だけ集めて<BR>モニター室にいれるみたい");
+
+	CreateBalloon("上代セリフ◇昨日から", 110, 200, 345, 310, 135, "Dumpling", invalid, 
+	"昨日から高宮研が<BR>えらくせっついてきてな");
+	CreateBalloon("上代セリフ◇今夜", 110, 278, 435, 300, 137, "Dumpling", invalid, 
+	"しつこく理由を聞いたら....<BR>今夜に･･････　..うん");
+
+	Request("*セ*","Erase");
+	wait 300;
+
+
+	//電話の向こうは津名川
+
+	CreateBalloon("上代セリフ◇いや", 110, 105, 38, 273, 137, "Dumpling", 250, 
+	"いや　..それがね　....<BR>今夜らしいんよ");
+	wait 500;
+
+	Move("背景②窓/背景", 7000, @-80, @0, false);
+	Opaque("背景②窓*", 500, 1000, false);
+	WaitEffect("上代セリフ◇*");
+	wait 200;
+	
+
+	Request("上代セリフ◇そう","TapEnter");
+	WaitEffect("上代セリフ◇*");
+	wait 300;
+
+
+	Request("上代セリフ◇昨日から","TapEnter");
+	WaitEffect("上代セリフ◇*");
+	wait 300;
+	
+
+	Request("上代セリフ◇今夜","TapEnter");
+	WaitEffect("上代セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+
+	wait 400;
+	Opaque("*セリフ*", 200, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+	CreateBalloon("上代セリフ◇…どうする", 110, 113, 35, 242, 102, "Dumpling", invalid, 
+	"･･････どうする？");
+	WaitEffect("上代セリフ◇*");
+	wait 200;
+
+	CreateBalloon("上代セリフ◇こっち", 110, 215, 100, 295, 133, "Dumpling", invalid, 
+	"こっち　..信号<BR>引き込んでおこうか？");
+	WaitEffect("上代セリフ◇*");
+	wait 400;
+
+	CreateBalloon("上代セリフ◇……そんな", 110, 107, 345, 244, 105, "Dumpling", invalid, 
+	"<TYPE interval=15>･･････<TYPE interval=30>そんなの！");
+	WaitEffect("上代セリフ◇*");
+	wait 100;
+	
+	CreateBalloon("上代セリフ◇できる", 110, 160, 427, 300, 145, "Dumpling", invalid, 
+	"<TYPE interval=55>できるにきまってる<BR>....私を誰だと思ってんの？");
+	WaitEffect("上代セリフ◇*");
+	wait 500;
+
+	CreateBalloon("スタッフ２セリフ◇あの……", 110, 485, 352, 193, 95, "Potato", 120, "<TYPE interval=78><FONT size=15>あの<TYPE interval=45>･･････");
+	Request("スタッフ２セリフ◇あの……","Enter");
+	WaitEffect("スタッフ２セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateImage("画像◇上代③", 100, 100, 140, "I05/5-13-3.png");
+	Opaque("画像◇上代③", 0, 0, false);
+
+	CreateColor("白", -1, 0, 0, 800, 600, "white");
+	Opaque("白", 0, 0, false);
+
+	wait 400;
+	Opaque("*セリフ*", 200, 0, true);
+	Opaque("背景②窓*", 0, 0, false);
+	Opaque("白", 200, 1000, true);
+	Delete("*セリフ*");
+	Delete("背景");
+	Delete("背景②窓*");
+
+	CreateBalloon("上代セリフ◇……あ？", 110, 446, 310, 223, 117, "Ice", invalid, 
+	"<TYPE interval=30>･･････<TYPE interval=50>あ？");
+	Request("上代セリフ◇……あ？","Erase");
+
+	wait 100;
+
+	Request("上代セリフ◇……あ？","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇上代③", 200, 1000, false);
+	WaitEffect("上代セリフ◇*");
+
+	CreateWindow("上代④窓", 99, 0, 100, 800, 313, true);
+	CreateImage("上代④窓/集中線", 100, @0, 0, "I05/5-13-4.png");
+	CreateImage("上代④窓/上代", 100, -110, 0, "I05/5-13-4b.png");
+	Opaque("上代④窓*", 0, 0, false);
+
+	wait 200;
+
+	Opaque("*セリフ*", 0, 0, false);
+	Opaque("画像◇上代③", 0, 0, false);
+
+	Opaque("上代④窓*",0, 1000, false);
+	MoveEx("上代④窓/上代", 100, 120, @0, true, "Dec2");
+	ShakeMove("上代④窓/上代", 250, @0, @0, 20, 0, 0, 0, false);
+
+	CreateBalloon("上代セリフ◇あ", 110, 55, 45, 325, 155, "Ice", invalid, 
+	"<TYPE interval=25>あんた私が何してるか...<BR>見えないの？");
+
+	CreateBalloon("上代セリフ◇これ", 110, 477, 322, 260, 125, "Ice", invalid, 
+	"<TYPE interval=30>これが<BR>..見えないわけ？");
+
+	CreateBalloon("上代セリフ◇こんな", 110, 160, 370, 300, 143, "Ice", invalid, 
+	"<TYPE interval=25>こんな大きい受話器..<BR>使ってるのに？");
+
+	CreateBalloon("スタッフ２セリフ◇いえ", 110, 482, 487, 195, 88, "RippleEllipse", invalid, "<FONT size=15>いえ　..その");
+	Request("*セ*","Erase");
+
+	wait 100;
+
+	Request("上代セリフ◇あ","ShockEnter");
+
+	WaitEffect("上代セリフ◇*");
+	wait 100;
+
+
+	Request("上代セリフ◇これ","BoundEnter");
+	WaitEffect("上代セリフ◇*");
+	wait 100;
+
+
+	Request("上代セリフ◇こんな","BoundEnter");
+	WaitEffect("上代セリフ◇*");
+	wait 200;
+
+
+	Request("スタッフ２セリフ◇いえ","Enter");
+	WaitEffect("スタッフ２セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateColor("black", -1, 0, 0, 800, 600, "black");
+	Opaque("black", 0, 0, true);
+
+	CreateWindow("背景⑤窓", 99, 0, 140, 640, 240, true);
+	CreateOutlineEx("背景⑤窓枠", 99, 0, 140, 640, 240, "Fade", gray, 8);
+	CreateImage("背景⑤窓/背景", 100, @0, 0, "I05/5-13-5.bmp");
+	Opaque("背景⑤窓*", 0, 0, false);
+
+	wait 400;
+	Opaque("*セリフ*", 200, 0, true);
+	Opaque("上代④窓*", 0, 0, true);
+	Delete("*セリフ*");
+	Delete("上代④窓*");
+	Opaque("black", 1000, 1000, false);
+	wait 500;
+
+	CreateBalloon("上代セリフ◇さっさと", 110, 170, 25, 340, 162, "Dumpling", 240, 
+	"さっさと帰れって<BR>言ってるんだよ！,<BR>私は忙しいんだ！");
+	wait 300;
+
+	Opaque("背景⑤窓*", 500, 1000, false);
+	WaitEffect("上代セリフ◇*");
+	wait 400;
+
+	CreateBalloon("上代セリフ◇あんたのその", 110, 100, 350, 335, 145, "Dumpling", 100, 
+	"あんたの<BR>その頭の中に小さくても<BR>脳みそ入ってるなら");
+	WaitEffect("上代セリフ◇*");
+
+	wait 100;
+
+	CreateBalloon("上代セリフ◇私", 110, 265, 438, 260, 125, "Dumpling", invalid, 
+	"私が言ってること<BR>わかるよな！？");
+	WaitEffect("上代セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateImage("画像◇スタ⑥", 100, 340, 120, "I05/5-13-6.bmp");
+ 	Opaque("画像◇スタ⑥", 0, 0, true);
+
+	wait 400;
+	Opaque("*セリフ*", 200, 0, true);
+	Opaque("背景⑤窓*", 500, 0, true);
+	Delete("背景⑤窓*");
+	Delete("*セリフ*");
+	wait 500;
+
+ 	Opaque("画像◇スタ⑥", 800, 1000, false);
+	wait 300;
+
+	DrawEffectEx("画像◇スタ⑥", 1200, "CircleCenter", 0, 600, "Dec2");
+	wait 1500;
+
+	CreateBalloon("スタッフ１セリフ◇いわん", 110, 147, 167, 267, 140, "Clay", 0, "<TYPE interval=95>いわんこっちゃ<BR>ない･･････");
+	Request("スタッフ１セリフ◇いわん","Enter");
+	WaitEffect("スタッフ１セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, true);
+	DrawEffectEx("画像◇スタ⑥", 200, "CircleCenter", 600, 540, "Dec2");
+	wait 200;
+	DrawEffectEx("画像◇スタ⑥", 300, "CircleCenter", 540, 1000, "Dec2");
+
+	//追加
+	SoundVolume( BGM0, 8000, 0 );
+
+	wait 2000;
+
+	Delete("*");
+}

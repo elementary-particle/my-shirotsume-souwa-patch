@@ -1,0 +1,115 @@
+// 2-12. 留守電
+#base_path "../"
+
+//===================================================
+page Main
+{
+	// １２．留守電
+	
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "背景白", -11, 0, 0, 800, 600, white );
+	
+	//背景：津名川の部屋
+	CreateWindow( "背景窓", -10, 0, 0, 80, 60, false );
+	CreateImage( "背景窓/背景", -10, 0, 0, "B/room2.bmp" );
+	Opaque( "背景窓/背景", 0, 0, false );
+	
+	ZoomEx( "背景窓", 2200, 10000, 10000, false, Acc3 );
+	wait 200;
+	Opaque( "背景窓/背景", 2500, 1000, false );
+	
+	WaitAction( "*" );
+	Delete( "背景白" );
+	
+	wait 1500;
+	
+// 部屋に帰ってくる津名川
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateImage( "津名川", 100, 420, 0, "I02/2-12-1.png" );
+	Opaque( "津名川", 0, 0, false );
+	
+	CreateBalloon( "津名川セリフ◇ん", 101, 210, 0, 250, 150, "PolyRect", 330, "……留言<BR>有留言。" );
+	wait 300;
+	
+	Opaque( "津名川", 500, 1000, false );
+	WaitEffect( "*ん" );
+	
+	//プリクリエイト
+	CreateBalloon( "津名川セリフ◆誰から", 101, 160, 240, 250, 110, "PolyRect", invalid, 
+		"是<TYPE interval=40>……？" );
+	Request( "*セリフ◆*", "Erase" );
+	
+	wait 1000;
+	
+	CreateFrameEx( "留守電", 100, 30, 320, "I02/2-12-2.bmp", "Vivide", white, 1 );
+	Opaque( "留守電", 0, 0, false );
+	
+	Opaque( "留守電", 500, 1000, false );
+	Move( "留守電", 800, @30, @0, false );
+	
+	wait 200;
+	
+	Request( "*誰から", "TapEnter" );
+	WaitEffect( "*誰から" );
+	
+	//SE: ピッ
+	SoundPlay( SE0, "K/電話操作.wav" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	Opaque( "*ん", 300, 0, false );
+	wait 50;
+	Opaque( "*誰から", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateWindow( "津名川２", 100, 60, 100, 240, 150, true );
+	CreateImage( "津名川２/Image", 100, 0, -60, "I02/2-12-3.bmp" );
+	CreateOutline( "津名川２枠", 100, 60, 100, 240, 150 );
+	Opaque( "津名川２*", 0, 0, false );
+	Opaque( "津名川２*", 500, 1000, false );
+	Move( "津名川２/Image", 2500, @0, 0, false );
+	
+	//SE: ツー、ツー
+	SoundPlayEx( SE0, "K/電話話中02.wav", 950, 0, 1000, false );
+	
+	wait 2500;
+	
+	CreateBalloon( "津名川セリフ◇無言か", 101, 150, 250, 200, 110, "PolyRect", invalid, "没<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 1500;
+	
+	//SE: ピッ
+	SoundPlay( SE0, "K/電話操作.wav" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	CreateColor( "黒", 200, 0, 0, 800, 600, black );
+	Opaque( "黒", 0, 0, true );
+	
+	Opaque( "黒", 2500, 1000, true );
+	
+	wait 2000;
+	
+	Delete( "*" );
+
+
+}
+
+

@@ -1,0 +1,317 @@
+//11-1. ƒAƒNƒGƒŠƒAƒ€Eƒpƒ‰ƒ_ƒCƒX
+
+#base_path "../"
+
+page crlf
+{
+	WaitEffect( "*" );
+	WaitKey();
+}
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColorEx( "”’‰ÁZ", 200, 0, 0, 800, 600, white, "Add" );
+	
+	//”wŒiF…–Ê
+	CreateImage( "”wŒi", -10, 0, 0, "Er/suimen.bmp" );
+	
+	wait 1000;
+	
+	Opaque( "”’‰ÁZ", 2000, 0, true );
+	
+	wait 1000;
+	
+	CreateBalloonEx( "ƒg‘‚«ƒRƒR", 101, 225, 255, 340, 140, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>ggğ^Ÿ’nñŠ”ñğÄğsh",  "Fade", #000000C0, white );
+	Request( "*ƒRƒR", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*ƒRƒR", 300, 0, true );
+	Delete("**");
+	wait 300;
+
+
+	CreateBalloonEx( "ƒg‘‚«‚·‚×‚Ä", 101, 60, 40, 340, 140, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>¢ğÂ–œ•¨–{ÙğğÄ‘PğC<BR>ˆêØŠFğ^’†—§",  "Fade", #000000C0, white );
+	Request( "*‚·‚×‚Ä", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloonEx( "ƒg‘‚«ŒÂl", 101, 240, 210, 360, 170, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>˜¢lˆÓ“IñdÚcc<BR>ˆÓñŒ`ğqccˆ½¥“–ğD“ISî<BR>ccåğí“I
+	—‰ğ•û®cc”»’f—^ñÑ˜Á",  "Fade", #000000C0, white );
+	Request( "*ŒÂl", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 150;
+	
+	CreateBalloonEx( "ƒg‘‚«•¨–", 101, 410, 360, 280, 140, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>ğá–•¨òJãñdğ½cc«‘´ŒÅ‰»ğ§<BR>•ÎòK“Iğ‰Ê",  "Fade", #000000C0, white );
+	Request( "*•¨–", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*‚·‚×‚Ä", 300, 0, false );
+	wait 100;
+	Opaque( "*ŒÂl", 300, 0, false );
+	wait 50;
+	Opaque( "*•¨–", 300, 0, true );
+	Delete("**");
+	
+	wait 300;
+	
+	CreateBalloonEx( "ƒg‘‚«‚à‚¤", 101, 355, 300, 280, 140, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>“ßğV–›ßğuÙŠğ»—¹",  "Fade", #000000C0, white );
+	Request( "*‚à‚¤", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*‚à‚¤", 300, 0, true );
+	Delete("**");
+	wait 300;
+
+	CreateBalloonEx( "ƒg‘‚«”ß‚µ‚¢", 101, 125, 205, 340, 160, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>”ßñq“I–cc’É‹ê“I–cc<BR>ğ›ó“I–ccŠ—L“IğAğBC<BR>
+	•sÄ‹ğáğJ±ğ¥¼<BR>òJãñdğ½—¹<TYPE interval=40>cc",  "Fade", #000000C0, white );
+	Request( "*”ß‚µ‚¢", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloonEx( "ƒg‘‚«¡‚Ü‚Å", 101, 355, 350, 310, 140, "Rectangle", invalid, 
+		"<FONT color=white shadow=black><TYPE interval=30>cc</TYPE>Š¡ğ§~ğR¶“IccˆÈ‹y<BR>¡@«—vğR¶“IˆêØ“s¥³ğì“I",  
+		"Fade", #000000C0, white );
+	Request( "*¡‚Ü‚Å", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*”ß‚µ‚¢", 300, 0, false );
+	wait 100;
+	Opaque( "*¡‚Ü‚Å", 300, 0, true );
+	Delete("**");
+	wait 300;
+
+
+	CreateBalloonEx( "ƒg‘‚«‚»‚µ‚Ä", 101, 125, 205, 300, 140, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>§‰ä‘ü¥ğàğõ’ncc<BR>‘z˜a“ß±›wqğŒ‹¤‹K•Ÿ",  "Fade", #000000C0, white );
+	Request( "*‚»‚µ‚Ä", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloonEx( "ƒg‘‚«‚±‚Ì", 101, 410, 300, 300, 140, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>”@‰Ê”\İ‰ä“Iä]œ^”V’†<BR>ğ§ğóğŒñ{‘¢o“ß•Ğ“V’n“Iğ©",  "Fade", #000000C0, white );
+	Request( "*‚±‚Ì", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*‚»‚µ‚Ä", 300, 0, false );
+	wait 100;
+	Opaque( "*‚±‚Ì", 300, 0, true );
+	Delete("**");
+	wait 300;
+
+	CreateBalloonEx( "ƒg‘‚«‚»‚Ì", 101, 125, 205, 250, 140, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>ğ§Ÿ",  "Fade", #000000C0, white );
+	Request( "*‚»‚Ì", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloonEx( "ƒg‘‚«‚½‚¾", 101, 355, 300, 380, 140, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>A‘üğ§ğJ˜¢§Šˆ‰º‹ğQ",  "Fade", #000000C0, white );
+	Request( "*‚½‚¾", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*‚»‚Ì", 300, 0, false );
+	wait 100;
+	Opaque( "*‚½‚¾", 300, 0, true );
+	Delete("**");
+	wait 300;
+	
+	CreateBalloonEx( "ƒg‘‚«‚»‚ê", 101, 255, 240, 280, 140, "Rectangle", invalid, 
+		"<FONT color=white shadow=black>‘ü«Ÿ–ğ{ìÅd—v“I",  "Fade", #000000C0, white );
+	Request( "*‚»‚ê", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+
+	WaitKey();
+	
+	Opaque( "*‚»‚ê", 800, 0, true );
+	Delete("**");
+	
+	CreateColor( "•", 200, 0, 0, 800, 600, black );
+	Opaque( "•", 0, 0, false );
+	Opaque( "•", 2000, 1000, true );
+	
+	Delete( "*" );
+	
+	//ƒn[ƒŒƒ€ˆê‚Â–Ú
+	far_call "S/11-01-H_1.txt", Main;
+	
+	
+	//ƒn[ƒŒƒ€“ñ‚Â–Ú
+	far_call "S/11-01-H_2.txt", Main;
+	
+	CreateColor( "”wŒi•", -9, 0, 0, 800, 600, black );
+	CreateImage( "”wŒi…–Ê", -10, 0, 0, "Er/suimen.bmp" );
+	
+	wait 1000;
+	
+	Opaque( "”wŒi•", 1500, 0, true );
+	
+	wait 500;
+	
+	CreateBalloon( "’Ã–¼ì•½˜a", 101, 260, 225, 260, 130, "PolyRect", invalid, 
+		"<TYPE interval=40>cc</TYPE>^òLÃğf" );
+	WaitEffect( "*•½˜a" );
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*•½˜a", 300, 0, true );
+	Delete("**");
+	wait 300;
+
+
+	CreateBalloonEx( "ƒg‘‚«ˆêl", 101, 105, 175, 350, 160, "Rectangle", invalid, 
+		"<FONT color=white>“Æ©ˆêl–ŸñXİŠCğ", "Fade", #000000C0, white );
+	Request( "*ˆêl", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloonEx( "ƒg‘‚«‚±‚ñ‚È", 101, 345, 320, 350, 160, "Rectangle", invalid, 
+		"<FONT color=white>ğJğVğDŒóğI‰ïš‘Rccğ\“¾ˆêØ<BR>“s¸‹—¹ğSğ•Š´", "Fade", #000000C0, white );
+	Request( "*‚±‚ñ‚È", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*ˆêl", 300, 0, false );
+	wait 100;
+	Opaque( "*‚±‚ñ‚È", 300, 0, true );
+	Delete("**");
+	wait 300;
+
+	CreateBalloonEx( "ƒg‘‚«‹A‚Á‚½", 101, 85, 80, 330, 160, "Rectangle", invalid, 
+		"<FONT color=white>‰ñ‹”V@C“ß±›wqğŒ<BR>ğ[‰ïDD’n‘Òİ“ß—¢ğLH", "Fade", #000000C0, white );
+	Request( "*‹A‚Á‚½", "Enter" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloonEx( "ƒg‘‚«‚±‚Ì", 101, 410, 145, 370, 160, "Rectangle", invalid, 
+		"<FONT color=white>ğJ‹ïg‘Ìğ[Šˆ’…ğL<TYPE interval=40>cc</TYPE>H", "Fade", #000000C0, white );
+	Request( "*‚±‚Ì", "Enter" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloonEx( "ƒg‘‚«‚±‚Ì‹°‚ë", 101, 240, 335, 350, 160, "Rectangle", invalid, 
+		"<FONT color=white>ğJŸíì“¾—ßlˆØœœ“I“V‹ó—^‘åŠC<TYPE interval=40>cc</TYPE>", "Fade", #000000C0, white );
+	Request( "*‚±‚Ì‹°‚ë", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*‹A‚Á‚½", 300, 0, false );
+	wait 100;
+	Opaque( "*‚±‚Ì", 300, 0, false );
+	wait 100;
+	Opaque( "*‚±‚Ì‹°‚ë", 300, 0, true );
+	Delete("**");
+	wait 300;
+
+	CreateBalloon( "’Ã–¼ì‚È‚É‚à", 101, 280, 245, 260, 130, "PolyRect", invalid, 
+		"ˆêØ<TYPE interval=40>cc</TYPE>cc<BR>A‘œ¥ˆêñQšë" );
+	Request( "*‚È‚É‚à", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*‚È‚É‚à", 300, 0, true );
+	Delete("**");
+	wait 300;
+	
+	CreateImage( "Â‹ó", -1, 0, -100, "Er/bluesky.bmp" );
+	Opaque( "Â‹ó", 0, 0, false );
+	
+	Opaque( "Â‹ó", 2500, 1000, false );
+	Move( "Â‹ó", 3000, @0, 0, true );
+	
+	wait 800;
+
+	CreateBalloonEx( "ƒg‘‚«‹ê’É", 101, 110, 185, 250, 140, "Rectangle", invalid, 
+		"<FONT color=white>–v—L’É‹ê“IK•Ÿ", "Fade", #000000C0, white );
+	Request( "*‹ê’É", "Enter" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloonEx( "ƒg‘‚«‘S‚Ä", 101, 355, 290, 350, 160, "Rectangle", invalid, 
+		"<FONT color=white>”@‰ÊˆêØŠF—L‘ã˜Ácc<BR>‰ä‹†èí¸‹—¹Yğ@ğF", "Fade", #000000C0, white );
+	Request( "*‘S‚Ä", "Enter" );
+	WaitEffect( "*" );
+
+	wait 300;
+	
+	CreateImage("END",-2, 0, 0, "I10/end_1.bmp");
+	Opaque("END", 0, 0, false);
+
+	WaitKey();
+	
+	Opaque( "*‹ê’É", 800, 0, false );
+	wait 200;
+	Opaque( "*‘S‚Ä", 800, 0, true );
+	Delete("**");
+	
+	CreateColorEx( "”’‰ÁZ", 200, 0, 0, 800, 600, white, "Add" );
+	CreateColorEx( "”’‰ÁZ00", -200, 0, 0, 800, 600, white, "Add" );
+	Opaque( "”’‰ÁZ", 0, 0, false );
+	Opaque( "”’‰ÁZ", 3000, 1000, true );
+	Delete( "”wŒi…–Ê" );
+	Delete( "Â‹ó" );
+//	Opaque( "”wŒi•", 0, 1000, false );
+	Opaque("END", 0, 1000, false);
+	Opaque( "”’‰ÁZ", 1500, 0, true );
+	wait 2000;
+	Opaque("END", 1500, 0, true);
+	wait 1000;
+
+	//
+	Delete( "*" );
+}

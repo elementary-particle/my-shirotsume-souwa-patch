@@ -1,0 +1,11 @@
+{
+  "glossary": {},
+  "characters": {},
+  "style": [
+    "Translate Japanese visual novel dialogue into natural Simplified Chinese.",
+    "Preserve script tags, markup, escapes, variables, and line breaks exactly unless they are human-readable prose.",
+    "Keep recurring names, places, items, and special terms consistent with the glossary."
+  ],
+  "decisions": [],
+  "pending_suggestions": []
+}

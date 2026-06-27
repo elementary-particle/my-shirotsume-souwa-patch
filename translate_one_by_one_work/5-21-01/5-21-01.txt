@@ -1,0 +1,511 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	
+	//21-1　透花。
+	CreateColor("white", -15, 0, 0, 800, 600, black);
+	SetBaseTextInterval( 80 );
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/touka.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+
+	//追加
+	SoundPlayEx( BGM1, "M/BGM_07.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM1, 4000, 950 );
+	//SoundStop( BGM0 );
+
+
+	CreateFrameEx("画像◇透花③", 100, 120, 120, "I05/5-21-3.bmp","Fade", #886644, 6);
+	Opaque("画像◇透花③", 0, 0, false);
+
+//	CreateFrameEx("画像◇津名川④", 100, 460, 20, "I05/5-21-4.bmp","Fade", #886644, 6);
+//	Opaque("画像◇津名川④", 0, 0, false);
+
+	CreateFrameEx("画像◇透花⑤", 100, 0, 320, "I05/5-21-5.bmp","Fade", #886644, 6);
+	Opaque("画像◇透花⑤", 0, 0, false);
+
+	wait 1000;
+
+
+	Opaque("画像◇透花③", 1000, 1000, true);
+	wait 500;
+
+	CreateBalloon("透花セリフ◇御主人", 110, 100, 185, 237, 100, "Ellipse", invalid, "<FONT size=15>御主人様<TYPE interval=45>･･････");
+	wait 300;
+
+	Opaque("画像◇透花⑤", 500, 1000, false);
+	WaitEffect("透花セリフ◇御主人");
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇どうした", 110, 432, 310, 243, 130, "PolyRect", invalid, "どうした？,<BR>透花");
+	wait 500;
+
+	Opaque("画像◇津名川④", 500, 1000, false);
+	WaitEffect("津名川セリフ◇どうした");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("透花セリフ◇御主人", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇どうした", 300, 0, true);
+//	Opaque("画像◇津名川④", 500, 0, false);
+	Opaque("画像◇透花⑤", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇津名川④");
+	Delete("画像◇透花⑤");
+	wait 200;
+
+	CreateBalloon("透花セリフ◇ごめん", 110, 65, 240, 240, 120, "Ellipse", 45, "<FONT size=15>ごめん<TYPE interval=45>･･････<BR><TYPE interval=75>なさい<TYPE interval=45>･･････");
+	WaitEffect("透花セリフ◇ごめん");
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇透花は", 110, 256, 360, 270, 130, "PolyRect", invalid, "透花は謝らなくて<BR>いいんだよ");
+	WaitEffect("津名川セリフ◇透花は");
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇全部", 110, 350, 440, 285, 130, "PolyRect", invalid, "全部　..自分が<BR>..不甲斐なかったからさ");
+	WaitEffect("津名川セリフ◇全部");
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("透花セリフ◇ごめん", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇透花は", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇全部", 300, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("透花セリフ◇御主人様", 110, 47, 125, 238, 110, "Ellipse", invalid, "<FONT size=15>御主人様<TYPE interval=45>･･････");
+	WaitEffect("透花セリフ◇御主人様");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇ん？", 110, 480, 315, 180, 100, "PolyRect", invalid, "ん？");
+	WaitEffect("津名川セリフ◇ん？");
+	wait 600;
+
+	CreateBalloon("透花セリフ◇捨てたり", 110, 175, 425, 300, 130, "Ellipse", invalid, "<TYPE interval=85><FONT size=15>捨てたり<TYPE interval=45>･･････<BR><TYPE interval=85>しないでください<TYPE interval=45>･･････");
+	WaitEffect("透花セリフ◇捨てたり");
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("透花セリフ◇御主人様", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇ん？", 300, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇捨てたり", 300, 0, true);
+	Delete("*セ*");
+
+	//仮のフラグ
+//	Operate( @116 = 1 );
+
+
+
+
+//２周目なら分岐-----------------------------------------------------------------------------------------------------------------------------------------
+//初エッチフラグが立っていると分岐。
+
+
+	if( @116 == 1 && @118 == 1)
+
+	{
+
+	CreateBalloon("津名川セリフ◇･･････捨て", 110, 266, 350, 270, 125, "PolyRect", invalid, "<TYPE interval=65>･･････<TYPE interval=85>そんな事<BR>...するはずがないよ");
+	WaitEffect("津名川セリフ◇･･････捨て");
+	wait 300;
+
+
+	CreateColor("b", 200, 0, 0, 800, 600, black);
+	Opaque("b", 0, 0, true);
+	Opaque("b", 800, 300, true);
+	//選択肢-------------------------------------------------------------------------------------
+
+	wait 500;
+
+
+
+	CreateBalloonBie ( "選択①", 501, 32, 123, 293, 150, "PolyRect", invalid, 
+				"<FONT color=red><TYPE interval=0>お前達は僕の娘<BR>みたいなものだからね");
+
+	CreateBalloonBie ( "選択②", 501, 467, 230, 323, 145, "PolyRect", invalid, 
+				"<FONT color=red><TYPE interval=0>こんなに可愛いお前を<BR>捨てたりするもんか･･････");
+
+
+	// じりじり移動
+	Request( "選択*", "Show");
+	Request( "選択*", "Soft");
+	Opaque( "選択*", 0, 0, false );
+	Opaque( "選択*", 1000, 1000, true );
+
+		select
+
+		{
+
+			case "選択①":
+
+			{
+
+			wait 1000;
+			Opaque("b", 800, 0, true);
+			Delete("セ*");
+
+			call お前;
+
+			}
+
+
+			case "選択②":
+
+			{
+			wait 1000;
+			Opaque("*セリフ◇*", 500, 0, true);
+			Opaque("画像◇*", 500, 0, true);
+			Opaque("b", 800, 0, false);
+			Opaque("背景", 1500, 0, true);
+			Delete("セ*");
+			Delete("*");
+
+			call 可愛い;
+
+			}
+
+		}
+
+
+	}
+
+	else
+
+	{
+
+	CreateBalloon("津名川セリフ◇･･････捨て", 110, 266, 350, 270, 125, "PolyRect", invalid, "<TYPE interval=45>･･････<TYPE interval=85>捨てたり<BR>..なんてしないよ");
+	WaitEffect("津名川セリフ◇･･････捨て");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇透花達は", 110, 385, 450, 280, 125, "PolyRect", invalid, "<TYPE interval=80>透花達は<BR>...みんな大切だからね");
+	WaitEffect("津名川セリフ◇透花達は");
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川⑦", 100, 460, 40, "I05/5-21-7.bmp","Fade", #886644, 6);
+	Opaque("画像◇津名川⑦", 0, 0, false);
+
+	CreateFrameEx("画像◇透花⑧", 100, 0, 250, "I05/5-21-8.bmp","Fade", #886644, 6);
+	Opaque("画像◇透花⑧", 0, 0, false);
+
+	wait 400;
+
+	Opaque("津名川セリフ◇･･････捨て", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇透花達は", 300, 0, true);
+	Opaque("画像◇透花⑥", 500, 0, false);
+	Delete("*セ*");
+	Delete("画像◇透花⑥");
+	wait 100;
+
+
+	CreateBalloon("津名川セリフ◇おやすみ", 110, 370, 240, 247, 125, "PolyRect", 75, "おやすみ<BR>..透花");
+	Request("津名川セリフ◇おやすみ","Enter");
+	wait 300;
+
+	Opaque("画像◇津名川⑦", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+	CreateBalloon("透花セリフ◇はい", 110, 180, 475, 200, 95, "Ellipse", invalid, "<FONT size=15>はい<TYPE interval=45>･･････");
+	wait 300;
+
+	Opaque("画像◇透花⑧", 500, 1000, false);
+	WaitEffect("透花セリフ◇*");
+	wait 400;
+
+	Opaque("画像◇背景⑨", 500, 1000, false);
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("津名川セリフ◇おやすみ", 300, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇はい", 300, 0, true);
+	Opaque("画像◇津名川⑦", 500, 0, false);
+	Opaque("画像◇背景⑨", 500, 0, false);
+	Delete("*セ*");
+
+
+	CreateBalloon("津名川セリフ◇じゃあね", 110, 537, 227, 245, 112, "PolyRect", invalid, "じゃあね<TYPE interval=45>･･････");
+	WaitEffect("津名川セリフ◇*");
+	wait 800;
+
+	CreateBalloon("透花セリフ◇はい･･････", 110, 311, 378, 210, 100, "Ellipse", invalid, "はい<TYPE interval=45>･･････");
+	Request("透花セリフ◇はい･･････","Enter");
+	WaitEffect("透花セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateColor("bo", -1, 0, 0, 800, 600, "black");
+	Opaque("bo", 0, 0, false);
+
+
+	wait 400;
+
+	Opaque("津名川セリフ◇じゃあね", 300, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇はい･･････", 300, 0, true);
+	Opaque("画像◇*", 800, 0, true);
+	Delete("*セ*");
+
+	Opaque("bo", 2000, 1000, false);
+
+	//追加
+	SoundVolume( BGM1, 4000, 0 );
+	wait 2000;
+
+	}
+
+	
+	Delete("*");
+}
+
+page  お前
+{
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇透花達は", 110, 385, 450, 280, 125, "PolyRect", invalid, "<TYPE interval=80>お前達は僕の娘<BR>...みたいなものだからね");
+	WaitEffect("津名川セリフ◇透花達は");
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川⑦", 100, 460, 40, "I05/5-21-7.bmp","Fade", #886644, 6);
+	Opaque("画像◇津名川⑦", 0, 0, false);
+
+	CreateFrameEx("画像◇透花⑧", 100, 0, 250, "I05/5-21-8.bmp","Fade", #886644, 6);
+	Opaque("画像◇透花⑧", 0, 0, false);
+
+	wait 400;
+
+	Opaque("津名川セリフ◇･･････捨て", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇透花達は", 300, 0, true);
+	Opaque("画像◇透花⑥", 500, 0, false);
+	Delete("*セ*");
+	Delete("画像◇透花⑥");
+	wait 100;
+
+
+	CreateBalloon("津名川セリフ◇おやすみ", 110, 370, 240, 247, 125, "PolyRect", 75, "おやすみ<BR>..透花");
+	Request("津名川セリフ◇おやすみ","Enter");
+	wait 300;
+
+	Opaque("画像◇津名川⑦", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+	CreateBalloon("透花セリフ◇はい", 110, 180, 475, 200, 95, "Ellipse", invalid, "<FONT size=15>はい<TYPE interval=45>･･････");
+	wait 300;
+
+	Opaque("画像◇透花⑧", 500, 1000, false);
+	WaitEffect("透花セリフ◇*");
+	wait 400;
+
+	Opaque("画像◇背景⑨", 500, 1000, false);
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("津名川セリフ◇おやすみ", 300, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇はい", 300, 0, true);
+	Opaque("画像◇津名川⑦", 500, 0, false);
+	Opaque("画像◇背景⑨", 500, 0, false);
+	Delete("*セ*");
+
+
+	CreateBalloon("津名川セリフ◇じゃあね", 110, 537, 227, 245, 112, "PolyRect", invalid, "じゃあね<TYPE interval=45>･･････");
+	WaitEffect("津名川セリフ◇*");
+	wait 800;
+
+	CreateBalloon("透花セリフ◇はい･･････", 110, 311, 378, 210, 100, "Ellipse", invalid, "はい<TYPE interval=45>･･････");
+	Request("透花セリフ◇はい･･････","Enter");
+	WaitEffect("透花セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateColor("bo", -1, 0, 0, 800, 600, "black");
+	Opaque("bo", 0, 0, false);
+
+
+	wait 400;
+
+	Opaque("津名川セリフ◇じゃあね", 300, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇はい･･････", 300, 0, true);
+	Opaque("画像◇*", 800, 0, true);
+	Delete("*セ*");
+
+	Opaque("bo", 2000, 1000, false);
+
+	//追加
+	SoundVolume( BGM1, 4000, 0 );
+	wait 2000;
+
+	Delete("*");
+}
+
+page  可愛い
+{
+	//追加
+	SoundVolume( BGM1, 4000, 0 );
+	wait 2000;
+
+	// 5-21Hシーン導入(透花）
+	CreateColor("back", -10, 0, 0, 800, 600, "black");
+	CreateColor("black",110, 0, 0, 800, 600, "black");
+	Opaque("black", 0, 0, true);
+
+	wait 1000;
+
+	CreateBalloon("セリフ◇こんな", 101, 123, 145, 323, 135, "PolyRect", invalid, "こんなに可愛いお前を<BR>...捨てたりするもんか･･････");
+	WaitEffect( "*" );
+	wait 300;
+
+
+	CreateBalloon("セリフ◇え", 101, 377, 315, 240, 110, "Dumpling", invalid, "<FONT size=15>ご主人さま･･････");
+	Request("セリフ◇え","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇売れ", 101, 287, 385, 240, 105, "Dumpling", invalid, "<FONT size=15>嬉しい･･････,<BR>です･･････");
+	Request("セリフ◇売れ","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇こんな", 300, 0, true);
+	Delete("セリフ◇こんな");
+	wait 100;
+
+
+	Opaque("black", 800, 300, true);
+	//選択肢-------------------------------------------------------------------------------------
+
+	wait 500;
+
+
+
+	CreateBalloonBie ( "選択①", 501, 140, 60, 270, 135, "PopUrchin", invalid, 
+				"<FONT color=red><TYPE interval=0><FONT size=18 face=\"MS ゴシック\><B>頭をなでて<BR>寝かせる");
+
+	CreateBalloonBie ( "選択②", 501, 42, 225, 210, 117, "PopUrchin", invalid, 
+				"<FONT color=red><TYPE interval=0><FONT size=18 face=\"MS ゴシック\><B>キスする");
+
+
+	// じりじり移動
+	Request( "選択*", "Show");
+	Request( "選択*", "Soft");
+	Opaque( "選択*", 0, 0, false );
+	Opaque( "選択*", 1000, 1000, true );
+
+		select
+		{
+
+			case "選択①":
+
+			{
+
+			wait 1000;
+			Opaque("セリフ◇*", 500, 0, true);
+			Opaque("black", 800, 0, true);
+			Delete("セ*");
+
+			call 寝る;
+
+			}
+
+
+			case "選択②":
+
+			{
+			wait 1000;
+			Opaque("セリフ◇*", 500, 0, true);
+			Opaque("black", 800, 0, true);
+			Delete("セ*");
+
+			call キス;
+
+			}
+
+		}
+
+
+	Delete("*");
+}
+page  寝る
+{
+	wait 500;
+	CreateBalloon("セリフ◇コ", 101, 205, 205, 243, 115, "PolyRect", invalid, "かわいいな<BR>...透花は");
+	Request("セリフ◇コ","Enter");
+	WaitEffect( "*" );
+	wait 300;
+
+	CreateBalloon("セリフ◇え", 101, 365, 345, 275, 125, "Dumpling", invalid, "<FONT size=14>ご主人さまの手･･････<BR>,あったかい･････････");
+	Request("セリフ◇え","Enter");
+	WaitEffect( "*" );
+
+	wait 400;
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 500, 0, true);
+	Delete("セ*");
+
+	Delete("*");
+}
+
+
+page キス
+{
+	wait 500;
+
+	//透花ナイトドレスHシーンへ。
+	// 透花好感度フラグプラス1
+	Operate( @111 += 1 );
+
+	Delete("*");                  
+	far_call "S/5-21-tH.txt", Main;
+
+	wait 1000;
+	Delete("*"); 
+
+
+}

@@ -1,0 +1,217 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//１０．知佳と知登との戦い。エレンと津名川
+	SetBaseTextInterval( 50 );
+	CreateColor( "背", -20, 0, 0, 800, 600, "black" );
+
+	//変更（↓前シーンからＢＧＭ継続）
+	SoundContinueEx( BGM0, "M/BGM_03.ogg", 950, 0, 1000, true );
+
+	CreateImage( "画像◇①", 100, 0, 80, "I10/10-10-1.bmp" );
+	Opaque("画像◇①", 0, 0, false);
+	wait 300;
+
+	Opaque("画像◇①", 500, 1000, true);
+
+
+	CreateBalloon("セリフ◇待て", 101, 527, 40, 267, 120, "Ice", "invalid", 
+	"住手！……高！");
+	Request("セリフ◇待て","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇怖気", 101, 130, 235, 332, 150, "Dumpling", 120, 
+	"胆怯了……津名川，<BR>我早已踏上了不路");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇これが", 101, 5, 340, 340, 150, "Dumpling", "invalid", 
+	"是必然，<BR>也是我最后的决");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇そして", 101, 300, 445, 300, 130, "Dumpling", "invalid", 
+	"而我……<BR>一定会");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+
+
+	wait 300;
+
+
+	Opaque("セリフ◇*", 200, 0, true);
+	Delete("セリフ◇*");
+	wait 250;
+
+	CreateBalloon("セリフ◇それに", 101, 343, -2, 382, 190, "Ice", "invalid", 
+	"<TYPE interval=40>那又有什意！<BR>用来决定一切，<BR>……直愚蠢透！");
+	Request("セリフ◇それに","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇いえ", 101, 135, 185, 295, 143, "Dumpling", 140, 
+	"不……已不再是的了");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇これは", 101, 7, 277, 312, 150, "Dumpling", "invalid", 
+	"只是了明，一方的信念更……");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇信念", 101, 170, 420, 300, 135, "Dumpling", "invalid", 
+	"信念更定的一方，<BR>……才能生存下去");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+	wait 300;
+
+
+	Opaque("セリフ◇*", 200, 0, true);
+	Delete("セリフ◇*");
+	wait 250;	
+
+	CreateBalloon("セリフ◇どちらか", 101, 477, 15, 270, 140, "Ice", "invalid", 
+	"<TYPE interval=40>只有其中一方……<BR>能活下来<TYPE interval=45>……</TYPE>");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇０か", 101,355, 110, 326, 140, "Ice", "invalid", 
+	"<TYPE interval=45>0或1……只有！");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇そう", 101, 35, 305, 320, 143, "Dumpling", "invalid", 
+	"没……我之，<BR>……从一始就只有");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇私たち", 101, 147, 395, 295, 170, "Ice", "invalid", 
+	"<TYPE interval=30>我……<BR>可不是在玩家家！");
+	Request("セリフ◇私たち","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+
+	wait 300;
+
+
+	Opaque("セリフ◇*", 200, 0, true);
+	Delete("セ*");
+	wait 200;
+
+
+	CreateBalloon("セリフ◇知佳", 101, 130, 20, 340, 160, "Ice", invalid, 
+	"<TYPE interval=30>知佳……知登，<BR>是最后的命令……<BR>打倒津名川他！");
+	Request("セリフ◇知佳","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+
+
+	CreateFrameEx( "画像◇②", 100, 800, 200, "I10/10-10-2.bmp" , "Fade", #000000,4);
+	Opaque("画像◇②", 0, 0, false);
+
+	CreateFrameEx( "画像◇③", 100, -400, 320, "I10/10-10-3.bmp" , "Fade", #000000,4);
+	Opaque("画像◇③", 0, 0, false);
+
+	CreateFrameEx( "画像◇④", 100, 520, 0, "I10/10-10-4.bmp" , "Fade", #000000,4);
+	Opaque("画像◇④", 0, 0, false);
+
+	wait 300;
+
+
+	//変更
+	//SoundVolume( SE0, 2000, 0 );
+	//SoundPlayEx( BGM0, "M/BGM_27.ogg", 950, 0, 1000, true );
+
+
+	Delete("セ*");
+	Opaque("画像◇①", 300, 0, true);
+	wait 100;
+
+
+	Opaque("画像◇②", 500, 1000, false);
+	MoveEx( "画像◇②", 300, 200, @0, false, "Dec2" );
+	
+
+	Opaque("画像◇③", 500, 1000, false);
+	MoveEx( "画像◇③", 300, 200, @0, false, "Dec2" );
+	
+	WaitAction("*");
+	
+//	WaitKey();
+	
+	
+
+	CreateBalloon("セリフ◇くそ", 101, 355, 52, 210, 110, "Ice", "invalid", 
+	"可！");
+	Request("セリフ◇くそ","BoundEnter");
+	wait 300;
+
+	DrawEffect("画像◇④", 200, "ShaveAll", 1000, 0);
+	Opaque("画像◇④", 300, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+	CreateFrameEx( "画像◇⑤", 100, 0, 390, "I10/10-10-5.bmp" , "Fade", #000000,4);
+	Opaque("画像◇⑤", 0, 0, false);
+
+	wait 400;
+
+	Delete("セ*");
+	wait 100;
+
+
+	CreateBalloon("セリフ◇透花", 101, 230, 10, 375, 170, "Ice", "invalid", 
+	"<TYPE interval=20>透花！……艾！……沙友！……<BR>想法制住知佳和知登！");
+	Request("セリフ◇透花","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇はい", 101, 60, 280, 203, 112, "Ellipse", "invalid", 
+	"<TYPE interval=0>是！");
+	Request("セリフ◇はい","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇⑤", 300, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ*", 300, 0, false);
+	Opaque("画像◇*", 300, 0, true);
+	wait 1000;
+	
+	Delete("*");
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+}

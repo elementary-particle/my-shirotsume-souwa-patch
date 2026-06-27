@@ -1,0 +1,36 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// 1. ‰‰Ä‚Ì‰‰o
+	CreateColor("back", -20, 0, 0, 800, 600, "white");
+
+	CreateWindow("”wŒi‡@‘‹", 100, 520, 0, 280,600, true);
+	CreateOutlineEx("”wŒi‡@‘‹˜g", 100, 520, 0, 280, 600, "Fade", gray, 12);
+	CreateImage("”wŒi‡@‘‹/”wŒi", 100, 0, 0, "I07/7-1-1.bmp");
+	Opaque("”wŒi‡@‘‹*", 0, 0, false);
+
+
+	//•ÏX
+	SoundPlayEx( SE1, "K/–Ø‚ğ—h‚ç‚·•—cut2.wav", 1000, 0, 1000, false );
+
+
+	wait 1000;
+
+	Opaque("”wŒi‡@‘‹*", 1000, 1000, false);
+	MoveEx("”wŒi‡@‘‹/”wŒi", 5000, @0, @-200, false, "Dec2");
+
+	wait 5000;
+
+	WaitKey();
+
+	CreateColorEx("white", 110, 0, 0, 800, 600, "white", "Screen");
+	Opaque("white", 0, 0, false);
+	wait 300;
+
+	Opaque("white", 1000, 1000, false);
+	
+	wait 2000;
+	
+	Delete( "*" );
+}

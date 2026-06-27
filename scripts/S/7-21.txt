@@ -1,0 +1,219 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// 21. 品藤に逃げろといわれる
+	CreateColor( "back", -20, 0, 0, 800, 600, #000000);
+	SetBaseTextInterval( 65 );
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/passage.bmp" );
+  	Opaque("背景", 0, 0, false);
+
+
+	CreateWindow("背景①窓", 100, 220, 200, 400,200, true);
+	CreateOutlineEx("背景①窓枠", 100, 220, 200, 400, 200, "Fade", gray, 12);
+	CreateImage("背景①窓/背景", 100, 0, -40, "I07/7-21-1.bmp");
+	Opaque("背景①窓*", 0, 0, false);
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_04.ogg", 950, 0, 1000, true );
+
+
+	//変更
+	SoundPlayEx( SE0, "K/品藤走るLP.wav", 700, 0, 1000, true );
+	SoundVolume( SE0, 8000, 950 );
+
+
+	wait 1000;
+
+
+	MoveEx("背景①窓/背景", 800, @-70, 0, false, "Dec2");
+  	Opaque("背景①窓*", 1000, 1000, true);
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇沙友②", 100, 20, 160, "I07/7-21-2.bmp", "Fade", gray, 8);
+	Opaque("画像◇沙友②", 0, 0, false);
+
+	CreateFrameEx("画像◇透花③", 100, 510, 260, "I07/7-21-3.bmp", "Fade",gray,8);
+	Opaque("画像◇透花③", 0, 0, false);
+
+	wait 400;
+
+  	Opaque("*窓*", 300, 0, true);
+	Delete("*窓*");
+	Opaque("背景", 1000, 1000, true);
+
+	CreateBalloon( "沙友セリフ◇あ", 101, 195, 72, 265, 135, "Dumpling", 250, "<FONT size=18>……品藤<BR>……小姐～" );
+	Request("沙友セリフ◇あ","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇沙友②", 500, 1000, false);
+	WaitAction("*セ*");
+	
+	wait 300;
+
+	CreateBalloon( "透花セリフ◇こんにちは", 101, 387, 190, 250, 130, "Dumpling", 300, "好<BR>……品藤小姐" );
+	wait 300;
+
+	Opaque("画像◇透花③", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateWindow("背景⑤窓", 100, 100, 0, 180,500, true);
+	CreateOutlineEx("背景⑤窓枠", 100, 100, 0, 180, 500, "Fade", gray, 12);
+	CreateImage("背景⑤窓/背景", 100, 0, -100, "I07/7-21-5.bmp");
+	Opaque("背景⑤窓*", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑥", 100, 433, 323, "I07/7-21-6.bmp", "Fade",gray,8);
+	Opaque("画像◇津名川⑥", 0, 0, false);
+
+	wait 400;
+
+	Opaque("沙友セリフ◇*", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇*", 200, 0, true);
+	Opaque("画像◇沙友*", 300, 0, false);
+	Opaque("画像◇透花*", 300, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon( "品藤セリフ◇は", 101, 322, 42, 160, 100, "FlickerEllipse", 220, "<FONT size=15><TYPE interval=30>……" );
+	CreateBalloon( "品藤セリフ◇はは", 101, 410, 120, 160, 100, "FlickerEllipse", invalid, "<FONT size=15><TYPE interval=30>……" );
+ 	CreateBalloon( "品藤セリフ◇はぁ", 101, 360, 175, 157, 95, "FlickerEllipse", invalid, "<FONT size=15><TYPE interval=30>……" );
+	Request("品藤セリフ◇は*","Erase");
+
+	wait 50;
+
+	MoveEx("背景⑤窓/背景", 4000, @0, @100, false, "Dec4");
+	Opaque("背景⑤窓*", 500, 1000, false);
+ 	wait 500;
+
+
+	//変更
+	SoundPan( SE0, 3000, 800 );
+
+
+	Request("品藤セリフ◇は","TapEnter");
+	WaitAction("*セ*");
+
+
+	//変更
+	SoundVolume( SE0, 1000, 0 );
+
+
+	Request("品藤セリフ◇はは","TapEnter");
+	WaitAction("*セ*");
+	Request("品藤セリフ◇はぁ","TapEnter");
+	WaitAction("*セ*");                                                                                       
+
+	wait 200;
+
+	CreateBalloon( "津名川セリフ◇どうした", 101, 235, 256, 300, 137, "PolyRect", 300, 
+	"怎了？……<BR>居然会起来<BR>……真稀奇" );
+	wait 200;
+
+	Opaque("画像◇津名川⑥", 300, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+
+	CreateFrameEx("画像◇品藤⑦", 100, 60, 0, "I07/7-21-7.bmp", "Fade",gray,8);
+	Opaque("画像◇品藤⑦", 0, 0, false);
+
+	wait 300;
+
+//	Opaque("*セリフ*", 100, 0, false);
+//	Opaque("画像◇*", 100, 0, false);
+//	Opaque("*窓*", 100, 0, true);
+	Delete("*セリフ*");
+	Delete("背景⑤窓*");
+	Delete("画像◇津名川⑥");
+	wait 50;
+
+	CreateBalloon( "品藤セリフ◇逃げる", 101, 289, 95, 282, 133, "Ice", 180, "<FONT size=18><TYPE interval=40>快逃……<BR>津名川君！" );
+	Request("品藤セリフ◇逃げる","BoundEnter");
+	wait 400;
+
+	Opaque("画像◇品藤⑦", 300, 1000, false);
+	WaitAction("*セ*");
+
+	wait 100;
+
+	CreateBalloon( "品藤セリフ◇あなたと", 101, 367, 213, 345, 145, "Ice", invalid, 
+	"<TYPE interval=40>和……女儿的<BR>性命正被上" );
+	Request("品藤セリフ◇あなたと","BoundEnter");
+	WaitAction("*セ*");
+
+	wait 100;
+
+	CreateBalloon( "津名川セリフ◇！？", 101, 434, 423, 195, 105, "FatStar", invalid, "<FONT size=18><TYPE interval=0>！？" );
+	Request("津名川セリフ◇！？","ShockEnter");
+	WaitAction("*セ*");
+	
+	wait 300;
+	
+	WaitKey();
+	
+
+	CreateFrameEx("画像◇津名川⑨", 100, 400, 380, "I07/7-21-9.bmp", "Vivide", gray,2);
+	Opaque("画像◇津名川⑨", 0, 0, false);
+
+	CreateFrameEx("画像◇エマ⑩", 100, 450, 55, "I07/7-21-10.bmp", "Vivide", gray,2);
+	Opaque("画像◇エマ⑩", 0, 0, false);
+
+	wait 300;
+
+	Delete("*セリフ*");
+	wait 50;
+
+
+	CreateBalloon( "エマセリフ◇イノチ", 101, 344, 213, 263, 122, "WormEllipse", 60, 
+	"生……生命<TYPE interval=60>……</TYPE>？" );
+	Request("エマセリフ◇イノチ","Enter");
+	wait 200;
+
+	Opaque("画像◇エマ⑩", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloon( "品藤セリフ◇とにかく", 101, 120, 285, 315, 167, "Ice", 90, 
+	"<TYPE interval=45>之<BR>……从305号后勤通道逃出去<BR>……我随后就到" );
+	Request("品藤セリフ◇とにかく","BoundEnter");
+	WaitAction("*セ*");
+
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇わかった", 101, 316, 470, 210, 110, "Clay", 45, "知道了" );
+	Request("津名川セリフ◇わかった","Enter");
+	wait 300;
+
+	Opaque("画像◇津名川⑨", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 400;
+
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("画像◇*", 300, 0, true);
+	Opaque("背景", 1000, 0, false);
+	DrawEffect("背景", 1000, "CurtainDown", 0, 1000);
+	
+
+	wait 1000;
+	
+	Delete( "*" );
+}

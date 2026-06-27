@@ -1,0 +1,59 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	System( "DisableControl" );
+
+	//変更
+	SoundPlayEx( SE0, "K/プロジェクタファン音.wav", 850, 0, 600, true);
+
+
+	// 26-5.自室でビデオを見る倉見
+	CreateColor("back", -10, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 80 );
+
+	CreateImage("画像◇倉巳①", 100, 0, 240, "I03/3-26-5-1.png");
+	Opaque("画像◇倉巳①", 0, 0, false);
+
+	CreateFrameEx("画像◇倉巳②", 100, 360, 100, "I03/3-26_5-2.bmp", "Shadow", #000000, 86);
+	Opaque("画像◇倉巳②", 0, 0, false);
+
+	wait 1000;
+
+	SoundPlayEx( BGM1, "M/BGM_35.ogg", 1000, 0, 1000, false );
+
+	Opaque("画像◇倉巳①", 1500, 1000, true);
+	wait 1000;
+
+	CreateBalloon("倉巳セリフ◇･･･", 101, 240, 130, 250, 110, "Clay", 320, "<TYPE interval=60>……");
+	Request("倉巳セリフ◇･･･","Enter");
+	wait 500;
+
+	MoveEx("画像◇倉巳②", 1500, @30, @0, false, "Dec2");
+	Opaque("画像◇倉巳②", 500, 1000, false);
+	WaitAction("倉巳セリフ◇･･･");
+
+
+	wait 2500;
+
+//	WaitKey();
+
+	wait 500;
+
+
+	//変更
+	SoundVolume( SE0, 8000, 0 );
+
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("画像◇*", 2000, 0, false);
+
+	wait 4000;
+	SoundStop( SE0 );
+
+	Delete("*");
+
+
+}
+
+

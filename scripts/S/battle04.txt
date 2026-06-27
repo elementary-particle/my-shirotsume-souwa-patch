@@ -1,0 +1,372 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+class Flash004
+{
+method Main
+{
+	CreateColorEx("白", 500, 0,0,800, 600, "white", "Add");
+	Opaque("白", 0, 0, false);
+
+	CreateColorEx("黒", 500, 0,0,800, 600, "white", "Sub");
+	Opaque("黒", 0, 0, false);
+}
+
+method FO
+{
+	Opaque("白", 80, 1000, true);
+	Opaque("白", 50, 0, true);
+
+}
+
+method BO
+{
+	Opaque("黒", 300, 1000, false);
+	DrawEffect("黒", 200, "CircleCenter", 1000, 0);
+	wait 300;
+
+}
+}
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+
+	//背景指定 
+	CreateColor("white",-10,0,0,800,600,"white");
+
+	// 先読み
+	CreateClass("ピカピカ", 500, 0, 0, "Flash004");
+	wait 500;
+
+	// BGM: 
+	//追加
+	//SoundPlayEx( BGM0, "M/BGM_27x.ogg", 950, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_26.ogg", 950, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_27.ogg", 900, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_14.ogg", 950, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_30.ogg", 950, 0, 1000, true);
+
+// battle-4-1------------------------------------------------------------------------------------
+	//追加
+	//変更（↓この辺一帯）
+	//SoundPlayEx( SE0, "K/パンチミックス.wav", 1000, 0, 1000, false);
+	//SoundPlayEx( SE0, "K/ガガガガガッstr.wav", 800, 0, 1000, false);
+	//SoundVolume( SE0, 1000, 1000 );
+
+	//SoundPlayEx( SE0, "K/パンチミックス.wav", 800, 1000, 1000, false);
+	SoundPlayEx( SE0, "K/叩きのめす２.wav", 1000, 800, 900, false);
+	wait 200;
+	//SoundPlayEx( SE1, "K/パンチミックス.wav", 800, -1000, 1000, false);
+	SoundPlayEx( SE1, "K/叩きのめす２.wav", 1000, -800, 1000, false);
+	wait 500;
+
+// battle-4-2------------------------------------------------------------------------------------
+CreateImage("img00",0,0,40,"I03/3bt1-2.png");
+Opaque("img00", 0, 0, true);
+Opaque("img00", 200, 1000, true);
+	Request("ピカピカ","FO");
+
+	//変更
+	SoundPlayEx( SE0, "K/叩きのめす２.wav", 1000, -500, 1000, false);
+
+	wait 200;
+	Request("ピカピカ","FO");
+
+	//変更
+	SoundPlayEx( SE1, "K/叩きのめす２.wav", 1000,  500, 900, false);
+
+	wait 200;
+Opaque("img00", 800, 0, true);
+
+
+
+// battle-4-3------------------------------------------------------------------------------------
+// クリック待ち
+//WaitKey();
+CreateBalloon ("セエふ", 101, 330, 67, 215, 100, "Dumpling", "invalid", "呼……");
+Request("セエふ","Erase");
+CreateBalloon ("セ知･･･", 101, 277, 425, 173, 85, "Dumpling", "invalid", "……");
+Request("セ知･･･","Erase");
+wait 300;
+
+// battle-4-4------------------------------------------------------------------------------------
+CreateFrameEx("img01",0,100,out_top,"I03/battle4-02.bmp","Vivide", gray, 2);
+CreateFrameEx("img02",0,500,out_bottom,"I03/battle4-01.bmp","Vivide", gray, 2);
+
+// コマ移動
+MoveEx("img01", 3000, @0, 160, false, "AccSig");
+MoveEx("img02", 3000, @0, -20, false, "AccSig");
+wait 1000;
+
+// エマセリフ「ふぅぅ･･････」
+Request("セエふ","Enter");
+WaitAction("セエふ");
+
+// 知佳知登セリフ「･･････」
+Request("セ知･･･","Enter");
+WaitAction("セ知･･･");
+
+// クリック待ち
+WaitKey();
+wait 300;
+
+// セリフ消し
+Opaque("セ*", 200, 0, false);
+Opaque("img*", 200, 0, true);
+
+// メモリクリア
+Delete("セ*");
+Delete("img*");
+
+// battle-4-5------------------------------------------------------------------------------------
+	//変更
+	//SoundPlayEx( SE0, "K/サーッ.wav", 1000, -1000, 1000, false);
+
+CreateWindow("win03",0,260,60,400,180,false);
+CreateOutlineEx("win03out", 10,260,60,400,180, "Vivide", "black", 2);
+CreateImage("win03/img03",0,60,60,"I03/3bt4-3.bmp");
+
+	//変更
+	//wait 100;
+	//SoundPlayEx( SE1, "K/サーッ.wav", 1000, 1000, 1000, false);
+
+CreateWindow("win04",0,160,360,400,220,false);
+CreateOutlineEx("win04out", 10, 160,360,400,220, "Vivide", "black", 2);
+CreateImage("win04/img04",0,160,360,"I03/3bt4-4.bmp");
+
+// コマ移動
+MoveEx("win03*", 300, @-200, @0, false, "Acc4");
+MoveEx("win04*", 300, @200, @0, true, "Acc4");
+
+// クリック待ち
+WaitKey();
+
+CreateWindow("win07",500,0,140,800,350,true);
+CreateOutlineEx("win07out", 500,0,140,800,350, "Vivide", #ffffff, 2);
+CreateImage("win07/エマ",0,-400,0,"I03/3bt4-6a.bmp");
+CreateImageEx("win07/集中線",0,0,0,"I03/3bt4-6b.bmp", "Multiply");
+Opaque("win07*", 0, 0, false);
+
+CreateBalloon ("セエ！", 101, 420, 100, 210, 150, "Pentagon", "invalid", "<FONT size='22' face='ＭＳ ゴシック'>！");
+Request("セエ！","Erase");
+wait 300;
+
+
+// battle-4-6------------------------------------------------------------------------------------
+CreateImage("img05",0,360,360,"I03/battle4-05.bmp");
+
+// エマセリフ「！」
+Request( "セエ！", "ShockEnter" );
+WaitAction("セエ！");
+
+// メモリクリア
+Delete("win04");
+Delete("win04/img04");
+
+// 横揺れ消滅
+	//変更
+	SoundPlayEx( SE0, "K/瞬間移動.wav", 1000, 0, 1000, false);
+
+DrawEffect( "img05", 300, "ShakeHLine", 1000, 0 );
+Opaque("win04out", 300, 0, false);
+Opaque("img05", 300, 0, true);
+	wait 200;
+
+// メモリクリア
+Delete("img05*");
+
+//WaitKey();
+
+// battle-4-7------------------------------------------------------------------------------------
+Request("ピカピカ","BO");
+wait 400;
+Delete("win03*");
+Delete("win04out");
+Delete("win03/img3");
+Delete("セ*");
+wait 100;
+
+	//変更
+	SoundPlayEx( SE0, "K/蹴り上げrev.wav", 1000, 0, 1000, false);
+
+CreateImage("img06",500,-40,-20,"I03/3bt4-5.png");
+ShakeMove("img06", 500, @0, @0, 52, 55, -12, -12, true);
+//wait 200;
+//WaitKey();
+
+CreateBalloon ("セエぐ", 601, 525, 400, 225, 150, "HShockEllipse", "invalid", "<TYPE interval=0><FONT size='22' face='ＭＳ ゴシック'>！");
+Request("セエぐ","Erase");
+
+wait 200;
+Delete("img06");
+
+	//変更
+	SoundPlayEx( SE2, "K/ジェット飛来１.wav", 1000, -1000, 1000, false);
+	SoundPan( SE2, 3000, 1000 );
+
+Draw();
+Opaque("win07*", 300, 1000, false);
+MoveEx("win07/エマ", 500, @400, @-100, false, "Dec4");
+
+//エマセリフ「ぐっ」
+Request( "セエぐ", "ShockEnter" );
+WaitAction("セエぐ");
+wait 200;
+WaitKey();
+
+CreateWindow("win08",500,350,40,260,180,true);
+CreateOutlineEx("win08out", 500,350,40,260,180, "Vivide", #ffffff, 2);
+CreateNode("win08/node", 0, center, middle);
+CreateImage("win08/node/エマ",0,-280,-180,"I03/3bt4-7a.bmp");
+CreateImageEx("win08/集中線",0,0,0,"I03/3bt4-7b.bmp", "Multiply");
+Opaque("win08*", 0, 0, false);
+
+CreateBalloon ("セエ･･･", 601, 206, 175, 210, 133, "HShockEllipse", "invalid", "<TYPE interval=10><FONT size='22' face='ＭＳ ゴシック'>……！");
+Request("セエ･･･","Erase");
+
+wait 200;
+
+// battle-4-8------------------------------------------------------------------------------------
+Draw();
+MoveEx("win07*", 300, @800, @0, false, "Dec2");
+Opaque("win07*", 300, 0, true);
+Opaque("セエぐ", 100, 0, false);
+Opaque("win08*", 500, 1000, false);
+
+//セリフ「･･････！」
+Request( "セエ･･･", "ShockEnter" );
+RotateEx("win08/node", 600, -140, true, "Dec3");
+WaitAction("セエ･･･");
+Delete("セエ･･･");
+Delete("セエぐ");
+Delete("win07*");
+
+wait 100;
+Opaque("win08*", 200, 0, true);
+DrawEffect("ピカピカ", 300, "CircleCenter", 0, 1000);
+Opaque("ピカピカ", 300, 0, true);
+Delete("win08*");
+
+CreateImage("img09",550,210,-305,"I03/3bt4-8.png");
+DrawEffect("img09", 200, "ShakeVLine", 1000, 0);
+wait 300;
+//WaitKey();
+wait 600;
+
+	//変更
+	SoundPlayEx( SE1, "K/ジャンプ.wav", 1000, 0, 1000, false);
+
+DrawEffect("img09", 500, "ShakeVLine", 0, 1000);
+Opaque("img09", 300, 0, true);
+Delete("img09");
+wait 200;
+
+	//変更
+	SoundPlayEx( SE3, "K/ジェット飛来２.wav", 1000, 1000, 1000, false);
+	SoundPan( SE3, 2500, -1000 );
+
+CreateWindow("win10", 10, 240, 220, 360, 240, true);
+CreateOutlineEx("win10out", 10, 240, 220, 360, 240, "Vivide", #000000, 2);
+CreateNode("win10/node", 0, center, middle);
+CreateImage("win10/node/img", 10, center, middle, "I03/3bt4-9.bmp");
+CreateImageEx("win10/集中線",0,0,0,"I03/3bt4-9b.bmp", "Multiply");
+Opaque("win10*", 0, 0, false);
+CreateBalloon ("セエお", 601, 385, 82, 405, 195, "PlosiveEllipse", "invalid", "<TYPE interval=10><FONT size='20' face='ＭＳ ゴシック'><FONT size='22' face='ＭＳ ゴシック'><BR> ！");
+Request("セエお","Erase");
+wait 300;
+
+//セリフ「･･････！」
+Request( "セエお", "ShockEnter" );
+
+Opaque("win10*", 300, 1000, false);
+// コマ拡大
+Zoom("win10/node", 0, 600, false);
+Zoom("win10/node", 150, 990, true);
+WaitAction("セエお");
+wait 300;
+
+CreateColorEx("黒", 500, 0,0,800, 600, "white", "Sub");
+Opaque("黒", 0, 0, false);
+Opaque("黒", 300, 1000, false);
+Opaque("セエお", 300, 0, false);
+Delete("セエお");
+DrawEffect("黒", 200, "CircleCenter", 1000, 0);
+wait 1000;
+Delete("win10*");
+
+	//変更
+	//SoundVolume( BGM0, 4000, 0 );
+	//SoundPlayEx( SE1, "K/蹴り上げrev.wav", 1000, -800, 1000, false);
+	//SoundPlayEx( SE0, "K/鉄板殴りori２.wav", 1000, 800, 1000, false);
+	//SoundPlayEx( SE2, "K/ドカン.wav", 1000, 0, 1000, false);
+	SoundPlayEx( SE0, "K/鉄板殴りori３.wav", 1000, 800, 1000, false);
+	wait 100;
+	SoundPlayEx( SE1, "K/鉄板殴りori３.wav", 1000, -800, 1000, false);
+
+CreateWindow("win11", 10, 140, 0, 500, 600, true);
+CreateOutlineEx("win11out", 10,140, 0, 500, 600, "Vivide", #000000, 2);
+CreateImage("win11/img", 10, 0, 0, "I03/3bt4-10.bmp");
+CreateImageEx("win11/集中線",10,0,0,"I03/3bt4-10b.bmp", "Multiply");
+Opaque("win11*", 0, 0, false);
+
+wait 500;
+Opaque("黒", 1500, 0, true);
+MoveEx("win11/img", 3000, @0, @-60, false, "Dec2");
+Opaque("win11*", 3000, 1000, true);
+
+	//変更
+	SoundPlayEx( SE2, "K/トッ.wav", 1000, 0, 1000, false);
+
+WaitKey();
+
+	//変更
+	//SoundVolume( BGM0, 1000, 950 );
+
+CreateFrameEx("画像◇知佳⑪", 101, 0, 60, "I03/3bt4-11.bmp","Vivide", #886644, 2);
+Opaque("画像◇知佳⑪", 0, 0, false);
+
+CreateFrameEx("画像◇エマ⑫", 101, 520, 160, "I03/3bt4-12.bmp","Vivide", #886644, 2);
+Opaque("画像◇エマ⑫", 0, 0, false);
+
+CreateBalloon ("セ知･･･", 601, 142, 230, 255, 100, "Ellipse", 100, "<TYPE interval=60>……");
+Request("セ知･･･","Erase");
+
+CreateBalloon ("セエ･･･", 601, 313, 425, 255, 103, "Ellipse", 45, "<TYPE interval=60>……");
+Request("セエ･･･","Erase");
+
+wait 300;
+
+Opaque("画像◇知佳⑪", 1000, 1000, false);
+Opaque("画像◇エマ⑫", 1000, 1000, true);
+wait 200;
+
+Request("セエ･･･","Enter");
+Request("セ知･･･","Enter");
+Opaque("win11*", 1500, 0, true);
+
+wait 300;
+// クリック待ち
+WaitKey();
+wait 300;
+Opaque("セエ･･･", 300, 0, false);
+Opaque("セ知･･･", 300, 0, true);
+Opaque("画像◇知佳⑪", 500, 0, true);
+Delete("セ*");
+Delete("画像◇知佳⑪");
+wait 300;
+
+CreateBalloon("エマセリフ◇や", 101, 260, 313, 300, 180, "Ice", 0, "<TYPE interval=60>果然和机器人……<BR>不一<TYPE interval=45>……");
+Request("エマセリフ◇や","Enter");
+WaitAction("エマセリフ◇や");
+
+wait 500;
+WaitKey();
+wait 300;
+
+Opaque("エマセ", 300, 0, false);
+Opaque("画像*", 500, 0, true);
+
+
+Delete("*");
+
+}

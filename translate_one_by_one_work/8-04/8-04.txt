@@ -1,0 +1,209 @@
+//8-4. そこでの生活（モノローグ）
+
+#base_path "../"
+
+page Main
+{
+	SetBaseTextInterval( 50 );
+	
+	CreateColor( "背", -1, 0, 0, 800, 600, "black" );
+	CreateImage( "背景", -1, 0, 0, "B/temple.bmp" );
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_17.ogg", 750, 0, 1000, true );
+	SoundVolume( BGM0, 3000, 950 );
+
+
+// 背景指定
+
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	WaitAction("*");
+
+// １段落準備
+
+	//仮ＢＧＭ
+	//変更（↓位置変更、ここはなし）
+	//SoundPlayEx( BGM0, "M/BGM_17.ogg", 950, 0, 1000, true );
+
+	// くすむ背景
+	CreateImage( "背景2", -1, 0, 0, "I08/8-4-0.bmp" );
+	Opaque("背景2", 0, 0, false);
+	Opaque("背景2", 5000, 1000, false);
+
+	CreateBalloon( "津名川セリフ◇それから", 101, 41, 49, 280, 140, "Rectangle", invalid, 
+		"それから僕達は...<BR>その寺の片隅で暮らし始めた" );
+	Request("津名川セリフ◇それから", "Enter");
+	WaitAction("津名川セリフ◇それから");
+
+	wait 1000;
+
+	CreateBalloon( "津名川セリフ◇エクストラ", 101, 140, 280, 320, 160, "Rectangle", invalid, 
+		"彼女たちの食事には<BR>持ち出してきた栄養剤と<BR>各種のゲル食品があったが");
+	Request("津名川セリフ◇エクストラ", "Enter");
+	WaitAction("*");
+
+	wait 1000;
+
+	CreateBalloon( "津名川セリフ◇エクストラ2", 101, 320, 400, 330, 180, "Rectangle", invalid, 
+		"節約するため<BR>,時々お粥程度の代物を与えた,,<BR>
+		彼女達はこれがえらく気に入り..<BR>毎日欲しがった" );
+	Request("津名川セリフ◇エクストラ2", "Enter");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+	// 消去
+	Opaque("津名川セリフ◇それから", 300, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇エクストラ", 300, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇エクストラ2", 300, 0, true);
+	Delete("*セリフ*");
+	Delete("背景");
+
+	// 夜の境内
+	CreateImage( "CG03", 0, center, 0, "I08/8-4-3.bmp" );
+	Opaque("CG03", 0, 0, false);
+	Opaque("CG03", 1000, 1000, true);
+
+	CreateBalloon( "津名川セリフ◇沙友は1", 101, -7, 94, 363, 151, "Rectangle", invalid, 
+		"沙友は.相変わらず元気だ,..<BR>毎日僕を誘い...山などで遊びたがる,..<BR>
+		まったく無邪気な子供.そのままだ" );
+	Request("津名川セリフ◇沙友は1", "Enter");
+	WaitAction("*");
+	wait 1000;
+
+	// ->沙友
+	CreateImage( "CG04", 0, center, 0, "I08/8-4-4.bmp" );
+	Opaque("CG04", 0, 0, false);
+	Opaque("CG04", 1000, 1000, false);
+
+	CreateBalloon( "津名川セリフ◇沙友は2", 101, 51, 202, 443, 154, "Rectangle", invalid, 
+		"沙友は視力が良いので　..ここでの夜空は格別だろう,..<BR>
+		僕ですら多くみえる星空だが　..おそらく沙友には星雲までもが見えているに違いない,.." );
+	Request("津名川セリフ◇沙友は2", "Enter");
+	WaitAction("*");
+	
+	wait 1000;
+
+	CreateBalloon( "津名川セリフ◇わー", 101, 520, 290, 290, 130, "Ellipse", invalid, 
+		"<FONT face='ＭＳ ゴシック'>わー　..いぱ～い<BR>みえゆよ～" );
+	Request("津名川セリフ◇わー", "Enter");
+	WaitAction("*");
+	
+	wait 500;
+	
+	CreateBalloon( "津名川セリフ◇よく", 101, 20, 450, 260, 150, "Rectangle", invalid, 
+	"よくそういっては<BR>首が疲れるまで<BR>空を眺めている" );
+	Request("津名川セリフ◇よく", "Enter");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+	// 消去
+	Opaque("津名川セリフ◇沙友は1", 300, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇沙友は2", 300, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇わー", 300, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇よく", 300, 0, true );
+	Delete("CG03");
+	Delete("*セリフ*");
+
+	// 沙友->昼の境内->透花
+	CreateImage( "CG02", 0, center, 0, "I08/8-4-2.bmp" );
+	Opaque("CG02", 0, 0, false);
+	Opaque("CG02", 1000, 1000, true);
+	Delete("CG04");
+	CreateImage( "CG05", 0, center, 0, "I08/8-4-5.bmp" );
+	Opaque("CG05", 0, 0, false);
+	Opaque("CG05", 1000, 1000, true);
+	Delete("CG02");
+		
+	CreateBalloon( "津名川セリフ◇透花も", 101, 38, 38, 360, 150, "Rectangle", invalid, 
+		"透花も相変わらずおとなしい,..<BR>彼女は住職と仲が良いようで<BR>..よく話している姿を見る" );
+	Request("津名川セリフ◇透花も", "Enter");
+	WaitAction("*");
+	
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇何の", 101, 223, 140, 400, 150, "Rectangle", invalid, 
+		"何の話をしていたか彼女に聞くと<BR>..どうやら仏教の基礎知識のようなものを<BR>教えてもらっているらしい" );
+	Request("津名川セリフ◇何の", "Enter");
+	WaitAction("*");
+	
+	wait 500;
+	
+	CreateBalloon( "津名川セリフ◇まあ", 101, 483, 287, 338, 137, "Rectangle", invalid, 
+		"まあ　..なんにでも興味をもつのは<BR>悪いことではない" );
+	Request("津名川セリフ◇まあ", "Enter");
+	WaitAction("*");
+	
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("津名川セリフ◇透花も", 300, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇何の", 300, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇まあ", 300, 0, true);
+	Delete("*セリフ*");
+
+	// ->夕方の境内->エマ
+	CreateImage( "CG06", 0, center, 0, "I08/8-4-6.bmp" );
+	Opaque("CG06", 0, 0, false);
+	Opaque("CG06", 1000, 1000, true);
+	Delete("CG05");
+	CreateImage( "CG07", 0, center, 0, "I08/8-4-7.bmp" );
+	Opaque("CG07", 0, 0, false);
+	Opaque("CG07", 1000, 1000, true);
+
+	CreateBalloon( "津名川セリフ◇だが", 101, 175, 59, 322, 125, "Rectangle", invalid, 
+		"だが,エマは次第に飽きて<BR>きているようだった");
+	Request("津名川セリフ◇だが", "Enter");
+	WaitAction("*");
+	
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇自分", 101, 360, 138, 350, 160, "Rectangle", invalid, 
+		"僕のような性格にはこの退屈さも<BR>楽しむことが出来るが..<BR>エマにはそうもいかないようだ" );
+	Request("津名川セリフ◇自分", "Enter");
+	WaitAction("*");
+
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇つまんない", 101, 36, 327, 280, 150, "Rectangle", invalid, 
+		"「つまんなーい」...と<BR>よく愚痴をこぼす" );
+	Request("津名川セリフ◇つまんない", "Enter");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	SoundVolume( BGM0, 6000, 400 );
+	
+	// 消去
+	Opaque("津名川セリフ◇だが", 300, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇自分", 300, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇つまんない", 300, 0, true);
+	Delete("*セリフ*");
+
+	CreateColorEx("幕",1000,0,0,800,600,white,"Add");
+	Opaque("幕",0,0,false);
+	Opaque("幕",1000, 1000, true );
+
+	wait 3000;
+	
+	//変更（↓なし）
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

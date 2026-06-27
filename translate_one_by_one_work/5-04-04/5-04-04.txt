@@ -1,0 +1,328 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+
+	//追加（仮）
+	//SoundPlayEx( BGM0, "M/BGM_18.ogg", 600, 0, 1000, true );
+	//SoundVolume( BGM1, 4000, 950);
+	SoundContinueEx( BGM0, "M/BGM_15.ogg", 950, 0, 1000, true );
+
+	// 高宮研からのデータ
+	CreateColor("黒", -15, 0, 0, 800, 600,"black");
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/ope2.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainDown", 1000, 0);
+
+	CreateFrameEx("画像◇背景26", 99, 460, 0, "I05/5-4-x.bmp","Shadow", gray, 6);
+	Opaque("画像◇背景26", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川25", 99, 100, 100, "I05/5-4-2.bmp","Fade", white, 5);
+	Opaque("画像◇津名川25", 0, 0, false);
+
+
+	wait 2500;
+
+	MoveEx("画像◇背景26", 800, @0, @20, false, "Dec2");
+	Opaque("画像◇背景26", 500, 1000, true);
+	wait 500;
+
+	CreateBalloon("研究員セリフ◇高宮研", 110, 490, 100, 300, 143, "Ellipse", 230, 
+	"<TYPE interval=67>高宮研からのデータです....<BR>さっききました");
+	wait 300;
+
+	Opaque("画像◇津名川25", 500, 1000, false);
+	WaitEffect("研究員セリフ◇*");	
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇凄い", 110, 10, 300, 285, 132, "PolyRect", 65, 
+	"<TYPE interval=68>凄いスペックだな<BR>ふむ<TYPE interval=40>･･････");
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+	
+
+	CreateBalloon("津名川セリフ◇プ", 110, 137, 389, 285, 132, "PolyRect", invalid, 
+	"<TYPE interval=68>新しいプログラムを使用<BR><TYPE interval=40>･･････</TYPE>か");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇どういう", 110, 400, 473, 224, 120, "PolyRect", invalid, "<TYPE interval=65>どういうものか...<BR>わかるかい？");
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, true);
+	Opaque("画像◇背景26", 500, 0, true);
+	Delete("*セリフ*");
+	Delete("画像◇背景26");
+	wait 200;
+
+	CreateBalloon("研究員セリフ◇現在", 110, 145, 325, 377, 165, "Ellipse", 60, 
+	"<TYPE interval=55><FONT size=15>現在分析中ですし...<BR>詳しく資料を読んでいないので..<BR>なんともいえませんが<TYPE interval=60>･･･");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 300;
+	
+	CreateBalloon("研究員セリフ◇単純に", 110, 332, 430, 330, 152, "Ellipse", invalid, 
+	"<TYPE interval=67><FONT size=15>単純に言うと..<BR>脳の情報処理システムの<BR>最適化　..のようですね");
+	WaitEffect("研究員セリフ◇*");
+
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("*セリフ*", 200, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("研究員セリフ◇フォーサイト", 110, 515, 200, 313, 140, "Ellipse", invalid, 
+	"<TYPE interval=70>『フォーサイト』とは..<BR>よく名づけましたよ");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 400;
+
+	CreateBalloon("研究員セリフ◇情報処理", 110, 350, 337, 356, 155, "Ellipse", 110, 
+	"<TYPE interval=60>情報処理能力の向上から<BR>得られるメリットは..<BR>絶大ですしね");
+	WaitEffect("研究員セリフ◇*");
+	wait 500;
+
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, false);
+	wait 50;
+	Opaque("背景*窓*", 500, 0, true);
+	Delete("背景*窓*");
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("研究員セリフ◇この結果", 110, 188, 337, 330, 142, "Ellipse", 55, 
+	"<TYPE interval=67>この結果から<BR>..推測される処理能力じゃ");
+	WaitEffect("研究員セリフ◇この結果");
+	wait 200;
+
+	CreateBalloon("研究員セリフ◇相手", 110, 380, 425, 295, 140, "Ellipse", invalid, 
+	"<TYPE interval=67>相手の行動の予測も<BR>...出来るでしょうね");
+	WaitEffect("研究員セリフ◇相手");
+	wait 500;
+
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川27", 101, 440, 0, "I05/5-4-16.bmp","Fade", gray, 6);
+	Opaque("画像◇津名川27", 0, 0, false);
+
+	wait 300;
+
+	Opaque("研究員セリフ◇この*", 200, 0, false);
+	Opaque("研究員セリフ◇相手", 200, 0, true);
+	Delete("研究員セリフ◇この*");
+	Delete("研究員セリフ◇相手");
+	
+	//区切
+	
+	CreateBalloon("津名川セリフ◇プログラム", 110, 300,270, 292, 137, "PolyRect", 73, 
+	"<TYPE interval=67>プログラムの開発者は<BR><TYPE interval=60>･･･</TYPE>K・.Atsuko？");
+        wait 300;
+	
+	Opaque("画像◇津名川27", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇誰", 110, 483, 400, 260, 132, "PolyRect", invalid, 
+	"<TYPE interval=67>誰か知っている人<BR>いるかい？");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇プログラム", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇誰", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+	
+	CreateBalloon("研究員セリフ◇高宮研の", 110, 50, 27, 342, 155, "Ellipse", invalid, 
+	"<TYPE interval=65>高宮研の秘蔵っ子ですよ....<BR>何でもIＱ２００以上<BR>..なんだとか");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("研究員セリフ◇知能指数", 110, -10, 140, 365, 160, "Ellipse", invalid, 
+	"<TYPE interval=56>知能指数に特化した..<BR>一体目のエクストラだ...<BR>なんて噂もありますけど");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 200;
+
+	CreateBalloon("研究員セリフ◇まだ", 110, 160, 297, 320, 147, "Ellipse", invalid, 
+	"<TYPE interval=67>まだティーンエイジの..<BR>女の子らしいですね");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇１０代か", 110, 460, 377, 260, 125, "PolyRect", invalid, 
+	"<TYPE interval=67>１０代か　,<BR>それは凄いな<TYPE interval=60>･･･");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("研究員セリフ◇高宮研の", 200, 0, false);
+	wait 50;
+	Opaque("研究員セリフ◇知能指数", 200, 0, false);
+	wait 50;
+	Opaque("研究員セリフ◇まだ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇１０代か", 200, 0, true);
+	Opaque("画像◇津名川27", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇津名川27");
+	wait 100;
+
+	CreateBalloon("研究員セリフ◇でも", 110, 455, 300,295,130, "Ellipse", 120, "<TYPE interval=86>でもちょっと<BR>..怖いですね");
+	WaitEffect("研究員セリフ◇でも");
+
+	wait 400;
+	
+	CreateBalloon("研究員セリフ◇これって", 110,270, 404, 350, 150, "Ellipse", invalid, 
+	"<TYPE interval=77>これってようは..<BR>脳改造のようなものですし...<BR>直接ではないにしろ");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("津名川セリフ◇そうだな", 110, 35, 270,310, 150, "PolyRect", 75, 
+	"そうだな<TYPE interval=60>･･･</TYPE><BR>脳の機能的にはむしろ<BR>退化させてる感じか");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("研究員セリフ◇……よく", 110, 445, 340, 320, 150, "Ellipse", 140, 
+	"<TYPE interval=60>･･･</TYPE>よく思い切りましたね　..<BR>高宮研も");
+	WaitEffect("研究員セリフ◇……よく");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川30", 101, 60, 0, "I05/5-4-30.bmp","Fade", gray, 6);
+	Opaque("画像◇津名川30", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇そうだな", 200, 0, false);
+	Opaque("研究員セリフ◇……よく", 200, 0, true);
+	Opaque("画像◇*25", 500, 0, true);
+
+	Delete("画像◇*25");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇感情の", 110, 293, 95, 257, 123, "PolyRect", 180, "<TYPE interval=75>感情の持ち方の違いさ");
+	wait 300;
+
+	Opaque("画像◇津名川30", 500, 1000, false);
+	WaitEffect("津名川セリフ◇感情の");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇彼女は", 110, 210, 233, 343, 155, "PolyRect", invalid, 
+	"<TYPE interval=75>彼女はエクストラたちを<BR>その目的どおり武器として<BR>扱っているし");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇こ", 110, 385, 330, 250, 130, "PolyRect", invalid, 
+	"<TYPE interval=75>こっちは<BR>そう思っていない");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇ただそれ", 110, 295, 450, 260, 123, "PolyRect", invalid, "ただそれだけのことさ");
+	WaitEffect("津名川◇*");
+
+	//区切
+
+	wait 500;
+
+	WaitKey();
+
+	wait 600;
+
+	Opaque("津名川セリフ◇感情の", 200, 0, false);
+	Opaque("津名川セリフ◇彼女は", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇こ", 200, 0, false);
+	Opaque("津名川セリフ◇ただそれ", 200, 0, true);
+	Opaque("画像◇津名川30", 500, 0, true);
+	wait 100;
+
+	Opaque("背景", 1500, 0, true);
+
+	CreateBalloon("研究員セリフ◇でも今", 110, 70, 140, 320, 160, "Ellipse", invalid, 
+	"<TYPE interval=65>でも今　..実戦テストを<BR>やるって事になると<BR>ツライですね");
+	WaitEffect("研究員セリフ◇*");
+	wait 400;
+
+	CreateBalloon("研究員セリフ◇これだけ", 110, 175, 260, 270, 123, "Ellipse", invalid, 
+	"<TYPE interval=67>これだけ差が<BR>ついていると<TYPE interval=60>･･･");
+	WaitEffect("研究員セリフ◇*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇そうなった", 110, 400, 370, 280, 140, "PolyRect", invalid, "<TYPE interval=77>そうなったらそうなったさ");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+
+	//追加（仮）
+	//SoundVolume( BGM1, 8000, 0);
+	SoundVolume( BGM0, 8000, 0);
+
+	WaitKey();
+
+	CreateColor("white", -1, 0, 0, 800, 600,"white");
+	Opaque("white", 0, 0, true);
+
+
+	wait 300;
+
+	Opaque("*セリフ*", 500, 0, true);
+	Delete("*セ*");
+	Opaque("white", 2500, 1000, true);
+	wait 500;
+
+
+	Delete("*");
+	
+}
+

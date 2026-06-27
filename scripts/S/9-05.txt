@@ -1,0 +1,478 @@
+
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+
+	// 5.バベルの粘土板を手に入れるスパッド。
+	CreateColor( "back", -15, 0, 0, 800, 600, #000000 );
+	SetBaseTextInterval( 65 );
+
+
+	CreateColorEx( "black", 101, 0, 0, 800, 600, #ffffff, "Sub" );
+
+	//追加
+	SoundPlayEx( BGM1, "M/BGM_31.ogg", 950, 0, 1000, true );
+	//SoundVolume( BGM1, 4000, 950);
+
+
+//9-5-1-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateWindow("①窓", 100, 40, 120, 800, 250, true);
+	CreateOutlineEx("①窓枠", 100, 40, 120, 800, 250, "Fade", #664422, 6);
+	CreateImage("①窓/背景", 100, -200, 0, "I09/9-5-1.bmp");
+	Opaque("①窓*", 0, 0, false);
+
+
+	CreateBalloon("セリフ◇バ", 101, 410, 315, 310, 142, "FlickerEllipse", invalid,"《塔之外壁》……<BR>已抵。");
+	CreateBalloon("セリフ◇そうか", 101, 70, 367, 280, 137, "Rock", invalid,"是，<BR>辛苦了。");
+	CreateBalloon("セリフ◇いえ", 101, 360, 447, 150, 90, "FlickerEllipse", invalid,"不敢当。");
+	Request("セリフ*","Erase");
+
+	wait 1000;
+
+	Opaque("①窓*", 0, 1000, false);
+	Opaque("black", 3000, 0, false);
+	Move("①窓/背景", 8000, @200, @0, false);
+
+
+	//変更（↓この辺一帯）
+	//wait 2500;
+	wait 500;
+	SoundPlayEx( SE1, "K/つかむ３.wav", 900, 0, 1000, false );
+	wait 200;
+	SoundPlayEx( SE0, "K/軍靴カチッ.wav", 1000, 0, 1000, false );
+
+
+	Request("セリフ◇バ","Enter");
+	WaitEffect( "セ*" );
+
+
+	//変更
+	wait 2000;
+
+	wait 800;
+
+	Request("セリフ◇そうか","Enter");
+	WaitEffect( "セ*" );
+
+	wait 800;
+
+	Request("セリフ◇いえ","Enter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-2-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateWindow("②窓", 100, 80, 0, 280, 380, true);
+	CreateOutlineEx("②窓枠", 100, 80, 0, 280, 380, "Fade", #664422, 6);
+	CreateImage("②窓/スパ", 100, 0, -88, "I09/9-5-2.bmp");
+	Opaque("②窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇バ", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇そうか", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇いえ", 300, 0, true);
+	Opaque("black", 1000, 1000, true);
+	Opaque("①窓*", 0, 0, true);
+	Delete("セ*");
+	Delete("①窓*");
+
+	CreateBalloon("セリフ◇それ", 101, 270, 140, 332, 175, "Rock", 147,"<TYPE interval=45>……</TYPE>，<BR>哈哈哈，于到手了。");
+	CreateBalloon("セリフ◇人", 101, 167, 312, 309, 140, "Rock", invalid,"人登神……<BR>最后的匙。");
+	Request("セリフ*","Erase");
+
+	Opaque("black", 0, 0, true);
+	wait 300;
+
+	Request("セリフ◇それ","Enter");
+	wait 300;
+
+	MoveEx("②窓/スパ", 4000, @0, @80, false, "Dec2");
+	Opaque("②窓*", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 500;
+
+	Request("セリフ◇人","Enter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-3-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateFrameEx("画像◇③", 100, 500, 400, "I09/9-5-3.bmp", "Fade", #664422,6);
+	Opaque("画像◇③", 0, 0, false);
+
+	wait 300;
+
+	Opaque("セリフ◇それ", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇人", 300, 0, true);
+	Delete("セ*");
+
+	CreateBalloon("セリフ◇この", 101, 370, 200, 233, 110, "Rock", invalid,"<TYPE interval=75>痕<TYPE interval=45>……</TYPE>");
+	CreateBalloon("セリフ◇共鳴", 101, 115, 290, 335, 150, "Rock", invalid,"<TYPE interval=75>是共率……<BR>化的痕迹。");
+	CreateBalloon("セリフ◇一方", 101, 180, 388, 317, 148, "Rock", invalid,"<TYPE interval=70>一方的共率升高，<BR>一方的率就会下降。");
+	Request("セ*","Erase");
+
+	wait 300;
+
+	Request("セリフ◇この","TapEnter");
+	wait 300;
+
+	Move("画像◇③", 5000, @0, 200, false);
+	Opaque("画像◇③", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	Request("セリフ◇共鳴","TapEnter");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	Request("セリフ◇一方","TapEnter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇この", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇共鳴", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇一方", 300, 0, true);
+	Delete("セ*");
+
+
+	CreateBalloon("セリフ◇知って", 101, 275, 275, 265, 120, "Rock", invalid,"知道？");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇古き", 101, 130, 390, 362, 163, "Rock", invalid,"在代，<BR>人是通波共……也就是<BR>心感来交流的。");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	WaitKey();
+
+//9-5-4-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateWindow("④窓", 100, 200, 100, 400, 380, true);
+	CreateOutlineEx("④窓枠", 100, 200, 100, 400, 380, "Fade", #664422, 6);
+	CreateImage("④窓/背景", 100, 0, -100, "I09/9-5-4.bmp");
+	Opaque("④窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇知って", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇古き", 300, 0, true);
+	Opaque("black", 1000, 1000, true);
+	Opaque("②窓*", 0, 0, false);
+	Opaque("画像◇③", 0, 0, true);
+	Delete("セ*");
+	Delete("②窓*");
+	Delete("画像◇③");
+
+	CreateBalloon("セリフ◇バベ", 101, 477, 153, 330, 135, "Rock", invalid,"然而……技的致，<BR>巴塔却成了悲。");
+	CreateBalloon("セリフ◇そして", 101, -17, 270, 450, 172, "Rock", invalid,"那个提升魂率的系……<BR>是以塔外人的魂牲的。");
+	CreateBalloon("セリフ◇外の", 101, 110, 435, 390, 145, "Rock", invalid,"失去了外部心感的人<BR>就是如今的……我的祖先。");
+	Request("セ*","Erase");
+
+	wait 500;
+
+	Request("セリフ◇バベ","Enter");
+	WaitEffect( "セ*" );
+
+	wait 800;
+	Opaque("black", 1500,0, false);
+	Move("④窓/背景", 7000, @0, @100, false);
+	Opaque("④窓*", 0, 1000, true);
+
+
+	Request("セリフ◇そして","Enter");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	Request("セリフ◇外の","Enter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-5-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateWindow("⑤窓", 100, 250, 0, 240, 600, true);
+	CreateOutlineEx("⑤窓枠", 100, 250, 0, 240, 600, "Fade", #664422, 6);
+	CreateImage("⑤窓/スパ", 100, -130, -100, "I09/9-5-5.bmp");
+	Opaque("⑤窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇バベ", 500, 0, false);
+	wait 50;
+	Opaque("セリフ◇そして", 500, 0, false);
+	wait 50;
+	Opaque("セリフ◇外の", 500, 0, true);
+	Opaque("④窓*", 1000, 0, true);
+	Delete("セ*");
+	Delete("④窓*");
+
+
+	CreateBalloon("セリフ◇今度", 101, 460, 122, 255, 125, "Rock", invalid,"<TYPE interval=80>而次要反来。");
+	CreateBalloon("セリフ◇全ての", 101, 70, 320, 280, 130, "Rock", invalid,"<TYPE interval=80>将全人……<BR>都提升至神。");	
+	CreateBalloon("セリフ◇世界に", 101, 417, 382, 360, 150, "Rock", invalid,"<TYPE interval=100>神的代……<BR>一个完美的世界将会生");
+	Request("セ*","Erase");
+
+	wait 100;
+
+	Request("セリフ◇今度","Enter");
+	WaitEffect( "セ*" );
+	wait 400;
+
+	MoveEx("⑤窓/スパ", 4500, -50, 0, false, "Dec2");
+	Opaque("⑤窓*", 500, 1000, true);
+	wait 1000;
+
+	Request("セリフ◇全ての","Enter");
+	WaitEffect( "セ*" );
+
+	wait 800;
+
+	Request("セリフ◇世界に","Enter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-6-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	wait 400;
+
+	Opaque("セリフ◇今度", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇全ての", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇世界に", 300, 0, true);
+	Opaque("black", 2500, 1000, true);
+	Opaque("⑤窓*", 0, 0, true);
+	Delete("セ*");
+	Delete("⑤窓*");
+
+	Opaque("black", 0, 0, true);
+	wait 800;
+
+
+	CreateBalloon("セリフ◇津名川", 101, 130, 160, 330, 150, "FlickerEllipse", invalid,"津名川的Extra……<BR>如何置？");
+	Request("セリフ◇津名川","Enter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇兎", 101, 400, 310, 300, 140, "FlickerEllipse", invalid,"《兔子》似乎……<BR>失了。");
+	Request("セリフ◇兎","Enter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-7-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateFrameEx("画像◇⑥", 100, 450, 30, "I09/9-5-6.bmp", "Fade", #664422,6);
+	Opaque("画像◇⑥", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇津名川", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇兎", 300, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇報告", 101, 212, 185, 310, 145, "Rock", invalid,"告我已<BR>收到了。");
+	wait 300;
+
+	Opaque("画像◇⑥", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇だが", 101, 137, 356, 243, 125, "Rock", invalid,"但先不用管。");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇奴等", 101, 245, 443, 280, 130, "Rock", invalid,"那人已……<BR>什都做不了了。");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇報告", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇だが", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇奴等", 300, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇こちら", 101, 163, 190, 350, 160, "Rock", invalid,"我……<BR>有艾的Extra。");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇こっち", 101, 320, 337, 300, 135, "Rock", invalid,"没必要主出……<BR>去和他交。");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-8-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateWindow("⑦窓", 100, 100, 100, 600, 190, true);
+	CreateOutlineEx("⑦窓枠", 100, 100, 100, 600, 190, "Fade",#664422, 6);
+	CreateImage("⑦窓/スパ", 100, 0, 0, "I09/9-5-7.bmp");
+	Opaque("⑦窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇こちら", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇こっち", 300, 0, true);
+	Opaque("画像◇⑥", 800, 0, true);
+	Delete("セ*");
+	Delete("画像◇⑥");
+	wait 100;
+
+	CreateBalloon("セリフ◇はい", 101, 170, 35, 230, 115, "FlickerEllipse", invalid,"是，<BR>明白了。");
+	wait 300;
+
+	Opaque("⑦窓*", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 600;
+
+	CreateBalloon("セリフ◇それと", 101, 175, 255, 290, 130, "FlickerEllipse", invalid,"外……<BR>于格拉姆的事。");
+	WaitEffect( "セ*" );
+
+	wait 500;
+
+	CreateBalloon("セリフ◇古痕", 101, 30, 360, 335, 150, "FlickerEllipse", invalid,"从占研究所<BR>那起，<BR>他就下落不明了。");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇おそらく", 101, 420, 357, 290, 135, "FlickerEllipse", invalid,"恐怕是提前<BR>察到了。");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-5-9-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	wait 400;
+
+	Opaque("セリフ◇はい", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇それと", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇古痕", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇おそらく", 300, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇あの", 101, 140, 290, 327, 153, "Rock", invalid,"那个老子真是次都……<BR>人操心。");
+	WaitEffect( "セ*" );
+
+	wait 500;
+
+	CreateBalloon("セリフ◇見つかり", 101, 300, 415, 273, 130, "Rock", invalid,"一旦，<BR>立刻抓捕。");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇あの", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇見つかり", 300, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇奴", 101, 225, 285, 303, 150, "Rock", invalid,"那家本身……<BR>已没什力量了。");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇だが", 101, 45, 370, 370, 180, "Rock", invalid,"但是……了<BR>那家至今止的成果<BR>至少在祝福的瞬<BR>就他");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇それまで", 101, 415, 465, 263, 125, "FlickerEllipse", invalid,"也就是<BR>要在那之前，");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+	Opaque("セリフ◇奴", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇だが", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇それまで", 300, 0, false);
+	Opaque("black", 2000, 1000, true);
+	Opaque("⑦窓*", 0, 0, true);
+	wait 300;
+
+
+	CreateBalloon("セリフ◇そういう", 101, 222, 215, 273, 133, "Rock", invalid,"就是回事");
+	Request("セリフ◇そういう","Enter");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇そういう", 800, 0, true);
+	Delete("セ*");
+	wait 100;
+
+
+	//追加
+	SoundVolume( BGM1, 8000, 0 );
+
+	wait 1000;
+	Delete("*");
+
+}

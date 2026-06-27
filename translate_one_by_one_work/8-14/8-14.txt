@@ -1,0 +1,970 @@
+//8-14. エクストラと荒山との対決
+//8-15. エクストラにレクチャーする荒山
+//２シーン合併・簡略化
+
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "黒", 200, 0, 0, 800, 600, black );
+	
+	//背景：寺
+	CreateImage( "背景", -10, 0, 0, "B/temple.bmp" );
+	
+	CreateWindow( "荒山", 100, 160, 140, 480, 320, true );
+	CreateImage( "荒山/Image", 100, 0, -1020, "I08/8-14-2.bmp" );
+	Opaque( "荒山", 0, 0, false );
+	
+	CreateWindow( "窓", 100, 100, 60, 600, 400, true );
+	CreateImage( "窓/Image", 100, -20, -20, "I08/8-14-3.bmp" );
+	Opaque( "窓", 0, 0, false );
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+	SoundPlayEx( BGM1, "M/BGM_27.ogg", 950, 0, 1000, true);
+
+
+	Draw();
+	
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ2-1～2-3（順番入れ替え）
+	
+	Opaque( "黒", 1500, 0, true );
+
+	//変更
+	SoundPlayEx( SE0, "K/鉄板殴りori.wav", 900, 0, 900, false);
+	wait 300;
+	SoundPlayEx( SE1, "K/ジェット飛来２.wav", 1000, 0, 1000, false);
+
+	Opaque( "荒山", 500, 1000, false );
+	MoveEx( "荒山/Image", 1300, @0, 0, true, Acc4 );
+	
+	wait 100;
+	
+	Opaque( "荒山", 300, 0, false );
+
+	wait 500;
+	
+	Opaque( "窓", 300, 1000, false );
+
+
+	//SE: ドガッ
+	//変更
+	SoundPlayEx( SE2, "K/ダイナマイト２.wav", 1000, 0, 1000, false);
+
+
+	MoveEx( "窓", 800, @0, @40, false, DecSin );
+	ShakeMove( "窓/Image", 800, @0, @0, 20, 20, 0, 0, true );
+	
+	wait 300;
+	
+	//-----
+//	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-1～1-3（順番入れ替え）
+	
+	Delete( "荒山" );
+	
+	CreateImage( "寺", 99, 0, 100, "I08/8-01-5.bmp" );
+	Opaque( "寺", 0, 0, false );
+	
+	CreateImage( "a透花", 100, 130, 80, "I08/8-14-1a.bmp" );
+	CreateImage( "a沙友", 100, 70, 220, "I08/8-14-1c.bmp" );
+	CreateImage( "aエマ", 100, 130, 360, "I08/8-14-1b.bmp" );
+	CreateImage( "a荒山", 100, 540, 150, "I08/8-14-1d.bmp" );
+	Opaque( "a*", 0, 0, false );
+	
+	Draw();
+	
+	Opaque( "窓", 1500, 0, false );
+	
+	wait 500;
+	
+	Opaque( "寺", 300, 1000, true );
+	
+	Opaque( "a透花", 300, 1000, false );
+	MoveEx( "a透花", 800, 80, @0, false, Dec4 );
+	wait 300;
+	Opaque( "a沙友", 300, 1000, false );
+	MoveEx( "a沙友", 800, 20, @0, false, Dec4 );
+	wait 300;
+	Opaque( "aエマ", 300, 1000, false );
+	MoveEx( "aエマ", 800, 80, @0, false, Dec4 );
+	
+	wait 800;
+	
+	Opaque( "a荒山", 500, 1000, false );
+	MoveEx( "a荒山", 1000, 590, @0, true, Dec2 );
+	
+	wait 200;
+	
+	CreateBalloon( "エマ◇荒山", 101, 310, 290, 220, 120, "Ellipse", invalid, "荒山<TYPE interval=30>･･･" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "透花◇なぜ", 101, 310, 110, 260, 150, "Ellipse", invalid, 
+		"<TYPE interval=50>なぜわたし達の<BR>邪魔をするの？" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "荒山◇約束", 101, 560, 50, 240, 120, "Clay", invalid, "約束だからな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*約束", 300, 0, false );
+	wait 50;
+	Opaque( "*なぜ", 300, 0, false );
+	wait 50;
+	Opaque( "*◇荒山", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "窓" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇約束？", 101, 380, -10, 220, 120, "PolyRect", invalid, "約束？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "荒山◇まあ", 101, 360, 390, 280, 150, "Clay", invalid, "まあそれも<BR>どうでもいいことだ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-1,2
+	
+	Opaque( "a*", 300, 0, false );
+	Opaque( "*約束？", 300, 0, false );
+	Opaque( "*まあ", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "a*" );
+	
+	CreateImage( "荒山２", 100, 800, 100, "I08/8-14-4.bmp" );
+	CreateBalloon( "荒山◇行くぞ", 101, 440, 30, 300, 150, "Ice", invalid, "<FONT size=26><B><TYPE interval=30>行くぞ！" );
+	CreateBalloon( "沙友◇くぅ", 101, 250, 440, 160, 120, "SpineEllipse", invalid, "くぅ！" );
+	Request( "*◇*", "Erase" );
+	
+	CreateWindow( "沙友", 100, 130, 300, 400, 240, true );
+	CreateImage( "沙友/Image", 100, -120, 0, "I08/8-14-5.bmp" );
+	Opaque( "沙友", 0, 0, false );
+	
+	Draw();
+	
+	MoveEx( "荒山２", 500, 0, @0, false, Dec3 );
+
+
+	//変更
+	SoundPlayEx( SE0, "K/知佳パンチ.wav", 1000, 0, 1000, false);
+
+
+	Request( "*行くぞ", "ShockEnter" );
+	WaitEffect( "*行くぞ" );
+	
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE1, "K/叩きのめすecho.wav", 1000, 0, 1000, false);
+
+
+	Request( "*くぅ", "Show" );
+	Opaque( "沙友", 0, 1000, false );
+	ShakeMove( "沙友", 500, 360, @0, 10, 40, 0, 0, true );
+	MoveEx( "沙友/Image", 500, -20, @0, false, Dec2 );
+	
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-3
+	
+	Opaque( "*行くぞ", 300, 0, false );
+	Opaque( "*くぅ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "透花", 100, 400, 60, "I08/8-14-6.bmp" );
+	Opaque( "透花", 0, 0, false );
+	
+	CreateImage( "エマ", 100, -300, 360, "I08/8-14-7.bmp" );
+	Opaque( "エマ", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "透花◇沙友！", 101, 410, 30, 240, 130, "Ellipse", invalid, "<FONT size=22>沙友！" );
+	CreateBalloon( "エマ◇この", 101, 350, 370, 240, 130, "Ellipse", invalid, "この！" );
+	Request( "*◇*", "Erase" );
+	
+	Draw();
+	
+	Opaque( "荒山２", 700, 0, false );
+	Opaque( "沙友", 700, 0, false );
+	wait 300;
+	Opaque( "透花", 500, 1000, false );
+	MoveEx( "透花", 700, 120, @0, false, Dec4 );
+	wait 200;
+	
+	Request( "*沙友！", "ShockEnter" );
+	WaitEffect( "*沙友！" );
+	
+	wait 200;
+	
+	Opaque( "エマ", 0, 1000, false );
+	MoveEx( "エマ", 500, 0, @0, false, Acc3 );
+	
+	Request( "*この", "TapEnter" );
+	WaitEffect( "*" );
+	
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-1
+	
+	Opaque( "*沙友！", 300, 0, false );
+	Opaque( "透花", 300, 0, false );
+	Opaque( "*この", 300, 0, false );
+	Opaque( "寺", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "透花" );
+	Delete( "寺" );
+	Delete( "沙友" );
+	Delete( "荒山２" );
+	
+	CreateWindow( "エマ２", 100, 260, 300, 220, 300, true );
+	CreateImage( "エマ２/Image", 100, -240, 0, "I08/8-14-8.bmp" );
+	Opaque( "エマ２", 0, 0, false );
+	
+	CreateWindow( "荒山", 100, 380, 160, 340, 280, true );
+	CreateImage( "荒山/Image", 100, -140, 0, "I08/8-14-8b.bmp" );
+	Opaque( "荒山", 0, 0, false );
+
+	Draw();
+	
+	
+	CreateBalloon( "エマ◇はあ", 101, 30, 70, 300, 150, "Ellipse", invalid, "<FONT size=22>はぁぁぁぁ！" );
+	
+	Opaque( "エマ", 500,0, false );
+
+
+	//変更
+	SoundPlayEx( SE1, "K/パンチ連打.wav", 1000, -800, 1000, false);
+	SoundPan( SE1, 2000, 0 );
+
+
+	Opaque( "エマ２", 300, 1000, false );
+	MoveEx( "エマ２", 1000, @0, 80, false, Acc3 );
+	MoveEx( "エマ２/Image", 700, 0, @0, false, Dec2 );
+
+
+	//変更
+	//WaitAction( "エマ２" );
+	SoundPlayEx( SE2, "K/パンチ連打.wav", 1000, 0, 1000, false);
+	SoundPan( SE2, 2000, 800 );
+
+	
+	Opaque( "荒山", 100, 1000, false );
+	MoveEx( "荒山/Image", 1000, 0, @0, false, Acc3 );
+	HermiteMove( "荒山", 1000, ( 380, 160 ){ 120, 0 }( 500, 40 ){ 0, -120 }, false );
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-2,3
+	
+	CreateColor( "白", 200, 0, 0, 800, 600, white );
+	CreateImage( "ガッ", 100, 80, 60, "I08/8-14-9.bmp" );
+	Delete( "荒山" );
+	Delete( "エマ*" );
+	Draw();
+	wait 100;
+
+
+	//変更
+	SoundPlayEx( SE1, "K/投げ飛ばす.wav", 1000, 0, 1000, false);
+	WaitPlay( SE1 );
+	SoundPlayEx( SE0, "K/荒山じゃりっ.wav", 1000, 0, 1000, false);
+
+
+	Opaque( "白", 300, 0, true );
+	
+	wait 300;
+	
+	CreateBalloon( "荒山◇ふっ", 101, 460, 50, 220, 140, "Clay", invalid, 
+		"ふっ<TYPE interval=30>･･･</FONT>..<BR>話にならんな" );
+	WaitEffect( "*" );
+	
+	wait 400;
+
+	CreateBalloon( "荒山◇お前", 101, 430, 190, 300, 150, "Clay", invalid, 
+		"<TYPE interval=50>お前が追い求めてきた<BR>ものはこの程度か" );
+	WaitEffect( "*" );	
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ5-1
+	
+	Opaque( "*ふっ", 300, 0, false );
+	wait 50;
+	Opaque( "*お前", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇僕は", 101, 480, 30, 300, 160, "PolyRect", invalid, 
+		"<TYPE interval=40>僕はお前のように<BR>力を追い求めてきた<BR>わけじゃない！" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "荒山◇そんな", 101, 410, 210, 230, 140, "Clay", invalid, "そんなのは<BR>言い訳に過ぎん" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "荒山◇行き", 101, 480, 300, 300, 120, "Clay", invalid, "行き着くところは同じさ" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "津名川◇沈黙", 101, 410, 440, 220, 120, "PolyRect", invalid, "<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ5-2
+	
+	Opaque( "*僕は", 300, 0, false );
+	wait 50;
+	Opaque( "*そんな", 300, 0, false );
+	wait 50;
+	Opaque( "*行き", 300, 0, false );
+	wait 50;
+	Opaque( "*沈黙", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "エマ◇ふん", 101, 30, 420, 300, 150, "Ellipse", 50, 
+		"ふん<TYPE interval=30>･･･</TYPE>..なによ...　自分が<BR>実験に失敗したからって" );
+	WaitEffect( "*" );
+
+	wait 400;
+
+	CreateBalloon( "エマ◇単なる", 101, 240, 490, 240, 130, "Ellipse", invalid, 
+		"<TYPE interval=40>単なる負け惜しみ<BR>じゃない" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ5-3
+	
+	Opaque( "*ふん", 300, 0, false );
+	wait 50;
+	Opaque( "*単なる", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "透花", 100, 60, -200, "I08/8-14-10.bmp" );
+	Opaque( "透花", 0, 0, false );
+	CreateImage( "沙友", 100, 500, 520, "I08/8-14-11.bmp" );
+	Opaque( "沙友", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "透花◇私達", 101, 260, 100, 270, 160, "Ellipse", invalid, 
+		"<TYPE interval=40>わたし達は.<BR>あなたみたいには<BR>ならない" );
+	CreateBalloon( "沙友◇さゆは", 101, 260, 410, 260, 130, "Ellipse", invalid, 
+		"<TYPE interval=50>さゆはさゆだもん" );
+	Request( "*◇*", "Erase" );
+	
+	Draw();
+	
+	wait 300;
+	
+	Opaque( "透花", 300, 1000, false );
+	MoveEx( "透花", 700, @0, 0, false, Dec3 );
+	
+	wait 500;
+	
+	Request( "*私達", "TapEnter" );
+	WaitEffect( "*私達" );
+	
+	wait 300;
+	
+	Opaque( "沙友", 300, 1000, false );
+	MoveEx( "沙友", 700, @0, 320, false, Dec3 );
+	
+	wait 500;
+	
+	Request( "*さゆは", "TapEnter" );
+	WaitEffect( "*さゆは" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "透花", 300, 0, false );
+	wait 50;
+	Opaque( "*私達", 300, 0, false );
+	wait 50;
+	Opaque( "沙友", 300, 0, false );
+	wait 50;
+	Opaque( "*さゆは", 300, 0, false );
+	wait 50;
+	Opaque( "ガッ", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "ガッ" );
+	Delete( "沙友" );
+	Delete( "透花" );
+	
+	CreateImage( "荒山", 100, 600, 150, "I08/8-15-8.bmp" );
+	Opaque( "荒山", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "荒山◇おもしろい", 101, 210, 120, 220, 120, "Clay", invalid, "おもしろい" );
+	CreateBalloon( "荒山◇これが", 101, 250, 220, 270, 150, "Clay", invalid, "これがお前の答えか...<BR>津名川宗慈" );
+	Request( "*◇*", "Erase" );
+	
+	Draw();
+	wait 300;
+	
+	Opaque( "荒山", 500, 1000, false );
+	MoveEx( "荒山", 800, 500, @0, false, Dec2 );
+	
+	Request( "*おもしろい", "TapEnter" );
+	WaitEffect( "*おもしろい" );
+	
+	wait 400;
+	
+	Request( "*これが", "TapEnter" );
+	WaitEffect( "*これが" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*おもしろい", 300, 0, false );
+	wait 50;
+	Opaque( "*これが", 300, 0, true );
+	Delete( "*◇*" );
+	
+//===================================================
+//ここから8-15に移行
+	
+	CreateImage( "お顔", 100, 360, 140, "I08/8-15-1.bmp" );
+	Opaque( "お顔", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "荒山◇そもそも", 101, 40, 50, 370, 170, "Clay", invalid, 
+		"<TYPE interval=50>いいか...　お前達はエクストラを<BR>単なる強化された人間と<BR>思っているようだが" );
+	CreateBalloon( "荒山◇その", 101, 160, 170, 250, 150, "Clay", invalid, 
+		"<TYPE interval=50>その捉え方は<BR>まるで的外れだ" );
+	CreateBalloon( "荒山◇エクストラ", 101, 350, 320, 320, 160, "Clay", invalid, 
+		"<TYPE interval=50>エクストラにはエクストラ<BR>にしかない感覚がある" );
+	Request( "*◇*", "Erase" );
+	
+	Draw();
+	
+	MoveEx( "荒山", 800, 330, @0, false, Acc2 );
+	wait 600;
+	
+	Opaque( "お顔", 500, 1000, false );
+	MoveEx( "お顔", 800, @0, 60, false, Dec2 );
+	
+	wait 150;
+	Opaque( "荒山", 300, 0, false );
+	
+	WaitMove( "*" );
+	wait 100;
+	
+	Move( "お顔", 4000, 440, @0, false );
+	
+	Request( "*そもそも", "TapEnter" );
+	WaitEffect( "*そもそも" );
+	
+	wait 50;
+	
+	Request( "*その", "TapEnter" );
+	WaitEffect( "*その" );
+	
+	wait 700;
+	
+	Request( "*エクストラ", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*そもそも", 300, 0, false );
+	wait 50;
+	Opaque( "*その", 300, 0, false );
+	wait 50;
+	Opaque( "*エクストラ", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "荒山" );
+	
+	CreateImage( "おてて", 100, 40, 360, "I08/8-15-2.bmp" );
+	Opaque( "おてて", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "荒山◇私は", 101, 50, 20, 330, 150, "Clay", invalid, 
+		"<TYPE interval=50>私は元々人間だったからこそ<BR>気づくことができた" );
+	CreateBalloon( "荒山◇エクストラの", 101, 110, 120, 360, 160, "Clay", invalid, 
+		"<TYPE interval=50>エクストラの特殊な知覚の前に..<BR>従来の考え方など無意味なのだ" );
+	CreateBalloon( "荒山◇この", 101, 420, 330, 300, 150, "Clay", invalid, 
+		"<TYPE interval=50>この知覚を生かせば<BR>最大限に力を引き出せる" );
+	Request( "*◇*", "Erase" );
+	
+	Draw();
+	wait 300;
+	
+	Opaque( "おてて", 500, 1000, false );
+	Move( "おてて", 1500, @0, 300, false );
+	
+	Request( "*私は", "TapEnter" );
+	WaitEffect( "*私は" );
+	
+	wait 500;
+	
+	Request( "*エクストラの", "TapEnter" );
+	WaitEffect( "*エクストラの" );
+	
+	wait 700;
+	
+	Opaque( "おてて", 700, 0,false );
+	
+	Request( "*この", "TapEnter" );
+	WaitEffect( "*この" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*私は", 300, 0, false );
+	wait 50;
+	Opaque( "お顔", 300, 0, false );
+	wait 50;
+	Opaque( "*エクストラの", 300, 0, false );
+	wait 50;
+	Opaque( "*この", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "おてて" );
+	
+	CreateWindow( "エマ", 100, 60, 40, 440, 280, true );
+	CreateNode( "エマ/中心", 100, 270, 140 );
+	CreateImage( "エマ/中心/Image", 100, -270, -140, "I08/8-15-3.bmp" );
+	Zoom( "エマ/中心", 0, 2400, false );
+	Opaque( "エマ", 0, 0, false );
+	
+	CreateColorEx( "白加算", 200, 0, 0, 800, 600, white, "Add" );
+	Opaque( "白加算", 0, 0, false );
+	
+	Draw();
+	
+	wait 300;
+	
+	CreateBalloon( "荒山◇わかる", 201, 530, 180, 220, 120, "Clay", invalid, "<TYPE interval=50>わかるか？" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "荒山◇お前達", 201, 320, 330, 320, 150, "Clay", invalid, 
+		"<TYPE interval=50>お前達と私とでは<BR>それほど能力に差はない" );
+	WaitEffect( "*" );
+	
+	wait 200;
+
+
+	//SE: パシッ
+	//変更
+	SoundPlayEx( SE0, "K/叩きのめす.wav", 1000, 0, 1000, false);
+
+
+	Opaque( "エマ", 0, 1000, false );
+	Draw();
+	Opaque( "白加算", 0, 1000, false );
+	Draw();
+	Opaque( "白加算", 150, 0, false );
+	wait 100;
+	Zoom( "エマ/中心", 250, 1000, true );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*わかる", 300, 0, false );
+	wait 50;
+	Opaque( "エマ", 300, 0, false );
+	wait 50;
+	Opaque( "*お前達", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "エマ" );
+	
+	CreateImage( "荒山", 97, 800, 120, "I08/8-15-5a.bmp" );
+	Draw();
+	
+	wait 300;
+	
+	MoveEx( "荒山", 500, 0, @0, true, Dec4 );
+	
+	CreateBalloon( "荒山◇目で", 101, 190, 50, 220, 120, "Clay", invalid, "<TYPE interval=40>目で追うな" );
+	WaitEffect( "*目で" );
+	
+	wait 400;
+	
+	CreateBalloon( "荒山◇空間", 101, 310, 440, 220, 130, "Clay", invalid, "<TYPE interval=40>空間を見ろ" );
+	WaitEffect( "*空間" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*◇*", 200, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "b荒山腕", 98, 340, 120, "I08/8-15-5c.png" );
+	CreateImage( "b沙友足１", 99, 400, 120, "I08/8-15-5b.png" );
+	CreateImage( "b沙友足２", 100, 320, 120, "I08/8-15-5d.png" );
+	Opaque( "b*", 0, 0, false );
+	
+	CreateImage( "沙友", 100, 60, 0, "I08/8-15-6.bmp" );
+	Opaque( "沙友", 0, 0, false );
+	
+	Draw();
+	
+	//SE: ビュッ
+	//不要（下のとかぶるので）
+	
+	Opaque( "b沙友足１", 100, 1000, true );
+	Draw();
+
+
+	//SE: ガッ
+	//変更
+	SoundPlayEx( SE0, "K/叩きのめす.wav", 1000, 0, 800, false);
+
+
+	Opaque( "b荒山腕", 0, 1000, false );
+	Move( "b荒山腕", 100, @-20, @0, false );
+	Opaque( "b沙友足２", 0, 1000, true );
+	Draw();
+	
+	Opaque( "b沙友足１", 800, 0, true );
+	
+	wait 500;
+	
+	Opaque( "b沙友足２", 500, 0, false );
+	Opaque( "沙友", 500, 1000, false );
+	Move( "沙友", 800, @-20, @0, false );
+	
+	wait 300;
+	
+	CreateBalloon( "沙友◇驚き", 101, 160, 160, 220, 120, "Potato", invalid, "<TYPE interval=30>･･････</TYPE>！" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*驚き", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "b沙友足*" );
+	
+	wait 300;
+	
+	
+	CreateBalloon( "荒山◇物理", 101, 240, 0, 290, 130, "Clay", invalid, "<TYPE interval=40>物理的な感覚は捨てろ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "荒山◇力の", 101, 410, 60, 310, 140, "Clay", invalid, "<TYPE interval=40>力の密度を感じるんだ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "荒山◇そうすれば", 101, 210, 430, 320, 160, "Clay", invalid, 
+		"<TYPE interval=50>そうすれば.　ずっとマシに<BR>動けるはずだ！" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "白", 500, 1000, true );
+	Delete( "沙友" );
+	Delete( "*荒山*" );
+	
+	CreateImage( "津名川", 100, 60, -200, "I08/8-15-7.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	CreateImage( "荒山", 100, 480, 400, "I08/8-15-8.bmp" );
+	Opaque( "荒山", 0, 0, false );
+	Draw();
+	wait 500;
+	Opaque( "白", 500, 0, true );
+	
+	Opaque( "津名川", 300, 1000, false );
+	MoveEx( "津名川", 800, @0, 0, false, Dec3 );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇なぜ", 101, 365, 45, 300, 140, "Ice", invalid, 
+		"<TYPE interval=40>一体何が言いたい！" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	Opaque( "荒山", 300, 1000, false );
+	MoveEx( "荒山", 800, @0, 200, false, Dec2 );
+	
+	wait 500;
+	
+	CreateBalloon( "荒山◇レクチャー", 101, 250, 270, 230, 120, "Clay", invalid, "レクチャーだよ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "荒山◇お前", 101, 220, 390, 330, 170, "Clay", invalid, 
+		"お前達のふがいない姿を<BR>見ていると.　品藤が哀れに<BR>思えてな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*なぜ", 300, 0, false );
+	wait 50;
+	Opaque( "*レクチャー", 300, 0, false );
+	wait 50;
+	Opaque( "*お前", 300, 0, true );
+	
+	wait 300;
+	
+	CreateBalloon( "荒山◇まあいい", 101, 210, 410, 330, 150, "Clay", invalid, 
+		"まあいい..　今日はこの辺に<BR>しといてやろう" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "荒山◇古痕", 101, 170, 300, 300, 150, "Clay", invalid, "古痕の最後も.見届けねば<BR>ならんからな" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇なんだと", 101, 350, 40, 250, 140, "Ice", invalid, "なんだと？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*まあいい", 300, 0, false );
+	wait 50;
+	Opaque( "*古痕", 300, 0, false );
+	wait 50;
+	Opaque( "*なんだと", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateWindow( "荒山窓", 100, 0, 140, 800, 320, false );
+	CreateImage( "荒山窓/Image", 100, 0, 140, "I08/8-15-9.bmp" );
+	Opaque( "荒山窓/Image", 0, 0, false );
+	Draw();
+	
+	wait 300;
+	
+	Opaque( "津名川", 1200, 0, false );
+	Opaque( "荒山", 1200, 0, false );
+	
+	wait 700;
+	
+	Opaque( "荒山窓/Image", 1200, 1000, false );
+	
+	wait 500;
+	
+	CreateBalloon( "荒山◇とうとう", 101, 80, 30, 300, 140, "Clay", invalid, 
+		"とうとう軍が動き始めた<BR>のだぞ..　津名川宗慈" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "荒山◇お前が", 101, 50, 360, 300, 140, "Clay", invalid, 
+		"お前がくだらんことで<BR>悩んでいるうちに" );
+	WaitEffect( "*" );
+	
+	wait 100;
+	
+	CreateBalloon( "荒山◇もはや", 101, 190, 440, 370 ,160, "Clay", invalid, 
+		"もはや.誰もが引き返せない道へ<BR>入っていったということだ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*とうとう", 300, 0, false );
+	wait 50;
+	Opaque( "*お前が", 300, 0, false );
+	wait 50;
+	Opaque( "*もはや", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "津名川" );
+	Delete( "荒山" );
+	
+	CreateBalloon( "荒山◇その責任", 101, 80, 50, 280, 140, "Clay", invalid, 
+		"その責任を<BR>お前はどうとる？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇沈黙", 101, 15, 250, 260, 140, "PolyRect", invalid, 
+		"<TYPE interval=50>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*その責任", 300, 0, false );
+	wait 50;
+	Opaque( "*沈黙", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	ZoomEx( "荒山窓", 800, 1000, 250, false, Dec2 );
+	MoveEx( "荒山窓", 800, @0, @110, true, Dec2 );
+	
+	wait 200;
+	
+	CreateBalloon( "荒山◇ここまで", 101, 90, 30, 250, 130, "Clay", invalid, 
+		"わからんか,<BR>哀れなやつだ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "荒山◇ならば", 101, 375, 400, 360, 150, "Clay", invalid, 
+		"ならば自分の目で見るといい,..<BR>古い痕が身体から消える瞬間を" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+
+
+	//変更
+	SoundVolume( BGM1, 8000, 0 );
+
+
+	Opaque( "*ここまで", 300, 0, false );
+	wait 50;
+	Opaque( "*ならば", 300, 0, true );
+	Delete( "*◇*" );
+	
+	MoveEx( "荒山窓", 500, @0, @40, false, Linear );
+	ZoomEx( "荒山窓", 500, 1000, 0, true, Linear );
+	Opaque( "白", 2000, 1000, true );
+	
+	wait 1000;
+	
+	SoundStop( BGM0 );
+	SoundStop( BGM1 );
+	
+	Delete( "*" );
+}
+

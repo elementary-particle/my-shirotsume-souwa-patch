@@ -1,0 +1,228 @@
+
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// ６．キッチン
+
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "背", -20, 0, 0, 800, 600, "white" );
+
+// 背景指定
+
+	CreateImage("背景", -10, 0, 0, "B/kitchen.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+// １段落準備
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_16.ogg", 950, 0, 1000, true );
+
+// 透花が淡々と何かを考えてるような表情
+// 洗面器に水をためている
+
+	//追加
+	SoundPlayEx( SE1, "K/水道２cut.wav", 900, 0, 1000, false );
+
+	wait 1000;
+
+	CreateFrameEx( "洗面器", 100, 470, 320, "I04/4-6-1.bmp", "Vivide", white, 2 );
+	Opaque("洗面器", 0, 0, false);
+	Opaque("洗面器", 500, 1000, false);
+	
+	wait 500;
+	
+	CreateFrameEx( "透花", 100, 100, 0, "I04/4-6-2.bmp", "Fade", #886644, 8 );
+	Opaque("透花", 0, 0, false);
+	Opaque("透花", 500, 1000, false);
+	
+	wait 1000;
+
+	CreateBalloon("透花セリフ◇･･････", 101, 370, 70, 250, 120, "Ellipse", 210, "<TYPE interval=30>･･････");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque("透花セリフ*", 300, 0, true);
+	Opaque("洗面器", 300, 0, true);
+	
+	Delete( "洗面器" );
+
+	//追加
+	SoundVolume( SE1, 8000, 0 );
+	wait 1000;
+	SoundStop( SE1 );
+	
+	wait 700;
+
+	CreateImage( "沙友", 100, 440, 40, "I04/4-6-2b.png" );
+	Opaque("沙友", 0, 0, false);
+	Opaque("沙友", 500, 1000, false);
+	
+	CreateBalloon("沙友セリフ◇とーか", 101, 480, 280, 250, 130, "Ellipse", 80, "とーか？,<BR>せんせいは？");
+	WaitAction("*");
+
+	wait 700;
+
+	CreateBalloon("透花セリフ◇ご主人様", 101, 0, 345, 290, 140, "Ellipse", invalid, 
+	"ご主人様<BR>今病気だから<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 300;
+
+	CreateBalloon( "透花セリフ◇あんまり", 101, 110, 435, 330, 130, "Ellipse", invalid, 
+	"あんまり我侭言っちゃ<BR>駄目だよ" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "沙友セリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "*ご主人様", 300, 0, false );
+	wait 50;
+	Opaque( "*あんまり", 300, 0, true );
+	
+	Opaque("沙友", 500, 0, false);
+	Opaque("透花", 500, 0, true);
+	
+	Delete( "沙友" );
+	Delete( "透花" );
+
+	CreateFrame( "エマと沙友", 100, 75, 80, "I04/4-6-3.bmp" );
+	Opaque("エマと沙友", 0, 0, false);
+	Opaque("エマと沙友", 500, 1000, false);
+	
+	wait 500;
+
+	CreateBalloon( "沙友セリフ◇びょーき", 101, 615, 135, 200, 140, "Ellipse", 220, "びょ－き<BR>いたいの？" );
+	WaitAction("*");
+
+	wait 700;
+
+	CreateBalloon( "エマセリフ◇頭が", 101, 15, 360, 280, 120, "Ellipse", 80, "頭が痛くなるらしいよ" );
+	WaitAction("*");
+
+	wait 700;
+
+	CreateBalloon( "エマセリフ◇だから", 101, 120, 430, 310, 130, "Ellipse", invalid, "だから今日は私達も<BR>静かにしてよう？");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+
+	Opaque( "沙友セリフ*", 300, 0, false );
+	wait 100;
+	Opaque( "*頭が", 300, 0, false );
+	wait 200;
+	Opaque( "*だから", 300, 0, true );
+	
+	Opaque( "エマと沙友", 300, 0, true );
+	
+	Delete( "エマと沙友" );
+	Delete( "*セリフ*");
+
+	CreateFrame( "沙友", 100, 460, -100, "I04/4-6-4.bmp" );
+	Opaque("沙友", 0, 0, false);
+	Opaque("沙友", 500, 1000, false);
+	MoveEx( "沙友", 600, @0, 0, true, "Dec2" );
+
+	CreateBalloon("沙友セリフ◇うん", 101, 260, 40, 250, 150, "Ellipse", invalid, 
+	"うん<TYPE interval=30>･･････</TYPE>..<BR>こまーたねぇ<TYPE interval=30>･･････");
+	WaitAction("*");
+
+	wait 700;
+
+	CreateImage( "透花", 100, 60, 600, "I04/4-6-5.png" );
+	Opaque("透花", 0, 0, false);
+	Opaque("透花", 500, 1000, false);
+	MoveEx( "透花", 600, @0, 260, true, "Dec2" );
+
+	CreateBalloon("透花セリフ◇じゃ", 101, 300, 322, 292, 130, "Dumpling", 180, "じゃ　..お水とか<BR>..持っていくね");
+	WaitAction("*");
+
+	wait 500;
+	
+	CreateBalloon("透花セリフ◇沙友も", 101, 356, 410, 290, 130, "Dumpling", invalid, "沙友も来る？..<BR>エマは？");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "沙友セリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "*じゃ", 300, 0, false );
+	wait 50;
+	Opaque( "*沙友も", 300, 0, true );
+	
+	MoveEx( "沙友", 600, @0, -300, true, "Dec2" );
+	WaitAction("沙友");
+	Delete("沙友");
+	wait 300;
+
+	CreateFrame( "エマ", 100, 440, -100, "I04/4-6-6.bmp" );
+	Opaque("エマ", 0, 0, false);
+	Opaque("エマ", 500, 1000, false);
+	MoveEx( "エマ", 800, @0, 0, true, "Dec2" );
+
+	CreateBalloon( "エマセリフ◇ん･･････", 101, 230, 37, 272, 140, "Dumpling", 320, "ん<TYPE interval=30>･･････,<BR>私は後でいいや");
+	Request("エマセリフ◇ん･･････","Enter");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon( "透花セリフ◇そう", 101, 330, 330, 180, 100, "Ellipse", invalid, "そう？" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque( "エマセリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "透花セリフ*", 300, 0, true );
+	
+	Opaque( "透花セリフ*", 300, 0, false );
+	MoveEx( "エマ", 700, @0, -400, false, "Dec2" );
+	WaitMove("エマ");
+	Delete( "エマ" );
+
+	CreateImage( "沙友", 100, 440, -100, "I04/4-6-2b.png" );
+	Opaque("沙友", 0, 0, false);
+	Opaque("沙友", 500, 1000, false);
+	MoveEx( "沙友", 600, @0, 0, true, "Dec2" );
+
+	wait 500;
+
+	CreateBalloon("沙友セリフ◇いく", 101, 180, 50, 280, 130, "Ellipse", invalid, 
+	"<FONT size=18>さゆはいくです！");
+	Request("沙友セリフ◇いく","BoundEnter");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+	Opaque("*セリフ*", 200, 0, false);
+	Opaque("沙友*", 500, 0, false);
+	Opaque("透花*", 500, 0, true);
+	Opaque("背景", 1500, 0, true);
+	
+	//追加
+	SoundVolume( BGM0, 4000, 0 );
+	wait 1000;
+	SoundStop( BGM0 );
+	
+	Delete("*");
+}

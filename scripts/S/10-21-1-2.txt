@@ -1,0 +1,298 @@
+ #base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//‚Q‚P|‚P|‚QD@e’e‚ğó‚¯‚éƒGƒŒƒ“B‚»‚µ‚ÄƒXƒpƒbƒh‚ğ•ø‚­‚æ‚¤‚É‚µ‚Ä€‚ÊB
+	SetBaseTextInterval( 55 );
+	CreateColor( "back", -10, 0, 0, 800, 600, black );	
+
+
+	//•ÏX
+	SoundContinueEx( SE0, "K/’n–Â‚èLP.wav", 900, 0, 1000, true);
+
+
+	CreateWindow( "‡@‘‹", 100, 40, 40, 500, 280, true );
+	CreateImage( "‡@‘‹/‡@", 100, -10, -10, "I10/10-21-1-1-1.bmp" );
+	CreateColorEx( "‡@‘‹/white", 110, -10, -10, 540, 300, white, "Add" );	
+	CreateOutlineEx("‡@‘‹˜g", 100, 40, 40, 500, 280, "Fade", #000000, 6);
+	Opaque( "‡@‘‹*", 0, 0, false );
+
+	CreateWindow( "‡A‘‹", 100, 380, 280, 420, 250, true );
+	CreateImage( "‡A‘‹/‡A", 100, -10, -10, "I10/10-21-1-1-2.bmp" );
+	CreateOutlineEx("‡A‘‹˜g", 100, 380, 280, 420, 250, "Fade", #000000, 6);
+	Opaque( "‡A‘‹*", 0, 0, false );
+
+	CreateBalloon("ƒZƒŠƒt‚­", 301, 240, 410, 257, 110, "Ice", "invalid", "<TYPE interval=20><FONT size='22' face='‚l‚r ƒSƒVƒbƒN'>šII");
+	Request("ƒZƒŠƒt‚­","Erase");
+	wait 500;
+
+
+	//•ÏX
+	SoundPlayEx( SE10, "K/‚P‚O˜b‚Æ‚Ç‚ße‚Q.wav", 1000, 0, 1000, false);
+	SoundVolume( SE0, 12000, 0 );
+
+
+	Opaque( "‡@‘‹*", 100, 1000, true );
+	ShakeMove("‡@‘‹/‡@", 200, @0, @0, 0, 0, 16, 16, false);
+	Opaque("‡@‘‹/white", 50, 1000, true);
+	Opaque("‡@‘‹/white", 50, 0, true);
+	Opaque("‡@‘‹/white", 50, 1000, true);
+	Opaque("‡@‘‹/white", 50, 0, true);
+	Opaque("‡@‘‹/white", 50, 1000, true);
+	Opaque("‡@‘‹/white", 50, 0, true);
+
+
+	Request("ƒZƒŠƒt‚­","ShockEnter");
+
+	Opaque( "‡A‘‹*", 100, 1000, false );
+ 	ShakeMove("‡A‘‹/‡A",400, @0, @0, 15, 12, 2, 1, true);
+	WaitAction("ƒZ*");
+
+	wait 300;
+
+	WaitKey();
+
+
+	CreateColor( "wo01", -10, 0, 0, 800, 600, white );	
+	CreateColor( "wo02", 110, 0, 0, 800, 600, white );	
+	Opaque( "wo*", 0, 0, false );
+
+	CreateImage( "ŒŒ‡@", 200, 385, 207, "I10/10-21-1-1-a.bmp" );
+  	CreateImage( "ŒŒ‡A", 200, 195, 390, "I10/10-21-1-1-b.bmp" );
+  	CreateImage( "ŒŒ‡B", 200, 507, 44, "I10/10-21-1-1-c.bmp" );
+  	CreateImage( "ŒŒ‡C", 200, 100, 33, "I10/10-21-1-1-d.bmp" );
+	Opaque( "ŒŒ*", 0, 0, true );
+
+	CreateWindow( "‡B‘‹", 100, 280, 0, 360, 600, true );
+	CreateImage( "‡B‘‹/‡B", 100, -60, -10, "I10/10-21-1-2-3.bmp" );
+	Opaque( "‡B‘‹*", 0, 0, false );
+	wait 300;
+
+	Opaque( "wo*", 0, 1000, true );
+	Delete("ƒZ*");
+	Delete("‡@‘‹*");
+	Delete("‡A‘‹*");
+
+	CreateBalloon("ƒZƒŠƒtƒG", 301, 550, 300, 275, 137, "Ice", invalid, "<FONT size='18' face='‚l‚r ƒSƒVƒbƒN'>äˆñIH");
+	Request("ƒZ*","Erase");
+
+	wait 250;
+	Opaque( "ŒŒ‡@", 50, 1000, false );
+	wait 30;
+	Opaque( "ŒŒ‡A", 50, 1000, false );
+	wait 30;
+	Opaque( "ŒŒ‡B", 50, 1000, false );
+	wait 30;
+	Opaque( "ŒŒ‡C", 50, 1000, true );
+	wait 300;
+	Opaque("ŒŒ*",1200, 0, true);
+	Opaque("wo*", 0, 0, true);
+	Opaque( "‡B‘‹*", 200, 1000, false );
+	MoveEx("‡B‘‹/‡B", 100, @50, @0, true, "Dec2");
+	Request("ƒZƒŠƒtƒG","BoundEnter");
+	ShakeMove("‡B‘‹/‡B", 500, @0, @0, 5, 2, 0, 0, true);
+	WaitAction("ƒZ*");
+
+	wait 300;
+
+	WaitKey();
+
+	Delete("ŒŒ*");
+	Delete("wo*");
+
+	CreateFrameEx( "‰æ‘œ‡C", 100, -50, 50, "I10/10-21-1-2-4.bmp" , "Fade", #000000,8 );
+	Opaque("‰æ‘œ‡C", 0, 0, false);
+
+	wait 300;
+
+	Opaque("ƒZƒŠƒt*", 500, 0, true);
+	Delete("ƒZ*");
+
+	CreateBalloon("ƒZƒŠƒt”n­", 101, 215, 300, 250, 105, "Clay", 60, "^¥˜¢âœ’`’jlğF<TYPE interval=45>cc</TYPE>");
+	CreateBalloon("ƒZƒŠƒtl", 101, 85, 390, 370, 155, "Clay", "invalid", "˜¸•s‘ÖğŠl’…‘zC<BR>‹p‘z‹ğïğŠlcc<BR>œƒğ@‰Â”\˜ô“¾“ğF<TYPE interval=45>cc</TYPE>");
+	Request("ƒZ*","Erase");
+
+
+	//•ÏX
+	SoundPlayEx( BGM0, "M/BGM_03.ogg", 950, 0, 1000, true );
+
+
+//	MoveEx("‡B‘‹*", 5500, @140, @0, false, "Dec2");
+	wait 200;
+
+	Request("ƒZƒŠƒt”n­","Enter");
+
+	WaitAction("ƒZ*");
+
+	wait 600;
+
+	Request("ƒZƒŠƒtl","Enter");
+	WaitAction("ƒZ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("ƒZƒŠƒt*", 500, 0, true);
+	Delete("ƒZ*");
+
+
+	CreateBalloon("ƒZƒŠƒtƒGƒŒƒ“", 101, 135, 320, 275, 95, "StepEllipse", 120, "<TYPE interval=45>cc</TYPE>äˆåQ<TYPE interval=45>cc</TYPE>");
+	Request("ƒZƒŠƒtƒGƒŒƒ“","Enter");
+	wait 300;
+
+	Opaque("‰æ‘œ‡C", 500, 1000, false);
+	WaitAction("ƒZ*");
+
+
+	CreateBalloon("ƒZƒŠƒt¥¥¥¥¥¥", 101, 480, 380, 260, 90, "Clay", 120, "<TYPE interval=45>cc</TYPE>");
+	Request("ƒZƒŠƒt¥¥¥¥¥¥","Enter");
+	WaitAction("ƒZ*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	CreateColor( "bo", 110, 0, 0, 800, 600, black );	
+	Opaque( "bo", 0, 0, false );
+
+	CreateImage( "‰æ‘œ‡D", 100, 0, 100, "I10/10-21-1-2-5.bmp" );
+	Opaque("‰æ‘œ‡D", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("ƒZƒŠƒt*", 500, 0, true);
+	Delete("ƒZ*");
+
+	Opaque( "bo", 1000, 1000, true );
+	Delete("‰æ‘œ‡C");
+	Delete("‡B‘‹*");
+	wait 500;
+
+	Opaque( "bo", 1000, 0,false );
+	Opaque("‰æ‘œ‡D", 0, 1000, false);
+	wait 1500;
+
+	CreateBalloon("ƒZƒŠƒt‚³‚æ", 301, 55, 60, 363, 140, "RippleEllipse", "invalid", "<TYPE interval=85 style=Fade>ccÄğÀ—¹cc<BR>zñˆícc</TYPE>");
+	Request("ƒZƒŠƒt‚³‚æ","Enter");
+	WaitAction("ƒZ*");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateColor( "wo01", -10, 0, 0, 800, 600, white );	
+	CreateColor( "wo02", 210, 0, 0, 800, 600, white );	
+	Opaque( "wo*", 0, 0, false );
+
+	wait 200;
+
+	// SEuƒpƒ@ƒ@ƒ@ƒ“v
+	//•ÏX
+	SoundPlayEx( SE10, "K/‚P‚O˜b‚Æ‚Ç‚ße‚R.wav", 900, 0, 1000, false);
+
+
+	Opaque( "ƒZ*", 100, 0, true );
+	Opaque( "wo*", 100, 1000, true );
+	Delete("‰æ‘œ*");
+	Delete("ƒZ*");
+
+//	CreateBalloon("ƒZƒŠƒt‚ ", 101, 242, 162, 295, 143, "Ice", "invalid", "‚ ‚Á\\");
+//	WaitAction("ƒZ*");
+	wait 2000;
+
+
+	//•ÏX
+	SoundPlayEx( SE11, "K/‚P‚O˜b“|‚ê‚±‚Ş‚Q.wav", 900, 0, 1000, false);
+
+
+	CreateBalloonEx("ƒZƒŠƒt‹ğ‚©", 301, 180, 165, 295, 143, "Ice", "invalid", "<TYPE interval=80 style=Fade>‹ğå¿“I’jlcc</TYPE>","None", clear, gray);
+	Request("ƒZƒŠƒt‹ğ‚©","Enter");
+	WaitAction("ƒZ*");
+
+	wait 500;
+
+	CreateBalloonEx("ƒZƒŠƒt‚Å‚à", 301, 315, 165, 295, 143, "Ice", "invalid", "<TYPE interval=80 style=Fade>’A¥cc</TYPE>","None", clear, gray);
+	Request("ƒZƒŠƒt‚Å‚à","Enter");
+	WaitAction("ƒZ*");
+
+	wait 500;
+
+	CreateBalloonEx("ƒZƒŠƒt‹ğ", 301, 177, 247, 412, 146, "Ice", "invalid", "<TYPE interval=105 style=Fade>ˆ½ğOæîcc<BR>‰äğJ˜¢å¿—lœk‘Š”zğFcc</TYPE>","None", clear, gray);
+	Request("ƒZƒŠƒt‹ğ","Enter");
+	WaitAction("ƒZ*");
+
+	wait 500;
+
+
+	WaitKey();
+
+ 	CreateFrameEx( "‰æ‘œ‡E", 100, 0, 120, "I10/10-21-1-2-6.bmp" , "Fade", gray,6 );
+	Opaque("‰æ‘œ‡E", 0, 0, false);
+
+	CreateFrameEx( "‰æ‘œ‡F", 100, 400, 50, "I10/10-21-1-2-7.bmp" , "Fade", black,6 );
+	Opaque("‰æ‘œ‡F", 0, 0, false);
+
+	wait 300;
+
+
+	//•ÏX
+	SoundPlayEx( SE11, "K/‚P‚O˜b“|‚ê‚±‚Ş‚Q.wav", 900, 0, 1000, false);
+
+
+	Opaque("ƒZƒŠƒt*", 800, 0, true);
+	Delete("ƒZ*");
+
+	Opaque( "wo*", 2000, 0, false );
+	Opaque("‰æ‘œ‡E", 0, 1000, false);
+	wait 2500;
+
+	CreateBalloon("ƒZƒŠƒtƒGƒŒ", 101, 320, 210, 223, 105, "Clay", 20, "<TYPE interval=70>äˆñcc</TYPE>");
+	Request("ƒZƒŠƒtƒGƒŒ","Enter");
+	wait 300;
+
+	Opaque("‰æ‘œ‡F", 500, 1000, false);
+	WaitAction("ƒZ*");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateWindow( "‡G‘‹", 100, 0, 100, 800, 300, true );
+	CreateImage( "‡G‘‹/‡G", 100, 0, 0, "I10/10-21-1-2-8.bmp" );
+	Opaque( "‡G‘‹*", 0, 0, false );
+
+	wait 500;
+
+	Opaque("ƒZƒŠƒt*", 500, 0, false);
+	Opaque("‰æ‘œ*", 1200, 0, true);
+
+	Opaque( "‡G‘‹*", 1000, 1000, false );
+	MoveEx("‡G‘‹/‡G", 8000, @0, @-200, true, "Dec2");
+
+ 	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+
+	//•ÏX
+	SoundVolume( BGM0, 12000, 0 );
+
+
+	Opaque("*‘‹*", 1200, 0, true);
+	Delete("*‘‹*");
+
+	wait 1000;
+
+	Delete("*"); 
+
+	//‚VŒ‚R“úFƒGƒŒƒ“‚ª€‚È‚È‚­‚Ä‚à^ƒGƒ“ƒh‚És‚¯‚Ä‚µ‚Ü‚¤•s‹ï‡‚ğC³i¬—Ñj
+	Operate( @124 = 1 );
+	
+}

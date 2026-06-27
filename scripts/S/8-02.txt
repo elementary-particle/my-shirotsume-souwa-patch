@@ -1,0 +1,521 @@
+//8-2. そしてそこで暮らすことになる４人
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "白", 200, 0, 0, 800, 600, white );
+	
+	//背景：真っ黒
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+
+
+	//変更
+	SoundContinueEx( SE0, "K/８話用セミLP２.wav", 950, 0, 1000, true);
+	SoundContinueEx( BGM0, "M/BGM_10.ogg", 950, 0, 1000, true);
+	SoundVolume( SE0, 3000, 850 );
+	
+	CreateImage( "タイトル", 100, 500, 40, "I08/dream.png" );
+	Opaque( "タイトル", 0, 0, false );
+	
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	Opaque( "タイトル", 1800, 1000, false );
+	DrawEffect( "タイトル", 1300, "WaveSmall", 160, 0 );
+	
+	CreateWindow( "竹林", 100, 80, 0, 260, 600, true );
+	CreateImage( "竹林/Image", 100, -50, 0, "I08/8-02-1.bmp" );
+	
+	Opaque( "白", 2000, 0, false );
+	
+	//SE: ザッザッという足音
+	//変更
+	SoundPlayEx( SE1, "K/８話２人砂利.wav", 1000, 1000, 1000, false);
+	SoundPan( SE1, 3000, 0 );
+
+
+	wait 200;
+	
+	Move( "竹林/Image", 3000, 0, @0, true );
+	
+//	wait 300;
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	CreateImage( "坊主", 100, 420, 180, "I08/8-02-2.bmp" );
+	Opaque( "坊主", 0, 0, false );
+	
+	Opaque( "坊主", 500, 1000, false );
+	Move( "坊主", 1200, 400, @0, true );
+	
+	CreateBalloon( "坊主◇なるほど", 101, 150, 60, 220, 120, "WormEllipse", invalid, 
+		"<TYPE interval=30>……</TYPE>原来如此" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "坊主◇確かに", 101, 200, 130, 280, 150, "WormEllipse", 330, 
+		"筒井先生<BR>跟我系了" );
+	WaitEffect( "*" );
+
+	wait 700;
+
+	CreateBalloon( "津名川◇大丈夫", 101, 230, 430, 280, 130, "PolyRect", invalid, 
+	"<TYPE interval=30>……</TYPE>真的没？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "タイトル", 400, 0, false );
+	Opaque( "*なるほど", 300, 0, false );
+	wait 50;
+	Opaque( "*確かに", 300, 0, false );
+	wait 50;
+	Opaque( "*大丈夫", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "タイトル" );
+	Delete( "白" );
+	
+	wait 200;
+	
+	CreateBalloon( "坊主◇私は", 101, 120, 60, 250, 140, "WormEllipse", invalid, 
+		"我不会<BR>走投无路的死不救" );
+	WaitEffect( "*" );
+
+	wait 500;
+	
+	CreateBalloon( "坊主◇それに", 101, 170, 150, 290, 150, "WormEllipse", invalid, 
+		"既然是他介的……<BR>我自然迎" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇津名川", 101, 270, 350, 270, 150, "WormEllipse", 40, "津名川君……<BR>没叫？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*私は", 300, 0, false );
+	wait 50;
+	Opaque( "*それに", 300, 0, false );
+	wait 50;
+	Opaque( "*◇津名川", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 100;
+	
+	CreateBalloon( "津名川◇ええ", 101, 250, 400, 230, 140, "PolyRect", invalid, "是的……<BR>我是津名川宗慈" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇ありが", 101, 410, 450, 280, 150, "PolyRect", invalid, "非常感……<BR>住持" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	Opaque( "*ええ", 300, 0, false );
+	wait 50;
+	Opaque( "*ありが", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "坊主２", 100, 400, 180, "I08/8-02-3.bmp" );
+	Opaque( "坊主２", 0, 0, false );
+	
+	wait 100;
+	
+	Opaque( "坊主２", 500, 1000, false );
+	wait 300;
+	
+	CreateBalloon( "坊主◇良い名", 101, 260, 170, 200, 120, "WormEllipse", invalid, "是个好名字" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	CreateWindow( "寺", 100, 0, 140, 800, 280, true );
+	CreateImage( "寺/Image", 100, 0, 0, "I08/8-02-4.bmp" );
+	Opaque( "寺", 0, 0, false );
+	
+	Draw();
+	
+	
+//---------------------------------------------------
+//コンテ3-1,2
+	
+	//場面オーバーラップでチェンジ
+	Opaque( "*良い名", 300, 0, true );
+	Opaque( "坊主", 0, 0, false );
+	Opaque( "坊主２", 800, 0, false );
+	Opaque( "竹林", 800, 0, false );
+	wait 300;
+	Opaque( "寺", 800, 1000, false );
+	Move( "寺/Image", 2500, @0, -70, true );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇君達の", 101, 25, 10, 260, 150, "WormEllipse", invalid, 
+		"住的地方<BR>就安排在个房可以" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇何も", 101, 210, 70, 240, 150, "WormEllipse", invalid, 
+		"然没什家具。<BR>但在敞" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇充分", 101, 390, 230, 200, 120, "PolyRect", invalid, "足了" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*君達の", 300, 0, false );
+	wait 50;
+	Opaque( "*何も", 300, 0, false );
+	wait 50;
+	Opaque( "*充分", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "坊主*" );
+	Delete( "竹林" );
+	
+	wait 300;
+	
+	CreateBalloon( "坊主◇あとは", 101, 120, 130, 270, 140, "WormEllipse", invalid, 
+		"然后是吃<BR>方面的<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇あ", 101, 350, 270, 310, 150, "PolyRect", invalid, 
+		"…… 如果能借用一下厨房的。<BR>我自己来解决" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*あとは", 300, 0, false );
+	wait 50;
+	Opaque( "*あ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 200;
+	
+	CreateBalloon( "坊主◇うむ", 101, 60, 50, 280, 160, "WormEllipse", invalid, 
+		"……<BR>能的<BR>就大忙了" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "坊主◇ここには", 101, 300, 170, 340, 165, "WormEllipse", invalid, 
+		"里没有典座。<BR>平都是我自己做<BR>不<TYPE interval=30>……" );
+	wait 550;
+	CreateText( "坊主◇ルビ", 101, 437, 205, 100, 50, "<FONT size=10><TYPE interval=40>典座" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇断食", 101, 180, 320, 300, 160, "WormEllipse", invalid, 
+		"我从前几天始。<BR>行了期周的<BR>断食修行" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-3,4-1
+	
+	Opaque( "*うむ", 300, 0, false );
+	wait 50;
+	Opaque( "*ここには", 300, 0, false );
+	Opaque( "*ルビ", 300, 0, false );
+	wait 50;
+	Opaque( "*断食", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "坊主", 100, 60, 360, "I08/8-02-5.bmp" );
+	Opaque( "坊主", 0, 0, false );
+	
+	CreateImage( "津名川", 100, 400, 40, "I08/8-02-6.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "坊主◇君も", 101, 270, 300, 250, 130, "WormEllipse", invalid, "要不要也" );
+	CreateBalloon( "津名川◇興味", 101, 510, 250, 270, 140, "PolyRect", invalid, 
+		"然很感趣<TYPE interval=40>……</TYPE>……<BR>但我在做不到" );
+	Request( "*◇*", "Erase" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇断食", 101, 70, 60, 220, 120, "PolyRect", invalid, "断食？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇よくある", 101, 110, 170, 330, 150, "WormEllipse", invalid, 
+		"并不稀奇<BR>世界各地都有人在修行" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	Opaque( "坊主", 500, 1000, false );
+	MoveEx( "坊主", 1200, @0, @-20, false, Dec2 );
+	
+	Request( "*君も", "TapEnter" );
+	WaitEffect( "*君も" );
+	
+	wait 500;
+	
+	Opaque( "津名川", 500, 1000, false );
+	Move( "津名川", 1000, @40, @0, false );
+	
+	wait 500;
+	
+	Request( "*興味", "TapEnter" );
+	WaitEffect( "*興味" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+
+//---------------------------------------------------	
+//コンテ4-2
+	
+	Opaque( "*断食", 300, 0, false );
+	wait 50;
+	Opaque( "津名川", 300, 0, false );
+	wait 50;
+	Opaque( "*よくある", 300, 0, false );
+	wait 50;
+	Opaque( "*興味", 300, 0, false );
+	wait 50;
+	Opaque( "坊主", 300, 0, false );
+	wait 50;
+	Opaque( "*君も", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "津名川" );
+	Delete( "坊主" );
+	
+	CreateImage( "透花", 100, 40, 40, "I08/8-02-7.bmp" );
+	Opaque( "透花", 0, 0, false );
+	
+	CreateImage( "沙友", 100, 500, 280, "I08/8-02-8.bmp" );
+	Opaque( "沙友", 0, 0, false );
+	
+	wait 500;
+	
+	Opaque( "透花", 500, 1000, false );
+	wait 300;
+	
+	CreateBalloon( "透花◇しばらく", 101, 300, 120, 280, 150, "Ellipse", invalid, 
+		"接下来要在里<BR>生活一子了" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇そうだよ", 101, 190, 260, 220, 120, "PolyRect", invalid, "是" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "沙友◇わー", 101, 290, 390, 260, 140, "Dumpling", invalid, 
+		"<FONT size='20' face='ＭＳ ゴシック'><TYPE style='Wave'>哇……好敞～" );
+	MoveEx( "沙友◇わー", 500, @-30, @0, false, Dec2 );
+	wait 100;
+	Opaque( "沙友", 500, 1000, false );
+	WaitEffect( "*わー" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------	
+//コンテ4-3
+	
+	Opaque( "*しばらく", 300, 0, false );
+	wait 50;
+	Opaque( "*そうだよ", 300, 0, false );
+	wait 50;
+	Opaque( "*わー", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "エマ", 100, -100, 60, "I08/8-02-9.bmp" );
+	Opaque( "エマ", 0, 0, false );
+	
+	CreateImage( "津名川", 100, 540, 250, "I08/8-02-10.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	CreateBalloon( "エマ◇どこに", 101, 160, 40, 280, 150, "Ellipse", invalid, "行李放在里<BR>比好？" );
+	Request( "*どこに", "Erase" );
+	
+	wait 500;
+	
+	Opaque( "透花", 800, 0, false );
+	Opaque( "沙友", 800, 0, false );
+	
+	Opaque( "エマ", 500, 1000, false );
+	MoveEx( "エマ", 1200, 0, @0, false, Dec2 );
+	
+	Request( "*どこに", "TapEnter" );
+	WaitEffect( "*どこに" );
+	
+	wait 500;
+	
+	Opaque( "津名川", 500, 1000, false );
+	
+	CreateBalloon( "津名川◇うん", 101, 250, 230, 290, 160, "PolyRect", invalid, 
+		"……<BR>先集中放在<BR>角落里" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇今日から", 101, 320, 340, 280, 150, "PolyRect", invalid, 
+		"竟从今天起<BR>我四个人要在里生活" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "三人◇はーい", 101, 20, 420, 340, 170, "Lump", invalid, 
+		"<FONT size='30' face='ＭＳ ゴシック'><TYPE style='Wave' speed=500>好" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ5-1
+	
+	Opaque( "*どこに", 300, 0, false );
+	wait 50;
+	Opaque( "*うん", 300, 0, false );
+	wait 50;
+	Opaque( "*今日から", 300, 0, false );
+	wait 50;
+	Opaque( "*はーい", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateColorEx( "白加算", 200, 0, 0, 800, 600, white, "Add" );
+	Opaque( "白加算", 0, 0, false );
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+	SoundVolume( SE0, 8000, 0 );
+
+
+	Opaque( "白加算", 800, 1000, true );
+	
+	Delete( "津名川" );
+	Delete( "透花" );
+	Delete( "沙友" );
+	Delete( "エマ" );
+	
+	CreateColor( "背景白", -9, 0, 0, 800, 600, white );
+	Delete( "寺" );
+	
+	wait 1500;
+	
+	CreateText( "津名川◇それが", 201, 180, 150, 600, 200, 
+		"<FONT size=22><TYPE style='Fade'>“究竟要到何”……<BR>女孩并没有出口，
+		<BR><BR>是在我着想<TYPE interval=40 style='Fade'>……</TYPE>……<BR>大概是。</TYPE>" );
+	WaitEffect( "*それが" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*それが", 600, 0, true );
+	Delete( "*それが" );
+	
+	wait 300;
+	
+	CreateText( "津名川◇彼女達", 201, 180, 150, 600, 200, 
+		"<FONT size=22><TYPE style='Fade'>的内心……与人无……
+		<BR>理解他人……并自行做出判断，
+		<BR><BR>我得自己的做法并没有……
+		<BR>本是件得高的事，<BR><BR>但我<TYPE interval=40>……</TYPE></TYPE>" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*彼女達", 1000, 0, true );
+	Delete( "*彼女達" );
+	
+	wait 500;
+	
+	Delete( "白加算" );
+	Opaque( "背景白", 1500, 0, true );
+	
+	wait 1000;
+	
+	SoundStop( BGM0 );
+	SoundStop( SE0 );
+	
+	Delete( "*" );
+	
+}
+

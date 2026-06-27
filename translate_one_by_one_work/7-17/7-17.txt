@@ -1,0 +1,68 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// 17DƒJƒƒ‰‚ğ”„‚è‚És‚­‘q–¤B‚¾‚ª
+ 	CreateColor( "back", -10, 0, 0, 800, 600, #000000 );
+
+
+	//•ÏX
+	SoundPlayEx( SE0, "K/Œğ·“_LP.wav", 600, 0, 1000, true );
+	SoundVolume( SE0, 2000, 950 );
+
+
+	// ”wŒiw’è
+	CreateImage("”wŒi", -5, 0, 0, "B/street2.bmp" );
+  	Opaque("”wŒi", 0, 0, false);
+  	Opaque("”wŒi", 1000, 1000, false);
+
+	CreateFrameEx("‰æ‘œ”wŒi‡@", 100, 460, -100, "I07/7-17-1.bmp", "Fade", gray,8);
+	Opaque("‰æ‘œ”wŒi‡@", 0, 0, false);
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt’¾–Ù", 101, 290, 320, 242, 115, "Rock", 200, 
+	"<TYPE interval=60>¥¥¥¥¥¥¥¥¥¥¥¥" );
+
+	Request("‘q–¤ƒZƒŠƒt’¾–Ù","Erase");
+
+	wait 1000;
+
+	MoveEx("‰æ‘œ”wŒi‡@", 3000, @0, 0, false, "Dec2");
+	Opaque("‰æ‘œ”wŒi‡@", 1000, 1000, true);
+
+	CreateWindow("‘q–¤‡A‘‹", 100, 100, 280, 240,320, true);
+	CreateOutlineEx("‘q–¤‡A‘‹˜g", 100, 100, 280, 240,320, "Fade", #ffffff, 8);
+	CreateImage("‘q–¤‡A‘‹/”wŒi", 100, 0, -80, "I07/7-17-2.bmp");
+	Opaque("‘q–¤‡A‘‹*", 0, 0, false);
+
+	WaitKey();
+
+	MoveEx("‘q–¤‡A‘‹/”wŒi", 5000, @0, @80, false, "Dec2");
+	Opaque("‘q–¤‡A‘‹*", 500, 1000, false);
+	wait 2000;
+
+	Request("‘q–¤ƒZƒŠƒt’¾–Ù","Enter");
+	WaitAction("*ƒZ*");
+	
+	wait 1500;
+
+	WaitKey();
+
+	wait 200;
+
+
+	//•ÏX
+	SoundVolume( SE0, 8000, 0 );
+
+
+	Opaque("*ƒZƒŠƒt*", 500, 0, false);
+	Opaque("‰æ‘œ*", 800, 0, false);
+	Opaque("*‘‹*", 800, 0, true);
+	Opaque("”wŒi",1500, 0, true);
+
+	wait 500;
+
+	//‚±‚ê‚¾‚¯‚¾‚ÆˆÓ–¡•s–¾‚È‚Ì‚ÅA‚±‚ÌŒãAƒV[ƒ“24‚ª‘}“ü‚³‚ê‚Ü‚·B
+
+
+	Delete("*");
+}

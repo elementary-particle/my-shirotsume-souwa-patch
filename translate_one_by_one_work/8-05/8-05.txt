@@ -1,0 +1,301 @@
+//8-5. 飽きてきたエマ。次第にストレス的なものを溜め始める
+
+#base_path "../"
+
+page Main
+{
+	
+	SetBaseTextInterval( 60 );
+	
+
+// 背景指定
+
+	CreateColorEx( "光", 1000, 0, 0, 800, 600, "white", "Add");
+	CreateColor( "背景", -1, 0, 0, 800, 600, black);
+
+
+	//仮ＢＧＭ
+	SoundPlayEx( BGM0, "M/BGM_08.ogg", 900, 0, 1000, true );
+
+	// 寝そべる3人
+	CreateImage("CG01", 0, 0, middle, "I08/8-5-1.bmp");
+	Opaque("光", 2000, 0, false);
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("透花セリフ◇なに", 101, 240, 140, 246, 143, "Dumpling", "invalid", 
+		"なにしょんぼり<BR>しているの　..エマ？");
+	WaitAction("*");
+	
+	wait 300;
+		
+	CreateBalloon("エマセリフ◇また", 101, 510, 200, 233, 132, "Rock", "invalid", 
+		"<FONT size=14>また.宗慈さんに<BR>はぐらかされた<TYPE interval=30>･･･");
+	WaitAction("*");
+	
+	wait 300;
+	CreateBalloon("透花セリフ◇御主人", 101, 251, 426, 346, 143, "Dumpling", "invalid", 
+		"御主人様にも考えがあるのよ,..<BR>ゆっくりと待たないと");
+	WaitAction("*");
+	
+	wait 500;
+
+	WaitKey(); //----------------------------------------------
+
+	// 消去
+	Opaque("透花セリフ◇なに", 300, 0, false);
+	wait 200;
+	Opaque("エマセリフ◇また", 300, 0, false);
+	wait 200;
+	Opaque("透花セリフ◇御主人", 300, 0, true);
+	Delete("*セリフ*");	
+	
+	CreateBalloon("エマセリフ◇もう待つ", 101, 220, 130, 300, 130, "Rock", "invalid", "もう待つのタイクツー");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("沙友セリフ◇たいくつ1", 101, 570, 110, 204, 117, "Ellipse", "invalid", "<FONT face='ＭＳ ゴシック'>たいくつ～");
+	wait 500;
+	CreateBalloon("沙友セリフ◇たいくつ2", 101, 474, 165, 204, 117, "Ellipse", "invalid", "<FONT face='ＭＳ ゴシック'>たいくつ～");
+	wait 500;
+	CreateBalloon("沙友セリフ◇たいくつ3", 101, 589, 214, 204, 117, "Ellipse", 262, "<FONT face='ＭＳ ゴシック'>たいくつ<TYPE style='Spring' speed=500>～");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("透花セリフ◇え", 101, 139, 320, 282, 124, "LackEllipse", "invalid", "え　..沙友も退屈なの？");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("沙友セリフ◇たいくつー", 101, 425, 418, 300, 130, "Cloud", "invalid", "<FONT face='ＭＳ ゴシック'>た.い.く.つ.ーてーなにー？");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("透花セリフ◇沈黙", 101, 308, 480, 163, 91, "Ellipse", "invalid", "<TYPE interval=30>･･･");
+	WaitAction("*");
+	
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("エマセリフ◇もう待つ", 200, 0, false);
+	wait 100;
+	Opaque("沙友セリフ◇たいくつ*", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇え", 200, 0, false);
+	wait 100;	
+	Opaque("沙友セリフ◇たいくつー", 200, 0, false);
+	wait 100;	
+	Opaque("透花セリフ◇沈黙", 200, 0, true);
+	Delete("*セリフ*");
+
+	// 落ち込むエマ
+	CreateImage("CG02", 10, 100, 0, "I08/8-5-2.bmp");
+	Opaque("CG02", 0, 0, false);
+	Opaque("CG02", 1000, 1000, false);
+	Move("CG02", 2000, 42, @0, false);
+	CreateBalloon("エマセリフ◇おうち", 101, 348, 66, 280, 122, "DropDumpling", 220, 
+		"おうち帰りたいなあ<TYPE interval=30>･･･");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateImage("CG03", 10, 493, 369, "I08/8-5-3.bmp");
+	Opaque("CG03", 0, 0, false);
+	Opaque("CG03", 1000, 1000, false);
+	CreateBalloon("透花セリフ◇今", 101, 359, 274, 304, 152, "DropDumpling", 303, 
+		"今うちはきっと<BR>見張られてるって<BR>御主人様いってたよ");
+	WaitAction("*");
+	
+	wait 500;
+
+	CreateBalloon("透花セリフ◇だから", 101, 255, 373, 283, 123, "Ellipse", "invalid", 
+		"だから駄目だよ<TYPE interval=30>･･･</TYPE>エマ");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("エマセリフ◇沈黙", 101, 109, 489, 143, 101, "Ellipse", "invalid", 
+	"<TYPE interval=30>･･･");
+	WaitAction("*");
+	
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("エマセリフ◇おうち", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇今*", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇だから", 200, 0, false);
+	wait 100;	
+	Opaque("エマセリフ◇沈黙", 200, 0, true);
+	Delete("*セリフ*");
+	
+	CreateImage("CG03/CG04", 10, 0, 0, "I08/8-5-4.bmp");
+	Opaque("CG03/CG04", 0, 0, false);
+	Opaque("CG03/CG04", 1000, 1000, false);
+	CreateBalloon("透花セリフ◇それに", 101, 420, 240, 322, 168, "Lump", invalid, 
+		"それに　..ここも馴れれば<BR>楽しいと思うよ,..<BR>ね,　沙友もそうでしょ？");
+	WaitAction("*");
+	
+	wait 300;
+	
+	CreateImage("CG05", 5, 230, 146, "I08/8-5-5.bmp");
+	Opaque("CG05", 0, 0, false);
+	Opaque("CG05", 500, 1000, false);
+	MoveEx("CG05", 700, @0, @50, false, "DecSin");
+	CreateBalloon("沙友セリフ◇さゆも", 101, 26, 369, 300, 130, "Cloud", 34, "<FONT size=24 face='ＭＳ ゴシック'>さゆもそー");
+	WaitAction("*");
+	
+	wait 300;
+	
+	CreateBalloon("エマセリフ◇沈黙", 101, 224, 499, 156, 93, "Ellipse", "invalid", 
+	"<TYPE interval=30>･･･");
+	WaitAction("*");
+	
+//	wait 300;
+
+	// 配置がうまくかみ合わないのでカット
+//	CreateBalloon("透花セリフ◇エマ", 101, 217, 496, 154, 82, "Ellipse", "invalid", 
+//	"エマ<TYPE interval=30>･･････");
+//	WaitAction("*");
+	
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("透花セリフ◇それに", 200, 0, false);
+	wait 100;
+	Opaque("沙友セリフ◇さゆも*", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇沈黙", 200, 0, true);
+	Delete("*セリフ*");
+
+	CreateBalloon("エマセリフ◇なんで", 101, 283, 15, 320, 130, "Clay", "invalid", 
+	"なんで<TYPE interval=30>･･････</TYPE>こんなことを<BR>透花たちは楽しめるの？");
+	WaitAction("*");
+	
+	Opaque("CG03/CG04", 1000, 0, false);
+	wait 300;
+
+	CreateBalloon("透花セリフ◇なんで", 101, 300, 450, 260, 150, "LackEllipse", invalid, 
+	"<TYPE interval=40>･･････</TYPE>...エマは<BR>楽しくないの？");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("エマセリフ◇･･･", 101, 0, 400, 180, 100, "Rock", "invalid", 
+	"<TYPE interval=50>･･････");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("エマセリフ◇わかんない", 101, 50, 450, 260, 130, "Clay", "invalid", 
+	"わかんない<TYPE interval=30>･･････</TYPE>...<BR>わかんないの<TYPE interval=30>･･････");
+	WaitAction("*");
+	
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+
+	Opaque("エマセリフ◇なんで", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇なんで*", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇･･･", 200, 0, false);
+	wait 100;	
+	Opaque("エマセリフ◇わかんない", 200, 0, true);
+	Delete("*セリフ*");
+
+	Opaque("光", 1000, 1000, true);
+	Delete("CG*");
+	WaitAction("*");
+
+///////////////////////////////////////////////////////////////////////////////////////////////////	
+
+	CreateImage("CG07", 0, 0, middle, "I08/8-5-7.bmp");
+	Opaque("光", 1000, 0, false);
+	WaitAction("*");
+
+	wait 300;
+
+	CreateBalloon( "坊さんセリフ◇あの", 101, 59, 25, 357, 150, "WormEllipse", invalid, 
+		"あのエマという子は..かなり<BR>ストレスが溜っているようだね" );
+	WaitAction("*");
+	
+	wait 300;
+	
+	CreateBalloon( "津名川セリフ◇ええ", 101, 440, 0, 326, 146, "PolyRect", 262, 
+		"ええ　..もともとあまり<BR>我慢強い子では<BR>ありませんでしたから<TYPE interval=60>･･････" );
+	WaitAction("*");
+	
+	wait 300;
+	
+	CreateBalloon( "坊さんセリフ◇まあ", 101, 158, 412, 400, 150, "WormEllipse", invalid, 
+		"まあ確かに..<BR>ここほど退屈な場所も無いからね..<BR>子供には辛いだろう" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	
+	Opaque("坊さんセリフ◇あの", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇ええ*", 200, 0, false);
+	wait 100;
+	Opaque("坊さんセリフ◇まあ", 200, 0, true);
+	Delete("*セリフ*");
+	
+	CreateBalloon( "津名川セリフ◇すみません", 101, 275, 28, 283, 152, "PolyRect", 288, 
+	"すみません,..<BR>お気を使わせてしまって" );
+	WaitAction("*");
+	
+	wait 300;
+	
+	CreateBalloon( "坊さんセリフ◇段々と", 101, 21, 124, 260, 130, "WormEllipse", invalid, 
+	"君が謝る必要は無い" );
+	WaitAction("*");
+	
+	wait 300;
+	
+	CreateBalloon( "坊さんセリフ◇だが", 101, 45, 395, 370, 150, "WormEllipse", invalid, 
+	"だが　..あの子には一言でも<BR>言っておくといい,..<BR>子の躾は親の責任だからね" );
+	WaitAction("*");
+	
+	wait 300;
+	
+	CreateBalloon( "津名川セリフ◇ええ", 101, 386, 500, 170, 101, "PolyRect", invalid, 
+	"ええ<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	
+	Opaque("津名川セリフ◇すみません", 200, 0, false);
+	wait 100;
+	Opaque("坊さんセリフ◇段々と*", 200, 0, false);
+	wait 100;
+	Opaque("坊さんセリフ◇だが", 200, 0, false);
+	wait 100;	
+	Opaque("津名川セリフ◇ええ", 200, 0, true);
+	Delete("*セリフ*");
+	
+	SoundVolume( BGM0, 2000, 400);
+	Opaque("CG07", 1000, 0, false);
+	DrawEffect("CG07", 1000, "BlindRight", 0,1000); 
+	wait 2000;
+
+	//変更（↓なし）
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

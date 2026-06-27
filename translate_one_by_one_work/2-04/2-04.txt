@@ -1,0 +1,199 @@
+// 2-4. エレンの決断
+
+#base_path "../"
+
+//===================================================
+page Main
+{
+	
+	SetBaseTextInterval( 60 );
+	
+	//背景黒
+	CreateColor( "黒", 0, 0, 0, 800, 600, "black" );
+	
+	wait 500;
+	
+	//BGM代わり 掛け時計の音
+	SoundPlayEx( SE0, "K/clock01.wav", 900, 0, 1000, true );
+	
+//---------------------------------------------------
+//コンテ1-1
+	wait 1000;
+	
+	CreateColorEx( "白減算", 101, 440, 0, 240, 600, "white", "Sub" );
+	CreateImage( "エレン", 100, 440, 0, "I02/2-04-1.bmp" );
+	Opaque( "白減算", 1500, 0, false );
+	
+	wait 2000;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	SoundVolume( SE0, 12000, 400 );
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_18.ogg", 1000, 0, 1000, true );
+	
+	Opaque( "エレン", 800, 0, true );
+	Delete( "エレン" );
+	Delete( "白減算" );
+	
+	//プリクリエイト
+	CreateBalloon( "エレンセリフ◇黙考", 101, 180, 390, 260, 120, "FlickerEllipse", invalid, "<TYPE interval=70>････････････" );
+	Request( "*黙考", "Erase" );
+	wait 500;
+	
+	CreateWindow( "シネスコ窓", 100, 0, 180, 800, 240, false );
+	CreateImage( "シネスコ窓/エレン", 100, 0, 60, "I02/2-04-2.bmp" );
+	Opaque( "シネスコ窓/エレン", 0, 0, false );
+	
+	Opaque( "シネスコ窓/エレン", 800, 1000, false );
+	Move( "シネスコ窓/エレン", 5000, @0, 180, false );
+	
+	wait 2500;
+	
+	Request( "*黙考", "TapEnter" );
+	WaitEffect( "*" );
+	
+	WaitMove( "*" );
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+//仕草を変えて、それから電話をかける
+	
+	SoundStop( SE0 );
+	
+	Opaque( "*黙考", 300, 0, true );
+	Opaque( "シネスコ窓/エレン", 600, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateFrame( "受話器", 100, 530, -50, "I02/2-04-3.bmp" );
+	Opaque( "受話器", 0, 0, false );
+	
+	wait 400;
+	
+	//SE: 受話器をとる音
+	SoundPlay( SE0, "K/受話器を取り上げるfast.wav" );
+	
+	wait 700;
+	
+	//SE: ダイヤルを回す音
+	SoundPlay( SE0, "K/phone02.wav" );
+	
+	Opaque( "受話器", 2000, 1000, false );
+	Move( "受話器", 4200, @0, 50, false );
+	
+	wait 5500;
+	
+	CreateFrame( "エレン", 100, 60, 120, "I02/2-04-4.bmp" );
+	Opaque( "エレン", 0, 0, false );
+	
+	wait 500;
+
+	CreateBalloon( "エレンセリフ◇篤子", 101, 290, 270, 200, 110, "FlickerEllipse", 110, 
+		"<TYPE interval=30>･･･</TYPE>篤子？" );
+	wait 300;
+	
+	Opaque( "エレン", 500, 1000, false );
+	
+	WaitEffect( "*篤子" );
+	
+	wait 800;
+	
+	CreateBalloon( "エレンセリフ◇知佳と知登", 101, 190, 340, 220, 140, "FlickerEllipse", invalid, 
+		"<TYPE interval=30>･･････</TYPE>そう....<BR>知佳と知登" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "エレンセリフ◇調整", 101, 270, 420, 260, 150, "FlickerEllipse", invalid, 
+		"調整かけておいて<BR>くれるかしら" );
+	WaitEffect( "*" );
+	
+	wait 900;
+		
+	CreateBalloon( "エレンセリフ◇いつでも", 101, 540, 380, 210, 140, "FlickerEllipse", invalid, 
+		"<TYPE interval=80>いつでも<BR>戦えるように" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "エレン", 300, 0, false );
+	wait 100;
+	Opaque( "受話器", 300, 0, false );
+	Opaque( "*篤子", 300, 0, false );
+	wait 50;
+	Opaque( "*知佳と知登", 300, 0, false );
+	wait 50;
+	Opaque( "*調整", 300, 0, false );
+	wait 50;
+	Opaque( "*いつでも", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "エレン" );
+	Delete( "受話器" );
+	
+	SoundStop( SE0 );
+	
+	wait 400;
+	
+	Delete( "シネスコ窓" );
+	CreateWindow( "シネスコ窓", 100, 0, 200, 800, 200, false );
+	CreateImage( "シネスコ窓/エレン", 101, 0, 200, "I02/2-04-5a.bmp" );
+	Opaque( "シネスコ窓/エレン", 0, 0, false );
+	
+	CreateImage( "シネスコ窓/エレン２", 102, -180, 220, "I02/2-04-5b.bmp" );
+	Opaque( "シネスコ窓/エレン２", 0, 0, false );
+	
+	Opaque( "シネスコ窓/エレン", 1000, 1000, false );
+	
+	wait 1200;
+	
+	CreateBalloon("エレンセリフ◇そう", 101, 420, 370, 200, 140, "FlickerEllipse", invalid, 
+		"そう<TYPE interval=30>･･･</TYPE>,,,<BR><TYPE interval=40>実戦でね" );
+	
+	wait 1200;
+	
+	ZoomEx( "シネスコ窓", 1000, 1000, 500, false, Acc4 );
+	MoveEx( "シネスコ窓", 1000, @0, @50, false, Acc4 );
+	wait 700;
+	Opaque( "シネスコ窓/エレン２", 600, 1000, false );
+	
+	//以下、社長指定
+	WaitEffect( "*" );
+	wait 300;
+	Opaque( "シネスコ窓/エレン", 0, 0, false );
+	Opaque( "シネスコ窓/エレン２", 2200, 0, false );
+	MoveEx( "シネスコ窓/エレン２", 2450, -20, @0, false, Acc3 );
+	
+	WaitAction( "*" );
+	
+	Opaque( "*そう", 500, 0, false );
+	
+	SoundVolume( BGM0, 7000, 400 );
+	
+	wait 4000;
+	
+	SoundStop( BGM0 );
+	
+	wait 1000;
+	
+	
+	Delete( "*" );
+	
+}

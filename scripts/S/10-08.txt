@@ -1,0 +1,491 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//８．エレンと篤子。離別する二人
+
+	CreateColor( "背", -20, 0, 0, 800, 600, "black" );
+	SetBaseTextInterval( 60 );
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_18.ogg", 600, 0, 1000, true );
+	SoundVolume( BGM0, 6000, 950 );
+
+
+	//仮背景	
+	CreateImage("背景", -10, 0, 0, "B/takamiya.bmp" );
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainUp", 1000, 0);
+
+	CreateFrameEx( "知佳", 100, 250, 200, "I10/10-8-1.bmp" , "None", #000000,6 );
+	Opaque("知佳", 0, 0, false);
+                                                                  
+	CreateFrameEx( "知登", 100, 400, -200, "I10/10-8-2.bmp"  , "None",  #000000,6 );
+	Opaque("知登", 0, 0, false);
+
+	wait 2000;	
+
+
+	//変更
+	SoundPlayEx( SE0, "K/ゲルの海LP.wav", 900, 0, 900, true);
+	SoundPlayEx( SE1, "K/ゲルのあぶくLP.wav", 900, 0, 850, true);
+
+
+	Opaque("知佳", 500, 1000, false);
+	Opaque("知登", 500, 1000, false);
+
+	MoveEx("知佳", 1200, @0, 0, false, "Dec2");
+	MoveEx("知登", 1200, @0, 0, true, "Dec2");
+
+
+	//SEピッピ（計機音）
+	//変更
+	SoundPlayEx( SE2, "K/アラーム２fast.wav", 950, 0, 1000, false);
+
+
+	wait 300;
+
+	CreateBalloon("セリフ◇エレン", 101, 23, 155, 300, 143, "Clay", "invalid", 
+	"艾小姐<TYPE interval=45>……</TYPE><BR>，等4解除<TYPE interval=45>……</TYPE>……<BR>完成了<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇エレン","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇そう", 101, 480, 395, 260, 143, "Dumpling", "invalid", "……那<BR>就只剩最后一个了");
+	WaitAction("セ*");
+	
+	wait 300;
+	WaitKey();
+
+
+	//変更
+	SoundVolume( SE0, 6000, 0 );
+	SoundVolume( SE1, 6000, 0 );
+
+
+
+	CreateFrameEx( "篤子", 100, 0, 60, "I10/10-8-3.bmp", "Fade", #000000,6 );
+	Opaque("篤子", 0, 0, false);
+
+	CreateFrameEx( "エレン", 100, 260, 360, "I10/10-8-4.bmp" , "Fade", #000000,6);
+	Opaque("エレン", 0, 0, false);	
+
+	wait 300;
+
+
+	Opaque("セリフ◇エレン", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇そう", 200, 0, true);
+	Opaque("知*", 500, 0, true);
+	Delete("セ*");
+	Delete("知*");
+	wait 50;
+
+	CreateBalloon("セリフ◇さん", 101, 265, 203, 345, 150, "Ellipse", 120, 
+	"艾小姐<TYPE interval=45>……</TYPE>，<BR>已<TYPE interval=45>……</TYPE>，了<BR>不是");
+	Request("セリフ◇さん","Enter");
+	wait 300;
+
+	Opaque("篤子", 300, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇十分", 101, 193, 310, 315, 140, "Ellipse", "invalid", 
+	"已足了<BR>，在的程度足取了");
+	WaitAction("セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("セリフ◇さん", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇十分", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇篤子", 101, 350, 240, 320, 147, "Dumpling", 290, 
+	"子<TYPE interval=45>……</TYPE> 看来<BR>没明白");
+	wait 300;
+
+	Opaque("エレン", 300, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇わたし", 101, 62, 380, 332, 150, "Dumpling", "invalid", 
+	"在我所从事的事中<BR>，可没有“足”个哦");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇続け", 101, 192, 482, 257, 120, "Dumpling", "invalid", 
+	"……子");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇篤子", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇わたし", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇続け", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇でも", 101, 372, 60, 330, 145, "Clay", 180, 
+	"<FONT size=15>艾小姐<TYPE interval=45>……</TYPE>，<BR>但是<TYPE interval=45>……</TYPE>……
+	我<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇でも","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇こんな", 101, 300, 175, 325, 145, "Clay", "invalid", 
+	"<FONT size=15>已<TYPE interval=45>……</TYPE>像<TYPE interval=45>……</TYPE>
+	<BR>知佳和知登的子<TYPE interval=45>……</TYPE><BR>我在看不下去了<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇こんな","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇わ", 101, 15, 257, 315, 143, "Clay", 75, 
+	"<FONT size=15><TYPE interval=45>……</TYPE>……我<TYPE interval=45>……</TYPE>，
+	<BR>然很没出息<TYPE interval=45>……</TYPE><BR>……但真的很痛苦<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇わ","Enter");
+	WaitAction("セ*");
+
+
+	wait 300;
+
+	WaitKey();
+	wait 300;
+
+
+	Opaque("セリフ◇でも", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇こんな", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇わ", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇ごめん", 101, 272, 205, 310, 143, "Clay", 118, 
+	"<FONT size=15><TYPE interval=45>……</TYPE>不起<TYPE interval=45>……</TYPE>
+	<BR>艾小姐<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇ご","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇･･･", 101, 150, 447, 215, 95, "Dumpling", "invalid", 
+	"<TYPE interval=45>……</TYPE>");
+	WaitAction("セ*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇ご*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇･･･", 200, 0, true);
+	Opaque("篤子", 500, 0, true);
+	Delete("セ*");
+	Delete("篤子");
+
+	CreateBalloon("セリフ◇･･････", 101, 253, 110, 242, 115, "Dumpling", "invalid", 
+	"<TYPE interval=45>……</TYPE>子");
+
+	CreateBalloon("セリフ◇もういい", 101, 70, 280, 320, 140, "Dumpling", "invalid", 
+	"<TYPE interval=45>……</TYPE>了<BR>里");
+
+	CreateBalloon("セリフ◇後は", 101, 185, 393, 300, 140, "Dumpling", "invalid", 
+	"剩下的由我……全部来完成");
+
+	Request("セ*","Erase");
+
+	wait 50;
+
+	Move("エレン", 3000, @0, 200, false);
+	wait 500;
+
+
+	Request("セリフ◇･･････","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	Request("セリフ◇も*","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	Request("セリフ◇後は*","Enter");
+	WaitAction("セ*");
+	
+	wait 300;
+	WaitKey();
+
+	CreateFrameEx( "画像◇⑤", 100, 120, 0, "I10/10-8-5.bmp", "Fade", #000000,6 );
+	Opaque("画像◇⑤", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑥", 100, 500, 220, "I10/10-8-6.bmp" , "Fade", #000000,6);
+	Opaque("画像◇⑥", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("セリフ◇･･････", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇も*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇後は*", 200, 0, true);
+	Opaque("エレン", 300, 0, true);
+	Delete("エレン");
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇え", 101, 305, 135, 285, 125, "Clay", "invalid", 
+	"<TYPE interval=45>……</TYPE><BR>艾小姐<TYPE interval=45>……</TYPE>？");
+	wait 300;
+
+	Opaque("画像◇⑤", 300, 1000, false);
+	WaitAction("セ*");
+	
+	wait 600;
+
+	CreateBalloon("セリフ◇ご", 101, 325, 480, 263, 117, "Dumpling", 45, 
+	"抱歉了");
+	Request("セリフ◇ご","Enter");
+	wait 300;
+
+	Opaque("画像◇⑥", 300, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("セリフ◇え*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇ご*", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇えっ", 101, 300, 145, 200, 92, "Clay", "invalid", 
+	"<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇えっ","Etner");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇私は", 101, 505, 153, 350, 150, "Dumpling", 250, 
+	"我完全把……<BR>当成和我一的研究者<BR>来看待了");
+	WaitAction("セ*");
+
+
+	wait 200;
+
+	CreateBalloon("セリフ◇そして", 101, 180, 347, 365, 153, "Dumpling", 340, 
+	"然后……却忘了是个<BR>十几的孩子……<BR>件事");
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇心", 101, 83, 460, 393, 153, "Dumpling", "invalid", 
+	"竟没法把全部心思<BR>都奉献自己正在做的事");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("セリフ◇え*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇私*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇そ*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇心*", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇レン", 101, 295, 200, 255, 115, "Clay", 160, 
+	"艾小姐<TYPE interval=45>……</TYPE>");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇それに", 101, 210, 365, 320, 143, "Dumpling", 0, 
+	"而且知佳和知登<BR>使用的是的基因");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇貴方", 101, 140, 460, 315, 132, "Dumpling", "invalid", 
+	"也就是而言<BR>就像妹妹一");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇レン", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇そ*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇貴方*", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇酷", 101, 313, 115, 347, 165, "Dumpling", 295, 
+	"来太残酷了<BR>，我在就向道歉");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇な", 101, 200, 312, 245, 105, "Clay", 100, 
+	"怎会<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇な","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	
+	CreateFrameEx( "画像◇⑦", 100, 60, 120, "I10/10-8-7.bmp" , "Fade", #000000,6);
+	Opaque("画像◇⑦", 0, 0, false);
+
+	wait 300;
+
+	Opaque("セリフ◇酷*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇な*", 200, 0, true);
+	Opaque("画像◇⑤", 500, 0, false);
+	Opaque("画像◇⑥", 500, 0, false);
+	Delete("セ*");
+	wait 250;
+
+	Opaque("画像◇⑦", 800, 1000, true);
+
+
+	CreateBalloon("セリフ◇覚え", 101, 522, 120, 290, 147, "Dumpling", 180, 
+	"只是<TYPE interval=45>……</TYPE>子，<BR>要住");
+	Request("セリフ◇覚え","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇可能", 101, 270, 390, 420, 180, "Dumpling", "invalid", 
+	"追求人的可能性……<BR>不是，也非愚蠢的");
+	Request("セリフ◇可能性","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇覚え*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇可能*", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇真実", 101, 485, 60, 305, 143, "Dumpling", 200, 
+	"<TYPE interval=75>因追求真相的利……<BR>是任何人都无法剥的");
+	WaitAction("セ*");
+
+	wait 600;
+
+	CreateBalloon("セリフ◇ン", 101, 273, 420, 232, 110, "Clay", 110, 
+	"艾小姐<TYPE interval=45>……</TYPE>");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇真実*", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇ン*", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇轍", 101, 465, 240, 325, 140, "Dumpling", 143, 
+	"<TYPE interval=75>可重蹈我的覆……<BR>千万再犯同的了");
+	Request("セリフ◇轍","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+	
+//ホワイトアウト
+
+	CreateColor("白", 200, 0, 0, 800, 600, "white");
+	Opaque( "白*", 0, 0, false );
+
+	wait 300;
+
+
+	Opaque("セリフ*", 800, 0, false);
+	Opaque( "白", 2000, 1000, true );
+	
+	Delete("セ*");
+	Delete("画像◇⑦");
+	Delete("背景");
+
+	CreateBalloonEx("セリフ◇･････････", 250, 250, 155, 300, 143, "FlickerRect", "invalid", 
+	"<TYPE style=Fade>……艾……</TYPE>，<BR>
+	……再……</TYPE>","None", clear, gray);
+	Request("セリフ◇･････････","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque("セリフ◇*", 800, 0, true);
+	wait 1000;
+	Opaque( "白", 2000, 0, true );
+
+	Delete("*");
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+	
+}

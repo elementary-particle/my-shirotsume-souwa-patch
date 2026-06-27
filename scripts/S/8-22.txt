@@ -1,0 +1,313 @@
+//8-22. 家に戻ってくる津名川
+
+#base_path "../"
+
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "背", -10, 0, 0, 800, 600, black );
+
+
+	//変更
+	SoundContinueEx( BGM0, "M/BGM_17.ogg", 600, 0, 1000, true);
+	SoundVolume( BGM0, 3000, 950 );
+
+
+// 背景指定
+
+	CreateImage("背景", -1, 0, 0, "B/house1.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+// １段落準備
+
+//寺から戻り、部屋に戻ってきた津名川
+
+	wait 2200;
+//	Delete("背景");
+
+	CreateWindow("室内", 10, center, middle, 700, 380, false);
+	CreateOutlineEx("室内枠", 10, 50, 110, 700, 380, "Fade", #00000050, 16);
+	Opaque("室内枠", 0, 0, false);
+	Opaque("室内枠", 2000, 1000, false);
+
+	//PreCreate
+	CreateImage("室内/CGガレージ", 10, 50, 110, "I08/8-22-1.bmp");
+	CreateImage("室内/CGキッチン", 10, -50, 110, "I08/8-22-2.bmp");
+	CreateImage("室内/CGリビング", 10, 50, 0, "I08/8-22-X1.bmp");
+	Opaque("室内/*", 0, 0, false);
+
+	// ガレージ
+	Opaque("室内/CGガレージ", 2000, 1000, false);
+	Move("室内/CGガレージ", 5000, @-100, @0, false);
+	wait 3000;
+
+	// キッチン
+	Opaque("室内/CGキッチン", 2000, 1000, false);
+	Move("室内/CGキッチン", 5000, @100, @0, false);
+	wait 3000;
+
+	// リビング
+	Opaque("室内/CGリビング", 2000, 1000, false);
+	MoveEx("室内/CGリビング", 5000, @-50, @0, false, "DecSin");
+	WaitAction("*");
+
+	// リビング全画面に
+	MoveEx("室内", 1000, 0, 0, false, "AccSig");
+	ZoomEx("室内", 1000, 1143, 1579, false, "AccSig");
+	MoveEx("室内枠", 1000, 0, 0, false, "AccSig");
+	ZoomEx("室内枠", 1000, 1143, 1579, false, "AccSig");
+	WaitAction("*");
+
+	// 余計なもの消去
+	Delete("室内/CGガレージ");
+	Delete("室内/CGキッチン");
+	Delete("背景");
+	Delete("室内枠");
+
+	// 背景差し替え
+//	CreateImage("背景", -1, 0, 0, "I08/8-22-X1.bmp");
+	CreateImage("背景", -9, 0, 0, "B/living1.bmp");
+	Opaque( "室内/CGリビング", 1000, 0, true );
+	Delete("室内");
+	wait 1000;
+
+	CreateBalloon("津名川セリフ◇どうやら", 101, 253, 40, 228, 144, "PolyRect", invalid, 
+	"看来，<BR>没人。");
+	Request("津名川セリフ◇どうやら", "Enter");
+	WaitAction("*");
+	wait 500;
+
+	// 3人
+	CreateFrameEx("透花", 0, 570, 30, "I08/8-22-4.bmp", "Vivide", white, 2);
+	CreateFrameEx("エマ", 0, 30, 370, "I08/8-22-5.bmp", "Vivide", white, 2);
+	CreateFrameEx("沙友", 0, 570, 370, "I08/8-22-6.bmp", "Vivide", white, 2);
+	Opaque("透花",0,0,false);
+	Opaque("エマ",0,0,false);
+	Opaque("沙友",0,0,false);
+
+	Opaque("透花",500,1000,false);
+	CreateBalloon("透花セリフ◇こっちに", 101, 440, 150, 205, 135, "Ellipse", 30, 
+	"也<BR>没找到人。");
+	WaitAction("*");
+	wait 400;
+
+	Opaque("沙友",500,1000,false);
+	CreateBalloon("沙友セリフ◇さゆ", 101, 392, 336, 245, 145, "Cloud", invalid, 
+	"<FONT face='G'>沙友看的地方也");
+	WaitAction("*");
+	wait 400;
+	
+	Opaque("エマ",500,1000,false);
+	CreateBalloon("エマセリフ◇一階", 101, 207, 454, 174, 122, "Ellipse", invalid, 
+	"一楼也都没有");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("津名川セリフ◇どうやら", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇こっちに", 200, 0, false);
+	wait 100;
+	Opaque("沙友セリフ◇さゆ", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇一階", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	// 津名川
+	CreateFrameEx("津名川", 0, 30, 30, "I08/8-22-7.bmp", "Vivide", white, 2);
+	Opaque("津名川",0,0,false);
+	Opaque("津名川",500,1000,false);
+	CreateBalloon("津名川セリフ◇そうか", 101, 224, 82, 152, 111, "PolyRect", invalid, 
+	"");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇じゃ", 101, 284, 154, 287, 149, "PolyRect", invalid, 
+	"那，大家……<BR>收拾行李");
+	WaitAction("*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇じゃ2", 101, 174, 247, 296, 156, "PolyRect", invalid, 
+	"收拾完我就<BR>正式里");
+	WaitAction("*");
+
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Opaque("津名川セリフ◇そうか", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇じゃ", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇じゃ2", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	
+	CreateBalloon("沙友セリフ◇もー", 101, 376, 179, 315, 160, "Cloud", 295, 
+	"<FONT face='G'>那、那以后就<BR>不回来了<TYPE style=Jump>？");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇そうだね", 101, 178, 263, 320, 150, "PolyRect", invalid, 
+	"是，<BR>……里然是个好地方……<BR>但已不能再住下去了");
+	WaitAction("*");
+
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Opaque("沙友セリフ◇もー", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇そうだね", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateBalloon("透花セリフ◇残念", 101, 386, 77, 224, 123, "LackEllipse", invalid, 
+	"真憾<TYPE interval=30>……");
+	WaitAction("*");
+	wait 500;
+	
+	CreateFrameEx("エマ2", 0, 30, 370, "I08/8-22-8.bmp", "Vivide", white, 2);
+	Opaque("エマ2",0,0,false);
+	Opaque("エマ2",500,1000,false);
+	CreateBalloon("エマセリフ◇でも", 101, 170, 186, 284, 175, "Ellipse", 236, 
+	"不……下一个地方<BR>不也很人期待？");
+	WaitAction("*");
+	wait 400;
+
+	CreateFrameEx("沙友2", 0, 570, 370, "I08/8-22-9.bmp", "Vivide", white, 2);
+	Opaque("沙友2",0,0,false);
+	Opaque("沙友2",500,1000,false);
+	CreateBalloon("沙友セリフ◇さゆは", 101, 353, 339, 280, 120, "Cloud", invalid, 
+	"<FONT face='G'>沙友好期待<TYPE style=Spring interval=500 speed=500>～");
+	WaitAction("*");
+	wait 400;
+
+	CreateBalloon("透花セリフ◇もう", 101, 230, 440, 300, 140, "Ellipse", invalid, 
+	"真是的<TYPE interval=30>……</TYPE>艾和沙友<BR>道一点<BR>感的情都没有<TYPE interval=30>……？");
+	WaitAction("*");
+
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("透花セリフ◇残念", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇でも", 200, 0, false);
+	wait 100;
+	Opaque("沙友セリフ◇さゆは", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇もう", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	Delete("エマ");
+	Delete("沙友");
+
+	// 上下入れ替え
+
+	MoveEx("エマ2", 500, @0, 30, false, "AccSig");
+	MoveEx("沙友2", 500, @0, 30, false, "AccSig");
+	MoveEx("透花", 500, @0, 370, false, "AccSig");
+	MoveEx("津名川", 500, @0, 370, false, "AccSig");
+	WaitAction("*");
+
+	CreateBalloon("エマセリフ◇なーい", 101, 206, 62, 206, 131, "Ellipse", 190, 
+	"<FONT size=20><B>没有就是没有");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("沙友セリフ◇ない", 101, 384, 111, 226, 127, "Cloud", invalid, 
+	"<FONT size=20 face='G'>没有嘛～");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("透花セリフ◇沈黙", 101, 386, 286, 170, 115, "Ellipse", invalid, 
+	"<TYPE interval=50>……");
+	Request("透花セリフ◇沈黙", "Enter");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateFrameEx("津名川2", 0, 30, 370, "I08/8-22-10.bmp", "Vivide", white, 2);
+	Opaque("津名川2",0,0,false);
+	Opaque("津名川2",500,1000,false);
+	CreateBalloon("津名川セリフ◇あはは", 101, 207, 376, 216, 130, "PolyRect", invalid, 
+	"哈哈哈哈<TYPE interval=30>……");
+	WaitAction("*");
+	Delete("津名川");
+
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("エマセリフ◇なーい", 200, 0, false);
+	wait 100;
+	Opaque("沙友セリフ◇ない", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇沈黙", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇あはは", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+
+//♪トゥルルルルルル
+//そんな時に電話が
+
+	//変更	
+	SoundPlayEx( SE0, "K/デジタル電話ベル.wav", 950, 0, 1000, true );
+
+
+	// コマ消去
+	MoveEx("エマ2", 500, @0, 610, false, "AccSig");
+	MoveEx("沙友2", 500, @0, 610, false, "AccSig");
+	MoveEx("透花", 500, @0, -210, false, "AccSig");
+	MoveEx("津名川2", 500, @0, -210, false, "AccSig");
+	WaitAction("*");
+	Delete("エマ2");
+	Delete("沙友2");
+	Delete("透花");
+	Delete("津名川2");
+
+	wait 500;
+
+	CreateFrameEx("3人", 0, 207, 420, "I08/8-22-11.bmp", "Vivide", white, 2);
+	CreateFrameEx("津名川", 0, 55, 36, "I08/8-22-12.bmp", "Vivide", white, 2);
+	Opaque("津名川",0,0,false);
+	Opaque("3人",0,0,false);
+
+	Opaque("津名川",500,1000,false);
+	wait 800;
+	CreateBalloon("津名川セリフ◇誰だ", 101, 220, 181, 203, 111, "PolyRect", invalid, 
+	"<TYPE interval=30>……</TYPE>是？");
+	wait 200;
+	Opaque("3人", 500,1000, false);
+	MoveEx("3人", 500, @0, @-100, false, "DecSin");
+	WaitAction("*");
+
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Opaque("津名川セリフ◇誰だ", 200, 0, false);
+	WaitAction("*");
+
+
+	//変更（なし）
+	//SoundVolume( BGM0, 2000, 400);
+
+
+	wait 2000;
+
+
+	//変更（なし）
+	//SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

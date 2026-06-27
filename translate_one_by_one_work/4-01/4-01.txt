@@ -1,0 +1,90 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// １．イントロ
+
+	CreateColor("黒", -200, 0, 0, 800, 600, black);
+	/* シナリオスタート */
+
+	SetBaseTextInterval( 60 );
+	
+	// 小雨の音
+	//追加
+	SoundPlayEx( SE0, "K/小雨.wav", 950, 0, 1000, true );
+		
+	CreateImage("背景", -10, 0, 0, "B/room.bmp" );
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, true);
+
+	CreateWindow( "窓", 100, 80, 60, 800, 200, true );
+	CreateImage( "窓/Image", 98, 0, 0, "I04/4-1-1.bmp" );
+	CreateEffect("窓/雨", 101, 0, 0, 300, 200, "Rain"); 
+	CreateOutlineEx("窓枠", 0, 80, 60, 300, 200, "Vivide", white, 2);
+	
+	Opaque("窓*", 0, 0, false);
+	Opaque("窓*", 500, 1000, false);
+	
+	Opaque("窓/*", 0, 0, false);
+	Opaque("窓/*", 500, 1000, false);
+	
+	wait 1000;
+	CreateBalloon( "津名川セリフ◇雨か", 1, 440, 300, 240, 105, "PolyRect", invalid,
+	"雨か<TYPE interval=30>･･････" );
+	Request("津名川セリフ◇雨か","Enter");
+	WaitAction("*");
+	
+	wait 2000;
+	WaitKey();
+
+	Opaque("津名川セリフ*" , 300, 0, false);
+	wait 150;
+	Opaque( "窓", 500, 0, false );
+	Opaque( "窓枠", 500, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "窓" );
+	Delete( "窓枠" );
+
+
+	wait 500;
+
+	CreateFrame( "津名川の背中", 1, 440, 320, "I04/4-1-2.bmp" );
+	Opaque("津名川の背中", 0, 0, false);
+
+	CreateBalloon( "津名川セリフ◇ちょっと", 1, 140, 85, 260, 120, "PolyRect", 300, 
+	"ちょっと冷える<TYPE interval=30>･･････" );
+	Request("津名川セリフ◇ちょっと","Erase");
+
+	Opaque("津名川の背中", 500, 1000, false);
+
+	// 縦スクロール
+	Move( "窓の外", 4000, @0, @-640, false );
+	Move( "津名川セリフ◇雨か", 4000, @0, @-640, false );
+	MoveEx( "津名川の背中", 4000, @0, @-440, false , "Dec2");
+
+	//追加
+	SoundVolume(SE0, 2000, 850);
+
+	wait 3200;
+	
+
+	Request("津名川セリフ◇ちょっと","Enter");
+
+
+	wait 1000;
+
+	WaitKey();
+
+	Opaque("*セリフ*", 500, 0, false); 
+	Opaque("津名川の背中", 800, 0, true);
+	Opaque("背景", 800, 0, false);
+	WaitAction("*");
+
+	SoundStop( SE0 );
+	wait 1000;
+	
+//７月８日修正: DisableControlをカット。（小林）
+//	System( "DisableControl" );
+	Delete( "*" );
+}

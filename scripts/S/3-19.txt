@@ -1,0 +1,212 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// １９．倉巳ストーキング。
+	CreateColor("白", -10, 0, 0, 800, 600, "white");
+	SetBaseTextInterval( 70 );
+
+	// BGM: 
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_24.ogg", 950, 0, 1000, true);
+
+
+	CreateImage("画像◇背景①", 100, 0, -20, "I03/3-19-1.bmp");
+	Opaque("画像◇背景①", 0, 0, false);
+
+	CreateFrameEx("画像◇倉巳②", 100, 120, 320, "I03/3-19-2.bmp", "Fade", #884422, 6);
+	Opaque("画像◇倉巳②", 0, 0, false);
+
+	Delete("whtie");
+	wait 1000;
+
+	MoveEx("画像◇背景①", 800, @0, @20, false, "Dec2");
+	Opaque("画像◇背景①", 1000, 1000, false);
+	wait 1000;
+
+	Opaque("画像◇倉巳②", 500, 1000, false);
+	Move("画像◇倉巳②", 1000, 150, @0, true);
+
+	CreateBalloon("友人セリフ◇どうすっか", 101, 470, 145, 205, 153, "Dumpling", 310, "<TYPE interval=70>怎？");
+	WaitAction("友人セリフ◇どうすっか");
+
+	wait 300;
+
+	CreateBalloon("倉巳セリフ◇うーん", 101, 200, 160, 275, 135, "PolyRect", "invalid", "<TYPE interval=65>……嘛……<BR>倒也算<BR>挺利的");
+	WaitAction("倉巳セリフ◇うーん");
+
+	wait 500;
+
+	CreateBalloon("倉巳セリフ◇やっぱり", 101, 62, 250, 250, 130, "PolyRect", 290, "<TYPE interval=75>果然是新宿……<BR>不……得有点……");
+	WaitAction("倉巳セリフ◇やっぱり");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("友人セリフ◇どうすっか", 300, 0, false);
+	wait 50;
+	Opaque("倉巳セリフ◇うーん", 300, 0, false);
+	wait 50;
+	Opaque("倉巳セリフ◇やっぱり", 300, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("友人セリフ◇なんーか", 101, 360, 137, 170, 100, "Dumpling", "invalid", "<TYPE interval=65>有点什？");
+	WaitAction("友人セリフ◇なんーか");
+
+	wait 500;
+
+	CreateBalloon("友人セリフ◇また", 101, 362, 200, 330, 157, "Dumpling", 300, "<TYPE interval=70>不会又……在干些<BR>游走在犯罪的事？");
+	WaitAction("友人セリフ◇また");
+
+	wait 200;
+
+	CreateBalloon("倉巳セリフ◇いや", 101, 50, 430, 310, 145, "PolyRect", 75, "<TYPE interval=56>不……得<BR>好像不止我一个人在");
+	WaitAction("倉巳セリフ◇いや");
+
+	wait 400;
+
+	CreateBalloon("友人セリフ◇はえ", 101, 295, 500, 165, 105, "Dumpling", "invalid", "<TYPE interval=55>？");
+	WaitAction("友人セリフ◇はえ");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇倉巳③", 100, 40, 40, "I03/3-19-3.bmp", "Vivide", #884422, 2);
+	Opaque("画像◇倉巳③", 0, 0, false);
+
+	wait 300;
+
+	Opaque("友人セリフ◇なんーか", 300, 0, false);
+	Opaque("友人セリフ◇また", 300, 0, false);
+	Opaque("倉巳セリフ◇いや", 300, 0, false);
+	Opaque("友人セリフ◇はえ", 300, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("倉巳セリフ◇この", 101, 410, 100, 270, 140, "PolyRect", 170, "<TYPE interval=67>是那些……<BR>在些孩子的人……");
+	wait 300;
+
+	MoveEx("画像◇倉巳③", 1000, @0, @20, false, "Dec2");
+	Opaque("画像◇倉巳③", 500, 1000, false);
+	WaitAction("倉巳セリフ◇この");
+
+	wait 300;
+
+	CreateBalloon("倉巳セリフ◇確証", 101, 313, 220, 262, 133, "PolyRect", "invalid", "<TYPE interval=76>然没的据……<BR>但得是");
+	WaitAction("倉巳セリフ◇確証");
+	wait 500;
+
+	CreateBalloon("倉巳セリフ◇案外", 101, 0, 280, 305, 145, "PolyRect", 65, "<TYPE interval=65>不定……<BR>并不只是普通的女孩子");
+	WaitAction("倉巳セリフ◇案外");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇友人④", 100, 460, 220, "I03/3-19-4.bmp", "Fade", #884422, 6);
+	Opaque("画像◇友人④", 0, 0, false);
+
+	wait 300;
+
+	Opaque("倉巳セリフ◇この", 300, 0, false);
+	Opaque("倉巳セリフ◇確証", 300, 0, false);
+	Opaque("倉巳セリフ◇案外", 300, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("友人セリフ◇まった", 101, 410, 85, 333, 165, "Dumpling", 290, "<TYPE interval=65>真是的，又来了～……<BR>巳就喜<BR>～");
+	wait 300;
+
+	Opaque("画像◇友人④", 500, 1000, false);
+	WaitAction("友人セリフ◇まった");
+
+	wait 400;
+
+	CreateBalloon("倉巳セリフ◇馬鹿", 101, 70, 275, 320, 140, "PolyRect", 90, "<TYPE interval=55>笨蛋……次的情况<BR>有点不一");
+	WaitAction("倉巳セリフ◇馬鹿");
+
+	wait 300;
+
+	CreateBalloon("友人セリフ◇宇宙人", 101, 205, 360, 380, 205, "Ellipse", 40, "<TYPE interval=65>次都……<TYPE interval=45>……<TYPE interval=65>……<BR>反正不管是外星人是什，<BR>只要可就行了……<BR>我是得的");
+	WaitAction("友人セリフ◇宇宙人");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇倉巳⑤", 100, 250, 60, "I03/3-19-5.bmp", "Shadow", #884422, 6);
+	Opaque("画像◇倉巳⑤", 0, 0, false);
+
+	CreateFrameEx("画像◇倉巳⑥", 100, 0, 240, "I03/3-19-6.bmp", "Fade", #884422, 4);
+	Opaque("画像◇倉巳⑥", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("友人セリフ◇まった", 300, 0, false);
+	Opaque("倉巳セリフ◇馬鹿", 300, 0, false);
+	Opaque("友人セリフ◇宇宙人", 300, 0, true);
+	Opaque("画像◇友人④", 500, 0, false);
+	Opaque("画像◇倉巳③", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇友人④");
+	Delete("画像◇倉巳③");
+	wait 200;
+
+	CreateBalloon("倉巳セリフ◇わかった", 101, 395, 360, 280, 145, "PolyRect", 120, "<TYPE interval=65>知道了知道了，<BR>行了行了");
+	wait 300;
+
+	MoveEx("画像◇倉巳⑤", 800, @0, @20, false, "Dec2");
+	Opaque("画像◇倉巳⑤", 500, 1000, false);
+	WaitAction("倉巳セリフ◇わかった");
+
+	wait 800;
+
+
+	Opaque("倉巳セリフ◇わかった", 500, 0, true);
+	Opaque("画像◇背景①", 800, 0, false);
+	Opaque("画像◇倉巳②", 800, 0, false);
+	Opaque("画像◇倉巳⑤", 800, 0, false);
+	wait 500;
+
+	Opaque("画像◇倉巳⑥", 1000, 1000, true);
+	wait 500;
+
+	CreateBalloon("倉巳セリフ◇どのみち", 101, 460, 60, 300, 150, "FlickerRect", "invalid", "<TYPE interval=70>反正……在也没法<BR>打退堂鼓了");
+	WaitAction("倉巳セリフ◇どのみち");
+
+	wait 500;
+
+	CreateBalloon("倉巳セリフ◇ヤバイ", 101, 260, 420, 275, 135, "FlickerRect", "invalid", "<TYPE interval=70>要是真到了危的地……<BR>就好好享受");
+	WaitAction("倉巳セリフ◇ヤバイ");
+
+	wait 300;
+
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("画像◇*", 1000, 0, false);
+
+
+	// BGM消え
+	//追加
+	SoundVolume( BGM0, 6000, 0);
+
+
+	wait 2000;
+
+
+	Delete("*");
+
+
+}
+
+

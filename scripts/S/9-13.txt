@@ -1,0 +1,244 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+	// 13.　逃げる津名川
+	CreateColor( "back", -15, 0, 0, 800, 600, #ffffff );
+	SetBaseTextInterval( 65 );
+
+
+//9-13-1-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateWindow("①窓", 99, 80, 80, 600, 400, true);
+	CreateOutlineEx("①窓枠", 99, 80, 80, 600, 400, "Fade", #886644, 6);
+	CreateImage("①窓/背景", 100, 0, 0, "I09/9-13-1.bmp");
+	Opaque("①窓*", 0, 0, false);
+
+	wait 1000;
+
+   	Opaque("①窓*", 1000, 1000, true);
+	wait 500;
+
+	CreateBalloon("セリフ◇調子", 101, 290, 23, 256, 123, "PolyRect", invalid,"大家……身体好？");
+	WaitEffect( "セ*" );
+
+	wait 500;
+
+	CreateBalloon("セリフ◇用事", 101, 485, 203, 295, 122, "PolyRect", invalid,"尽可能快点……里。");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇急がな", 101, 422, 332, 250, 115, "PolyRect", invalid,"得抓……就要来了。");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇調子", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇用事", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇急がな", 200, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇ば", 101, 470, 195, 266, 146, "Cloud", invalid,"完全没的~");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇回復", 101, 250, 335, 240, 120, "Dumpling", invalid,"已好很多了。");
+	WaitEffect( "セ*" );
+
+	wait 500;
+
+	CreateBalloon("セリフ◇大丈夫", 101, 160, 410, 280, 125, "Dumpling", invalid,"艾也……已没事了。");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇ば", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇回復", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇大丈夫", 200, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇宗慈", 101, 420, 111, 153, 97, "Ellipse", invalid,"！");
+	Request("セリフ◇宗慈","BoundEnter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇あ", 101, 530, 165, 270, 123, "Dumpling", invalid,"，宗慈先生……<BR>格拉姆先生？");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇会い", 101, 490, 255, 270, 125, "Dumpling", invalid,"我才有点……想他<TYPE interval=45>……</TYPE>");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-13-2-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateFrameEx("画像◇②", 100, 450, 40, "I09/9-13-2.bmp", "Fade", #886644,6);
+	Opaque("画像◇②", 0, 0, false);
+
+	CreateFrameEx("画像◇③", 100, 30, 130, "I09/9-13-3.bmp", "Fade", #886644,6);
+	Opaque("画像◇③", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇宗慈", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇あ", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇会い", 200, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇さゆ", 101, 205, 35, 311, 178, "Cloud", 0,"沙友也……想老……");
+	Request("セリフ◇さゆ","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇②", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇ははは", 101, 190, 270, 320, 160, "PolyRect", 180,"他那个人有他自己的事……接下来有急事要。");
+	wait 300;
+
+	Opaque("画像◇③", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇用事", 101, 370, 375, 230, 110, "PolyRect", invalid,"是很重要的事。");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇④", 100, 530, 280, "I09/9-13-4.bmp", "Fade", #886644,6);
+	Opaque("画像◇④", 0, 0, false);
+
+	wait 300;
+
+	Opaque("セリフ◇さゆ", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇ははは", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇用事", 200, 0, true);
+	Opaque("画像◇②", 300, 0, true);
+	Delete("セ*");
+	Delete("画像◇②");
+	wait 100;
+
+
+	CreateBalloon("セリフ◇さん", 101, 354, 320, 220, 120, "Potato", 322,"宗慈先生。");
+	wait 300;
+
+	Opaque("画像◇④", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇うん", 101, 180, 433, 185, 103, "Octagon", invalid,"。");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-13-3-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateFrameEx("画像◇⑤", 100, 0, 160, "I09/9-13-5.bmp", "Fade", #886644,6);
+	Opaque("画像◇⑤", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇さん", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇うん", 200, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇用事が", 101, 355, 185, 310, 143, "Dumpling", 310,"等事情完了……能再面？");
+	WaitEffect( "セ*" );
+
+	Opaque("画像◇③",500, 0, false);
+	wait 700;
+
+	CreateBalloon("セリフ◇きっと", 101, 160, 342, 217, 100, "Clay",110,"<TYPE interval=45>……");
+	wait 300;
+
+	Opaque("画像◇⑤", 500, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-13-4-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateFrameEx("画像◇⑥", 100, 20, 110, "I09/9-13-3.bmp", "Fade", #886644,6);
+	Opaque("画像◇⑥", 0, 0, false);
+
+	wait 400;
+
+	wait 400;
+
+	Opaque("セリフ◇用事が", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇きっと", 200, 0, true);
+	Opaque("画像◇⑤", 500, 0, true);
+	Delete("セ*");
+	wait 1000;
+
+	CreateBalloon("セリフ◇きっと", 101, 140, 347, 277, 128, "PolyRect",125,"……能的……一定。");
+	wait 300;
+
+	Opaque("画像◇⑥", 500, 1000, true);
+	WaitEffect( "セ*" );
+
+
+	wait 400;
+
+
+	WaitKey();
+
+	CreateColor( "black", -15, 0, 0, 800, 600, #000000 );
+	Opaque("black", 0, 0, false);
+
+
+	wait 300;
+
+
+	Opaque("セリフ*", 300, 0, false);
+	wait 50;
+	Opaque("*窓*", 800, 0, false);
+	Opaque("画像◇*", 800, 0, true);
+	Delete("セ*");
+
+	Opaque("black", 2000, 1000,true);
+	wait 1000;
+
+	Delete("*");
+
+
+}

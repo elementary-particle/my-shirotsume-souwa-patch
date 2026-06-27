@@ -1,0 +1,331 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//１１．グラハムとスパッド。バベルの起動
+	CreateColor( "背", -20, 0, 0, 800, 600, "black" );
+	SetBaseTextInterval( 60 );
+
+	SoundContinueEx( BGM0, "M/BGM_03.ogg", 950, 0, 1000, true );
+
+	CreateWindow( "①窓", 100, 0, 140, 800, 260, true );
+	CreateImage( "①窓/中心部", 100, 0, 0, "I10/10-11-1.bmp" );
+	Opaque("①窓*", 0, 0, false);
+
+	CreateFrameEx( "画像◇②", 100, 520, 245, "I10/10-11-2.bmp" , "Fade", #000000,6);
+	Opaque("画像◇②", 0, 0, false);
+
+	CreateBalloon("セリフ◇ここ", 101, 343, 417, 260, 110, "Rock", invalid, 
+	"ここか<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇ここ","Erase");
+
+	wait 1000;
+
+
+	Move( "①窓/中心部",6000, @0, -180, false );
+	Opaque("①窓*", 1000, 1000, false);
+	wait 3000;
+
+     	Request("セリフ◇ここ","Enter");
+	WaitAction("セ*");
+
+
+	Opaque("画像◇②", 500, 1000, false);
+
+	wait 300;
+	
+	WaitKey();
+
+	CreateFrameEx( "画像◇③", 100, 85, 0, "I10/10-11-3.bmp" , "Fade", #000000,6);
+	Opaque("画像◇③", 0, 0, false);
+
+	wait 300;
+
+	Opaque("セリフ*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	CreateBalloon("セリフ◇進化", 101, 270, 35, 320, 143, "FlickerEllipse", 210, 
+	"進化の台座へようこそ,<BR>グラハム");
+	wait 300;
+
+	Opaque("画像◇③", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇使い", 101, 360, 130, 317, 150, "FlickerEllipse", "invalid", 
+	"使いのものを<BR>やったんだがね<BR>,行かなかったかな？");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇ス", 101, 312, 420, 302, 143, "Rock", 60, 
+	"スパッド<BR>..もうやめるんだ");
+	WaitAction("セ*");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇進化", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇使い", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇ス", 300, 0, true);
+	Delete("セリフ◇*");
+
+
+	CreateBalloon("セリフ◇あ", 101, 287, 107, 382, 155, "Rock", 300, 
+	"おまえ自身は何も力を持たない<BR>..ただの人間だろう");
+
+	CreateBalloon("セリフ◇だから", 101, 100, 405, 380, 160, "FlickerEllipse", 120, 
+	"だからといって何も行動しない<BR>というわけではないぞ");
+
+	Request("セ*","Erase");
+	wait 250;
+
+	CreateBalloon("セリフ◇ふ", 101, 430, 30, 307, 135, "Rock", invalid, 
+	"ふ..　お前に<BR>何が出来る");
+	wait 300;
+
+	MoveEx("画像◇②", 1000, @0, 200, false, "Dec2");
+	MoveEx("画像◇③", 1000, @0, 20, false,"Dec2");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	Request("セリフ◇あ","TapEnter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	Request("セリフ◇だから","TapEnter");
+	WaitAction("セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+
+	wait 300;
+
+	Opaque("セリフ◇ふ", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇あ", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇だ*", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 200;
+
+	CreateBalloon("セリフ◇お前", 101, 325, 43, 320, 135, "Rock", "invalid", 
+	"お前はそんな..高みで見物か");
+	WaitAction("セ*");
+
+	wait 200;
+
+
+	CreateBalloon("セリフ◇もしか", 101, 350, 125, 375, 150, "Rock", 310, 
+	"もしかすると..この老いぼれを<BR>恐れているのかな");
+	WaitAction("セ*");
+	
+ 	wait 200;
+
+	CreateBalloon("セリフ◇くく", 101, 100, 290, 435, 175, "FlickerEllipse", 120, 
+	"くく　,..高い技能を持った<BR>催眠術者は相手に触れるだけで<BR>誘導を促すことが出来るというからな");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇臆病", 101, 205, 430, 300, 130, "FlickerEllipse", "invalid", 
+	"臆病者という評価は<BR>..甘んじて受け止めとこう");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+	
+	CreateColor("白", 200, 0, 0, 800, 600, "white");
+	Opaque( "白", 0, 0, false );
+
+	CreateFrameEx( "画像◇④", 100, 363, 375, "I10/10-11-4.bmp" , "Fade", #000000,6);
+	Opaque("画像◇④", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑤", 100, 500, -40, "I10/10-11-5.bmp" , "Fade", #000000,6);
+	Opaque("画像◇⑤", 0, 0, false);
+
+	wait 200;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/ウォン銃４.wav", 1000, 0, 1000, false);
+
+
+	Opaque( "白", 100, 1000, true );
+
+	wait 100;
+	Delete("セ*");
+	Delete("画像◇②");
+	Delete("画像◇③");
+
+	Opaque( "白", 100, 0, true );
+	Delete("白");
+	
+	CreateBalloon("セリフ◇グ", 101, 315, 175, 250, 130, "Pentagon", "invalid", 
+	"<FONT size=18 face=\"MS ゴシック\>グッ！！");
+	Request("セリフ◇グ","ShockEnter");
+	wait 300;
+
+	Opaque("画像◇⑤", 300, 1000, false);
+	WaitAction("セ*");
+	wait 300;
+
+ 	DrawEffect("画像◇④", 500, "ShaveAll", 1000, 0);
+	Opaque("画像◇④", 500, 1000, true);
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇⑥", 100, 0, 40, "I10/10-11-6.bmp" , "Fade", #000000,6);
+	Opaque("画像◇⑥", 0, 0, false);
+
+	wait 300;
+
+	Opaque("セリフ*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	CreateBalloon("セリフ◇心配", 101, 193, 160, 315, 152, "FlickerEllipse", 180, 
+	"心配するな<BR>...これが動き出せば.<BR>全ての欠損が無くなる");
+	wait 300;
+
+	Opaque("画像◇⑥", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇欠点", 101, 50, 310, 385, 163, "FlickerEllipse", "invalid", 
+	"欠点を欠点としない世界では<BR>.お前も俺も同等の存在だ...<BR>それまでの辛抱さ");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇･･････", 101, 577, 425, 225, 105, "Rock", "invalid", 
+	"<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇･･････","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇心配", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇欠点", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇･･･*", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 200;
+
+
+	CreateBalloon("セリフ◇さて", 101, 125, 290, 330, 160, "FlickerEllipse", 140, 
+	"<TYPE interval=80>さて――<BR>,序曲の演奏の開始だな");
+	Request("セリフ◇さて","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 500, 0, false);
+	Opaque("画像◇*", 800, 0, true);
+	Delete("セリフ◇*");
+	Delete("画像◇*");
+
+	CreateFrameEx( "画像◇⑦", 100, 440, 320, "I10/10-11-7.bmp" , "Fade", #000000,6);
+	Opaque("画像◇⑦", 0, 0, false);
+	
+	CreateFrameEx( "画像◇⑧", 100, 100, 0, "I10/10-11-8.bmp" , "Fade", #000000,6);
+	Opaque("画像◇⑧", 0, 0, false);
+
+	wait 500;
+
+
+	//変更
+	SoundPlayEx( SE1, "K/石版スイッチオン.wav", 950, 0, 1000, false);
+	SoundPlayEx( SE2, "K/高周波ウェーブ２.wav", 600, 0, 1000, true);
+	SoundVolume( SE2, 6000, 900 );
+
+
+	Opaque("画像◇⑦", 500, 1000, true);
+	wait 200;
+
+	CreateBalloon("セリフ◇ク", 101, 275, 230, 272, 130, "FlickerEllipse", "invalid", 
+	"ク<TYPE interval=45>･･･</TYPE>ククク<TYPE interval=45>･･･</TYPE>");
+	Request("セリフ◇ク","Enter");
+	wait 300;
+
+	Opaque("画像◇⑧", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+	
+	//SEグォングォン（徐々に大きく）
+
+	//変更
+	SoundPlayEx( SE3, "K/地鳴りLP.wav", 600, 0, 1000, true);
+	SoundVolume( SE3, 6000, 950 );
+
+	
+	CreateWindow( "⑧窓", 100, 200, 0, 360, 600, true );
+	CreateImage( "⑧窓/バック", 100, 0, 0, "I10/10-11-9.bmp" );
+ 	Opaque("⑧窓*", 0, 0, false);
+
+	CreateColor( "黒", 100, 0, 0, 800, 600, "black" );
+ 	Opaque("黒", 0, 0, false);
+
+	wait 300;
+
+ 	Opaque("セリフ*", 800, 0, false);
+	Opaque("黒", 1000, 1000, true);
+	Delete("画像◇*");
+	Delete("①窓*");
+	Delete("黒");
+
+  	Opaque("⑧窓*", 1000, 1000, false);
+	MoveEx("⑧窓/バック", 5000, @0, @-200, true, "Dec2");
+
+
+	wait 300;
+	
+	WaitKey();
+
+
+	//変更
+	SoundVolume( SE2, 8000, 0 );
+	SoundVolume( SE3, 8000, 0 );
+
+
+	wait 300;
+
+	Opaque("⑧窓*", 800, 0, true);
+	wait 1000;
+
+	Delete("*");
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+}

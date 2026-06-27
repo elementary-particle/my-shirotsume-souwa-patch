@@ -1,0 +1,313 @@
+
+ #base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+//１７．グラハムの決断
+
+	SetBaseTextInterval( 60 );
+	CreateColor( "back", -10, 0, 0, 800, 600, black );
+
+	CreateWindow("①窓", 100, 0, 50, 800, 450,"true");
+	CreateImage("①窓/①a", 102, 0, 0, "I10/10-16-10.bmp");
+	CreateImage("①窓/①b", 102, 0, 120, "I10/10-16-10.png");
+
+	CreateFrameEx( "画像◇①", 100, 60, -80, "I10/10-17-1.bmp" ,"Fade", black, 6);
+	Opaque("画像◇①", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑫", 100, 405, 370, "I10/10-17-12.bmp" ,"Fade", black, 6);
+	Opaque("画像◇⑫", 0, 0, false);
+
+
+	//変更
+	SoundContinueEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true);
+	SoundContinueEx( SE1, "K/１０話崩壊LP.wav", 1000, 0, 800, true );
+
+
+	wait 500;
+
+
+	CreateBalloon("セリフ◇ここは", 101, 250, 53, 340, 142, "Rock", 210, 
+	"ここは...　この老兵<BR>一人で充分だ");
+	Request("セリフ◇ここは","Enter");
+
+	wait 300;
+	Opaque("画像◇①", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+	CreateBalloon("セリフ◇グラハム", 101, 175, 380, 295, 143, "Ice", "invalid", 
+	"グラハムさん<TYPE interval=45>･･････</TYPE><BR>,どういうことです？");
+	Request("セリフ◇グラハム","Enter");
+	wait 300;
+
+	Opaque("画像◇⑫", 300, 1000, false);
+	WaitAction("セ*");
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇②", 100, 465, 30, "I10/10-17-2.bmp","Fade", black, 6 );
+	Opaque("画像◇②", 0, 0, false);
+
+	wait 300;
+
+	Opaque("セリフ◇こ*", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇グ*", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 250;
+
+	CreateBalloon("セリフ◇･･････", 101, 330, 87, 233, 115, "Ice", "invalid", 
+	"<TYPE interval=45>･･････</TYPE>！？");
+	Request("セリフ◇･･････","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇②", 300, 1000, false);
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇グ", 101, 375, 180, 317, 140, "Ice", "invalid", 
+	"<TYPE interval=30>グ　...グラハムさん<TYPE interval=45>･･････</TYPE><BR>血が<TYPE interval=45>･･････");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇･･････*", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇グ*", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 250;
+
+
+	CreateBalloon("セリフ◇大丈夫", 101, 230, 145, 337, 156, "Rock", 163, 
+	"大丈夫だよ　...エマ<BR>,心配してくれて<BR>ありがとう<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇大丈夫","Enter");
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇津名川", 101,105, 308, 325, 152, "Rock", "invalid", 
+	"津名川君..<BR>私がここを引き受けよう<BR>,..それが私の役目なのだ");
+	WaitAction("セ*");
+
+	wait  300;
+
+	WaitKey();
+	wait 300;
+
+	Opaque("セリフ◇大丈夫", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇津名川", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 250;
+
+	CreateBalloon("セリフ◇時間", 101, 242, 45, 350, 167, "Rock", 215, 
+	"もう時間が無い,..<BR>急がねばバベルの塔は<BR>完成してしまう");
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇暴走", 101, 275, 160, 393, 165, "Rock", "invalid", 
+	"暴走したバベルは<BR>全ての力を飲み込み<BR>,全てをを昇華してしまうだろう");
+	WaitAction("セ*");
+	
+	wait 200;
+
+	CreateBalloon("セリフ◇全て", 101, -10, 273, 295, 130, "Rock", 85, 
+	"全て――<BR>,私の責任なのだ");
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇罪", 101, 55, 353, 345, 145, "Rock", "invalid", 
+	"私の罪は<TYPE interval=45>･･････</TYPE>,<BR>私自身が償うしかあるまい");
+	WaitAction("セ*");
+
+
+	wait 300;
+
+	WaitKey();
+	wait 300;
+
+	Opaque("セリフ◇時間", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇暴走", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇全て", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇罪", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 250;
+
+	CreateBalloon("セリフ◇再び", 101, 205, 177, 390, 162, "Rock", 130, 
+	"それに再びあの中心に<BR>近づくのは..精神波を見れる<BR>私にしかできないことだ");
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇神の", 101, 80, 307, 310, 140, "Rock", "invalid", 
+	"これも全て――<BR>,神の配剤だろう<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇神の","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇･･･", 101, 260, 463, 205, 100, "Clay", "invalid", 
+	"<TYPE interval=45>･･････</TYPE>");
+	WaitAction("セ*");
+
+	wait 400;
+
+
+	WaitKey();
+	wait 300;
+
+	Opaque("セリフ◇再び", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇神の", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇･･･", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 250;
+
+
+	CreateBalloon("セリフ◇さん", 101, 385, 280, 245, 120, "Clay", 300, 
+	"グラハムさん<TYPE interval=45>･･････</TYPE>");
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇力", 101, 130, 417, 325, 143, "Clay", "invalid", 
+	"僕はあなたに<BR>..感謝しなければならない");
+	WaitAction("セ*");
+
+	wait 200;
+
+	WaitKey();
+
+	wait 200;
+
+	Opaque("セリフ◇さん", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇力", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 250;
+
+	CreateBalloon("セリフ◇何", 101, 155, 310, 350, 143, "Clay", 330, 
+	"何もできない僕に<BR>力を与えてくれたのは<BR>..あなただった");
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇今の", 101, 60,405, 335, 130, "Clay", "invalid", 
+	"今の僕がここにあるのも..<BR>あなたのおかげだ");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇③", 100, 0, 20, "I10/10-17-3.bmp" ,"Fade", black, 6 );
+	Opaque("画像◇③", 0, 0, false);
+	wait 300;
+
+	Opaque("セリフ◇何", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇今の", 300, 0, true);
+	Opaque("画像◇①", 800, 0, false);
+	Opaque("画像◇②", 800, 0, true);
+	Delete("セリフ◇*");
+	Delete("画像◇①");
+	Delete("画像◇②");
+	wait 250;
+
+	CreateBalloon("セリフ◇何も", 101, 150, 180, 365, 160, "Rock", 120, 
+	"私は何もしとらんよ<TYPE interval=45>･･････</TYPE><BR>
+	,..すべて君自身が決断したことだ");
+	Request("セリフ◇何も","Enter");
+	wait 300;
+
+	Opaque("画像◇③", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 500;
+
+	CreateBalloon("セリフ◇頼ん", 101, 10, 285, 275, 130, "Rock", "invalid", 
+	"エマを<TYPE interval=45>･･････</TYPE>,<BR>頼んだよ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇頼ん","Enter");
+	wait 300;
+
+	Opaque("グラハム", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇わか", 101, 210, 457, 257, 110, "Clay", 0, 
+	"<TYPE interval=45>･･････</TYPE>わかりました");
+	Request("セリフ◇わか","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇④", 100,400, 300, "I10/10-17-4.bmp"  ,"Fade", black, 6);
+	Opaque("画像◇④", 0, 0, false);
+
+	wait 300;
+
+	Opaque("セリフ◇何*", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇頼ん", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇わか*", 300, 0, true);
+	Opaque("画像◇⑫", 800, 0, true);
+	Delete("セリフ◇*");
+	Delete("画像◇⑫");
+	wait 250;
+
+
+	CreateBalloon("セリフ◇ハム", 101, 215, 383, 300, 103, "RippleEllipse", "invalid", 
+	"<FONT size=15><TYPE interval=45>･･････</TYPE>グラハムさん<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇ハム","Enter");
+	wait 300;
+
+	Opaque("画像◇④", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateColor("白01", -5, 0, 0, 800, 600, "white");
+	CreateColor("白02", 200, 0, 0, 800, 600, "white");
+	Opaque( "白*", 0, 0, false );
+
+	wait 300;
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+	SoundVolume( SE1, 8000, 0 );
+
+
+	Opaque("セリフ◇*", 300, 0, false);
+	Opaque( "白*", 3000, 1000, true );
+	Delete("*窓*");
+	Delete("画像◇*");
+	wait 1000;
+	Opaque( "白*", 1000, 0, true );
+	Delete("*");
+
+	wait 1000;
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+
+}

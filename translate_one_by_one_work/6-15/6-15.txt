@@ -1,0 +1,303 @@
+//6-15. 無音で回る洗濯機を見つめながら
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：真っ黒
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+	
+	wait 1000;
+
+	//変更（↓音量下げ）
+	SoundPlayEx( BGM0, "M/BGM_13.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 3000, 950 );
+
+	wait 500;
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateImage( "津名川１", 99, 0, 120, "I06/6-15-1a.bmp" );
+	CreateImage( "津名川２", 100, 0, 120, "I06/6-15-1b.bmp" );
+	Opaque( "津名川*", 0, 0, false );
+	
+	Opaque( "津名川１", 500, 1000, true );
+	wait 700;
+	Opaque( "津名川２", 800, 1000, true );
+	Delete( "津名川１" );
+	
+	wait 700;
+	
+	CreateText( "津名川◇イライラ", 101, 100, 30, 300, 100, 
+		"<FONT color=white size=20><TYPE style='Fade'>イライラしている" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateText( "津名川◇あの", 101, 100, 70, 300, 100, 
+		"<FONT color=white size=20><TYPE style='Fade'>あのサイレンが気になっている" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*イライラ", 300, 0, false );
+	wait 150;
+	Opaque( "*あの", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 500;
+	
+	CreateText( "津名川◇この", 101, 280, 450, 300, 100, 
+		"<FONT color=white size=20><TYPE style='Fade'>この街に住んでずいぶん経つ" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateText( "津名川◇だんだん", 101, 340, 490, 400, 100, 
+		"<FONT color=white size=20><TYPE style='Fade'>だんだん慣れてしまって失ったもの" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateText( "津名川◇気づく", 101, 340, 530, 500, 100, 
+		"<FONT color=white size=20><TYPE style='Fade'>気づくことのない..今も気づいていないもの" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*この", 300, 0, false );
+	wait 150;
+	Opaque( "*だんだん", 300, 0, false );
+	wait 150;
+	Opaque( "*気づく", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "津名川", 100, 300, 120, "I06/6-15-2.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	Opaque( "津名川２", 800, 0, false );
+	wait 400;
+	Opaque( "津名川", 800, 1000, false );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇それも", 101, 0, 120, 250, 150, "PolyRect", 330, 
+		"それもまた人生....<BR><TYPE interval=30>･･････</TYPE>って" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇それで", 101, 450, 350, 320, 150, "PolyRect", invalid, "それで済むなら..<BR>こんな気持ちにはならないか" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*それも", 300, 0, false );
+	wait 150;
+	Opaque( "津名川", 300, 0, false );
+	wait 150;
+	Opaque( "*それで", 300, 0, true );
+	Delete( "津名川*" );
+	
+	CreateWindow( "津名川窓", 100, 0, 100, 400, 240, true );
+	CreateImage( "津名川窓/Image", 99, 0, 0, "I06/6-15-3a.bmp" );
+	CreateImage( "津名川窓/Image2", 100, 0, 0, "I06/6-15-3b.png" );
+	CreateColor( "窓黒", 101, 0, 100, 400, 240, black );
+	
+	wait 500;
+	
+	Opaque( "窓黒", 500, 0, false );
+	Move( "津名川窓/Image", 4000, -80, @0, false );
+	Move( "津名川窓/Image2", 4000, -300, @0, true );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "窓黒", 500, 1000, true );
+	Opaque( "津名川窓", 0, 0, false );
+	Opaque( "窓黒",0, 0, false );
+	//まだ削除しない
+	
+	CreateColorEx( "aベッド減算", 101, 430, 20, 320, 200, white, "Sub" );
+	CreateImage( "aベッド", 100, 430, 20, "I06/6-15-4.bmp" );
+	
+	CreateColorEx( "aヒーター減算", 101, 20, 200, 260, 180, white, "Sub" );
+	CreateImage( "aヒーター", 100, 20, 200, "I06/6-15-5.bmp" );
+	
+	CreateColorEx( "aモニタ減算", 101, 350, 260, 240, 200, white, "Sub" );
+	CreateImage( "aモニタ", 100, 350, 260, "I06/6-15-6.bmp" );
+	
+	CreateColorEx( "a写真立て減算", 101, 70, 400, 260, 160, white, "Sub" );
+	CreateImage( "a写真立て", 100, 70, 400, "I06/6-15-7.bmp" );
+	
+	wait 500;
+	
+	CreateText( "津名川◇居心地", 101, 50, 60, 300, 100, 
+		"<FONT color=white size=20><TYPE style='Fade'><TYPE interval=30>･･･</TYPE>居心地のいい部屋だ</TYPE>" );
+	
+	Opaque( "aベッド減算", 800, 0, true );
+	
+	wait 400;
+	
+	Opaque( "aヒーター減算", 800, 0, true );
+	
+	wait 300;
+	
+	
+	Opaque( "aモニタ減算", 800, 0, true );
+	
+	wait 200;
+	
+	Opaque( "a写真立て減算", 800, 0, true );
+	
+	wait 300;
+	
+	CreateText( "津名川◇自分で", 101, 520, 490, 300, 100, 
+		"<FONT color=white size=20><TYPE style='Fade'>自分で作り上げた" );
+	WaitEffect( "*自分で" );
+	
+	wait 200;
+	
+	CreateText( "津名川◇自分の", 101, 520, 530, 300, 100, 
+		"<FONT color=white size=20><TYPE style='Fade'>自分のための巣" );
+	WaitEffect( "*自分の" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	CreateColor( "黒", 200, 0, 0, 800, 600, black );
+	Opaque( "黒", 0, 0, false );
+	
+	Opaque( "黒", 1500, 1000, true );
+	
+	Delete( "a*" );
+	Delete( "*◇*" );
+	
+	CreateImage( "品藤", 99, 230, 180, "I06/6-15-8.bmp" );
+	CreateEffect( "ノイズ効果", 100, 230, 180, 340, 240, "LightNoise" );
+	
+	wait 500;
+	
+	Opaque( "黒", 1500, 0, true );
+	
+	CreateBalloon( "品藤◇前世", 101, 20, 120, 280, 150, "Ellipse", 340, "前世は小動物<BR>だったんじゃない？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇あなた", 101, 510, 330, 250, 150, "Ellipse", invalid, "あなた..<BR>かわいいもの" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*前世", 300, 0, false );
+	wait 50;
+	Opaque( "*あなた", 300, 0, false );
+	wait 100;
+	Opaque( "黒", 1000, 1000, true );
+	Delete( "*◇*" );
+	Delete( "品藤" );
+	Delete( "ノイズ効果" );
+	Delete( "黒" );
+	wait 300;
+	
+	Opaque( "窓黒", 0, 1000, false );
+	Opaque( "津名川窓", 0, 1000, false );
+	Opaque( "窓黒", 700, 0, false );
+	wait 900;
+	
+	CreateBalloon( "津名川◇本物", 101, 140, 300, 280, 150, "Ellipse", 120, 
+		"<TYPE interval=30>･･････</TYPE>本物の星空か,.<BR>ずいぶん見てないな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "窓黒", 500, 1000, false );
+	wait 50;
+	Opaque( "*本物", 300, 0, true );
+	Delete( "*◇*" );
+	wait 150;
+	Delete( "津名川窓" );
+	Delete( "窓黒" );
+	
+	wait 150;
+	
+	CreateImage( "本", 100, 500, 40, "I06/6-15-9.bmp" );
+	Opaque( "本", 0, 0, false );
+	
+	Opaque( "本", 800, 1000, true );
+	
+	wait 300;
+	
+	CreateImage( "津名川", 100, 60, 300, "I06/6-15-10.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	Opaque( "津名川", 500, 1000, false );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇沈黙", 101, 170, 170, 200, 110, "PolyRect", 250, "<TYPE interval=60>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 7000, 400 );
+	
+	//ここのSEは不要なので省略
+	
+	Opaque( "*沈黙", 300, 0, true );
+	Opaque( "本", 2000, 0, false );
+	Opaque( "津名川", 2000, 0, true );
+	
+	wait 2000;
+
+
+	//変更（↓なし）
+	SoundStop( BGM0 );
+
+
+	Delete( "*" );
+}

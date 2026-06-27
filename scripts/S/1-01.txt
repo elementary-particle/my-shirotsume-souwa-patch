@@ -1,0 +1,410 @@
+//1-1. 車中のモノローグ
+
+#base_path "../"
+
+class TsunaCar
+{
+	method Main
+	{
+		CreateWindow( "別窓", 100, 200, 200, 550, 200, false );
+		CreateOutlineEx( "別窓枠", 100, 200, 200, 550, 200, "Fade", "gray", 5 );
+		
+		CreateImage( "別窓/津名川②", 100, 200, 200, "I01/1-1-2a.png" );
+		CreateImage( "別窓/夜景", 99, 34, 200, "I01/1-1-2b.bmp" );
+		CreateColorEx( "別窓/Color", 99, 200, 200, 550, 200, white, "Sub" );
+		Opaque( "別窓/Color", 0, 0, false );
+		Opaque( "別窓枠", 0, 0, false );
+		Opaque( "別窓/津名川②", 0, 0, false );
+		Opaque( "別窓/夜景", 0, 0, false );
+	}                                                                   
+	
+	method Show
+	{
+		Opaque( "別窓枠", 1000, 1000, false );
+		Opaque( "別窓/津名川②", 1000, 1000, false );
+		wait 500;
+		Opaque( "別窓/夜景", 1000, 1000, false );
+	}
+	
+	method Brink
+	{
+		while( 1 )
+		{
+			OpaqueEx( "別窓/Color", 2000, 120, true, "DecSig" );
+			wait 2000;
+			OpaqueEx( "別窓/Color", 2000, 0, true, "DecSig" );
+			wait 2000;
+		}
+	}
+	
+	method Vanish
+	{
+		Opaque( "別窓/Color", 300, 0, false );
+		Opaque( "別窓/夜景", 700, 0, false );
+		Opaque( "別窓枠", 800, 0, false );
+		wait 300;
+		Opaque( "別窓/津名川②", 500, 0, true );
+		Delete( "別窓*" );
+	}
+}
+
+
+page Main
+{
+	// １．車中のモノローグ。
+
+	if( $116 == 1 )
+	{
+
+	Operate( @116 = 1 );
+
+	}
+
+
+	//背景：黒
+	CreateColor("黒", 5, 0, 0, 800, 600, "black");
+
+	//BGM
+	SoundPlayEx(BGM0, "M/BGM_04.ogg", 1000, 0, 1000, true);
+
+
+//---------------------------------------------------
+//コマ1-1
+
+	CreateWindow("窓", 100, 50, 60, 420, 200, true);
+	CreateOutlineEx("窓枠", 100, 50, 60, 420, 200, "Fade", "gray", 5);
+	CreateNode("窓/中心", 105, center, middle);
+	CreateImage("窓/中心/ラジオの絵①", 100, center, middle, "I01/1-1-1b.bmp");
+	Zoom("窓/中心", 0, 910, false);
+
+	Opaque("窓*", 0, 0, false);
+	
+	wait 1000;
+
+	CreateColorEx("白減算", 101, 50, 60, 420, 200, "white", "Sub");
+	CreateBalloon("津名川セリフ◇さて", 101, 440, 50, 185, 115, "Ellipse", "invalid", 
+		"<TYPE interval=60>……</TYPE>那");
+	wait 200;
+
+	Opaque( "窓*", 1000,1000, false);
+	Opaque("白減算", 5000, 0, false);
+	Zoom("窓/中心", 5000, 990, false);
+
+	WaitAction("津名川セリフ◇さて");
+	
+	wait 2000;
+	
+	CreateBalloon("津名川セリフ◇なにが", 101, 507, 108, 250, 135, "Ellipse", "invalid", "出在？");
+	WaitAction("*");
+
+	wait 300;
+
+
+
+	WaitKey();
+	
+
+
+//---------------------------------------------------
+//コマ1-2
+	Opaque("窓*", 1000, 0, false);
+	wait 500;
+
+	Opaque("*さて", 500, 0, true);
+	Opaque("*なにが", 500, 0, true);
+	Delete( "*セリフ*" );
+	
+	Delete( "窓*" );
+	
+	CreateClass( "津名川", 100, 0, 0, "TsunaCar" );
+	wait 300;
+	
+	CreateBalloon("モノローグ◇いつから", 101, 52, 27, 250, 115, "FlickerRect", "invalid", "<TYPE interval=90>是从什候始的");
+	Request( "*いつから", "Enter" );
+	
+	wait 500;
+	
+	Request( "津名川", "Show" );
+	
+	WaitAction( "モノローグ◇いつから" );
+	
+	wait 1000;
+	
+	Request( "津名川", "Brink" );
+	
+	
+	CreateBalloon("モノローグ◇ヒマを", 101, 260, 67, 350, 124, "FlickerRect", "invalid", 
+		"回神来，海中……<BR>是充斥着的自自答");
+	Request( "*ヒマを", "Enter" );
+	WaitAction("モノローグ*");
+
+	wait 1500;
+
+	CreateBalloon("モノローグ◇ここ数年", 101, 140, 400, 290, 122, "FlickerRect", "invalid", 
+		"几年……<BR>真有毫无的候");
+	Request( "*ここ数年", "Enter" );
+	WaitAction("モノローグ*");
+	
+	wait 1000;
+
+
+	CreateBalloon("モノローグ◇それも", 101, 390, 455, 300, 124, "FlickerRect", "invalid", 
+		"<TYPE interval=150 style=Fade>，，……<TYPE interval=90 style=Fade>……" );
+	Request( "*それも", "Enter" );
+	WaitAction("モノローグ*");
+
+	wait 300;
+
+	
+
+	WaitKey();
+	
+
+
+//---------------------------------------------------
+//コマ1-3
+
+	Delete( "窓*" );
+	
+	wait 300;
+
+	Request( "津名川", "Vanish" );
+	wait 500;
+
+	Opaque("モノローグ*いつから", 500, 0, false);
+	wait 300;
+	Opaque("モノローグ*ヒマを", 500, 0, true);
+	Opaque("モノローグ*ここ数年", 500, 0, false);
+	wait 300;
+	Opaque("モノローグ*それも", 500, 0, true);
+	
+	Delete("モノローグ*");
+	Delete("白加算");
+	Delete("津名川夜景②*");
+	Delete( "津名川" );
+
+	CreateWindow("別別窓", 100, 40, 50, 350, 160, true);
+	CreateOutlineEx("別別窓枠", 100, 40, 50, 350, 160, "Fade", "gray", 5);
+	CreateNode("別別窓/中心", 105, center, middle);
+	CreateImage("別別窓/中心/ハンドル③", 100, center, middle, "I01/1-1-3.bmp");
+	Opaque("別別窓*", 0, 0, false);
+	Opaque("別別窓*", 1000,1000, false);
+	
+	CreateColorEx("白減算②", 101, 40, 50, 350, 160, "white", "Sub");
+	Opaque("白減算②", 4000, 100, false);
+	
+	CreateBalloon("モノローグ◇時には", 101, 416, 10, 300, 132, "FlickerRect", "invalid", 
+		"偶也会想要放弃，" );
+	Request( "*時には", "Enter" );
+	WaitAction("モノローグ◇時には");
+
+	wait 1000;
+
+	CreateBalloon("モノローグ◇だが", 101, 484, 130, 270, 130, "FlickerRect", "invalid", 
+		"但以我的性格<BR>根本做不到");
+	Request( "*だが", "Enter" );
+	WaitAction("モノローグ◇だが");
+
+	wait 1100;
+
+	CreateBalloon("モノローグ◇いつも", 101, 182, 266, 350, 124, "FlickerRect", "invalid", 
+		"一如既往的……<BR>易的自我解");
+	Request( "*いつも", "Enter" );
+	WaitAction("モノローグ◇いつも");
+
+	wait 300;
+	
+	
+
+	WaitKey();
+	
+
+
+//---------------------------------------------------
+//コマ2-1
+	
+	wait 300;
+
+	Opaque("別別窓*", 1000, 0, false);
+	Opaque("モノローグ*時には", 500, 0, false);
+	wait 500;
+
+	Opaque("モノローグ◇だが", 500, 0, true);
+	Opaque("モノローグ◇いつも", 500, 0, true);
+
+	Delete("モノローグ*");
+	Delete("白減算*");
+
+	CreateBalloon("モノローグ◇いや", 101, 90, 66, 160, 105, "FlickerRect", "invalid", "不，");
+	Request( "*いや", "Enter" );
+	WaitAction("*");
+
+	wait 1000;
+
+	CreateBalloon("モノローグ◇違うかも", 101, 211, 104, 300, 110, "FlickerRect", "invalid", "<TYPE interval=90>也并非如此");
+	Request( "*違うかも", "Enter" );
+	WaitAction("*");
+
+	wait 300;
+
+
+
+	WaitKey();
+	
+
+
+//---------------------------------------------------
+//コマ2-2
+
+	Delete("*窓*");
+
+	CreateWindow("窓", 100, 0, 170, 800, 240, true);
+	CreateOutlineEx("窓枠", 100, 0, 170, 800, 240, "Fade", "gray", 1);
+	CreateNode("窓/中心", 105, center, middle);
+	CreateImageEx("窓/中心/夜景④", 100, center, middle, "I01/1-1-4.bmp", "Add");
+	Opaque("窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("モノローグ◇いや", 500, 0, true);
+	Opaque("モノローグ◇違うかも", 500, 0, true);
+	Delete("モノローグ*");
+
+	Opaque("窓*", 2000, 1000, false);
+	Zoom("窓/中心", 16500, 1400, false);
+
+	CreateBalloon("モノローグ◇問題が", 101, 55, 21, 410, 130, "FlickerRect", "invalid", 
+		"<TYPE interval=110>“没有，就无法持自我”</TYPE><BR>……也");
+	Request( "*問題が", "Enter" );
+	WaitAction("モノローグ◇問題が");
+
+	wait 1500;
+
+	CreateBalloon("モノローグ◇問題を", 101, 480, 60, 300, 130, "FlickerRect", "invalid", 
+		"<TYPE interval=120>“……然后解决它”");
+	Request( "*問題を", "Enter" );
+	WaitAction("モノローグ◇問題を"); 
+
+	wait 1500;
+
+	CreateBalloon("モノローグ◇そんな", 101, 87, 384, 325, 130, "FlickerRect", "invalid", 
+		"<TYPE interval=90>佛只有不断重<BR>瞬即逝的游，");
+	Request( "*そんな", "Enter" );
+	WaitAction("モノローグ◇そんな");
+
+	wait 500;
+
+	CreateBalloon("モノローグ◇生きている", 101, 348, 438, 380, 130, "FlickerRect", "invalid", 
+		"<TYPE interval=90>我才能……<BR>真切地感受到自己活着");
+	Request( "*生きている", "Enter" );
+	WaitAction("モノローグ◇生きている");
+	
+	WaitZoom( "*" );
+	wait 500;
+                     
+	
+
+	WaitKey();
+	
+
+
+//---------------------------------------------------
+//コマ2-3
+   	CreateColor("white", -3, 0, 0, 800, 600, "white");
+
+	CreateColorEx("白加算", 100, 0, 0, 800, 600, "white", "Add");
+	Opaque("白加算", 0, 0, true);
+
+	wait 300;
+
+	Opaque("モノローグ*問題が", 500, 0, false);
+	wait 200;
+	Opaque("モノローグ*問題を", 500, 0, true);
+	Opaque("モノローグ*そんな", 500, 0, false);
+	wait 200;
+	Opaque("モノローグ*生きて*", 500, 0, true);
+	Delete("モノローグ*");
+	
+	wait 500;
+
+	CreateBalloon("モノローグ◇いつのまにか", 101, 46, 25, 280, 150, "FlickerRect", "invalid", "不知从何起，<BR>不知从何起，");
+	Request( "*いつのまにか", "Enter" );
+	wait 300;
+
+	Opaque("白加算", 6000, 1000, false);
+	
+	WaitAction("モノローグ◇いつのまにか");
+	
+	wait 600;
+
+	CreateBalloon("モノローグ◇それと", 101, 326, 76, 360, 115, "FlickerRect", "invalid", "成了我不知不便溺其中的毒品");
+	Request( "*それと", "Enter" );
+	WaitAction("モノローグ◇それと");
+
+	wait 2000;
+	
+	Opaque("モノローグ◇いつのまにか", 500, 0, true);
+	Opaque("モノローグ◇それと", 500, 0, true);
+
+
+	CreateBalloon("モノローグ◇南の島", 101, 15, 254, 370, 125, "FlickerRect", "invalid", 
+		"<TYPE interval=60>……</TYPE>怕身有尽有的……<BR>我也无法手" );
+	Request( "*南の島", "Enter" );
+	WaitAction("モノローグ◇南の島");
+
+	wait 1000;
+
+	CreateBalloon("モノローグ◇今何が", 101, 240, 340, 326, 120, "FlickerRect", "invalid", "“在到底里出了”……<BR>之的");
+	Request( "*今何が", "Enter" );
+	WaitAction("*"); 
+
+	wait 800;
+
+	CreateBalloon("モノローグ◇馬鹿", 101, 450, 455, 280, 116, "FlickerRect", "invalid", "真是愚蠢的自自答");
+	Request( "*馬鹿", "Enter" );
+	WaitAction("*");
+
+	wait 500;
+
+
+	WaitKey();
+	
+
+
+//---------------------------------------------------
+//追加
+
+	Opaque( "モノローグ◇南の島", 1500, 0, false );
+	wait 200;
+	Opaque( "モノローグ◇今何が", 1500, 0, false );
+	wait 200;
+	Opaque( "モノローグ◇馬鹿", 1500, 0, false );
+	
+	wait 1000;
+	
+	Opaque( "白加算", 3000, 0, false );
+	
+	
+	WaitAction( "白加算" );
+	
+	CreateColorEx( "白減算", 200, 0, 0, 800, 600, "white", "Sub" );
+	Opaque( "白減算", 0, 0, false );
+	Opaque( "白減算", 3000, 1000, false );
+	
+//---------------------------------------------------
+//シーン終了
+	SoundVolume(BGM0, 10000, 200);
+
+	wait 5000;
+
+
+	SoundStop( BGM0 );
+	
+//７月８日修正: DisableControlをカット。（小林）
+
+//	System( "DisableControl" );
+	Delete("*");
+
+}
+
+

@@ -1,0 +1,530 @@
+//8-10. そしてまた寺へ
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "白", 200, 0, 0, 800, 600, white );
+	
+	//背景
+	CreateImage( "背景", -10, 0, 0, "B/house2.bmp" );
+
+	//変更
+	SoundContinueEx( BGM0, "M/BGM_02.ogg", 950, 0, 1000, true );
+
+	wait 1000;
+
+	//変更（↓位置移動、ここはなし）
+	//SoundPlayEx( BGM0, "M/BGM_28.ogg", 950, 0, 1000, true );
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateImage( "津名川", 100, 410, 60, "I08/8-10-1.bmp" );
+	CreateImage( "グラハム", 100, 60, 240, "I08/8-10-2.bmp" );
+	
+	Opaque( "白", 2000, 0, true );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇それでは", 101, 250, 60, 290, 150, "PolyRect", invalid, 
+		"那我要<BR>回了，" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "グラハム◇君が", 101, 260, 340, 320, 150, "Polygon", invalid, 
+		"祈愿的新家与新生活……<BR>幸福美" );
+	WaitEffect( "*" );
+
+	wait 800;
+
+	CreateBalloon( "グラハム◇古痕", 101, 370, 430, 310, 150, "Polygon", invalid, 
+		"古痕将亡……" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*それでは", 300, 0, false );
+	wait 50;
+	Opaque( "*君が", 300, 0, false );
+	wait 50;
+	Opaque( "*古痕", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇大きく", 101, 60, 90, 320, 170, "Polygon", invalid, 
+		"就像体型大的物<BR>从四肢末端始坏死一……<BR>古痕也正走向死亡" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇だが", 101, 260, 310, 270, 140, "Polygon", invalid, 
+		"但是…… 是我出于一己之私<BR>立的" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇私", 101, 330, 390, 300, 170, "Polygon", invalid, 
+		"必由我自<BR>将它" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*大きく", 300, 0, false );
+	
+	wait 50;
+	Opaque( "*だが", 300, 0, false );
+	wait 50;
+	Opaque( "*私", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "グラハム２", 100, 20, 260, "I08/8-10-3.bmp" );
+	Opaque( "グラハム２", 0, 0, false );
+	
+	CreateImage( "エマ", 100, 540, 340, "I08/8-10-4.bmp" );
+	Opaque( "エマ", 0, 0, false );
+	
+	Draw();
+	
+	wait 300;
+	
+	Opaque( "グラハム", 800, 0, false );
+	wait 300;
+	Opaque( "グラハム２", 800, 1000, false );
+	wait 500;
+	
+	CreateBalloon( "グラハム◇君は", 101, 150, 70, 240, 120, "Polygon", invalid, "好好珍惜" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "グラハム◇それが", 101, 90, 140, 250, 120, "Polygon", invalid, 
+		"是我最后的命令" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇はい", 101, 380, 210, 200, 120, "PolyRect", invalid, 
+		"是" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	Opaque( "エマ", 1000, 1000, false );
+	wait 1200;
+	
+	CreateBalloon( "エマ◇沈黙", 101, 390, 460, 200, 110, "Ellipse", invalid, "<TYPE interval=50>……" );
+	Request( "*沈黙", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*君は", 300, 0, false );
+	wait 50;
+	Opaque( "*はい", 300, 0, false );
+	wait 50;
+	Opaque( "グラハム２", 300, 0, false );
+	wait 50;
+	Opaque( "*それが", 300, 0, false );
+	wait 50;
+	Opaque( "*沈黙", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "グラハム*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇エマ", 101, 320, 170, 220, 120, "PolyRect", invalid, "艾" );
+	WaitEffect( "*" );
+
+	wait 400;
+
+	CreateBalloon( "エマ◇あ", 101, 260, 400, 280, 150, "Ellipse", invalid, "…… 等一下<BR>……宗慈先生" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	//SE: 足音
+	//不要
+	
+	SoundVolume( BGM0, 2000, 300 );
+	
+	Opaque( "*◇エマ", 300, 0, false );
+	wait 50;
+	Opaque( "*あ", 300, 0, false );
+	Delete( "*◇*" );
+	
+	CreateColorEx( "白加算", 200, 0, 0, 800, 600, white, "Add" );
+	Opaque( "白加算", 0, 0, false );
+	
+	CreateImage( "二人", 201, 0, 160, "I08/8-10-5.bmp" );
+	Opaque( "二人", 0, 0, false );
+	
+	Draw();
+	
+	Opaque( "津名川", 800, 0, false );
+	Opaque( "エマ", 800, 0, false );
+	Opaque( "白加算", 1500, 1000, false );
+	wait 800;
+	
+	Opaque( "二人", 1500, 1000, true );
+	
+	SoundPause( BGM0 );
+	
+	wait 500;
+	
+	CreateText( "エマ◇感謝の言葉", 201, center, 500, 300, 100, "<TYPE style='Fade' interval=90><FONT size=20>“……”" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	Opaque( "*感謝の言葉", 800, 0, true );
+	Delete( "*◇*" );
+	Delete( "津名川" );
+	Delete( "エマ" );
+	
+	SoundResume( BGM0 );
+	SoundVolume( BGM0, 3000, 950 );
+	
+	Opaque( "白", 0, 1000, false );
+	Delete( "白加算" );
+	
+	CreateImage( "津名川", 100, 440, 340, "I08/8-10-7.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	CreateImage( "エマ", 100, 60, 60, "I08/8-10-6.bmp" );
+	Opaque( "エマ", 0, 0, false );
+	
+	wait 1500;
+	
+	Opaque( "二人", 800, 0, false );
+	Opaque( "白", 800, 0, false );
+	wait 300;
+	Opaque( "津名川", 800, 1000, false );
+	Opaque( "エマ", 800, 1000, true );
+	
+	wait 300;
+	
+	CreateBalloon( "エマ◇はい", 101, 270, 230, 270, 150, "Ellipse", invalid, 
+		"，那……<BR>回去。宗慈先生" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "津名川◇あ", 101, 340, 470, 210, 120, "PolyRect", invalid, "…… " );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*はい", 300, 0, false );
+	wait 50;
+	Opaque( "*あ", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "二人" );
+	
+	CreateColorEx( "白減算", 200, 0, 0, 800, 600, white, "Sub" );
+	Opaque( "白減算", 0, 0, false );
+	
+	Opaque( "白減算", 1500, 1000, true );
+	CreateColor( "背景黒", -9, 0, 0, 800, 600, black );
+	Delete( "白減算" );
+	
+	Delete( "津名川" );
+	Delete( "エマ" );
+	
+	CreateImage( "夜空", 100, 0, 100, "I08/8-10-8.bmp" );
+	Opaque( "夜空", 0, 0, false );
+	
+	
+	Draw();
+	
+	wait 300;
+	
+	Opaque( "夜空", 1000, 1000, true );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇エマ", 101, 440, 40, 270, 150, "PolyRect", invalid, 
+		"艾…… 跟格拉姆先生<BR>了什？" );
+	WaitEffect( "*" );
+
+	wait 600;
+	
+	CreateBalloon( "エマ◇うん", 101, 170, 320, 190, 110, "Ellipse", invalid, "" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*◇エマ", 300, 0, false );
+	wait 50;
+	Opaque( "*うん", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "エマ", 100, 100, -100, "I08/8-10-9.bmp" );
+	Opaque( "エマ", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "エマ", 800, 1000, false );
+	Move( "エマ", 4000, @0, 0, true );
+	
+	wait 700;
+	
+	CreateBalloon( "エマ◇感謝の", 101, 300, 400, 250, 130, "Ellipse", invalid, "<TYPE interval=80>了“感的”哦" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+
+
+	//変更（↓フェード時間）	
+	SoundVolume( BGM0, 8000, 0 );
+	
+	if( @117 == 1 )
+	{
+		call 帰りに;
+	}
+	else
+	{
+		Opaque( "*感謝の", 300, 0, true );
+		Delete( "*◇*" );
+		
+		Opaque( "夜空", 800, 0, true );
+		wait 100;
+		Opaque( "エマ", 800, 0, true );
+		
+	
+	}
+	wait 2000;
+	
+	SoundStop( BGM0 );
+	Delete( "*" );
+	
+}
+
+
+//===================================================
+page 帰りに
+{
+	Opaque( "*感謝の", 300, 0, true );
+	Delete( "*◇*" );
+	
+	Opaque( "エマ", 800, 0, true );
+	Delete( "エマ" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇そうか", 101, 440, 80, 210, 120, "PolyRect", invalid, 
+		"<TYPE interval=40>……</TYPE>" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "エマ◇宗慈さん", 101, 120, 220, 250, 130, "Ellipse", invalid, 
+		"宗慈<TYPE interval=40>……</TYPE>" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川◇ん？", 101, 445, 325, 160, 100, "PolyRect", invalid, "？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "エマ◇帰る", 101, 90, 410, 310, 140, "Ellipse", invalid, 
+		"回去之前<TYPE interval=40>……<BR>想和做<TYPE interval=40>……</TYPE>" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	SoundStop( BGM0 );
+	Opaque( "*そうか", 300, 0, false );
+	wait 50;
+	Opaque( "*◇宗慈さん", 300, 0, false );
+	wait 50;
+	Opaque( "*ん？", 300, 0, false );
+	wait 50;
+	Opaque( "*◇帰る", 300, 0, true );
+	Delete("*◇*");
+	
+	CreateBalloon( "津名川◇エマ", 101, 420, 80, 220, 110, "PolyRect", invalid, 
+		"艾<TYPE interval=40>……</TYPE>" );
+	WaitEffect( "*" );
+	
+	wait 700;
+
+	CreateBalloon( "エマ◇今", 101, 105, 160, 310, 140, "Ellipse", invalid, 
+	"<TYPE interval=40>……</TYPE>在 ……非常想和宗慈<BR>做<TYPE interval=40>……</TYPE>" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+
+
+	CreateColor( "黒", 200, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 1000, 250, true );
+	
+	//選択肢
+	CreateBalloonBie( "選択肢◇ここに", 201, 70, 355, 300, 130, "PolyRect", invalid, 
+		"<TYPE interval=0><FONT color=red>在里待太久<BR>可不好哦</FONT>" );
+	CreateBalloonBie( "選択肢◇僕も", 201, 425, 405, 300, 130, "PolyRect", invalid, 
+		"<TYPE interval=0><FONT color=red>我也得</FONT>" );
+
+	Request( "選択肢*", "Show");
+	Request( "選択肢*", "Soft" );
+	Opaque( "選択肢*", 0, 0, false );
+	Opaque( "選択肢*", 800, 1000, true );
+	
+	select
+	{
+		case "選択肢◇ここに":
+		{
+			call ここに;
+		}
+		case "選択肢◇僕も":
+		{
+			//エマ+1
+			Operate( @110 += 1 );
+			call 僕も;
+		}
+	}
+}
+
+
+page ここに
+{
+	wait 500;
+	Opaque( "黒", 1000, 0, true );
+	
+	Opaque( "*エマ", 300, 0, false );
+	wait 50;
+	Opaque( "*今", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇ここに", 101, 300, 100, 310, 140, "PolyRect", invalid, 
+		"在里待太久<BR>可不好哦" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマ◇うん", 101, 100, 250, 310, 140, "Ellipse", invalid, 
+		"<TYPE interval=40>……</TYPE><TYPE interval=40>……</TYPE>……<BR>是<TYPE interval=40>……</TYPE>" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇ごめん", 101, 415, 345, 200, 110, "PolyRect", invalid, 
+	"<TYPE interval=40>……</TYPE>不起" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "夜空", 800, 0, false );
+	wait 50;
+	Opaque( "*ここに", 300, 0, false );
+	wait 50;
+	Opaque( "*うん", 300, 0, false );
+	wait 50;
+	Opaque( "*◇ごめん", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 2000;
+	
+	Delete( "*" );
+}
+
+
+page 僕も
+{
+	wait 500;
+	Opaque( "黒", 1000, 0, true );
+	
+	Opaque( "*エマ", 300, 0, false );
+	wait 50;
+	Opaque( "*今", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇僕も", 101, 300, 100, 310, 140, "PolyRect", invalid, 
+		"我也得" );
+	WaitEffect( "*" );
+
+	wait 500;
+	
+	CreateBalloon( "エマ◇宗慈", 101, 120, 220, 310, 140, "Ellipse", invalid, 
+		"宗慈<TYPE interval=40>……</TYPE>！<BR>，最喜了！" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "津名川◇愛し", 101, 410, 355, 300, 130, "PolyRect", invalid, 
+	"<TYPE interval=40>……</TYPE>我哦 ……艾" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	Opaque( "*僕も", 300, 0, false );
+	wait 50;
+	Opaque( "*宗慈", 300, 0, false );
+	wait 50;
+	Opaque( "*愛し", 300, 0, true );
+	Delete( "*◇*" );
+	Opaque( "夜空", 800, 0, true );
+	Delete( "夜空" );
+	
+	far_call "S/8-10-H_ema.txt", Main;
+}

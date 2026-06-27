@@ -1,0 +1,369 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//３．津名川と津名川を止めようとする倉巳
+
+	SetBaseTextInterval( 60 );
+
+
+	//前シーンからのBGM（仮）
+	//SoundPlayEx( BGM1, "M/BGM_31.ogg", 950, 0, 1000, true );
+
+
+	//仮背景
+
+	CreateColor( "背", -20, 0, 0, 800, 600, "black" );
+	
+	// 背景指定
+
+	CreateImage("背景", -10, 0, 0, "B/takamiya.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 1000, 1000, true);
+	
+	wait 500;
+	
+	CreateFrameEx( "エレン", 100, 0, 140, "I10/10-3-1.bmp", "Fade", #000000,6 );
+	Opaque("エレン", 0, 0, false);
+	Opaque("エレン", 500, 1000, false);
+	
+	wait 300;
+	
+	CreateBalloon("セリフ◇わ", 101, 95, 53, 275, 130, "Dumpling", "invalid", 
+	"明白了。");
+	Request("セリフ◇わ","Enter");
+	WaitAction("セ*");
+	
+	wait 800;
+	
+	//SEガチャ（電話を置く音）
+	//変更
+	SoundVolume( BGM1, 8000, 0 );
+
+
+	
+	WaitKey();
+	
+
+
+	CreateFrameEx( "二人", 100, 0, 140, "I10/10-3-2.bmp" , "Fade", #000000,6);
+	Opaque("二人", 0, 0, false);
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, true);
+	Delete("*セ*");
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/受話器を取り上げるfast.wav", 1000, 0, 1000, false);
+	SoundPlayEx( BGM0, "M/BGM_18.ogg", 600, 0, 1000, true );
+	SoundVolume( BGM0, 4000, 950);
+
+
+	//オーバーラップ
+	Opaque("二人", 1000, 1000, true);
+	Delete("エレン");
+	
+	CreateBalloon("セリフ◇ど", 101, 220, 60, 253, 125, "Ellipse", 240, 
+	"出什事了？");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇津名川", 101,570, 250, 213, 120, "Dumpling", "invalid", 
+	"听津名川<BR>要来了。");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇彼等", 101, 325, 325, 310, 143, "Dumpling", 70, 
+	"他想必也想<BR>与我做个了断。");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇それ", 101, 455, 423, 270, 130, "Dumpling", "invalid", 
+	"既然如此，我<BR>也得做好准了。");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+	
+	CreateFrameEx( "エレン", 100, 500, 70, "I10/10-3-3.bmp", "Fade", #000000,6);
+	Opaque("エレン", 0, 0, false);
+	
+	wait 400;
+
+	Opaque("セリフ◇ど", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇津名川", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇彼等", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇それ", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇沈黙", 101, 335, 263, 210, 100, "Ellipse", "invalid", 
+	"<TYPE interval=45>……");
+	Request("セリフ◇沈黙","Enter");
+	wait 300;
+
+	Opaque("エレン", 800, 1000, false);
+	WaitAction("セ*");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;	
+
+	wait 50;
+	Opaque("セリフ◇沈黙", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇篤子", 101, 310, 277, 323, 152, "Ellipse", 60, 
+	"子……把知佳和知登的<BR>限制器全部<BR>……解除。");
+	WaitAction("セ*");
+
+	wait 400;
+
+	CreateBalloon("セリフ◇はい", 101, 90, 366, 205, 103, "Ellipse", 80, 
+	"<TYPE interval=45>……</TYPE>什？");
+	Request("セリフ◇はい","Enter");
+	WaitAction("セ*");
+
+	wait 400;
+	
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇篤子", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇はい", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇ここが", 101, 233, 70, 312, 143, "Dumpling", 330, 
+	"里就是最的舞台了……<BR>已不容再犹豫了。");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇決着", 101, 270, 300, 295, 143, "Dumpling", "invalid", 
+	"去和津名川宗慈<BR>做个了断。");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇彼の", 101, 265, 410, 375, 165, "Dumpling", "invalid", 
+	"不能他的Extra……<BR>我不能，<BR>
+	<TYPE interval=45>……</TYPE>");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+     	
+	CreateFrameEx( "篤子", 100, -20, 100, "I10/10-3-4.bmp", "Fade", #000000,6 );
+	Opaque("篤子", 0, 0, false);
+
+	wait 400;
+
+//	Opaque("セリフ◇ここが", 200, 0, false);
+//	wait 50;
+//	Opaque("セリフ◇決着", 200, 0, false);
+//	wait 50;
+//	Opaque("セリフ◇彼の", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇エレン", 101, 280, 210, 293, 132, "Ice", 160, 
+	"<TYPE interval=30>艾女士！，<BR>太乱来了。");
+	Request("セリフ◇エレン","BoundEnter");
+	wait 300;
+
+	Opaque("篤子", 300, 1000, false);
+	WaitAction("セ*");
+
+	wait 100;
+
+	CreateBalloon("セリフ◇まだ", 101, 3, 337, 360, 170, "Ice", "invalid", 
+	"<TYPE interval=45>程序尚未<BR>完成……<BR>整也不充分。");
+	WaitAction("セ*");
+
+	wait 100;
+
+	CreateBalloon("セリフ◇二人", 101, 145, 440, 289, 130, "Ice", "invalid", 
+	"<TYPE interval=30>艾小姐！<BR>太乱来了。");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+
+	wait 400;
+
+//	Opaque("セリフ◇エレン", 200, 0, false);
+//	wait 50;
+//	Opaque("セリフ◇まだ", 200, 0, false);
+//	wait 50;
+//	Opaque("セリフ◇二人", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+
+
+
+	CreateBalloon("セリフ◇私は", 101, 322, 330, 300, 133, "Dumpling", 60, 
+	"子<TYPE interval=45>……</TYPE>……<BR>我已下命令了。");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇意見", 101, 425, 415, 300, 123, "Dumpling", "invalid", 
+	"我不需要的意。<BR><TYPE interval=45>……</TYPE>立刻行。");
+	WaitAction("セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("セリフ◇私は", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇意見", 200, 0, true);
+	Opaque("篤子", 500, 0, false);
+	Opaque("エレン", 500, 0, true);
+	Delete("セ*");
+	Delete("篤子");
+	Delete("エレン");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇･･････", 101, 200, 365, 225, 93, "Ellipse", "invalid", 
+	"<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇･･････","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇は", 101, 290, 465, 237, 100, "Ellipse", "invalid", 
+	"<TYPE interval=45>……</TYPE>遵命。");
+	Request("セリフ◇は","Enter");
+	WaitAction("セ*");
+
+	WaitKey();
+	
+	//ゆっくりオーバーラップ
+	
+	CreateColor("白", 200, 0, 0, 800, 600, "white");
+	Opaque( "白", 0, 0, false );
+	Opaque( "白", 2000, 1000, true );
+	Delete("背景");	
+
+	CreateColorEx( "白減算", 200, 0, 0, 800, 600, "white", "Sub" );
+	Opaque( "白減算", 0, 0, false );
+	Opaque( "白減算", 2000, 1000, true );
+
+	Delete("セ*");
+	Delete("篤子");
+	Delete("エレン");
+	Delete("二人");
+	
+	Delete("白");
+	Delete("白減算");
+
+
+	CreateFrameEx( "知佳知登", 100, 100, 0, "I10/10-3-5.bmp", "Fade", #ffffff,6 );
+	Opaque("知佳知登", 0, 0, false);
+
+	CreateFrameEx( "篤子", 100, 420, 140, "I10/10-3-6.bmp", "Fade",gray,6 );
+	Opaque("篤子", 0, 0, false);
+
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/ゲルの海LP.wav", 950, 0, 1000, true);
+	SoundPlayEx( SE1, "K/ゲルのあぶくLP.wav", 900, 0, 1000, true);
+
+
+	Opaque("知佳知登", 800, 1000, true);
+	wait 400;
+
+	CreateBalloon("セリフ◇地下知登", 101, 322, 300, 275, 130, "Clay", "invalid", 
+	"知佳<TYPE interval=45>……</TYPE>，<BR>知登<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇地下知登","Enter");
+	wait 300;
+
+	Opaque("篤子", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx( "キー", 100, 320, 400, "I10/10-3-7.bmp", "Fade", gray,6);
+	Opaque("キー", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ*", 500, 0, true);
+	Opaque("篤子", 800, 0, false);
+	Opaque("知佳知登", 800, 0, true);
+	wait 300;
+
+
+
+	CreateBalloon("セリフ◇レ", 101, 110, 312, 320, 140, "Dumpling", "invalid", 
+	"<TYPE interval=55>一限制器<BR>，始解除。");
+	wait 300;
+
+
+	//変更
+	SoundVolume( SE0, 15000, 0 );
+	SoundVolume( SE1, 15000, 0 );
+
+
+	Opaque("キー", 500, 1000, false);
+	WaitAction("セ*");
+
+
+	wait 400;
+
+	//変更
+	//SEカタッ（キーボード打つ音に合わせて）
+	SoundPlayEx( SE2, "K/篤子キーボード打つ.wav", 950, 0, 1000, false);
+	
+
+
+	WaitKey();
+
+	wait 400;
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque("セリフ*", 300, 0, false);
+	Opaque("キー", 800, 0, true);
+
+	CreateColorEx( "白減算", 200, 0, 0, 800, 600, "white", "Sub" );
+	Opaque( "白減算", 0, 0, false );
+	Opaque( "白減算", 1000, 1000, true );
+	
+	Delete("*");
+	
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+}

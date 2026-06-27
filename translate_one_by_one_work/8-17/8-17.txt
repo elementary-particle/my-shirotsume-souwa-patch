@@ -1,0 +1,278 @@
+//8-17. 襲われる古痕研究所。品藤の行動
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 30 );
+
+	CreateColor( "背", -11, 0, 0, 800, 600, "black" );
+
+	//変更
+	SoundPlayEx( BGM1, "M/BGM_26.ogg", 950, 0, 1000, true);
+	wait 500;
+
+// 古痕内を見渡す
+	
+	// PreCreate
+	CreateImage("風景1", 10, 100, 100, "I08/8-17-1.bmp");
+	CreateImage("風景2", 10,  60,  50, "I08/8-17-2.bmp");
+	CreateImage("風景3", 10, 200, 100, "I08/8-17-3.bmp");
+	CreateImage("風景4", 10, 100, 200, "I08/8-17-4.bmp");
+	CreateImage("風景5", 10, 40, 200, "I08/8-17-5.bmp");
+	Opaque("風景*", 0, 0, false);
+
+	Opaque("風景1", 1000, 1000, false);
+	Move("風景1", 3000, @0, @60, false);
+	wait 2000;
+	Opaque("風景1", 1000, 0, false);
+	Opaque("風景2", 500, 1000, false);
+	Move("風景2", 3000, @60, @0, false);
+	wait 2000;
+	Opaque("風景2", 1000, 0, false);
+	Opaque("風景3", 500, 1000, false);
+	Move("風景3", 3000, @0, @-60, false);
+	wait 2000;
+	Opaque("風景3", 1000, 0, false);
+	Opaque("風景4", 500, 1000, false);
+	Move("風景4", 3000, @-60, @0, false);
+	wait 2000;
+	WaitAction("*");
+
+	// ♪ドガーン
+
+
+	//変更
+	SoundPlayEx( SE0, "K/８話建物爆発.wav", 1000, 0, 1000, false);
+	SoundPlayEx( SE1, "K/地鳴りLP.wav", 600, 0, 1000, true);
+	SoundVolume( SE1, 4000, 1000 );
+
+
+	ShakeMove("風景4", 1000, @0, @0, 64, 128, 0, 0, false);
+	WaitAction("*");
+
+	// ♪サイレン
+	// 点滅
+	Opaque("風景5", 100, 1000, true);
+	Delete("風景4");
+	Opaque("風景5", 100, 0, true);
+	Opaque("風景5", 500, 1000, true);
+	ShakeMove("風景5", 1000, @0, @0, 128, 256, 0, 0, false);
+	Opaque("風景5", 200, 0, true);
+	Opaque("風景5", 500, 1000, true);
+	WaitAction("*");
+	Delete("風景*");
+
+
+	//変更
+	SoundPlayEx( SE2, "K/８話建物爆発.wav", 1000, 0, 700, false);
+
+	CreateImage("背景", -10, 0, 0, "B/ope3.bmp");
+	DrawEffectEx("背景", 500, "RectCenter", 1000, 0, "AccSig");
+	ShakeMove("背景", 1000, @0, @0, 32, 64, 0, 0, false);
+	WaitAction("*");
+	ShakeMove("背景", 1000, @0, @0, 32, 0, 0, 64, false);
+	WaitAction("*");
+	ShakeMoveEx("背景", 2000, @0, @0, 8, 8, 0, 0, false, "DecSin");
+	WaitAction("*");
+
+//ＳＥ：レッドアラート
+//SoundPlay();
+
+	CreateFrameEx("CGルーム", 10, 25, 90, "I08/8-17-6.bmp", "Fade", #500000A0, 16);
+	ShakeMoveEx("CGルーム", 300, @0, @0, 16, 8, 0, 0, false, "AccSin");
+	Opaque("CGルーム", 0, 0, false);
+	Opaque("CGルーム", 300, 1000, false);
+	WaitAction("*");
+
+	CreateBalloon( "品藤セリフ◇どうした", 101, 305, 127, 240, 130, "Ellipse", invalid, "<B><FONT size=18>どうしたの！？" );
+	ShakeMoveEx("品藤セリフ◇どうした", 300, @0, @0, 16, 8, 0, 0, false, "AccSin");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon( "スタッフAセリフ◇軍です", 101, 60, 370, 313, 139, "NoiseEllipse", invalid, 
+	"軍です！　,軍が地下車庫側<BR>エレベーターから<TYPE interval=30>･･･" );
+	WaitAction("*");
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE2, "K/遠くの爆発fast.wav", 1000, 0, 1000, false);
+
+
+	ShakeMoveEx("背景", 1000, @0, @0, 8, 8, 0, 0, false, "DecSin");
+	ShakeMoveEx("CGルーム", 1000, @0, @0, 8, 8, 0, 0, false, "DecSin");
+	CreateBalloon( "スタッフAセリフ◇あっ", 101, 229, 444, 292, 150, "Strike", invalid, 
+	"あっ　..今東側格納庫も<BR>破られました！" );
+	Request("スタッフAセリフ◇あっ", "ShockEnter");
+	WaitAction("*");
+	
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+
+	Opaque("品藤セリフ◇どうした", 200, 0, false);
+	MoveEx("品藤セリフ◇どうした", 200, @-30, @0, false, "AccSig");
+	wait 100;
+	Opaque("スタッフAセリフ◇軍です", 200, 0, false);
+	MoveEx("スタッフAセリフ◇軍です", 200, @30, @0, false, "AccSig");
+	wait 100;
+	Opaque("スタッフAセリフ◇あっ", 200, 0, false);
+	MoveEx("スタッフAセリフ◇あっ", 200, @-30, @0, false, "AccSig");
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+	// 品藤
+	CreateFrameEx("CG品藤", 10, 452, 0, "I08/8-17-7.bmp", "Fade", #500000A0, 16);
+	Opaque("CG品藤", 0, 0, false);
+	Opaque("CG品藤", 1000, 1000, false);
+	WaitAction("*");
+
+	CreateBalloon( "品藤セリフ◇どうやら", 101, 119, 4, 357, 169, "Ellipse", 317, 
+	"どうやらとうとう軍は　..私達に<BR>見切りをつけたようね<TYPE interval=80>･･･" );
+	WaitAction("*");
+	wait 300;
+	
+	CreateBalloon( "品藤セリフ◇各ブロック", 101, -4, 112, 401, 184, "Ellipse", invalid, 
+	"各ブロックの警備員はCクラス装備<BR>その他の研究員達は身近な<BR>シェルターに避難を指示しなさい" );
+	MoveEx("品藤セリフ◇各ブロック", 200, @30, @0, false, "AccSig");
+	Request("品藤セリフ◇各ブロック", "Enter");
+	WaitAction("*");
+	wait 100;
+
+	CreateBalloon( "オペレータセリフ◇はい", 101, 226, 233, 174, 105, "PolyRect", invalid, 
+	"<TYPE interval=0>はっ" );	// 「はい」から修正　
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon( "品藤セリフ◇避難の", 101, 31, 365, 300, 140, "Ellipse", invalid, 
+	"避難の指示が済み次第<BR>..ここも破棄" );
+	Request("品藤セリフ◇避難の", "Enter");
+	MoveEx("品藤セリフ◇避難の", 200, @-30, @0, false, "AccSig");
+	WaitAction("*");
+
+	wait 300;
+	CreateBalloon( "品藤セリフ◇後は", 101, 125, 445, 300, 140, "Ellipse", invalid, 
+	"後は私の代理として<BR>赤月を立てますので<BR>..彼の指示に従うこと" );
+	WaitAction("*");
+	
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("品藤セリフ◇どうやら", 200, 0, false);
+	MoveEx("品藤セリフ◇どうやら", 200, @-30, @0, false, "AccSig");
+	wait 100;
+	Opaque("品藤セリフ◇各ブロック", 200, 0, false);
+	MoveEx("品藤セリフ◇各ブロック", 200, @30, @0, false, "AccSig");
+	wait 100;
+	Opaque("オペレータセリフ◇はい", 200, 0, false);
+	MoveEx("オペレータセリフ◇はい", 200, @-30, @0, false, "AccSig");
+	wait 100;
+	Opaque("品藤セリフ◇避難の", 200, 0, false);
+	MoveEx("品藤セリフ◇避難の", 200, @30, @0, false, "AccSig");
+	wait 100;
+	Opaque("品藤セリフ◇後は", 200, 0, false);
+	MoveEx("品藤セリフ◇後は", 200, @-30, @0, false, "AccSig");
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+	// 赤月
+	CreateFrameEx("CG赤月", 10, 65, 238, "I08/8-17-8.bmp", "Fade", #500000A0, 16);
+	Opaque("CG赤月", 0, 0, false);
+	Opaque("CG赤月", 1000, 1000, false);
+	CreateBalloon( "赤月セリフ◇品藤部長", 101, 146, 179, 255, 137, "Ice", 261, 
+	"<FONT size=18><B>品藤部長は！？" );
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon( "品藤セリフ◇私は", 101, 273, 296, 280, 140, "Ellipse", invalid, 
+	"私はグラハム氏を<BR>保護しに行きます" );
+	WaitAction("*");
+	wait 300;
+	
+	CreateBalloon( "品藤セリフ◇３人", 101, 372, 378, 283, 126, "Ellipse", invalid, 
+	"３人ほどついてきなさい" );
+	WaitAction("*");
+	wait 300;
+	
+	CreateBalloon( "スタッフセリフ◇はい", 101, 339, 450, 143, 108, "PolyRect", invalid, 
+	"はい" );
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("赤月セリフ◇品藤部長", 200, 0, false);
+	MoveEx("赤月セリフ◇品藤部長", 200, @30, @0, false, "AccSig");
+	wait 100;
+	Opaque("品藤セリフ◇私は", 200, 0, false);
+	MoveEx("品藤セリフ◇私は", 200, @-30, @0, false, "AccSig");
+	wait 100;
+	Opaque("品藤セリフ◇３人", 200, 0, false);
+	MoveEx("品藤セリフ◇３人", 200, @30, @0, false, "AccSig");
+	wait 100;
+	Opaque("スタッフセリフ◇はい", 200, 0, false);
+	MoveEx("スタッフセリフ◇はい", 200, @-30, @0, false, "AccSig");
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+
+	CreateBalloon( "赤月セリフ◇わかりました", 101, 45, 134, 390, 157, "Ice", invalid, 
+	"分かりました　,.お気をつけて<BR>,.５０５シェルターで会いましょう" );
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon( "品藤セリフ◇ええ", 101, 418, 264, 192, 120, "Ellipse", invalid, 
+	"<TYPE interval=30>･･･</TYPE>ええ" );
+	Request("品藤セリフ◇ええ", "Enter");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+
+	// 吹き出し交差で削除
+	MoveEx("赤月セリフ◇わかりました", 500,  out_right, @0, false, "AccSin");
+	MoveEx("品藤セリフ◇ええ", 500, out_left, @0, false, "AccSin");
+	Opaque("赤月セリフ◇わかりました", 500, 0, false);
+	Opaque("品藤セリフ◇ええ", 500, 0, false);
+	WaitAction("*");
+
+	// ブレながら消滅
+
+	//変更
+	SoundPlayEx( SE2, "K/８話建物爆発.wav", 1000, 0, 850, false);
+
+	Opaque("CG品藤",500,0,false);
+	Opaque("CG赤月",500,0,false);
+	Opaque("CGルーム",500,0,false);
+	ShakeMoveEx("CG品藤", 500, @0, @0, 8, 0, 128, 32, false, "AccSig");
+	ShakeMoveEx("CG赤月", 500, @0, @0, 8, 0, 64, 128, false, "AccSig");
+	ShakeMoveEx("CGルーム", 500, @0, @0, 8, 8, 32, 16, false, "AccSig");
+	WaitAction("*");
+	ShakeMoveEx("背景", 500, @0, @0, 8, 8, 128, 64, false, "AccSig");
+	DrawEffectEx("背景", 500, "RectCenter", 0, 1000, "AccSig");
+	WaitAction("*");
+
+	wait 1000;
+
+
+	//変更（↓なし）
+	//SoundVolume( BGM0, 2000, 400);
+
+
+	wait 2000;
+
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+	SoundStop( SE1 );
+
+	Delete("*");
+}

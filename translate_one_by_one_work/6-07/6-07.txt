@@ -1,0 +1,281 @@
+//6-7. 街を歩く品藤
+
+#base_path "../"
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：真っ白（コンテでは新宿）
+	CreateColor( "背景白", -10, 0, 0, 800, 600, white );
+	
+	wait 1000;
+
+	//変更（↓ＢＧＭ番号、音量下げ）
+	//SoundPlayEx( BGM0, "M/BGM_03.ogg", 950, 0, 1000, true );
+	SoundPlayEx( BGM0, "M/BGM_28.ogg", 950, 0, 1000, true );
+
+
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateBalloon( "品藤◇街を", 101, 100, 100, 280, 160, "WormRect", invalid, 
+		"街を歩くと..<BR>何もすることがない<BR>自分に気づく" );
+	Request( "*街を", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇欲しい", 101, 150, 290, 260, 150, "WormRect", invalid, "欲しいものは..<BR>街では手に入らない" );
+	Request( "*欲しい", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇入りは", 101, 250, 390, 220, 110, "WormRect", invalid, "入りはしない" );
+	Request( "*入りは", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*街を", 300, 0, false );
+	wait 50;
+	Opaque( "*欲しい", 300, 0, false );
+	wait 50;
+	Opaque( "*入りは", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇一体", 101, 100, 200, 300, 120, "WormRect", invalid, "一体誰のための街なのか" );
+	Request( "*一体", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "品藤◇少なく", 101, 200, 300, 300, 150, "WormRect", invalid, "少なくとも<BR>自分のための街ではない" );
+	Request( "*少なく", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*一体", 300, 0, false );
+	wait 50;
+	Opaque( "*少なく", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇そんな", 101, 50, 50, 300, 120, "WormRect", invalid, "そんな街をぶらつく意味は" );
+	Request( "*そんな", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "品藤◇わから", 101, 160, 150, 200, 120, "WormRect", invalid, "わからない" );
+	Request( "*わから", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "品藤◇折角", 101, 410, 300, 230, 120, "WormRect", invalid, "折角の休日なのに" );
+	Request( "*折角", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "品藤◇もっと", 101, 450, 410, 250, 120, "WormRect", invalid, "もっと楽しみたいのに" );
+	Request( "*もっと", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*そんな", 300, 0, false );
+	wait 50;
+	Opaque( "*わから", 300, 0, false );
+	wait 50;
+	Opaque( "*折角", 300, 0, false );
+	wait 50;
+	Opaque( "*もっと", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "品藤◇あ", 101, 430, 70, 300, 120, "WormRect", invalid, "あ..　プラネタリウムか<TYPE interval=40>･･････" );
+	CreateBalloon( "品藤◇もう", 101, 470, 150, 280, 150, "WormRect", invalid, "もう随分と<BR>行ってないなあ<TYPE interval=40>･･････" );
+	Request( "*◇*", "Erase" );
+	
+	CreateWindow( "窓", 100, 300, 230, 200, 290, true );
+	CreateImage( "窓/Image", 100, 0, 0, "I06/6-07-3.bmp" );
+	Opaque( "窓", 0, 0, false );
+	
+	Opaque( "窓", 1000, 1000, true );
+	wait 200;
+	
+	Request( "*あ", "Enter" );
+	WaitEffect( "*あ" );
+	
+	wait 500;
+	
+	Request( "*もう", "Enter" );
+	WaitEffect( "*もう" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*あ", 300, 0, false );
+	wait 50;
+	Opaque( "*もう", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "品藤◇前は", 101, 10, 30, 260, 150, "WormRect", invalid, "前は津名川くんと<BR>よく来たな<TYPE interval=40>･･････" );
+	CreateBalloon( "品藤◇暇な", 101, 280, 130, 200, 120, "WormRect", invalid, "暇なときに" );
+	CreateBalloon( "品藤◇忙しい", 101, 310, 200, 200, 120, "WormRect", invalid, "忙しいときに" );
+	CreateBalloon( "品藤◇息抜き", 101, 400, 340, 300, 150, "WormRect", invalid, "息抜きと称しては..<BR>あの暗闇の中へ<BR>入っていったっけ" );
+	Request( "*◇*", "Erase" );
+	
+	CreateImage( "窓/Image2", 100, -260, 0, "I06/6-07-3.bmp" );
+	CreateImage( "品藤", 100, 300, 30, "I06/6-07-4.bmp" );
+	Opaque( "品藤", 0, 0, false );
+	
+	Opaque( "品藤", 600, 1000, false );
+	Move( "品藤", 8000, 520, @0, false );
+	
+	Move( "窓", 8000, 40, @0, false );
+	Move( "窓/Image*", 8000, @260, @0, false );
+	
+	Request( "*前は", "Enter" );
+	WaitEffect( "*前は" );
+	
+	wait 700;
+	
+	Request( "*暇な", "Enter" );
+	WaitEffect( "*暇な" );
+	
+	wait 600;
+	
+	Request( "*忙しい", "Enter" );
+	WaitEffect( "*忙しい" );
+	
+	wait 500;
+	
+	Request( "*息抜き", "Enter" );
+	WaitEffect( "*息抜き" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*前は", 300, 0, false );
+	wait 50;
+	Opaque( "品藤", 300, 0, false );
+	wait 50;
+	Opaque( "*暇な", 300, 0, false );
+	wait 50;
+	Opaque( "*忙しい", 300, 0, false );
+	wait 50;
+	Opaque( "窓", 300, 0, false );
+	wait 50;
+	Opaque( "*息抜き", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "品藤" );
+	Delete( "窓" );
+	
+	CreateImage( "品藤", 100, 0, 350, "I06/6-07-6.bmp" );
+	Opaque( "品藤", 0, 0, false );
+	
+	CreateImage( "津名川", 100, 450, 40, "I06/6-07-5.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	wait 100;
+	
+	Opaque( "品藤", 500, 1000, false );
+	wait 300;
+	
+	CreateBalloon( "品藤◇？", 101, 230, 400, 180, 110, "Ellipse", 190, "<TYPE interval=40>･･･</TYPE>？" );
+	WaitEffect( "*？" );
+	
+	wait 500;
+	
+	Opaque( "津名川", 800, 1000, true );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*？", 300, 0, false );
+	wait 100;
+	Opaque( "品藤", 500, 0, true );
+	Delete( "品藤*" );
+	
+	//プリクリ
+	CreateBalloon( "品藤◇あれは", 101, 450, 300, 280, 120, "WormRect", invalid, "あれは<TYPE interval=40>･･･</TYPE>...津名川くん<TYPE interval=40>･･･</TYPE>？" );
+	CreateBalloon( "品藤◇三人", 101, 500, 400, 240, 120, "WormRect", invalid, "三人と一緒か<TYPE interval=40>･･････" );
+	Request( "*◇*", "Erase" );
+	
+	wait 300;
+	
+	Move( "津名川", 6000, 170, @0, false );
+	
+	wait 2500;
+	
+	Request( "*あれは", "Enter" );
+	WaitEffect( "*あれは" );
+	
+	wait 500;
+	
+	Request( "*三人", "Enter" );
+	WaitEffect( "*三人" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	SoundVolume( BGM0, 7000, 400 );
+	
+	CreateColor( "白", 200, 0, 0, 800, 600, white );
+	Opaque( "白", 0, 0, false );
+	
+	Opaque( "白", 2000, 1000, false );
+	
+	Opaque( "*あれは", 300, 0, false );
+	wait 50;
+	Opaque( "*三人", 300, 0, false );
+	
+	WaitAction( "白" );
+	
+	wait 2000;
+
+	//変更	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

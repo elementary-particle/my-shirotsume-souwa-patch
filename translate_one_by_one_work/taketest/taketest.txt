@@ -1,0 +1,5 @@
+page Main
+{
+	far_call "9-14.txt", Main;
+	far_call "9-end.txt", Main;
+}

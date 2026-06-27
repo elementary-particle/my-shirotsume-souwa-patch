@@ -1,0 +1,256 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+	//1.津名研再起動。津名川と研究員の会話
+	CreateColor("黒", -15, 0, 0, 800, 600,"black");
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/entrance.bmp");
+	Opaque("背景", 0, 0, false);
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_17.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 4000, 950);
+
+
+	// 古痕の廊下を歩いている津名川と研究員。１話と同じような。
+	
+	CreateImage("画像◇津名川①", 100, 520, in_bottom, "I05/5-1-2.png");
+	Opaque("画像◇津名川①", 0, 0, false);
+
+	CreateWindow("背景窓②", 99, 0, 0, 800, 200, true);
+//	CreateOutlineEx("背景窓枠②", 99, 0, 140, 800, 200, "Fade", "white", 2);
+	CreateImage("背景窓②/背景②", 100, in_right, 0, "I05/5-1-1.bmp");
+	Opaque("背景窓*", 0, 0, false);
+
+	wait 1000;
+
+	Opaque("背景窓*", 1000, 1000, false);
+	Move("背景窓②/背景②", 20000, in_left, @0, false);
+	wait 3000;
+
+	CreateBalloon("津名川セリフ◇すっかり", 110, 350, 281, 230, 122, "PolyRect", invalid, "<TYPE interval=75>すっかり元通りだ");
+	WaitEffect("津名川セリフ◇すっかり");
+	wait 800;
+
+	Opaque("画像◇津名川①", 500, 1000, true);
+	wait 1000;
+	
+	CreateBalloon("津名川セリフ◇凄いも", 110, 302, 345, 181, 114, "PolyRect", invalid, "<TYPE interval=77>凄いもんだね");
+	WaitEffect("津名川セリフ◇凄いも");
+
+	wait 300;
+
+//	WaitKey();
+
+	CreateFrameEx("画像◇水滝③", 100, 280, 365, "I05/5-1-3.bmp", "Vivide", #ffffff, 2);
+	Opaque("画像◇水滝③", 0, 0, false);
+
+	wait 700;
+
+	Opaque("津名川セリフ◇すっかり",300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇凄いも",300, 0, true);
+
+	Delete("*セリフ*");
+	wait 100;
+
+	CreateBalloon("真上セリフ◇すごい", 110, 14, 154, 287, 143, "Ellipse", invalid, "<TYPE interval=65>すごいコストが..<BR>かかったらしいですよ");
+	WaitEffect("真上セリフ◇すごい");
+
+	wait 300;
+	
+	CreateBalloon("真上セリフ◇結局、", 110, 179, 217, 312, 145, "Ellipse", invalid, 
+	"結局　..米軍が特別予算を<BR>出したそうですし･･･");
+	WaitEffect("真上セリフ◇結局、");
+
+	wait 800;
+	
+	CreateBalloon("水滝セリフ◇依存が", 110, -40, 357, 260, 144, "Ellipse", invalid, "<TYPE interval=55>依存が強まるのも<BR>考え物ですね");
+	wait 300;
+
+	Opaque("画像◇水滝③", 500, 1000, false);
+	WaitEffect("水滝セリフ◇依存が");
+	wait 1000;
+
+	CreateBalloon("水滝セリフ◇今じゃ", 110, 77, 445, 255, 143, "Ellipse", 25, "<TYPE interval=66>今じゃ門番まで<BR>軍服ですもんね");
+	WaitEffect("水滝セリフ◇今じゃ");
+
+	wait 300;
+
+	WaitKey();
+
+	// PreCreate
+	CreateWindow("津名川窓④", 99, 0, 120, 800, 300, true);
+//	CreateOutlineEx("津名川窓枠④", 99, 100, 120, 600, 300, "None", "white", 8);
+	CreateImage("津名川窓④/津名川④", 100, 0, @-200, "I05/5-1-4.bmp");
+	Opaque("津名川窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("真上セリフ*",200, 0, false);
+	wait 50;
+	Opaque("水滝セリフ*",200, 0, true);
+	Opaque("画像◇水滝*",300, 0, true);
+
+	Delete("真上セリフ*");
+	Delete("水滝セリフ*");
+	Delete("画像◇水滝*");
+
+	CreateBalloon("津名川セリフ◇はは", 110, 479, 142, 160, 100, "PolyRect", invalid, "<TYPE interval=45>はは");
+	WaitEffect("津名川セリフ◇はは");
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇いち研", 110, 265, 197, 335, 150, "PolyRect", 314, 
+	"<TYPE interval=66>いち研究員としては..<BR>そっちのほうが安心できるけどね");
+	WaitEffect("津名川セリフ◇いち研");
+
+	wait 1000;
+	WaitKey(); //------------------
+
+	Opaque("津名川セリフ◇はは", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇いち研", 200, 0, true);
+	Opaque("画像◇津名川①",300, 0, false);
+	wait 50;
+
+	MoveEx("背景窓*",500, @-800, @0, false, "AccSin");
+	Opaque("背景窓*",500, 0, true);
+	Delete("背景窓*");
+	Delete("津名川セリフ*");
+	Delete("画像◇津名川①");
+	wait 100;
+
+	//------------------
+
+	Opaque("背景", 1000, 1000, true);
+	Opaque("津名川窓*", 500, 1000, true);
+
+	CreateBalloon("真上セリフ◇んー", 110, -37, 116, 290, 165, "Ellipse", 292, 
+	"<TYPE interval=80>んー　..とにかく..<BR><TYPE interval=55>今までの研究の遅れを<BR>取り戻したいですよ！");
+	WaitEffect("真上セリフ◇んー");
+
+	wait 200;
+
+	CreateBalloon("水滝セリフ◇やる気", 110, 356, 110, 200, 123, "Ellipse", 247, "<TYPE interval=77>やる気満々ね");
+	WaitEffect("水滝セリフ◇やる気");
+
+	wait 500;
+	
+	CreateBalloon("真上セリフ◇そ",110, 32, 376, 173, 108, "Ellipse", invalid, "<TYPE interval=65>そりゃもう");
+	WaitEffect("真上セリフ◇そ");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("真上セリフ◇んー", 200, 0, false);
+	wait 50;
+	Opaque("水滝セリフ◇やる気", 200, 0, false);
+	wait 50;
+	Opaque("真上セリフ◇そ", 200, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+
+	Move("津名川窓④/津名川④", 5000, @0, @200, false);
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇能力も", 110, 280, 40, 215, 115, "PolyRect", invalid,
+	"<TYPE interval=65>能力もだけど");
+	WaitEffect("津名川セリフ◇能力も");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇せ", 110, 41, 268, 320, 140, "PolyRect", invalid,
+	"<TYPE interval=67>せめて.軽いものくらいは...<BR>食べれるようにしてあげたい");
+	WaitEffect("津名川セリフ◇せ");
+
+	CreateBalloon("津名川セリフ◇休", 110, 170, 360, 283, 130, "PolyRect", invalid,
+	"<TYPE interval=50>って...　休んでるときに<BR>思ったよ");
+	WaitEffect("津名川セリフ◇休");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateImage("画像◇水滝⑤", 100, 252, 147, "I05/5-1-6.png");
+	Opaque("画像◇水滝⑤", 0, 0, false);
+
+	CreateImage("画像◇真上⑥", 100, 43, 331, "I05/5-1-5.png");
+	Opaque("画像◇真上⑥", 0, 0, false);
+
+	CreateImage("画像◇津名川⑦", 100, 480, 0, "I05/5-1-7.bmp");
+	Opaque("画像◇津名川⑦", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇能力も", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇せ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇休", 200, 0, false);
+	Opaque("津名川窓*", 500, 0, true);
+	Delete("津名川セリ*");
+	Delete("津名川窓*");
+	wait 100;
+
+	CreateBalloon("水滝セリフ◇…そう", 110, -14, 29, 245, 110, "Ellipse", invalid, 
+	"<TYPE interval=50>･･････</TYPE><TYPE interval=77>そうですね");	
+	WaitEffect("水滝セリフ◇…そう");
+
+	wait 300;
+
+	CreateBalloon("水滝セリフ◇チ", 110, 38, 85, 360, 156, "Ellipse", 295, 
+	"<TYPE interval=65>チューブのゼリーだけじゃ...<BR>あの子たちも飽きちゃうかな？");	
+	wait 300;
+
+	Opaque("画像◇水滝⑤", 500, 1000, false);
+	WaitEffect("水滝セリフ◇チ");
+
+	wait 500;
+
+	CreateBalloon("真上セリフ◇確かに", 110, 171, 400, 340, 170, "Ellipse", 163, 
+	"<TYPE interval=55>確かに<BR>..自分も毎日ゼリーじゃ...<BR>うんざりしちゃいますよ<TYPE interval=60>･･･");
+	wait 300;
+
+	Opaque("画像◇真上⑥", 500, 1000, false);
+	WaitEffect("真上セリフ◇確かに");
+
+	wait 500;
+	
+	CreateBalloon("津名川セリフ◇ま、こ", 110, 470, 480, 255, 135, "PolyRect", invalid, 
+	"<TYPE interval=82>ま　...これからまた<BR>忙しくなるって事さ");
+	wait 300;
+
+	Opaque("画像◇津名川⑦", 500, 1000, false);
+	WaitEffect("津名川セリフ◇ま、こ");
+
+	wait 300;
+
+	WaitKey();
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	CreateColorEx( "白加算", 200, 0, 0, 800, 600, "white", "Add");
+	Opaque( "白加算", 0, 0, false );
+	wait 300;
+
+	Opaque( "白加算", 2000, 1000, false );
+	Opaque("*セリフ*", 200, 0, false);
+	Opaque("画像*", 300, 0, true);
+
+	wait 2000;
+	
+//７月８日修正: DisableControlをカット。（小林）
+//	System( "DisableControl" );
+	Delete("*");
+}

@@ -1,0 +1,390 @@
+// 2-11. キッチン、就寝前
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：リビング
+	CreateImage( "背景", -10, 0, 0, "B/living2.bmp" );
+	
+//キッチン。ゲームをしている。みんなお風呂上りで寝巻き姿。
+//コマを置く津名川、エマは本を読んでいる。透花はゲームを見ている。
+	
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_16.ogg", 1000, 0, 1000, true );
+	
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateWindow( "団らん窓", 100, 80, 60, 380, 500, true );
+	CreateImage( "団らん窓/Image", 100, 0, 0, "I02/2-11-1.bmp" );
+	CreateOutline( "団らん枠", 100, 80, 60, 380, 500 );
+	
+	//CreateFrame( "団らん", 100, 100, 50, "I02/2-11-1.bmp" );
+	Opaque( "団らん*", 0, 0, false );
+	
+	Opaque( "団らん*", 800, 1000, false );
+	Move( "団らん窓/Image", 4000, -100, @0, true );
+	
+	wait 1500;
+	
+	CreateFrame( "沙友", 100, 500, 300, "I02/2-11-3.bmp" );
+	/*
+	Opaque( "沙友", 0, 0, false );
+	Opaque( "沙友", 500, 1000, false );
+	*/
+	Opaque( "沙友/Outline", 0, 0, false );
+	Opaque( "沙友/Outline", 800, 1000, false );
+	DrawEffect( "沙友", 1000, "DitherHatch", 1000, 0 );
+	
+	wait 1500;
+	
+	CreateFrame( "津名川", 100, 590, 90, "I02/2-11-2.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	wait 200;
+	
+	Opaque( "津名川", 800, 1000, false );
+	MoveEx( "津名川", 1500, @-40, @0, false, Dec3 );
+	
+	wait 1000;
+	
+	CreateBalloon( "津名川セリフ◇ん", 101, 350, 60, 200, 140, "PolyRect", 340, "……沙友……<BR>困了？" );
+	WaitEffect( "*◇ん" );
+	
+	wait 900;
+	
+	CreateBalloon( "沙友セリフ◇ううん", 101, 350, 430, 240, 150, "Pool", 40, 
+		"<TYPE style=Fade>没<TYPE interval=50>……</TYPE>，<BR><TYPE interval=50>……" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	Opaque( "*◇ん", 300, 0, false );
+	wait 50;
+	Opaque( "津名川", 300, 0, false );
+	wait 50;
+	Opaque( "*ううん", 300, 0, true );
+	Delete( "*セリフ*" );
+	Delete( "津名川" );
+	
+	//プリクリエイト
+	CreateBalloon( "エマセリフ◇わたしも", 101, 150, 200, 250, 150, "Ellipse", invalid, "我也莫名其妙地<BR>犯困了" );
+	Request( "*セリフ*", "Erase" );
+	
+	wait 500;
+	
+	CreateWindow( "エマ窓", 100, 0, 40, 300, 200, true );
+	CreateImage( "エマ窓/Image", 100, -50, 0, "I02/2-11-4.bmp" );
+	CreateOutline( "エマ窓枠", 100, 0, 40, 300, 200 );
+	Opaque( "エマ窓*", 0, 0, false );
+	
+	Opaque( "エマ窓*", 500, 1000, false );
+	Move( "エマ窓/Image", 2200, 0, @0, false );
+	
+	wait 400;
+	
+	Request( "*わたしも", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateFrame( "透花", 100, 550, 70, "I02/2-11-5.bmp" );
+	Opaque( "透花", 0, 0, false );
+	
+	Opaque( "透花", 800, 1000, false );
+	wait 600;
+	CreateBalloon( "透花セリフ◇わたしも", 101, 440, 200, 230, 120, "Ellipse", invalid, "<TYPE interval=80>我也</TYPE><TYPE interval=50>……" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	Move( "津名川", 0, 40, 380, false );
+	DrawEffect( "津名川", 0, "TurnH", 500, 500 );
+	Draw();
+	CreateFrame( "津名川", 100, 40, 380, "I02/2-11-2b.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	CreateBalloon( "津名川セリフ◇もう", 101, 250, 340, 250, 150, "PolyRect", 200, "已9点了……<BR>差不多睡了" );
+	wait 100;
+	Opaque( "津名川", 500, 1000, false );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川セリフ◇ちゃんと", 101, 300, 440, 250, 145, "PolyRect", invalid, "睡前得<BR>把吃了" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "エマセリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "透花セリフ*", 300, 0,false );
+	wait 50;
+	Opaque( "団らん*", 300, 0, false );
+	wait 50;
+	Opaque( "*もう", 300, 0, false );
+	wait 50;
+	Opaque( "津名川", 300, 0, false );
+	wait 50;
+	Opaque( "*ちゃんと", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "団らん*" );
+	Delete( "津名川" );
+	
+	CreateBalloon( "透花セリフ◇はぁい", 101, 270, 180, 300, 160, "Ellipse", invalid, "<FONT size=20>好" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "*はぁい", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	wait 300;
+	
+	CreateBalloon( "沙友セリフ◇おやすみ", 101, 300, 440, 250, 130, "Ellipse", invalid, "安" );
+	CreateBalloon( "エマセリフ◇おやすみ", 101, 190, 170, 220, 120, "Ellipse", invalid, "安" );
+	CreateBalloon( "透花セリフ◇おやすみ", 101, 360, -10, 250, 120, "Ellipse", invalid, "安" );
+	WaitEffect( "*" );
+	
+// 「ととととと」と４階ににあがっていく。
+	
+	MoveEx( "沙友", 3000, @0, -270, false, Acc3 );
+	MoveEx( "エマ窓*", 3000, @0, 610, false, Acc3 );
+	MoveEx( "透花", 3000, -260, @0, false, Acc3 );
+	
+	wait 1800;
+	
+	Opaque( "*おやすみ", 500, 0, false );
+	Opaque( "沙友", 1000, 0, false );
+	Opaque( "エマ窓*", 1000, 0, false );
+	Opaque( "透花", 1000, 0, false );
+	
+	WaitMove( "*" );
+	
+	Delete( "*セリフ*" );
+	Delete( "沙友" );
+	Delete( "エマ窓*" );
+	Delete( "透花" );
+	
+	wait 500;
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	CreateFrame( "津名川", 100, 480, 80, "I02/2-11-6.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	Opaque( "津名川", 500, 1000, false );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川セリフ◇おやすみ", 101, 330, 240, 200, 110, "PolyRect", invalid, "安" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "津名川セリフ◇さて", 101, 360, 350, 250, 150, "PolyRect", invalid, 
+		"好了……去洗个澡<BR><TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-1
+	
+	SoundVolume( BGM0, 7000, 400 );
+	
+	Opaque( "津名川", 300, 0, false );
+	wait 50;
+	Opaque( "*おやすみ", 300, 0, false );
+	wait 50;
+	Opaque( "*さて", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "津名川" );
+	//
+	
+	CreateColor( "黒", 0, 0, 0, 800, 600, black );
+	DrawEffect( "黒", 2200, "CurtainLeft", 1000, 0 );
+	WaitEffect( "黒" );
+	Draw();
+	
+	Delete( "背景" );
+	CreateColor( "背景白", -10, 0, 0, 800, 600, "white" );
+	
+	wait 1000;
+	SoundStop( BGM0 );
+	
+	DrawEffect( "黒", 2200, "CurtainRight", 0, 1000 );
+	WaitEffect( "黒" );
+	Draw();
+	
+	//SE: お風呂の音
+	SoundPlayEx( SE0, "K/湯船に湯を入れる02.wav", 300, -120, 1000, true );
+	SoundVolume( SE0, 2000, 850 );
+	
+	wait 1500;
+	
+	CreateImage( "津名川", 99, -100, 100, "I02/2-11-7a.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	CreateImage( "湯気", 100, 0, 100, "I02/2-11-7b.png" );
+	
+	Opaque( "津名川", 2000, 1000, false );
+	wait 300;
+	Move( "津名川", 7000, 0, @0, false );
+	Move( "湯気", 8000, -350, @0, false );
+	
+	wait 2000;
+	
+	CreateBalloon( "津名川セリフ◇ふぅ", 101, 180, 140, 220, 120, "PolyRect", invalid, "呼<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	//SE：ちゃぷん
+	SoundPlayEx( SE1, "K/湯船チャプチャプ02.wav", 950,  500, 1000, false );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川セリフ◇沈黙", 101, 500, 420, 220, 120, "PolyRect", invalid, "<TYPE interval=50>……" );
+	WaitEffect( "*" );
+	
+	WaitMove( "*" );
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-2
+	
+	Opaque( "*ふぅ", 300, 0, false );
+	wait 150;
+	Opaque( "*沈黙", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	SoundVolume( SE0, 5000, 400 );
+	
+	wait 500;
+	
+	SoundPlayEx( BGM0, "M/BGM_13.ogg", 1000, 0, 1000, true );
+	
+	
+	CreateFrameEx( "両手", 100, 60, 340, "I02/2-11-8a.bmp", "Fade", gray, 12 );
+	Opaque( "両手", 0, 0, false );
+	CreateFrameEx( "両手２", 100, 60, 340, "I02/2-11-8.bmp", "Fade", gray, 12 );
+	Opaque( "両手２", 0, 0, false );
+	
+	Opaque( "両手", 1000, 1000, true );
+	
+	wait 800;
+	
+	CreateBalloon( "津名川セリフ◇現実感が", 101, 240, 60, 200, 110, "FlickerRect", invalid, "太不真了" );
+	WaitEffect( "*" );
+	
+	wait 1300;
+	
+	CreateBalloon( "津名川セリフ◇本当に", 101, 410, 300, 250, 160, "FlickerRect", invalid, 
+		"那些女孩真的<BR>破坏了行<BR>" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	Opaque( "両手/Outline", 1200, 0, false );
+	Opaque( "両手２", 1200, 1000, false );
+	
+	CreateBalloon( "津名川セリフ◇何もかも", 101, 470, 420, 280, 160, "FlickerRect", invalid, 
+		"一切佛都在融化……<BR>得越来越<BR>模糊不清" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-3
+	
+	SoundStop( SE0 );
+	
+	Opaque( "*現実感が", 2000, 0, false );
+	wait 200;
+	Opaque( "*本当に", 2000, 0, false );
+	wait 200;
+	Opaque( "*何もかも", 2000, 0, false );
+	wait 200;
+	Opaque( "津名川", 2000, 0, true );
+	Delete( "*セリフ*" );
+	Delete( "津名川" );
+	Delete( "湯気" );
+	
+	wait 1000;
+	
+	CreateText( "津名川セリフ◇どうすれば", 101, 300, 200, 300, 100, 
+		"<TYPE style=Fade interval=90><FONT size=22>我怎才好</FONT>" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateText( "津名川セリフ◇何が", 101, 300, 240, 300, 100, 
+		"<TYPE style=Fade interval=90><FONT size=22>到底出在里</FONT>" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+
+	//---
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 7000, 400 );
+	
+	//ホワイトアウト
+	Opaque( "津名川", 2800, 0, false );
+	Opaque( "*セリフ*", 2800, 0, false );
+	Opaque( "両手", 0, 0, false );
+	Opaque( "両手２", 2800, 0, true );
+	
+	wait 1500;
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}
+

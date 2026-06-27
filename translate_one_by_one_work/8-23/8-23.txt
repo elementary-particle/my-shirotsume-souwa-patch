@@ -1,0 +1,297 @@
+//8-23. 品藤から津名川に連絡。どこかの普通の路上で待ち合わせ
+
+#base_path "../"
+
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateFrameEx("3人", 0, 207, 320, "I08/8-22-11.bmp", "Vivide", white, 2);
+	CreateFrameEx("津名川", 0, 55, 36, "I08/8-22-12.bmp", "Vivide", white, 2);
+	
+// 背景指定
+	CreateImage("背景", -2, 0, 0, "B/living1.bmp");
+
+
+	//変更
+	SoundContinueEx( BGM0, "M/BGM_17.ogg", 950, 0, 1000, true);
+
+
+	Draw();
+	
+	
+	
+	/////////////////////////////////////////////////////////////////////////////////////////////
+	// 品藤との電話
+	/////////////////////////////////////////////////////////////////////////////////////////////
+
+	// ♪トゥルルルルル…
+
+
+	//変更	
+	SoundContinueEx( SE0, "K/デジタル電話ベル.wav", 950, 0, 1000, true );
+
+	
+	// ♪ガチャ
+	// 少し考えた結果、やはり受話器を取る津名川
+
+
+	//変更
+	SoundPlayEx( SE0, "K/受話器上げるcut.wav", 950, 0, 1000, false );
+
+
+
+	CreateFrameEx("CG津名川", 0, 70, 117, "I08/8-23-2.bmp", "Shadow", #00000080, 8);
+	Opaque("CG津名川", 0, 0, false);
+	
+	Opaque( "3人", 500, 0, false );
+	Opaque( "津名川", 500, 0, false );
+
+	Opaque("CG津名川", 500, 1000, false);
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇誰だ", 101, 310, 61, 162, 119, "PolyRect", 244, 
+	"誰だ？");
+	Request("津名川セリフ◇誰だ","Enter");	
+	WaitAction("*");	
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇津名川", 101, 402, 88, 328, 161, "Ellipse", invalid, 
+	"津名川君？,<BR><TYPE interval=40>やっぱりそこにいたのね？");
+	WaitAction("*");
+	wait 300;
+
+	// 背景暗転
+	CreateColor( "幕", -1, 0, 0, 800, 600, "black" );
+	Opaque("幕", 0, 0, false);
+	Opaque("幕", 2000, 1000, false);
+	WaitAction("*");	
+	CreateWindow("品藤", 0, 320, 252, 408, 250, true);
+	CreateImage("品藤/CG品藤", 0, 0, in_bottom, "I08/8-23-3.bmp");
+	MoveEx("品藤/CG品藤", 3000, 0, -100, false, "DecSin");
+	Opaque("品藤", 0, 0, false);
+	Opaque("品藤", 2000, 1000, false);
+	WaitAction("*");	
+
+	CreateBalloon("津名川セリフ◇品藤", 101, 231, 281, 175, 116, "Rock", invalid, 
+	"<TYPE interval=20>品藤！？");
+	WaitAction("*");	
+	wait 300;
+
+    CreateBalloon("津名川セリフ◇大丈夫か", 101, 25, 342, 400, 195, "Rock", invalid, 
+	"<TYPE interval=40>大丈夫か！？,.<BR>いまどこにいるんだ！？,
+	<BR>古痕が<TYPE interval=30>･･･</TYPE>軍に攻撃を<BR>受けているらしいじゃないか！");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("津名川セリフ◇誰だ", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇津名川", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇品藤", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇大丈夫か", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇渡したい", 101, 367, 54, 404, 176, "Ellipse", invalid, 
+	"<TYPE interval=40>渡したいものがあるの<BR>..1時間後に第18番格納庫前に来て");
+	WaitAction("*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇渡したい", 101, 304, 165, 240, 120, "PolyRect", invalid, 
+	"渡したいもの?");
+	WaitAction("*");	
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇時間が", 101, 169, 279, 235, 126, "NoiseEllipse", invalid, 
+	"<B><FONT size=18>時間が無いのよ,..<BR>早く！");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇あ", 101, 262, 347, 220, 120, "PolyRect", invalid, 
+	"あ　..ああ<BR>,.わかったよ　..品藤");
+	WaitAction("*");
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Opaque("品藤セリフ◇渡したい", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇渡したい", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇時間が", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇あ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	wait 500;
+	
+
+	CreateBalloon("品藤セリフ◇それじゃ", 101, 144, 319, 354, 158, "Ellipse", invalid, 
+	"それじゃ　..また後で...<BR>そのときに詳しく話しましょう");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇あ", 101, 72, 418, 206, 115, "PolyRect", invalid, 
+	"ああ　..それじゃ");
+	WaitAction("*");	
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("品藤セリフ◇それじゃ", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇あ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	MoveEx("品藤/CG品藤", 500, 0, 0, false, "AccSin");
+	MoveEx("品藤", 500, @0, @-50, false, "AccSin");
+	Opaque("品藤", 500, 0, false);
+	Opaque( "CG津名川", 500, 0, false );
+	WaitAction("*");	
+	Opaque("幕", 2000, 0, false);
+	WaitAction("*");
+	Delete("品藤");
+	Delete("CG津名川");
+	wait 500;
+
+	/////////////////////////////////////////////////////////////////////////////////////////////
+	// 電話終了
+	/////////////////////////////////////////////////////////////////////////////////////////////
+
+	// ♪ピッ　電源を切る音
+	// ※音にあわせて瞬時表示
+	CreateFrameEx("CG受話器", 0, 140, 52, "I08/8-23-4.bmp", "Shadow", #00000080, 8);
+	Opaque( "CG受話器", 0, 0, false );
+
+
+	//変更
+	SoundPlayEx( SE0, "K/携帯操作音.wav", 950, 0, 1000, false );
+
+
+	Opaque( "CG受話器", 300, 1000, false );
+	
+	wait 1000;
+
+	// 沙友たん
+	CreateFrameEx("CG沙友", 0, 529,139, "I08/8-23-5.bmp", "Shadow", #00000080, 8);
+	Opaque("CG沙友", 0, 0, false);
+	Opaque("CG沙友", 1000, 1000, false);
+	wait 500;
+	CreateBalloon("沙友セリフ◇しなふじ", 101, 442, 56, 292, 136, "Cloud", 287, 
+	"<FONT face='G'>しなふじさんー<BR>だたーんですかー");
+	WaitAction("*");
+	wait 300;
+
+	// 津名
+	CreateBalloon("津名川セリフ◇あ", 101, 308, 152, 216, 114, "PolyRect", invalid, 
+	"あ　..ああ<TYPE interval=30>･･････");
+	wait 200;
+	CreateFrameEx("CG津名川", 0, 61, -8, "I08/8-23-6.bmp", "Shadow", #00000080, 8);
+	Opaque("CG津名川", 0, 0, false);
+	Opaque("CG津名川", 500, 1000, false);
+	WaitAction("*");	
+	wait 300;
+
+	// 透花たん
+	CreateFrameEx("CG透花", 0, 352, 379, "I08/8-23-7.bmp", "Shadow", #00000080, 8);
+	Opaque("CG透花", 0, 0, false);
+	Opaque("CG透花", 1000, 1000, false);
+	wait 500;
+	CreateBalloon("透花セリフ◇それじゃ", 101, 361, 252, 161, 105, "Ellipse", invalid, 
+	"それじゃ");
+	Request("透花セリフ◇それじゃ", "Enter");
+	WaitAction("*");
+	wait 300;  	
+    CreateBalloon("透花セリフ◇今から", 101, 190, 297, 288, 145, "DropDumpling", 309, 
+	"今から..品藤さんに会いに行くんですか？");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇ああ", 101, 99, 433, 320, 150, "PolyRect", invalid, 
+	"うん...　ちょっと急ぎのようだ,.<BR>さ　..みんなも用意して");
+	WaitAction("*");	
+
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("沙友セリフ◇しなふじ", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇あ", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇それじゃ", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇今から", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇ああ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	wait 500;
+
+	// エマたん
+	CreateFrameEx("CGエマ", 0, -58, 282, "I08/8-23-8.bmp", "Shadow", #00000080, 8);
+	MoveEx("CGエマ", 1000, -8, @0, false, "AccSig");
+	Opaque("CGエマ", 0, 0, false);
+	Opaque("CGエマ", 500, 1000, false);
+	CreateBalloon("エマセリフ◇そーじ", 101, 226, 152, 300, 130, "Ellipse", invalid, 
+	"そーじさん,..<BR>用意なんて無いと思うよ");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇あっ", 101, 384, 253, 220, 120, "PolyRect", invalid, 
+	"あっ　..そうだね");
+	WaitAction("*");	
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇それじゃ", 101, 283, 324, 220, 120, "PolyRect", invalid, 
+	"それじゃ行こうか");
+	WaitAction("*");	
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Opaque("エマセリフ◇そーじ", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇あっ", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇それじゃ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	wait 500;
+	
+	CreateBalloon("３人セリフ◇はーい", 101, 290, 250, 280, 140, "Lump", invalid, "<FONT size=26 face=G>はーい");
+	WaitAction("*");
+	
+	wait 1000;
+	
+	SoundVolume( BGM0, 5000, 400);
+	
+	Opaque("３人セリフ◇はーい", 500, 0, false);
+
+	wait 1000;
+	MoveEx("CG沙友", 500, @0, out_bottom, false, "Acc4");
+	wait 100;
+	MoveEx("CG透花", 500, out_right, @0, false, "Acc4");
+	wait 100;
+	MoveEx("CGエマ", 500, -440, @0, false, "Acc4");
+	wait 100;
+	MoveEx("CG津名川", 500, @0, -400, false, "Acc4");
+	wait 100;
+	Opaque("CG受話器", 500, 0, false);
+	WaitAction("*");
+	
+	Opaque( "幕", 1500, 1000, true );
+	
+	// 終了
+
+	wait 2000;
+	SoundStop( BGM0 );
+		
+	Delete( "*" );
+}

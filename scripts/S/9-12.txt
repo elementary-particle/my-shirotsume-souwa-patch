@@ -1,0 +1,485 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	SoundContinueEx( BGM0, "M/BGM_13.ogg", 950, 0, 1000, true );
+
+	// 12.@ŒR‚Ì•ïˆÍBƒOƒ‰ƒnƒ€‚ªš™‚ÉB
+	CreateColor( "back", -15, 0, 0, 800, 600, #ffffff );
+	SetBaseTextInterval( 70 );
+
+	// ”wŒiw’è
+	CreateImage("”wŒi", -10, 0, 0, "B/cemetery.bmp" );
+  	Opaque("”wŒi", 0, 0, false);
+  	Opaque("”wŒi", 2000, 1000, false);
+
+//9-12-1-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	//•ÏX
+	//SoundPlayEx( SE0, "K/‘Œ´‚ğ“n‚é•—‚Q.wav", 600, 0, 1000, false );
+	SoundPlayEx( SE0, "K/–Ø‚Ì—t‚ğ—h‚ç‚·•—LP.wav", 600, 0, 1000, true );
+	SoundVolume( SE0, 4000, 900);
+
+
+	wait 2000;
+
+
+	CreateBalloon("ƒZƒŠƒt‚»", 101, 90, 75, 320, 140, "Rock", invalid,"“ßğ@cc<BR>·•s‘½ğÍ“¹ğŠ—¹C<BR>’Ã–¼ìŒNB");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	CreateBalloon("ƒZƒŠƒtŒR", 101, 397, 183, 313, 135, "Rock", invalid,"ñvğå“ßğcc<BR>ñ€‘‰ï@ğ\“‰ä“IsçHB");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	CreateBalloon("ƒZƒŠƒtŠëŒ¯", 101, 320, 273, 287, 130, "Rock", invalid,"ğJ—¢œk‰õ–çcc<BR>‰ïğ“¾Šëğ®B");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("ƒZƒŠƒt‚»", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒtŒR", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒtŠëŒ¯", 200, 0, true);
+	Delete("ƒZ*");
+	wait 100;
+
+
+	CreateBalloon("ƒZƒŠƒt‚ ‚È‚½", 101, 100, 115, 275, 133, "PolyRect", invalid,"“ßğˆcc<BR>‘ÅZœƒğ@ğ”H");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒtS‘©", 101, 450, 205, 310, 133, "Rock", invalid,"‰ä‘ÅZæ”í‘¼ğŒcc<BR>S•ßˆêŸB");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	CreateBalloon("ƒZƒŠƒt“à’ÊÒ", 101, 340, 283, 302, 140, "Rock", invalid,"‰ä—L™{˜¢•”‰ºcc<BR>›ßğuìğ§“àğ_cc<BR>ö“ü—¹ñvğåB");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒt“à•”", 101, 380, 450, 315, 140, "Rock", invalid,"‰ä‰ï˜a‘¼ğŒˆê‹Ncc<BR>˜¸“à•”cc<BR>‘O‰”bğŠ“ƒB");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-12-2-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateFrameEx("‰æ‘œ‡A", 100, 360, 80, "I09/9-12-2.bmp", "Fade", "white",6);
+	Opaque("‰æ‘œ‡A", 0, 0, false);
+
+	CreateFrameEx("‰æ‘œ‡B", 100, 80, 190, "I09/9-12-3.bmp", "Fade", "white",6);
+	Opaque("‰æ‘œ‡B", 0, 0, false);
+
+	wait 400;
+
+	Opaque("ƒZƒŠƒt‚ ‚È‚½", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒtS‘©", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt“à’ÊÒ", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt“à•”", 200, 0, true);
+	Delete("ƒZ*");
+	wait 100;
+
+
+
+	CreateBalloon("ƒZƒŠƒt–³‘Ê", 101, 245, 25, 310, 135, "PolyRect", 280,"<TYPE interval=45>cc</TYPE>ŠÅ—ˆÄó”cc<BR>–ç¥”’ñTŒûã—¹ğFB<TYPE interval=45>cc</TYPE>");
+	wait 300;
+
+	Opaque("‰æ‘œ‡A", 500, 1000, false);
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	CreateBalloon("ƒZƒŠƒt‹C‚¿", 101, 225, 325, 322, 150, "Rock", 180,"ğ³“ISˆÓcc<BR>‰äASòw—¹B");
+	wait 300;
+
+
+	Opaque("‰æ‘œ‡B", 500, 1000, false);
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒtŒR‚ª", 101, 273, 444, 343, 143, "Rock", invalid,"ğ³ğŒcc<BR>æáñvğå”c’ˆÓ—ÍW’†İ‰ägãğDcc<BR>î”ñ°“¦ğQB");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-12-3-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	wait 400;
+
+	Opaque("ƒZƒŠƒt–³‘Ê", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt‹C‚¿", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒtŒR‚ª", 200, 0, true);
+	Opaque("‰æ‘œ‡A", 500, 0, false);
+	Opaque("‰æ‘œ‡B", 500, 0, true);
+	Delete("ƒZ*");
+	Delete("‰æ‘œ‡A");
+	Delete("‰æ‘œ‡B");
+	wait 100;
+
+	CreateBalloon("ƒZƒŠƒt—£‚ê‚é", 101, 85, 172, 310, 133, "Rock", invalid,"“¦“¾cc<BR>‰zñ®‰zDB");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒt’p‚¶", 101, 245, 323, 310, 133, "Rock", invalid,"“¦ñâcc<BR>ñŠ•s¥Yğ@š­–B");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	WaitKey();
+
+
+//9-12-4-------------------------------------------------------------------------------------------------------------------------------------------------------
+	//•ÏX
+	SoundVolume( SE0, 15000, 0 );
+
+
+	CreateFrameEx("‰æ‘œ‡C", 100, 400, 180, "I09/9-12-4.bmp", "Fade", "white",6);
+	Opaque("‰æ‘œ‡C", 0, 0, false);
+
+	CreateFrameEx("‰æ‘œ‡D", 100, 400, 180, "I09/9-12-5.bmp", "Fade", "white",6);
+	Opaque("‰æ‘œ‡D", 0, 0, false);
+
+
+
+	wait 400;
+
+	Opaque("ƒZƒŠƒt—£‚ê‚é", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt’p‚¶", 200, 0, true);
+	Delete("ƒZ*");
+	wait 100;
+
+	Opaque("‰æ‘œ‡C", 500, 1000, true);
+	wait 1500;
+	Opaque("‰æ‘œ‡D", 1000, 1000, true);
+	Delete("‰æ‘œ‡C");
+
+	wait 400;
+
+	WaitKey();
+
+//9-12-5-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+//	CreateFrameEx("‰æ‘œ‡E", 100, 500, 240, "I09/9-12-6.bmp", "Fade", "white",6);
+//	Opaque("‰æ‘œ‡E", 0, 0, false);
+
+	CreateFrameEx("‰æ‘œ‡B", 100, 70, 195, "I09/9-12-3.bmp", "Fade", "white",6);
+	Opaque("‰æ‘œ‡B", 0, 0, false);
+
+	wait 400;
+
+	CreateBalloon("ƒZƒŠƒt•Ê‚É", 101, 293, 100, 317, 140, "PolyRect", 280,"•scc<BR>‰ä–ç—v‘O‰ğ¥ŠC‘ºC<BR>˜ağˆ•ªñ@sğiB");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒtŒ©“Í‚¯‚é", 101, 225, 323, 295, 140, "Rock", 180,"<TYPE interval=45>cc</TYPE>ğ³–ç—v‹ğÉŠáğÀñŒcc<BR>¥ğLH<TYPE interval=45>cc</TYPE>");
+	wait 300;
+
+	Opaque("‰æ‘œ‡B", 500, 1000, false);
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	CreateBalloon("ƒZƒŠƒt‚·‚Ë", 101, 410, 405, 205, 110, "PolyRect", invalid,"¥“IB");	
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	WaitKey();
+
+
+//9-12-6-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	Delete("‡C‘‹*");
+
+	wait 400;
+
+	Opaque("ƒZƒŠƒt•Ê‚É", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒtŒ©“Í‚¯‚é", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt‚·‚Ë", 200, 0, true);
+	Opaque("‰æ‘œ‡B", 300, 0, false);
+	Opaque("‰æ‘œ‡D", 300, 0, true);
+	Delete("ƒZ*");
+	Delete("‰æ‘œ‡B");
+	Delete("‰æ‘œ‡D");
+	wait 100;
+
+
+	CreateBalloon("ƒZƒŠƒtè†", 101, 330, 100, 305, 133, "PolyRect", invalid,"•s¥ğ§—¹”C‰½lcc<BR>§¥o˜°‰ä©ŒÈ“IˆÓuB");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	CreateBalloon("ƒZƒŠƒt©•ª", 101, 160, 280, 310, 153, "PolyRect", invalid,"‰ä‘ÅZ‹˜M´cc<BR>•i“¡”V€“IˆÓğÚC<BR>ˆÈ‹ycc‰ä©ŒÈ“I–îB");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	CreateBalloon("ƒZƒŠƒt‚¢‚¯‚È‚¢", 101, 290, 375, 283, 130, "PolyRect", invalid,"‰äğ\“¾cc<BR>‰ä•KğæğJğ@˜ôB");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 400;
+
+
+	Opaque("ƒZƒŠƒtè†", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt©•ª", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt‚¢‚¯‚È‚¢", 200, 0, true);
+	Delete("ƒZ*");
+	wait 100;
+
+
+	CreateBalloon("ƒZƒŠƒtÅŒã‚Ì", 101, 320, 100, 310, 135, "PolyRect", invalid,"ğ§—¹”cğJˆêØcc<BR>ğ¬“ß±›wqğŒ“IÅ@ˆêğÓñAñA");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	CreateBalloon("ƒZƒŠƒt‚»‚¤‚©", 101, 130, 370, 235, 111, "Rock", invalid,"ğJğKğfcc<TYPE interval=45>cc</TYPE>");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒt~‚ß", 101, 218, 457, 315, 135, "Rock", invalid,"Šù‘R”@Ÿcc<BR>cc‰ä–ç•sÄó”‘j—¹B");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	WaitKey();
+
+//9-12-7-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateWindow("‡F‘‹", 99, 140, 160, 560, 260, true);
+	CreateOutlineEx("‡F‘‹˜g", 99,  140, 160, 560, 260, "Fade", gray, 6);
+	CreateImage("‡F‘‹/’Ã–¼ì", 100, 0, 0, "I09/9-12-7.bmp");
+	Opaque("‡F‘‹*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("ƒZƒŠƒtÅŒã‚Ì", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt‚»‚¤‚©", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt~‚ß", 200, 0, true);
+	Delete("ƒZ*");
+	wait 100;
+
+	Opaque("‡F‘‹*", 500, 1000, true);
+	wait 500;
+
+	CreateBalloon("ƒZƒŠƒt‚à‚¤ˆê“x", 101, 365, 105, 265, 120, "PolyRect", 295,"ğ³ğ[‰ïcc<BR>ÄğÀ““ß±›wqğŒğLH");
+	WaitEffect( "ƒZ*" );
+
+	wait 600;
+
+	CreateBalloon("ƒZƒŠƒt\•ª", 101, 42, 358, 330, 150, "Rock", 90,"•scc<BR>‰ä›ßğuŠÅ“¾cc<BR>‘«ñf‘½—¹B");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒt‰Â”\«", 101, 160, 457, 287, 120, "Rock", invalid,"^“Icc<BR>cc›ßğuœkñÚ‘«—¹B");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒt‚Í‚¢", 101, 500, 420, 232, 120, "PolyRect", invalid,"cc¥“IB");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("ƒZƒŠƒt‚à‚¤ˆê“x", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt\•ª", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt‰Â”\«", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt‚Í‚¢", 200, 0, true);
+	Delete("ƒZ*");
+	wait 500;
+
+
+/*
+
+	wait 400;
+
+	Opaque("ƒZƒŠƒt‚à‚¤ˆê“x", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt\•ª", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt‰Â”\«", 200, 0, true);
+	Delete("ƒZ*");
+	wait 100;
+
+	CreateBalloon("ƒZƒŠƒtŒN‚Ì", 101, 52, 377, 280, 123, "Rock", invalid,"”Ş—‚ê‚Á‚«‚Æ‚µ‚½...<BR>ŒN‚Ì–º‚¾");
+	WaitEffect( "ƒZ*" );
+
+	wait 500;
+
+	CreateBalloon("ƒZƒŠƒt‘åØ", 101, 160, 450, 247, 115, "Rock", invalid,"‹C‚ğg‚¤‚±‚Æ‚Í‚È‚¢");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒt–Ü˜_", 101, 440, 438, 215, 110, "PolyRect", invalid,"‚Í‚¢...@–Ü˜_");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-12-8-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+//	CreateFrameEx("‰æ‘œ‡G", 100, 300, 280, "I09/9-12-8.bmp", "Fade", "white",6);
+//	Opaque("‰æ‘œ‡G", 0, 0, false);
+
+	wait 400;
+
+	Opaque("ƒZƒŠƒt–º", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒtŒN‚Ì", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt‘åØ", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt–Ü˜_", 200, 0, true);
+	Delete("ƒZ*");
+	wait 100;
+
+//	Opaque("‰æ‘œ‡G", 1500, 1000, false);
+//	wait 1000;
+*/
+
+	CreateBalloon("ƒZƒŠƒt•‰^", 101, 300, 455, 230, 110, "PolyRect", invalid,"jğ³•ñ¹¹—²B");
+	Request("ƒZƒŠƒt•‰^","Enter");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	WaitKey();
+
+
+//9-12-9-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ 	CreateFrameEx("‰æ‘œ‡H", 100, 0, 100, "I09/9-12-9.bmp", "Fade", gray,6);
+	Opaque("‰æ‘œ‡H", 0, 0, false);
+
+	CreateFrameEx("‰æ‘œ‡I", 100, 400, 300, "I09/9-12-10.bmp", "Fade", gray,6);
+	Opaque("‰æ‘œ‡I", 0, 0, false);
+ 
+ 	wait 400;
+
+	Opaque("ƒZƒŠƒt•‰^", 300, 0, true);
+	Opaque("‡F‘‹*", 300, 0, false);
+	Opaque("‰æ‘œ‡G", 300, 0, true);
+	Delete("ƒZ*");
+	Delete("‡F‘‹*");
+	Delete("‰æ‘œ‡G");
+	wait 100;
+
+
+	CreateBalloon("ƒZƒŠƒtŒÃ‚¢", 101, 300, 20, 340, 150, "Rock", 240,"ğ³ğ[ñecc<BR>ğJğV˜Vğ©ğfcc<BR>’Ã–¼ìŒNB");
+	wait 300;
+
+	Opaque("‰æ‘œ‡H", 500, 1000, false);
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒt‚Å‚·‚æ", 101, 510, 210, 250, 115, "PolyRect", 260,"ğ…èícc<BR>‰ä¥‹NŒ¹švB");
+	wait 300;
+
+	Opaque("‰æ‘œ‡I", 500, 1000, false);
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒtç’k", 101, 120, 280, 335, 142, "Rock", invalid,"ğ[”\ğEŠßÎ“Iğ©cc<BR>m’èA–vğAğB—¹B");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒt‚Ë", 101, 350, 467, 199, 110, "PolyRect", 67,"¥“IB");
+	WaitEffect( "ƒZ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-12-10-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  	wait 400;
+
+	Opaque("ƒZƒŠƒtŒÃ‚¢", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt‚Å‚·‚æ", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒtç’k", 200, 0, false);
+	wait 50;
+	Opaque("ƒZƒŠƒt‚Ë", 200, 0, true);
+	Opaque("‰æ‘œ‡H", 300, 0, false);
+	Opaque("‰æ‘œ‡I", 300, 0, true);
+	Delete("ƒZ*");
+	wait 100;
+
+	CreateBalloon("ƒZƒŠƒt‚Ü‚½", 101, 345, 115, 235, 103, "PolyRect", invalid,"“ßğ@C‰ñğÀB");
+	WaitEffect( "ƒZ*" );
+	wait 400;
+
+	CreateBalloon("ƒZƒŠƒt‚ ‚ ", 101, 125, 355, 210, 110, "Rock", invalid,"ğªB");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	CreateBalloon("ƒZƒŠƒt‰ï‚¨‚¤", 101, 230, 430, 295, 125, "Rock", invalid,"”ŞŸ”ŞŸğfB");
+	WaitEffect( "ƒZ*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("ƒZ*", 500, 0, true);
+	Opaque("”wŒi", 2500, 0, true);
+	Delete("ƒZ*");
+
+	//’Ç‰Á
+	SoundVolume( BGM0, 8000, 0);
+
+	wait 1000;
+	Delete("*");
+
+}
+

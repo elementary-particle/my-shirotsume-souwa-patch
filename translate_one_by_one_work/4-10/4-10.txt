@@ -1,0 +1,388 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+class モノローグ
+{
+	method Main
+	{
+	}
+
+	method Vanish
+	{
+		WaitAction( "Balloon" );
+		wait 2000;
+		Opaque( "Balloon", 500, 0, false );
+	}
+}
+
+page Main
+{
+	// １０．津名川私室③
+	SetBaseTextInterval( 60 );
+
+	CreateColor( "背", -20, 0, 0, 800, 600, "white" );
+
+// 背景指定
+
+	CreateImage("背景", -10, 0, 0, "B/room.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+// １段落準備
+
+// １段落
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_07.ogg", 950, 0, 1000, true );
+
+	// 「くー」と寝てしまっている沙友
+	
+	WaitAction("*");
+
+	CreateWindow( "パン窓", 100, 140, 20, 540, 340, false );
+	CreateImage( "パン窓/透花", 100, 112, -70, "I04/4-10-1.bmp" );
+	CreateOutline( "パン枠", 100, 140, 20, 540, 340 );
+	
+	Opaque("パン*", 0, 0, false);
+	Opaque("パン*", 2000, 1000, false);
+	Opaque("パン窓/*", 0, 0, false);
+	Opaque("パン窓/*", 2000, 1000, false);
+
+	WaitAction("*");
+	Move( "パン窓/透花", 4500, @0, 0, false );
+	
+	wait 1000;
+
+	CreateBalloon("津名川セリフ◇寝ちゃた", 101, 515, 25, 260, 110, "PolyRect", invalid, 
+	"寝ちゃったな,　沙友");
+	WaitAction("*寝ちゃた");
+
+	wait 500;
+
+	CreateBalloon("透花セリフ◇うん", 101, 585, 170, 200, 110, "Ellipse", invalid, 
+	"うん<TYPE interval=30>･･････");
+	WaitAction("*");
+
+	wait 400;
+	
+	WaitKey();
+
+	wait 300;
+	
+
+	Opaque("*寝ちゃた", 300, 0, false);
+	wait 50;
+	Opaque("*うん", 300, 0, true);
+	
+	Opaque("沙友", 500, 0, false);
+	Opaque("津名川", 500, 0, false);
+	Opaque("透花", 500, 0, true);
+
+	Delete( "沙友" );
+	Delete( "津名川" );
+	Delete( "透花" );
+	Delete( "*セリフ*" );
+
+	CreateBalloon("津名川セリフ１◇どうした", 101, 480, 0, 240, 120, "PolyRect", 190, 
+	"どうした？,<BR>透花も眠いのか？");
+	WaitAction("*");
+
+	wait 500;
+
+	CreateBalloon("透花セリフ◇えへ･･････", 101, 558, 140, 240, 130, "Ellipse", invalid, 
+	"ちょっと<TYPE interval=30>･･････</TYPE><BR>,....えへ<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ２◇ん", 101, 420, 80, 150, 100, "PolyRect", invalid, "ん？" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon("透花セリフ１◇くっついて", 101, 90, 325, 360, 150, "Ellipse", invalid, 
+	"ご主人様にくっついていられる<BR>事ってあんまりないし<TYPE interval=30>･･････");
+	WaitAction("*");
+
+	wait 500;
+
+	CreateBalloon("透花セリフ２◇幸せ", 101, 280, 415, 300, 120, "Ellipse", invalid, 
+	"<TYPE interval=30>･･････</TYPE>幸せなんです,　今");
+	WaitAction("*");
+
+	wait 1500;
+
+	Opaque( "津名川セリフ*", 300, 0, false );
+	wait 50;
+	Opaque("*えへ･･････", 300, 0, false);
+	wait 50;
+	Opaque("*くっついて", 300, 0, false);
+	wait 50;
+	Opaque("*幸せ", 300, 0, true);
+
+	CreateFrame( "津名川", 100, 40, 200, "I04/4-10-2.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+
+//いらない？
+//	CreateBalloon( "津名川セリフ◇ドキ", 101, 590, 200, 200, 120, "PolyRect", invalid, "<TYPE interval=30>･･････" );
+//	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque("津名川", 500, 0, true);
+	Opaque("透花", 500, 0, false);
+	WaitAction("*");
+
+	Delete( "津名川*" );
+	Delete( "透花*" );
+	
+	wait 300;
+
+	CreateBalloon( "透花セリフ◇様？", 101, 510, 345, 250, 110, "Ellipse", invalid, 
+	"<TYPE interval=30>･･････</TYPE>ご主人様？" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇ん･･････", 101, 455, 15, 240, 120, "PolyRect", invalid, 
+	"<TYPE interval=30>･･････</TYPE>ん<TYPE interval=30>･･････</TYPE>？");
+	WaitAction("*");
+
+	wait 500;
+	
+	CreateBalloon("透花セリフ◇好き", 101, 335, 372, 250, 140, "Ellipse", 70, 
+	"ご主人様のこと<BR>好きです<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 400;
+	WaitKey();
+
+	Opaque( "津名川セリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "*様？", 300, 0, false );
+	wait 50;
+	Opaque( "*好き", 300, 0, true );
+
+	Delete("*セリフ*");
+	
+//いらない？
+//	CreateBalloon("津名川セリフ◇なでなで", 101, 250, 150, 200, 100, "PolyRect", 230, "<TYPE interval=30>･･････" );
+//	WaitAction( "*" );
+
+	CreateBalloon( "透花セリフ◇えへ", 101, 480, 340, 200, 120, "Ellipse", invalid, "えへ" );
+	WaitAction( "*" );
+	
+	wait 500;
+	
+	CreateFrame( "透花", 100, 260, 340, "I04/4-10-3.bmp" );
+	Opaque("透花", 0, 0, false);
+	Opaque("透花", 500, 1000, false);
+
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque("*好き", 300, 0, false);
+	wait 50;
+	Opaque("*えへ", 300, 0, false);
+	wait 50;
+	Opaque("*なでなで", 300, 0, true);
+	
+	Opaque("*透花", 500, 0, false);
+	Opaque("津名川*", 500, 0, true);
+
+	Delete( "津名川*" );
+	Delete( "透花*" );
+	Delete( "*セリフ*");
+
+	CreateFrame( "津名川", 100, 60, 40, "I04/4-10-4.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+
+//選択肢
+
+	CreateColor( "黒", 200, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 1000, 250, false );
+	
+	CreateBalloonBie( "選択肢◇好き", 201, 450, 140, 300, 130, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>透花のこと好きだよ</FONT>" );	
+	CreateBalloonBie( "選択肢◇いい子", 201, 375, 280, 300, 130, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>透花はいい子だね</FONT>" );
+	
+	Request( "選択肢*", "Show");
+	Request( "選択肢*", "Soft" );
+	Opaque( "選択肢*", 0, 0, false );
+	Opaque( "選択肢*", 800, 1000, true );
+	
+	select
+	{
+		case "選択肢◇好き":
+		{
+			call 好き;
+		}
+		case "選択肢◇いい子":
+		{
+			call いい子;
+		}
+	}
+}
+
+//====================
+page 好き
+{
+	wait 500;
+	Opaque("黒", 1000, 0, true);
+
+	CreateBalloon("津名川セリフ◇透花のこと", 101, 290, 50, 260, 120, "PolyRect", invalid, "透花のこと好きだよ" );
+	WaitAction("*");
+
+	wait 700;
+
+	CreateFrame( "透花", 100, 460, 280, "I04/4-10a-1.bmp" );
+	Opaque("透花", 0, 0, false);
+	Opaque("透花", 500, 1000, false);
+
+	CreateBalloon( "透花セリフ◇嬉しい", 101, 200, 360, 280, 130, "Ellipse", invalid, 
+	"ぁ<TYPE interval=30>･･････</TYPE>嬉しい<TYPE interval=30>･･･</TYPE>です" );
+	WaitAction("*");
+
+	WaitKey();
+	Opaque("*透花のこと", 300, 0, false);
+	wait 50;
+	Opaque("*嬉しい", 300, 0, true);
+
+	Delete("*◇*");
+	
+
+//判定==========================================
+
+
+	if(@118 == 1)
+	{
+    	//初エッチしている場合
+		Opaque( "黒", 0, 0, false );
+		Opaque( "黒", 3000, 1000, true );
+		Delete("*");
+		//透花+1
+		Operate( @111 += 1 );
+		far_call "S/4-10-H.txt", Main;
+  	}
+	else
+	{
+		//Ｈしていない場合
+		shift 選択後;
+	}
+}
+
+//====================
+page いい子
+{
+	wait 500;
+	Opaque("黒", 1000, 0, true);
+
+	CreateBalloon("津名川セリフ◇いい子", 101, 290, 50, 260, 120, "PolyRect", invalid, "透花はいい子だね" );
+	WaitAction("*");
+
+	wait 700;
+
+	CreateFrame( "透花", 100, 460, 280, "I04/4-10a-1.bmp" );
+	Opaque("透花", 0, 0, false);
+	Opaque("透花", 500, 1000, false);
+
+	CreateBalloon( "透花セリフ◇沈黙", 101, 200, 360, 260, 130, "Ellipse", invalid, 
+	"<TYPE interval=30>････････････" );
+	WaitAction("*");
+
+	wait 300;
+	WaitKey();
+	Opaque( "津名川セリフ*", 300, 0, false );
+	wait 50;
+	Opaque("*沈黙", 300, 0, true);
+	Opaque( "パン窓/透花", 500, 0, false );
+	Opaque( "パン**", 500, 0, true );
+	
+	Delete("黒");
+	Delete("*◇*");
+	Delete("*パン*");
+
+	wait 1000;
+
+	Opaque( "透花セリフ*", 500, 0, false );
+
+	CreateFrame( "透花２", 101, 460, 320, "I04/4-10-5.bmp" );
+	Opaque( "透花２", 0, 0, false );
+	Opaque( "透花２", 1000, 1000, false );
+
+	Delete("透花");
+	
+	wait 1500;
+
+	CreateFrame( "沙友２", 100, 420, 80, "I04/4-10-6a.bmp" );
+	Opaque( "沙友２", 0, 0, false );
+	Opaque( "沙友２", 700, 1000, false );
+
+	wait 400;
+
+	//
+	WaitKey();
+	//
+	shift 選択後;
+
+}
+
+//==============================
+
+page 選択後
+{
+
+	CreateClass( "Mono1", 101, 60, 390, "モノローグ" );
+	CreateBalloon( "Mono1/Balloon", 0, 0, -50, 380, 200, "FlickerRect", invalid, 
+	"<TYPE interval=90 style=Fade>こんな風に無条件で愛される<BR>資格なんて僕にはない,..<BR>
+	だけど　..それでも　..この体温はどれほど<BR>僕を救ってくれているだろうか,....
+	<BR>お前達にどんなことをしてやれるだろう" );
+	WaitAction( "*" );
+	wait 400;
+	WaitKey();
+
+	wait 400;
+
+	Request( "Mono1", "Vanish" );
+
+
+
+	CreateClass( "Mono4", 101, 60, 390, "モノローグ" );
+	CreateBalloon( "Mono4/Balloon", 0, 100, 440, 280, 160, "FlickerRect", invalid, "幸せなのは僕の方だ" );
+
+	CreateFrame( "津名川２", 100, 60, 40, "I04/4-10-7.bmp" );
+	Opaque( "津名川２", 0, 0, false );
+	Opaque( "津名川２", 500, 1000, false );
+
+	wait 500;
+	
+	CreateBalloon( "津名川セリフ◇おやすみ", 101, 290, 230, 230, 110, "PolyRect", invalid, "おやすみ" );
+	Request("津名川セリフ◇おやすみ","Enter");
+	WaitAction("*");
+
+	CreateColor( "BO", 102, 0, 0, 800, 600, "black" );
+	Opaque( "BO", 0, 0, false );
+	Opaque( "BO", 3000, 1000, true );
+
+	wait 1000;
+
+	Delete( "津名川*" );
+	Delete( "透花*" );
+	Delete( "沙友*" );
+	Delete( "Mono*" );
+	
+	SoundVolume( BGM0, 2000, 400);
+	wait 1000;
+	SoundStop( BGM0 );
+	
+	Delete("*");
+}

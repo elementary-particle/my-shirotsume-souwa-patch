@@ -1,0 +1,700 @@
+//1-9. 高宮のデータと津名川のデータ
+
+#base_path "../"
+
+page Main
+{
+	// ９．高宮のデータと津名川のデータ。
+	//BGM
+	SoundContinueEx( BGM0, "M/BGM_16.ogg", 1000, 0, 1000, true);
+	
+	CreateColor( "黒", 0, 0, 0, 800, 600, "black" );
+	
+	//背景：古痕通路
+	CreateImage("背景", -10, 0, 0, "B/passage.bmp");
+	
+	wait 300;
+	
+	DrawEffect( "黒", 1300, "BlindLeft", 0, 1000 );
+	WaitEffect( "黒" );
+	Draw();
+	
+	wait 700;
+
+	CreateWindow("窓", 100, 115, 0, 200, 470, true);
+	CreateImage("窓/70", 100, 0, 0, "I01/1-9-70.bmp");
+	CreateOutlineEx("窓枠", 100, 115, 0, 200, 470, "Fade", "white", "8");
+	Opaque("窓*", 0, 0, false);
+
+	wait 500;
+ 
+	Opaque("窓*", 500, 1000, false);
+	MoveEx("窓/70", 2000, @0, @-70, false,"Linear");
+
+	wait 1500;
+
+	CreateBalloon("真上セリフ◇主任", 101, 400, 30, 245, 140, "Ellipse", "invalid", 
+		"<FONT size=22 face=\"ＭＳ ゴシック\"><TYPE interval=0>主任！");
+	Request("真上セリフ◇主任","BoundEnter");
+
+	WaitAction("真上セリフ◇主任");
+	WaitMove( "*" );
+
+	wait 500;
+
+	
+	WaitKey();
+	
+	
+	
+	CreateImage("画像◇津名川横顔71", 101, 305, 60, "I01/1-9-71.bmp");
+	Opaque("画像◇津名川横顔71", 0, 0, false);
+
+	CreateFrameEx("画像◇真上顔72", 100, 447, 280, "I01/1-9-72.bmp", "Shadow","white",8);
+	Opaque("画像◇真上顔72", 0, 0, false);
+
+	wait 300;
+
+	Opaque("真上セリフ*", 100, 0, true); 
+//	Draw();
+	Delete("*セリフ*");
+
+	CreateBalloon("津名川セリフ◇真上君", 101, 253, 234, 220, 127, "PolyRect", 20, "<FONT size=18><TYPE interval=67>真上君か");
+	wait 100;
+
+	MoveEx("画像◇津名川横顔71", 1200, @50, @0, false, "Dec3");
+	Opaque("画像◇津名川横顔71", 300, 1000, false);
+//	DrawEffect( "画像◇津名川横顔71", 1300, "CurtainLeft", 1000, 0 );
+	WaitAction("津名川セリフ◇真上君");
+
+	wait 800;
+ 
+	CreateBalloon("真上セリフ◇新しい", 102, 270, 452, 250, 150, "Ellipse", 32, "<TYPE interval=80><FONT size=17>見ましたか？<BR>...新しい報告書");
+	wait 300;
+
+	Opaque("画像◇真上顔72", 300, 1000, false);
+	MoveEx("画像◇真上顔72",1500, @0, @50, false,"DecSin");
+	WaitAction("真上セリフ◇新しい");
+                                                   
+
+	
+	WaitKey();
+	
+
+
+	CreateImage("画像◇風景74", 100, -10, 140, "I01/1-9-74.bmp");
+	Opaque("画像◇風景74", 0, 0, false);
+
+	CreateFrameEx("画像◇３人胸部", 99, 160, 290, "I01/1-9-73c.bmp", "Round",#998877,2);
+	Opaque("画像◇３人胸部", 0, 0, false);
+
+	CreateBalloon("津名川セリフ◇いや", 103, 109, 24, 175, 107, "PolyRect", "invalid", "<FONT size=17>いや");
+	CreateBalloon("津名川セリフ◇まだ", 103, 200, 73, 174, 106, "PolyRect", "invalid", "<FONT size=17>まだ");
+	Request("津名川セリフ◇いや","Erase");
+	Request("津名川セリフ◇まだ","Erase");
+
+	wait 300;
+
+
+	Opaque("津名川セリフ◇真上君", 200, 0, false); 
+	Opaque("真上*セリフ*", 200, 0, false); 
+	Opaque("窓*", 300, 0, false);
+	Opaque("画像*真上*", 300, 0, false);
+	Opaque("画像*津名川*", 300, 0, true);
+
+	Delete("窓*");
+	Delete( "画像*71" );
+	Delete("画像*72");
+	Delete("津名川セリフ◇真上君");
+	Delete("真上セリフ◇新しい");
+//	Draw();
+
+	Request("津名川セリフ◇いや","TapEnter");
+	WaitAction("津名川セリフ◇いや");
+	wait 300;
+
+	Opaque("画像◇風景74", 0, 1000, false);
+	DrawEffect( "画像◇風景74", 1300, "DitherHatch", 1000, 0 );
+
+	Request("津名川セリフ◇まだ","TapEnter");
+	WaitAction("津名川セリフ◇まだ");
+
+//	wait 1000;
+
+
+//	MoveEx("画像◇３人胸部", 1000, 160, @0, false,"Linear");
+
+	wait 500;
+
+	CreateBalloon("真上セリフ◇高宮研", 106, 532, 150, 207, 117, "Ellipse", "invalid", "<TYPE interval=80><FONT size=15>高宮さんの方");
+	wait 300;
+
+	Opaque("画像◇３人胸部", 300, 1000, false);
+	WaitAction("真上セリフ◇高宮研");
+	
+	wait 200;
+
+	CreateBalloon("真上セリフ◇数字", 106, 590, 225, 220, 138, "Ellipse", 244, "<TYPE interval=80><FONT size=15>すごい数字に<BR>なってます");
+	WaitAction("真上セリフ◇数字");
+
+	wait 300; 
+
+
+	
+	WaitKey();
+	
+
+	Delete("窓*");
+
+
+	wait 300;
+
+
+//	Opaque("津名川セリフ*", 300, 0, false);
+//	Opaque("真上セリフ*", 300, 0, true);
+	
+	Delete( "*セリフ*" );
+
+	CreateBalloon("真上セリフ◇知ってますか", 107, 615, 252, 180, 112, "Ellipse", 248, "<TYPE interval=65><FONT size=15>知ってますか");
+	WaitAction("真上セリフ◇知ってますか");
+
+	wait 100;
+
+	CreateBalloon("真上セリフ◇実戦", 107, 387, 192, 250, 123, "Ellipse", "invalid", "<TYPE interval=75><FONT size=15>もう..実戦テストが<BR>あるって");
+	WaitAction("真上セリフ◇実戦");
+
+	wait 300;
+
+	CreateBalloon("真上セリフ◇噂", 107, 365, 265, 180, 105, "Ellipse", invalid, "<FONT size=15>噂ですけど");
+
+	WaitAction("真上セリフ◇噂");
+              
+	wait 600; 
+
+	CreateBalloon("津名川セリフ◇へえ", 109, 72, 413, 127, 90, "PolyRect", invalid, "<TYPE interval=0><FONT size=15>へえ");
+	WaitAction("津名川セリフ◇へえ");  
+
+	wait 300; 
+
+	
+	WaitKey();
+	
+
+	wait 300;
+
+
+	CreateFrameEx("画像◇体内チップ75", 100, 8, 75, "I01/1-9-75.bmp", "Vivide", "black", "1");
+	CreateEffect("画像◇体内チップ75/ノイズ", 0,0,0,315,93, "LightNoise");
+	Opaque("画像◇体内チップ75", 0, 0, false);
+
+	CreateFrameEx("画像◇演出76", 99, 467, 190, "I01/1-9-76.bmp", "Vivide", "black", "1");
+	CreateEffect("画像◇演出76/ノイズ", 0,0,0,360,150, "LightNoise");
+	Opaque("画像◇演出76", 0, 0, false);
+
+	Opaque("真上セリフ◇知ってますか", 300, 0, false);
+	Opaque("真上セリフ◇実戦*", 300, 0, false);
+	Opaque("真上セリフ◇噂*", 300, 0, false);
+	Opaque("津名川セリフ◇へえ", 300, 0, true);
+	Opaque( "画像◇風景74", 500, 0, false );
+	Opaque( "画像◇３人胸部", 500, 0, true );
+
+	Delete("*セリフ*");
+
+	CreateBalloon("津名川セリフ◇反射", 101, 228, 5, 280, 130, "PolyRect", "invalid", 
+		"<FONT size=15>反射行動プログラムが<BR>効いてるのかな？");
+	wait 300;
+
+	Opaque("画像◇体内チップ75", 600, 1000, false);
+	WaitAction("津名川セリフ◇反射");
+
+	wait 500;
+
+
+	CreateBalloon("津名川セリフ◇所詮", 101, 322, 87, 268, 140, "PolyRect", "invalid", 
+		"<FONT size=15><TYPE interval=90>しょせん...<BR>数字は数字だけどね");
+	WaitAction("津名川セリフ◇所詮");
+
+	wait 500;
+                                               
+
+	CreateBalloon("真上セリフ◇神経", 102, 510, 296, 273, 143, "Ellipse", "invalid", 
+		"<TYPE interval=70><FONT size=15>神経のスピードとか...<BR>上げなくていいんですか");
+	wait 300;
+
+	Opaque("画像◇演出76", 600, 1000, false);
+	WaitAction("真上セリフ◇神経");
+
+
+	wait 300;
+
+
+	CreateBalloon("真上セリフ◇限界まで", 103, 373, 374, 260, 130, "Ellipse", "invalid", 
+		"<TYPE interval=80><FONT size=15>向こうは..限界まで<BR>上げてきそうですよ");
+	WaitAction("真上セリフ◇限界まで");
+
+
+	wait 300;
+	
+	
+	
+	WaitKey();
+	
+
+	
+	wait 300;
+
+	Opaque("津名川セリフ◇反射", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇所詮", 300, 0, true);
+	Opaque("真上セリフ◇神経", 300, 0, false);
+	wait 100;
+	Opaque("真上セリフ◇限界まで", 300, 0, true);
+	
+	Delete( "*セリフ*" );
+	Delete( "画像◇３人胸部" );
+	
+
+	CreateBalloon("津名川セリフ◇脳", 104, 198, 82, 305, 150, "PolyRect", "invalid", 
+		"<FONT size=15><TYPE interval=90>脳の判断時間を考えたら...<BR>神経速度を無理に上げても<BR>意味がない");
+	
+	wait 600;
+	
+	Move( "画像◇体内チップ75", 2500, @40, @0, false );
+	wait 500;
+	Opaque( "画像◇体内チップ75", 2000, 0, false );
+	
+	WaitAction("津名川セリフ◇脳");
+	
+	wait 500;
+
+	CreateBalloon("真上セリフ◇それで", 105, 507, 280, 320, 154, "Ellipse", "invalid", 
+		"<TYPE interval=70><FONT size=15>高宮研は...それでリフレクタに<BR>こだわってるんですね");
+	WaitAction("真上セリフ◇それで");
+
+//	CreateColor( "空白コマ", 100, 40, 360, 440, 120, "white" );
+//	CreateOutlineEx( "空白コマ枠", 100, 40, 360, 440, 120, "Vivide", "black", 1 );
+//	Opaque( "空白*", 0, 0, false );
+	
+	wait 500;
+	
+	CreateBalloon("津名川セリフ◇反射行動", 106, 184, 388, 290, 140, "PolyRect", "invalid", 
+		"<FONT size=15>そうだね,　反射行動なら<BR>神経速度が生かせる");
+	
+	wait 500;
+//	Opaque( "空白*", 800, 900, false );
+	
+	WaitAction("津名川セリフ◇反射行動");
+	
+	Move( "画像◇演出76", 2500, @-40, @0, false );
+	wait 500;
+	Opaque( "画像◇演出76", 2000, 0, false );
+	
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇だが", 107, 354, 460, 276, 140, "PolyRect", "invalid",
+		"<FONT size=15>だけど,　できれば<BR>それは使いたくないんだ</FONT>");
+	WaitAction("津名川セリフ◇だが");
+
+	wait 300;
+
+
+
+	WaitKey();
+	
+
+
+	CreateFrame("画像◇津名川顔78", 100, 220, 60, "I01/1-9-78.bmp");
+	Opaque("画像◇津名川顔78", 0, 0, false);
+
+	wait 300;
+
+//	Opaque("画像*75", 500, 0, false);
+//	Opaque("画像*76", 500, 0, false);
+
+
+
+	Opaque("津名川セリフ◇脳", 300, 0, false);
+	Opaque("真上セリフ◇それで", 300, 0, true);
+	Opaque("津名川セリフ◇反射行動", 300, 0, false);
+	Opaque("津名川セリフ◇だが", 300, 0, false );
+	wait 100;
+//	Opaque( "空白*", 500, 0, true );
+
+//	DrawEffect( "画像◇体内チップ75", 1300, "DitherRandom", 0, 1000 );
+//	DrawEffect( "画像◇演出76", 1300, "DitherRandom", 0, 1000 );
+	Opaque("画像*75", 500, 0, false);
+	Opaque("画像*76", 500, 0, true);
+
+	Delete( "画像*75" );
+	Delete( "画像*76" );
+	Delete("*セリフ*");
+	Delete( "空白*" );
+
+	CreateFrame("画像◇水滝顔79", 100, 440, 340, "I01/1-9-79.bmp");
+	Opaque("画像◇水滝顔79", 0, 0, false);
+	
+
+	CreateBalloon("水滝セリフ◇ヒュー", 102, 25, 105, 250, 140, "Ellipse", "invalid", "<TYPE interval=70>ヒューマニズム？");
+	WaitAction("水滝セリフ◇ヒュー");
+
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇そんなんじゃ", 103, 210, 238, 283, 137, "PolyRect", 70, 
+		"そんなんじゃないさ,<BR>だが<TYPE interval=60>･･････");
+	wait 300;
+
+	Opaque("画像◇津名川顔78", 500, 1000, false);
+	wait 300;
+	Opaque("画像◇水滝顔79", 500, 1000, false);
+	
+	WaitAction("津名川セリフ◇そんなんじゃ");
+	
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇いろんな", 104, 112, 331, 280, 135, "PolyRect", "invalid", 
+		"いろんなやり方が<BR>あってもいいだろ");
+	WaitAction("津名川セリフ◇いろんな");
+
+	wait 300;
+
+	
+	
+	WaitKey();
+	
+
+	
+	wait 300;
+
+/*	Opaque("水滝セリフ◇ヒュー", 300, 0, true);
+	Opaque("津名川セリフ◇そんなんじゃ", 300, 0, false);
+	Opaque("津名川セリフ◇いろんな", 300, 0, true);
+*/
+	
+	Delete( "*セリフ*" );
+
+
+	CreateBalloon("津名川セリフ◇進化", 105, 138, 235, 303, 140, "PolyRect", 57, "こっちだって進化はするが...<BR>数字が全てじゃない");
+	wait 300;
+
+	WaitAction("津名川セリフ◇進化");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇バランス", 106, 230, 357, 225, 123, "PolyRect", "invalid", "バランスが<BR>大事なんだよ");
+	WaitAction("津名川セリフ◇バランス");
+
+	wait 300;
+                                                   
+
+	
+	WaitKey();
+	
+
+
+	CreateFrame("画像◇真上顔80", 100, 365, 70, "I01/1-9-80.bmp");
+	Opaque("画像◇真上顔80", 0, 0, false);
+
+//	CreateFrame("画像◇水滝横顔81", 100, 90, 240, "I01/1-9-81.bmp");
+	CreateFrame("画像◇水滝顔81", 100, 440, 340, "I01/1-9-81.bmp");
+	Opaque("画像◇水滝顔81", 0, 0, false);
+
+
+	wait 300;
+
+
+	Opaque("津名川セリフ*進化", 200, 0, false); 
+	Opaque("津名川セリフ*バラ*", 200, 0, true);
+	Opaque("画像◇津名川顔78", 300, 0, true);
+	
+	Delete( "*セリフ*" );
+	Delete( "画像*78" );
+
+	CreateBalloon("真上セリフ◇ですか", 107, 193, -2, 254, 140, "Ellipse", 315, "そんなもん<BR>ですか<TYPE interval=60>･･････");
+	wait 300;
+
+	Opaque("画像◇真上顔80", 500, 1000, false);
+	WaitAction("真上セリフ◇ですか");
+	
+	CreateBalloon("水滝セリフ◇私も", 101, 388, 400, 310, 170, "Ellipse", 136, 
+		"私も　..今は時間を<BR>かけるべきだと<BR>思います");
+	Request( "*私も", "Erase" );
+	
+	wait 300;
+ 
+	HermiteMoveEx( "画像◇水滝顔*", 1300, ( 440, 340 ){ 0, -100 }( 150, 240 ){ -290, 0 }, false, Dec2 );
+	Opaque("画像◇水滝顔79", 1000, 0, false);
+	Opaque( "画像◇水滝顔81", 1000, 1000, false );
+
+	wait 1000;
+	
+	Request( "*私も",  "TapEnter" );
+	wait 300;
+
+//	Opaque("画像◇水滝横顔81", 500, 1000, false);
+	WaitAction("水滝セリフ◇私も");
+
+	wait 300;
+
+
+	CreateBalloon("真上セリフ◇･･････", 102, 597, 177, 205, 115, "Ellipse", "invalid", "<TYPE interval=80>･･････");
+	WaitAction("真上セリフ◇･･････");
+
+	wait 300;
+
+	
+	WaitKey();
+	
+
+	CreateFrame("画像◇津名川83", 100, 77, 37, "I01/1-9-83.bmp");
+	Opaque("画像◇津名川83", 0, 0, false);
+
+	CreateFrame("画像◇真上正面84", 100, 380, 250, "I01/1-9-84.bmp");
+	Opaque("画像◇真上正面84", 0, 0, false);
+/*
+	Opaque("画像◇*8*", 500, 0, false);
+	Opaque("真上*セリフ*", 300, 0, true);
+	Opaque("水滝*セリフ*", 300, 0, true);
+*/
+
+	wait 300;
+
+	Opaque("真上*セリフ*", 200, 0, false);
+	Opaque("水滝*セリフ*", 200, 0, false);
+	Opaque("画像◇真上顔80", 300, 0, false);
+	Opaque("画像◇水滝顔81", 300, 0, true);
+
+	Delete( "*セリフ*" );
+	Delete("画像◇真上顔80");
+	Delete("画像◇水滝顔81");
+
+
+
+	CreateBalloon("津名川セリフ◇悔しいかい", 103, 340, 74, 240, 125, "PolyRect", 200, "<TYPE interval=60>･･････</TYPE>悔しいかい？");
+	wait 300;
+
+	Opaque("画像◇津名川83", 500, 1000, false);
+	WaitAction("津名川セリフ◇悔しいかい");
+
+	wait 500;
+
+	CreateBalloon("真上セリフ◇そりゃ", 104, 560, 165, 190, 117, "Ellipse", invalid, "<TYPE interval=20>そりゃ･･･");
+	Request("真上セリフ◇そりゃ","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇真上正面84", 500, 1000, false);
+	WaitAction("真上セリフ◇そりゃ");
+
+	wait 300;
+
+	CreateBalloon("真上セリフ◇僕なんか", 104, 125, 309, 330, 155, "Ellipse", 34, 
+		"<TYPE interval=65>僕なんかは..　<TYPE interval=70>なんて言うか...<BR>ファンみたいなもんです");
+	WaitAction("真上セリフ◇僕なんか");
+	
+	wait 400;
+
+	CreateBalloon("真上セリフ◇だけど", 105, 220, 415, 262, 133, "Ellipse", "invalid",
+		"<TYPE interval=65>だけど...勝手な期待は..<BR>迷惑ですよね");
+	WaitAction("真上セリフ◇だけど");
+
+	wait 400;
+
+	CreateBalloon("真上セリフ◇すみません", 106, 443, 462, 263, 135, "Ellipse", invalid, 
+		"<TYPE interval=65>すみません....<BR><TYPE interval=75>分かってるんですけど");
+	WaitAction("真上セリフ◇すみません");
+
+	wait 300;  
+
+
+	CreateWindow( "津名川窓", 100, 410, 37, 300, 180, true );
+	CreateOutline( "津名川窓枠", 100, 410, 37, 300, 180 );
+	CreateImage( "津名川窓/Image", 100, -10, 0, "I01/1-9-78.bmp" );
+	Opaque( "津名川窓*", 0, 0, false );
+
+	
+	WaitKey();
+	
+	
+	
+	wait 300;
+
+	Opaque("画像◇真上正面84", 300, 0, false);
+	Opaque("画像◇津名川83", 300, 0, false);
+
+	Opaque("津名川セリフ*", 200, 0, false);
+	Opaque("真上セリフ*そりゃ", 200, 0, true);
+
+	Opaque("真上セリフ*僕なんか", 200, 0, false);
+	Opaque("真上セリフ*だけど", 200, 0, false );
+	wait 100;
+	Opaque("真上セリフ*すみません", 200, 0, true);
+
+	Delete("*セリフ*");
+	Delete("画像*");
+
+	CreateBalloon("津名川セリフ◇思って", 107, 160, 70, 295, 130, "PolyRect", "invalid", 
+		"そういうふうに<BR>思って貰えるのは嬉しいよ");
+	Request( "*思って", "Erase" );
+	
+	
+	CreateBalloon("津名川セリフ◇いや", 107, 110, 20, 150, 100, "PolyRect", "invalid", "いや");
+	
+	wait 200;
+	
+	Opaque( "津名川窓*", 500, 1000, true );
+	Move( "津名川窓/Image", 2800, @-60, @0, false );
+	
+	WaitAction("津名川セリフ◇いや");
+
+	
+	CreateFrame( "画像◇真上", 100, 270, 300, "I01/1-9-86.bmp" );
+	Opaque( "画像◇真上", 0, 0, false );
+	wait 300;
+
+	Request( "*思って", "TapEnter" );
+	WaitAction("津名川セリフ◇思って");
+	
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇チーム", 107, 100, 190, 210, 110, "PolyRect", "invalid", "チームだからね");
+	WaitAction("津名川セリフ◇チーム");
+
+	wait 300;
+	
+	
+	Opaque( "クリック待ち", 0, 1000, false );
+	WaitKey();
+	Opaque( "クリック待ち", 0, 0, false );
+	
+/*	
+	Opaque( "*セリフ*いや", 300, 0, false );
+	wait 150;
+	Opaque( "*セリフ*思って", 300, 0, false );
+	wait 150;
+	Opaque( "*セリフ*チーム", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	wait 300;
+*/
+
+	Delete("*セリフ*");
+	
+	CreateBalloon("真上セリフ◇もちろん", 101, 330, 340, 278, 160, "Pentagon", 190, "<FONT size=18><TYPE interval=40>もちろんです！");
+	Request( "*もちろん", "Erase" );
+	
+	CreateBalloon("津名川セリフ◇いずれに", 108, 92, 116, 290, 150, "PolyRect", 15, 
+		"いずれにせよ...<BR>最終的にはこちらが<BR>勝たないとな");
+	WaitAction("津名川セリフ◇いずれに");
+	
+	wait 200;
+
+	Opaque( "画像◇真上", 500, 1000, false );
+	MoveEx( "画像◇真上", 1100, 130, @0, false, "Dec3" );
+	
+	wait 500;
+	
+	Request( "*もちろん", "TapEnter" );
+	WaitAction("真上セリフ◇もちろん");
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+
+
+	Opaque( "津名川窓*", 500, 0, false );
+	Opaque( "津名川セリフ*", 300, 0, true );
+	Opaque("真上セリフ*", 300, 0, true);
+	Delete( "津名川窓*" );
+	Delete( "*セリフ*" );
+	
+	CreateFrame("画像◇水滝顔79", 100, 340, 330, "I01/1-9-79.bmp");
+	Opaque("画像◇水滝顔79", 0, 0, false);
+	
+	CreateWindow( "背景窓", 0, 0, 0, 800, 600, false );
+	CreateImage( "背景窓/Image", 1, 0, 0, "B/passage.bmp" );
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, "black" );
+	CreateColorEx( "背景窓/白減算", -9, 0, 0, 800, 600, "white", "Sub" );
+	Opaque( "背景窓/白減算", 0, 600, false );
+	
+	Delete( "背景" );
+	
+	CreateBalloon("真上セリフ◇それじゃ", 110, 55, 30, 328, 183, "Pentagon", 270, 
+		"<TYPE interval=60>それじゃ..　僕...<BR>先にセンターの方に<BR>行ってますから！");
+	WaitAction("真上セリフ◇それじゃ");
+	
+	Opaque( "画像◇真上", 700, 0, false );
+	
+	ZoomEx( "背景窓*", 2500, 400, 800, false, "Dec2" );
+	MoveEx( "背景窓*", 2500, 480, 60, false, "Dec2" );
+	
+	wait 2000;
+	Opaque( "*セリフ*", 300, 0, false );
+	
+	WaitAction( "背景窓*" );
+	wait 500;
+	
+	Opaque( "画像◇水滝顔79", 300, 1000, false );
+	wait 100;
+	CreateBalloon("水滝セリフ◇若い", 111, 240, 186, 250, 130, "Ellipse", 300, "<TYPE interval=75>真上君...<BR>若いなあ");
+	WaitAction("水滝セリフ◇若い");
+
+	wait 500;
+	
+	
+	
+	WaitKey();
+	
+	
+	Opaque( "画像*", 700, 0, false );
+	Opaque("真上セリフ◇それじゃ", 500, 0, true);
+	Opaque("水滝セリフ◇若い", 500, 0, true);
+	Delete( "*セリフ*" );
+	
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇テス", 107, 105, 121, 255, 127, "PolyRect", "invalid", "高宮研が..<BR>実戦テストかぁ");
+	WaitAction("津名川セリフ◇テス");
+
+	wait 500;
+
+
+	CreateBalloon("津名川セリフ◇うちも", 107, 175, 208, 275, 127, "PolyRect", "invalid", "ホント...　うちも<BR>がんばらないとね");
+	WaitAction("津名川セリフ◇うちも");
+
+	wait 300;
+	
+	
+	
+	WaitKey();
+	
+	
+	
+	wait 300;
+
+	Opaque("背景窓*", 1500, 0, false);
+	Opaque("背景窓/Image", 1500, 0, false);
+		
+/*
+	ZoomEx( "背景窓*", 2200, 1000, 1000, false, "Dec2" );
+	MoveEx( "背景窓*", 2200, 0, 0, false, "Dec2" );
+	Opaque( "背景窓/Image", 2000, 0, false );
+*/
+ 
+	SoundVolume( BGM0, 5500, 300 );
+	
+	Opaque("*セリフ*テス", 300, 0, false);
+	wait 100;
+	Opaque("*セリフ*うちも", 300, 0, false );
+	
+	WaitAction( "*" );
+//	Draw();
+
+	wait 500;
+	
+	SoundStop( BGM0 );
+
+	Delete( "*" );
+
+}

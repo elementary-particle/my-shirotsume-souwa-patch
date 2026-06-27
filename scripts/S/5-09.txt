@@ -1,0 +1,515 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+class 消滅
+{
+	method Main
+	{
+	}
+
+	method Vanish
+	{
+		WaitAction( "セリフ" );
+		wait 4200;
+	//	Move("セリフ", 8000, @0, @100, false);
+		Opaque( "セリフ", 500, 0, true );
+		wait 100;
+	}
+}
+class 移動
+{
+	method Main
+	{
+
+	CreateFrame("画像◇背景⑤", 100, 300, 100, "I05/5-9-5.bmp");
+	Opaque("画像◇背景⑤", 0, 0, false);
+
+	CreateFrame("画像◇背景⑦", 100, 140, -260, "I05/5-9-7.bmp");
+	Opaque("画像◇背景⑦", 0, 0, false);
+
+	}
+
+	method Move
+	{
+		Opaque("画像◇背景*", 1500, 1000, false);
+		Move("画像◇背景⑤", 39000, -250, @0, false);
+		Move("画像◇背景⑦", 39000, @0, 350, true);
+		Opaque("画像◇背景*", 1500, 0, true);
+		Delete("セリフ");
+	}
+}
+
+page Main
+{
+	
+	//9.グラハムと品藤の会話。グラハムがなぜエクストラを必要とするのか
+	CreateColor("black", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 80 );
+
+	// 背景指定	
+	CreateImage("背景", -10, 0, 0, "B/head.bmp");
+	Opaque("背景", 0, 0, false);
+
+	CreateWindow("背景①窓", 99, 200, 80, 500, 220, true);
+	CreateOutlineEx("背景①窓枠", 99, 200, 80, 500, 220, "Fade", gray, 8);
+	CreateImage("背景①窓/背景", 100, 0, @-100, "I05/5-9-1.bmp");
+	Opaque("背景①窓*", 0, 0, false);
+
+
+
+	//追加
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_13.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 4000, 950 );
+
+
+	wait 1000;
+
+	//バベルの写真を見ながら。
+	
+	Opaque("背景①窓*", 500, 1000, true);
+	Move("背景①窓/背景", 3000, @0, @100, true);
+
+	Opaque("背景", 1000, 1000, true);
+
+
+	CreateBalloon("グラハムセリフ◇君は自由", 110, 90, 200, 277, 150, "PolyRect", invalid, 
+	"<TYPE interval=65>自由意志与决定……<BR>更相信一个？");
+	WaitEffect("グラハムセリフ◇*");
+	wait 500;
+	
+	CreateBalloon("品藤セリフ◇観念論と", 110, 232, 400, 227, 130, "Ellipse", invalid, "<TYPE interval=60>是指唯心，<BR>是唯物？");
+	WaitEffect("品藤セリフ◇*");
+	wait 300;
+
+	WaitKey();
+	//区切
+
+	CreateFrameEx("画像◇品藤②", 100, 100, 200, "I05/5-9-2.bmp", "Fade", gray, 6);
+	Opaque("画像◇品藤②", 0, 0, false);
+
+	wait 300;
+	Opaque("グラハムセリフ◇君は自由", 300, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇観念論と", 300, 0, false);
+	Opaque("背景①窓*", 800, 0, true);
+	Delete("*セ*");
+	Delete("背景①窓*");
+	wait 100;
+
+	
+	Opaque("画像◇品藤②", 500, 1000, true);
+
+	CreateBalloon("グラハムセリフ◇ふむ", 110, 26, 37, 345, 167, "PolyRect", invalid, 
+	"<TYPE interval=55>，不知何，大家……<BR>一到个……<BR>就在半途停下思考，<BR>浅止。");
+	WaitEffect("グラハムセリフ◇*");
+	wait 400;
+
+	CreateBalloon("グラハムセリフ◇自分の人生", 110, 250, 420, 315, 150, "PolyRect", invalid, 
+	"<TYPE interval=65>拿“跟我的人生<BR>毫无系”来塞……<BR><TYPE interval=55>其其中大有干系。");
+	WaitEffect("グラハムセリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	CreateWindow("背景③窓", 99, 620, 0, 180, 500, true);
+	CreateOutlineEx("背景③窓枠", 99, 620, 0, 180, 500, "Fade", gray, 8);
+	CreateImage("背景③窓/背景", 100, 0, @-200, "I05/5-9-3.bmp");
+	Opaque("背景③窓*", 0, 0, false);
+
+	CreateWindow("背景④窓", 99, 0, 100, 220, 500, true);
+	CreateOutlineEx("背景④窓枠", 99, 0, 100, 220, 500, "Fade", gray, 8);
+	CreateImage("背景④窓/背景", 100, 0, 0, "I05/5-9-4.bmp");
+	Opaque("背景④窓*", 0, 0, false);
+
+	CreateWindow("背景⑥窓", 99, 0, 360, 400, 180, true);
+	CreateOutlineEx("背景⑥窓枠", 99, 0, 360, 400, 180, "Fade", gray, 8);
+	CreateImage("背景⑥窓/背景", 100, @-200, 0, "I05/5-9-6.bmp");
+	Opaque("背景⑥窓*", 0, 0, false);
+
+
+	wait 300;
+	Opaque("グラハムセリフ◇ふむ", 300, 0, false);
+	wait 100;
+	Opaque("グラハムセリフ◇自分の人生", 300, 0, true);
+	Delete("*セ*");
+	wait 500;
+	
+
+	
+	//区切
+	Opaque("背景", 1500, 0, true);
+	Opaque("背景③窓*", 500, 1000, false);
+	Move("背景③窓/背景", 18000, @0, @200, false);
+	wait 500;
+	Opaque("背景④窓*", 500, 1000, false);
+	Move("背景④窓/背景", 17000, @0, @-200, false);
+	wait 500;
+
+	CreateClass("消滅①", 101, 0, 0, "消滅");
+	CreateBalloon("消滅①/セリフ", 110, 265, 100, 375, 145, "AngleRect", invalid, 
+	"来，唯心就是<TYPE interval=70>……</TYPE>，<BR><TYPE interval=75>主人有“魂”的学。");
+	Request( "消滅①/セリフ", "Enter" );
+	Request( "消滅①", "Vanish" );
+	wait 3500;
+
+	
+	CreateClass("消滅②", 101, 0, 0, "消滅");
+	CreateBalloon("消滅②/セリフ", 110, 7, 317, 370, 160, "AngleRect", invalid, 
+	"而唯物相反……<BR>精神与魂之的西，<BR>不是人大生的信号了。");
+	Request( "消滅②/セリフ", "Enter" );
+	Request( "消滅②", "Vanish" );
+	wait 4200;
+
+	CreateClass("消滅③", 101, 0, 0, "消滅");
+	CreateBalloon("消滅③/セリフ", 110, 225, 420, 338, 150, "AngleRect", invalid, 
+	"世万物皆是在宇宙大爆炸之，<BR>由物理法注定的命……<BR>便是其主。");
+	Request( "消滅③/セリフ", "Enter" );
+	Request( "消滅③", "Vanish" );
+	wait 3800;
+
+	//区切
+
+	CreateClass("消滅④", 101, 0, 0, "消滅");
+	CreateBalloon("消滅④/セリフ", 110, 393, 123, 360, 150, "AngleRect", invalid, 
+	"但是，唯心与唯物……<BR>并不等同于自由意志与决定。");
+	Request( "消滅④/セリフ", "Enter" );
+	Request( "消滅④", "Vanish" );
+	wait 4200;
+	
+
+	Opaque("画像◇品藤②", 100, 0, true);
+	Delete("画像◇品藤②");
+	Delete("消滅①");
+	Delete("消滅②");
+	wait 200;
+
+
+
+	Opaque("背景③窓*", 1000, 0, false);
+	Opaque("背景④窓*", 1000, 0, false);
+
+	Opaque("背景⑥窓*", 1000, 1000, false);
+	Move("背景⑥窓/背景", 20000, @200, @0, false);
+
+	CreateClass("移動①", 99, 0, 0, "移動");
+	Request( "移動①", "Move" );
+	//区切
+	
+	CreateClass("消滅⑤", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑤/セリフ", 110, 170, 285, 347, 160, "AngleRect", invalid, 
+	"我的是：<BR>“人正凭借自由意志……<BR>造着自己的命”。");
+	Request( "消滅⑤/セリフ", "Enter" );
+	Request( "消滅⑤", "Vanish" );
+	wait 4500;
+		
+	//区切
+	Delete("消滅③");
+	Delete("消滅④");
+	
+	CreateClass("消滅⑥", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑥/セリフ", 110, 60, 80, 318, 152, "AngleRect", invalid, 
+	"根底……自己的一切<BR>皆由自己决定……<BR>世上没有无因之果。");
+	Request( "消滅⑥/セリフ", "Enter" );
+	Request( "消滅⑥", "Vanish" );
+	wait 4200;
+	
+	CreateClass("消滅⑦", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑦/セリフ", 110, 400, 203, 315, 146, "AngleRect", invalid, 
+	"然而……造出那些原因的……<BR>始……都是自己。");
+	Request( "消滅⑦/セリフ", "Enter" );
+	Request( "消滅⑦", "Vanish" );
+	wait 3800;
+	
+	
+
+	Delete("背景③窓*");
+	Delete("背景④窓*");
+	Delete("消滅⑤");
+
+	CreateWindow("背景⑧窓", 99, 600, 0, 200, 600, true);
+	CreateOutlineEx("背景⑧窓枠", 99, 600, 0, 200, 600, "Fade", gray, 8);
+	CreateImage("背景⑧窓/背景", 100, 0, 0, "I05/5-9-8.bmp");
+	Opaque("背景⑧窓*", 0, 0, false);
+
+	//区切
+	Delete("消滅⑥");
+	
+	CreateClass("消滅⑧", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑧/セリフ", 110, 225, 285, 288, 140, "AngleRect", invalid, 
+	"人无法掌控<BR>自身以外的事物。");
+	Request( "消滅⑧/セリフ", "Enter" );
+	Request( "消滅⑧", "Vanish" );
+	wait 4000;
+	
+	Opaque("背景⑥窓*", 500, 0, false);
+	Opaque("背景⑧窓*", 500, 1000, false);
+	wait 500;
+	Move("背景⑧窓/背景", 32000, @0, @-200, false);
+
+	CreateClass("消滅⑨", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑨/セリフ", 110, 70, 70, 290, 140, "AngleRect", invalid, 
+	"既然如此……自身以外的一切，<BR>都当作境来看待。");
+	Request( "消滅⑨/セリフ", "Enter" );
+	Request( "消滅⑨", "Vanish" );
+	wait 3500;
+	
+	Delete("消滅⑦");
+	Delete("消滅⑧");
+
+	CreateClass("消滅⑩", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑩/セリフ", 110, 150, 237, 340, 147, "AngleRect", invalid, 
+	"什“被某人害了”……<BR>而去咒他人，");
+	Request( "消滅⑩/セリフ", "Enter" );
+	Request( "消滅⑩", "Vanish" );
+	wait 3000;
+	
+	CreateClass("消滅⑪", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑪/セリフ", 110, 327, 308, 312, 154, "AngleRect", invalid, 
+	"就好比被掉在地上的子<BR>扎了脚……<BR>却去咒那根子一。");
+	Request( "消滅⑪/セリフ", "Enter" );
+	Request( "消滅⑪", "Vanish" );
+	wait 4000;
+
+	Delete("消滅⑨");
+
+
+	CreateClass("消滅⑫", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑫/セリフ", 110, 55, 50, 317, 150, "AngleRect", invalid, 
+	"于自己的人生……除了自己之外<BR>有的人……直是荒之。");
+	Request( "消滅⑫/セリフ", "Enter" );
+	Request( "消滅⑫", "Vanish" );
+	wait 4000;
+	
+	
+	//区切
+	Delete("消滅⑩");
+	
+	CreateClass("消滅⑬", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑬/セリフ", 110, 210, 180, 320, 150, "AngleRect", invalid, 
+	"原因明明在自己身上……<BR>即便自我安慰<BR>自己没有，");
+	Request( "消滅⑬/セリフ", "Enter" );
+	Request( "消滅⑬", "Vanish" );
+	wait 4000;
+	
+	CreateClass("消滅⑭", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑭/セリフ", 110, 260, 400, 340, 140, "AngleRect", invalid, 
+	"但到了最后……追究到底，<BR>原因究是会落到自己上。");
+	Request( "消滅⑭/セリフ", "Enter" );
+	Request( "消滅⑭", "Vanish" );
+	wait 3000;
+
+	Delete("背景⑥窓*");
+	Delete("消滅⑪");
+	Delete("消滅⑫");
+
+	CreateWindow("背景⑪窓", 99, 340, 0, 140, 600, true);
+	CreateOutlineEx("背景⑪窓枠", 99, 340, 0, 140, 600, "Fade", gray, 8);
+	CreateImage("背景⑪窓/背景", 100, 0,@-200, "I05/5-9-11.bmp");
+	Opaque("背景⑪窓*", 0, 0, false);
+
+	CreateFrame("画像◇品藤⑨", 100, 445, 90, "I05/5-9-9.bmp");
+	Opaque("画像◇品藤⑨", 0, 0, false);
+
+	CreateFrame("画像◇グラ⑩", 100, 140, 238, "I05/5-9-10.bmp");
+	Opaque("画像◇グラ⑩", 0, 0, false);
+
+
+	wait 1500;
+	Opaque("背景⑧窓*", 1000, 0, false);
+	Opaque("消滅⑭/セリフ", 500, 0, false);
+	Opaque("背景⑪窓*", 500, 1000, false);
+	Move("背景⑪窓/背景", 22000, @0, @200, false);
+	wait 1000;
+
+	Delete("消滅*");
+	//区切
+
+
+	CreateClass("消滅⑮", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑮/セリフ", 110, 486, 220, 290, 175, "Ellipse", invalid, 
+	"就是佛教中所的……<BR>因果<BR>？");
+	Request( "消滅⑮/セリフ", "Enter" );
+	wait 300;
+
+	Opaque("画像◇品藤⑨", 300, 1000, false);
+	Request( "消滅⑮", "Vanish" );
+	wait 4000;
+
+	CreateClass("消滅⑯", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑯/セリフ", 110, 200, 403, 377, 160, "PolyRect", 110, 
+	"并非佛教所独有……<BR>任何宗教都有似的<BR>辞。");
+	Request( "消滅⑯/セリフ", "Enter" );
+	wait 300;
+
+	Opaque("画像◇グラ⑩", 300, 1000, false);
+	Request( "消滅⑯", "Vanish" );
+	wait 4200;
+
+	CreateClass("消滅⑰", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑰/セリフ", 110, 25, 60, 375, 150, "PolyRect", invalid, 
+	"因……到底，套机制<BR>本就与神明无，是独立成立的。");
+	Request( "消滅⑰/セリフ", "Enter" );
+	Request( "消滅⑰", "Vanish" );
+	wait 4000;
+
+	CreateClass("消滅⑱", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑱/セリフ", 110, 270, 155, 288, 147, "PolyRect", invalid, 
+	"仔想想，<BR>也是再理所当然不的<BR>事情了。");
+	Request( "消滅⑱/セリフ", "Enter" );
+	Request( "消滅⑱", "Vanish" );
+	wait 4000;
+	//区切
+
+	CreateClass("消滅⑲", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑲/セリフ", 110, 340, 360, 350, 160, "PolyRect", invalid, 
+	"而且……若是将一想法追究到底……<BR>自然就会得出先前的。");
+	Request( "消滅⑲/セリフ", "Enter" );
+	Request( "消滅⑲", "Vanish" );
+	wait 4000;
+
+	WaitKey();
+	//区切
+
+	CreateFrame("画像◇品藤⑫", 100, 140, 240, "I05/5-9-12.bmp");
+	Opaque("画像◇品藤⑫", 0, 0, false);
+
+	wait 400;
+
+	Opaque("消滅⑲/セリフ", 300, 0, false);
+	Opaque("画像◇品藤⑨", 300, 0, false);
+	wait 100;
+	Opaque("画像◇グラ⑩", 300, 0, true);
+	Opaque("背景⑪窓*", 500, 0, true);
+
+
+	CreateBalloon("品藤セリフ◇人間は自分", 110, 267, 104, 350, 180, "Ellipse", invalid, 
+	"<TYPE interval=65>人凭借自己的意志……<BR>造着自己的命……<BR>是？");
+	Request("品藤セリフ◇人間は自分","Enter");
+	WaitEffect("品藤セリフ◇*");
+	wait 200;
+	
+	Opaque("画像◇品藤⑫", 500, 1000, true);
+
+	CreateBalloon("品藤セリフ◇だけど", 110, 392, 345, 325, 140, "FlickerRect", invalid, 
+	"<TYPE interval=67>但那的，也就意味着<BR>不再去相信他人了。");
+	WaitEffect("品藤セリフ◇*");
+	wait 100;
+	
+	CreateBalloon("品藤セリフ◇寂しい", 110, 225, 470, 320, 125, "FlickerRect", invalid, 
+	"<TYPE interval=70>或是一令人感到孤寂的想法。");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+	
+	Delete("画像◇グラ⑩");
+	Delete("背景⑪窓*");
+	Delete("画像◇品藤⑨");
+
+
+	WaitKey();
+
+	CreateFrame("画像◇品藤②", 100, 120, 220, "I05/5-9-2.bmp");
+	Opaque("画像◇品藤②", 0, 0, false);
+
+	wait 300;
+	Opaque("品藤セリフ◇人間は自分", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇だけど", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇寂しい", 200, 0, true);
+	Opaque("画像◇品藤⑫", 300, 0, true);
+	Delete("消滅*");
+	Delete("*セ*");
+	wait 100;
+
+	Opaque("背景", 1000, 1000, true);
+	Opaque("画像◇品藤②", 1000, 1000, false);
+
+
+	CreateBalloon("グラハムセリフ◇だから私は", 110,220, 110, 330, 157, "PolyRect", 260, 
+	"<TYPE interval=77>正因如此，我才必<BR>自己的命<BR>起任。");
+	WaitEffect("グラハムセリフ◇*");
+	wait 100;
+
+	CreateBalloon("グラハムセリフ◇た", 110, 20, 385, 285, 140, "PolyRect", invalid, 
+	"<TYPE interval=65>怕……<BR>会他人的血流淌。");
+	WaitEffect("グラハムセリフ◇*");
+	wait 800;
+
+	CreateBalloon("品藤セリフ◇その為の",110, 345, 465, 270, 125, "Ellipse", 65, "<TYPE interval=77>就是Extra的<BR>……用途？");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+	
+
+	WaitKey();
+
+	CreateFrameEx("画像◇グラ⑬", 100, 300, 160, "I05/5-9-13.bmp", "Fade", gray, 6);
+	Opaque("画像◇グラ⑬", 0, 0, false);
+
+	CreateImage("画像◇グラ⑭", 100, 0, 220, "I05/5-9-14.bmp");
+	Opaque("画像◇グラ⑭", 0, 0, false);
+
+
+	wait 300;
+
+	Opaque("グラハムセリフ◇だから私は", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇た", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇その為の", 200, 0, true);
+	Opaque("画像◇品藤②", 300, 0, true);
+	Delete("*セ*");
+	wait 100;
+	
+	Opaque("背景", 1000, 0, true);
+	MoveEx("画像◇グラ⑬", 1200, @0, @30, false, "Dec2");
+	Opaque("画像◇グラ⑬", 500, 1000, false);
+
+	CreateBalloon("グラハムセリフ◇力が", 110, 180, 63, 270, 132, "PolyRect", invalid, "<TYPE interval=80>力量究是不的……<BR>凭双手。");
+	Request("グラハムセリフ◇力が","Enter");
+	WaitEffect("グラハムセリフ◇力が");
+	wait 400;
+	
+//	WaitKey();
+
+
+
+	wait 300;
+
+
+	Opaque("グラハムセリフ◇力が", 200, 0, true);
+	Opaque("画像◇グラ⑬", 800, 0, true);
+	Delete("*セ*");
+	Delete("画像◇グラ⑬");
+	wait 100;
+
+	Opaque("画像◇グラ⑭", 500, 1000, false);
+	wait 300;
+
+	CreateBalloon("グラハムセリフ◇……エゴ", 110, 385, 30, 378, 170, "Gas", invalid, "<TYPE interval=40>……</TYPE><TYPE interval=80>就算被作自私，<BR>或也是无可奈何的");
+	Request("グラハムセリフ◇……エゴ","Enter");
+	WaitEffect("グラハムセリフ◇*");
+	wait 800;
+
+
+	WaitKey();
+
+
+	wait 400;
+	Opaque("*セリフ*", 800, 0, true);
+
+
+	//変更（↓変数の変更、ゆっくり）
+	//追加
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque("画像◇グラ⑭", 0, 0, true);
+
+	//追加
+	wait 4000;
+
+	
+	Delete("*");
+}

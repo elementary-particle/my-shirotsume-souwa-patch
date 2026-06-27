@@ -1,0 +1,719 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+class Movexx
+{
+method Main
+{
+	CreateWindow("知③窓", 100,  200, 200, 500, 220, true);
+	CreateOutlineEx("知③窓枠", 100,  200, 200, 500, 220, "Fade", gray, 4);
+	CreateImage("知③窓/a", 100, -20, -20, "I05/5-16-3a.bmp");
+	CreateImage("知③窓/b", 100, -20, -20, "I05/5-16-3b.bmp");
+	CreateImage("知③窓/c", 100, -20, -20, "I05/5-16-3c.bmp");
+	CreateEffect("知③窓/ノイズ", 100,0, 0, 500, 220, "DarkNoise");
+	Opaque("知③窓*", 0, 0, false);
+
+}
+
+method Movexx
+
+{
+
+	Opaque("知③窓*", 1000, 1000, false);
+	DrawEffect("知③窓/a", 1000, "ShakeHLine", 1000, 0);
+	Opaque("知③窓/b", 0, 0, false);
+	Opaque("知③窓/c", 0, 0, false);
+	wait 1000;
+
+while(1)
+
+{
+
+	wait 500;
+	Opaque("知③窓/b", 1000, 1000, true);
+	wait 300;
+	Opaque("知③窓/c", 1000, 1000, true);
+	DrawEffect("知③窓/c", 800, "ShakeHLine", 1000, 0);
+	wait 300;
+	Opaque("知③窓/c", 1000, 0, true);
+	wait 300;
+	Opaque("知③窓/b", 1000, 0, true);
+	wait 300;
+}
+}
+}
+
+//-----------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	
+	//16.実戦テストを見た津名川
+	CreateColor("black", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 65 );		
+
+
+
+	CreateImage("画像◇背景①", 100, 300, 40, "I05/5-16-1.bmp");
+	Opaque("画像◇背景①", 0, 0, false);
+
+	CreateFrame("画像◇津名川②", 100, 0, 260, "I05/5-16-2.bmp");
+	Opaque("画像◇津名川②", 0, 0, false);
+
+
+	wait 1000;
+
+//	Opaque("画像◇背景①", 1000, 1000, true);
+
+	wait 300;
+
+//	WaitKey();
+
+	wait 300;
+
+
+	//追加
+	//SE	ギイ……コッコッコッ。ウィン……（エレベータ）
+	SoundPlayEx( SE0, "K/エレベータ閉まるrev重め.wav", 1000, 0, 1000, false );
+	wait 600;
+	SoundPlayEx( SE1, "K/革靴歩き反響.wav", 1000, 0, 1000, false );
+	
+	
+	Opaque("画像◇背景①", 1000, 0, false);
+	DrawEffect("画像◇背景①", 1000, "CurtainDown", 0, 1000);
+	wait 1500;
+
+	CreateBalloon("津名川セリフ◇……", 110, 280, 350, 197, 100, "PolyRect", invalid, "……");
+	Request("津名川セリフ◇……","Enter");
+	wait 300;
+
+	Opaque("画像◇津名川②", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	SoundVolume( SE1, 8000, 0 );
+
+	wait 300;
+
+	WaitKey();
+
+
+	CreateColor("white", 100, 200, 200, 500, 220, "white");
+	Opaque("white", 0, 0, false);
+
+	CreateClass("知佳知登", 100, 0, 0, "Movexx");
+
+	wait 300;
+
+	Opaque("背景①窓*", 500, 0, false);
+	Opaque("背景①窓/背景", 500, 0, false);
+	Opaque("画像◇津名川②", 500, 0, false);
+	Opaque("津名川セリフ◇……", 500, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+	//（フラッシュバックで流れる、機械の残骸を見下す知佳知登の姿）
+	//回想（上代私室）
+
+
+	//追加
+	SoundPlayEx( SE2, "K/サーッ（フラッシュバック）.wav", 1000, 0, 1000, false );
+
+
+	wait 500;
+	Request("知佳知登","Movexx");
+	Delete("white");
+
+	wait 800;
+
+	WaitKey();
+
+
+	//追加
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_15.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 4000, 950 );
+
+
+	CreateFrame("画像◇背景④", 100, 0, 40, "I05/5-16-4.bmp");
+	Opaque("画像◇背景④", 0, 0, false);
+
+	CreateFrameEx("画像◇上代⑤", 100, 460, 120, "I05/5-16-5.bmp", "Fade", gray, 6);
+	Opaque("画像◇上代⑤", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑥", 100, 60, 240, "I05/5-16-6.bmp", "Fade", gray, 6);
+	Opaque("画像◇津名川⑥", 0, 0, false);
+
+	wait 300;
+
+	Opaque("知佳知登", 800, 0, true);
+	Delete("知佳知登");
+
+	Opaque("画像◇背景④", 500, 1000, true);
+
+	CreateBalloon("上代セリフ◇一瞬だった", 110, 238, 155, 320, 157, "Dumpling", 315, 
+	"真是一瞬的事…………<BR>就是所的格差距～<BR>……可真");
+	wait 300;
+
+	Opaque("画像◇上代⑤", 500, 1000, false);
+	WaitEffect("上代セリフ◇*");
+	wait 500;
+	
+	CreateBalloon("津名川セリフ◇…", 110, 193, 430, 180, 100, "PolyRect", invalid, "……");
+	Request("津名川セリフ◇…","Enter");
+	wait 300;
+
+	Opaque("画像◇津名川⑥", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("上代セリフ◇一瞬だった", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇…", 200, 0, true);
+	Delete("*セ*");
+	
+	CreateBalloon("上代セリフ◇軍の連中", 110, 213, 360, 365, 150, "Dumpling", 60, 
+	"方那人的傲算是地了……<BR>个型号在室内斗能力方面<BR>可是号称第一的……");
+	WaitEffect("上代セリフ◇*");
+	wait 400;
+
+	CreateBalloon("上代セリフ◇もう一回", 110, 390, 480, 245, 118, "Dumpling", invalid, "要再看一次？");
+	WaitEffect("上代セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇上代⑦", 100, 452, 70, "I05/5-16-7.bmp", "Fade", gray, 6);
+	Opaque("画像◇上代⑦", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑧", 100, 70, 255, "I05/5-16-8.bmp", "Fade", gray, 6);
+	Opaque("画像◇津名川⑧", 0, 0, false);
+
+	wait 300;
+
+	Opaque("上代セリフ◇軍の連中", 200, 0, false);
+	wait 50;
+	Opaque("上代セリフ◇もう一回", 200, 0, true);
+ 	Opaque("画像◇津名川⑥", 300, 0, false);
+ 	Opaque("画像◇上代⑤", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇上代⑤");
+	Delete("画像◇津名川⑥");
+	wait 150;
+
+	CreateBalloon("上代セリフ◇……津名", 110, 310, 150, 200, 100, "Ellipse", 0, "……津名？");
+	wait 300;
+
+	Opaque("画像◇上代⑦", 500, 1000, false);
+	WaitEffect("上代セリフ◇*");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇あ", 110, 250, 285, 170, 100, "PolyRect", invalid, "……");
+	wait 300;
+
+	Opaque("画像◇津名川⑧", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇この映像", 110, 250, 370, 250, 115, "PolyRect", 190, "影像数据……<BR>能我");
+	WaitEffect("津名川セリフ◇*");
+	wait 200;
+	
+	CreateBalloon("上代セリフ◇うん", 110, 415, 405, 300, 156, "Dumpling", 75, 
+	"……明白了……<BR>unx格式的<BR>能取");
+	WaitEffect("上代セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("上代セリフ◇……津名", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇あ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇この映像", 200, 0, false);
+	wait 50;
+	Opaque("上代セリフ◇うん", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+
+	//追加
+	//シュシュイン。（↓違うけど）
+	SoundPlayEx( SE0, "K/ディスク取り出し２.wav", 1000, 0, 1000, false );
+
+	
+	CreateBalloon("上代セリフ◇……ほい", 110, 353, 290, 190, 120, "DropDumpling", 55, "<TYPE interval=45>……<TYPE interval=65>");
+	WaitEffect("上代セリフ◇*");
+	wait 600;
+	
+	CreateBalloon("津名川セリフ◇……助かる", 110, 265, 417, 265, 134, "PolyRect", 170, "<TYPE interval=45>……<TYPE interval=65>大忙了……上代");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	CreateFrame("画像◇上代⑨", 100, 455, 145, "I05/5-16-9.bmp");
+	Opaque("画像◇上代⑨", 0, 0, false);
+
+	wait 400;
+
+	Opaque("画像◇上代⑦", 200, 0, false);
+	Opaque("*セリフ◇*", 200, 0, true);
+	Delete("画像◇上代⑦");
+	Delete("*セ*");
+
+	CreateBalloon("上代セリフ◇う", 110, 310, 225, 175, 100, "Ellipse", 0, "……");
+	wait 200;
+
+	Opaque("画像◇上代⑨", 300, 1000, false);
+	WaitEffect("上代セリフ◇*");
+	wait 200;
+	
+	CreateBalloon("上代セリフ◇ドキ", 110, 350, 365, 160, 100, "ExactNoiseEllipse", invalid, "<TYPE interval=20><FONT face='ＭＳ ゴシック'>通");
+	Request("上代セリフ◇ドキ","BoundEnter");
+	WaitEffect("上代セリフ◇*");
+	wait 100;
+
+	CreateBalloon("上代セリフ◇なに男に", 110, 397, 435, 285, 125, "FlickerRect", invalid, 
+	"<TYPE interval=35>我怎会男人有反……<BR>我是");
+	WaitEffect("上代セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇上代⑩", 100, 455, 145, "I05/5-16-10.bmp", "Fade", gray, 6);
+	Opaque("画像◇上代⑩", 0, 0, false);
+
+	wait 400;
+
+	Opaque("上代セリフ◇う", 200, 0, false);
+	wait 50;
+	Opaque("上代セリフ◇ドキ", 200, 0, false);
+	wait 50;
+	Opaque("上代セリフ◇なに男に", 200, 0, true);
+	Opaque("画像◇上代⑨", 300, 0, true);
+	Delete("*セ*");	
+	Delete("画像◇上代⑨");	
+	wait 300;
+
+
+	//（他人の心情描写をどうするか考察。）
+	
+	CreateBalloon("上代セリフ◇津名…", 110, 285, 75, 295, 140, "Dumpling", 310, 
+	"津名……<BR>……透花");
+	Request("上代セリフ◇津名…","Enter");
+	wait 300;
+
+	Opaque("画像◇上代⑩", 500, 1000, false);
+	WaitEffect("上代セリフ◇*");
+	wait 200;
+
+	CreateBalloon("上代セリフ◇や", 110, 205, 170, 247, 120, "Dumpling", invalid, 
+	"能打得？……<BR>和那个西");
+	WaitEffect("上代セリフ◇*");
+	wait 500;
+
+	CreateBalloon("上代セリフ◇いや", 110, 330, 383, 322, 145, "Dumpling", 75, 
+	"不……我也不是在担心<BR>就是了<TYPE interval=45>……");
+	WaitEffect("上代セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("上代セリフ◇津名…", 200, 0, false);
+	wait 50;
+	Opaque("上代セリフ◇や", 200, 0, false);
+	wait 50;
+	Opaque("上代セリフ◇いや", 200, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("上代セリフ◇その", 110, 213, 162, 320, 150, "Ellipse", 310, 
+	"那个……津名竟是后始<BR>研究的<TYPE interval=45>……");
+	WaitEffect("上代セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇さぁな", 110, 257, 455, 190, 103, "PolyRect", 170, "知道");
+	Request("津名川セリフ◇さぁな","Enter");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("上代セリフ◇その", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇さぁな", 200, 0, true);
+	Opaque("画像*", 800, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("津名川セリフ◇なるよう", 110, 280, 285, 283, 127, "PolyRect", invalid, "其自然");
+	Request("津名川セリフ◇なるよう","Enter");
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+	WaitKey();
+
+	Delete("画像◇背景④");
+	Delete("画像◇津名川*");
+	Delete("画像◇上代*");
+
+	CreateWindow("津名川⑪窓", 99, 100, 200, 440, 300, true);
+	CreateOutlineEx("津名川⑪窓枠", 99, 100, 200, 440, 300, "Fade", gray, 8);
+	CreateImage("津名川⑪窓/背景", 100, 0, 0, "I05/5-16-11.bmp");
+	Opaque("津名川⑪窓*", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑪", 100, 520, 100, "I05/5-16-11a.bmp", "Fade", gray,6);
+	Opaque("画像◇津名川⑪", 0, 0, false);
+
+
+
+	wait 300;
+
+	Opaque("津名川セリフ◇なる*", 800, 0, true);
+
+	// 仮のフラグです。
+//	Operate( @114 = 2 );
+//	Operate( @116 = 1 );
+
+
+
+//分岐-----------------------------------------------------------------------------------------------------------------------------------------
+
+	//分岐の条件
+	// ２周目
+	//誰ともHをしていないこと
+	//上代好感度フラグが2以上
+
+	if( @114 >= 2 && @116 == 1 && @117 == 0 && @118 == 0 && @119 == 0 && @120 == 0  )
+
+	{
+
+	SoundVolume( BGM0, 6000, 0);
+	wait 1000;
+	Delete("*");
+
+	// 5-16Hシーン導入(上代）
+	CreateColor("back", -10, 0, 0, 800, 600, "black");
+	CreateColor("black",110, 0, 0, 800, 600, "black");
+
+	CreateImage("img", 100, 0, 160, "Er/kamisiroroom5_16_01.bmp");
+	Opaque("black", 2000, 0, true);
+
+
+	CreateBalloon("セリフ◇え", 101, 105, 217, 225, 100, "Dumpling", invalid, "<FONT size=15>津名川……");
+	Request("セリフ◇え","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+
+
+	CreateBalloon("セリフ◇ま", 101, 189,300, 225, 105, "Dumpling", invalid, "<TYPE interval=55>等一下");
+	Request("セリフ◇ま","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇な", 101, 435, 427, 243, 115, "PolyRect", invalid, "……干嘛");
+	Request("セリフ◇な","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇え", 300, 0, false);  
+	wait 50;
+	Opaque("セリフ◇ま", 300, 0, false);  
+	wait 50;
+	Opaque("セリフ◇な", 300, 0, true);  
+	Delete("セリフ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇に", 101, 300, 210, 312, 145, "Dumpling", invalid, "<TYPE interval=45>……</TYPE>就算逃了……<BR>也无所<BR>着那些孩子");
+	Request("セリフ◇に","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇何", 101, 445, 345, 250, 120, "PolyRect", invalid, "在什<BR>突然之");
+	Request("セリフ◇何","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇な", 101, 135, 425, 305, 145, "Dumpling", invalid, "……肯定不合做工作……");
+	Request("セリフ◇な","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇に", 300, 0, false);  
+	wait 50;
+	Opaque("セリフ◇何", 300, 0, true);  
+	Delete("セリフ◇に");
+	Delete("セリフ◇何");
+	wait 100;
+
+
+	Opaque("black", 800, 300, true);
+	//選択肢-------------------------------------------------------------------------------------
+
+	wait 500;
+
+	CreateBalloonBie ( "選択①", 501, 180, 66, 363, 210, "Strike", invalid, 
+				"<FONT color=red><TYPE interval=0><FONT size=18>如此<BR>……逃避又能改什……<BR>！");
+
+	CreateBalloonBie ( "選択②", 501, 513, 287, 255, 110, "Clay", invalid, 
+				"<FONT color=red><TYPE interval=0><FONT size=15>……我知道");
+
+	Request( "選択肢*", "Show");
+	Request( "選択肢*", "Soft");
+	Opaque( "選択肢*", 0, 0, false );
+	Opaque( "選択肢*", 1000, 1000, true );
+
+	select
+
+	{
+
+		case "選択①":
+
+		{
+
+		wait 1000;
+		Opaque("セリフ◇*", 500, 0, true);
+		Opaque("black", 800, 0, true);
+		Delete("セ*");
+
+		call だから;
+
+		}
+
+
+		case "選択②":
+
+		{
+		wait 1000;
+		Opaque("セリフ◇*", 500, 0, true);
+		Opaque("black", 800, 0, true);
+		Delete("セ*");
+
+		call わか;
+
+		}
+
+	}
+
+
+	}
+
+//一周目ならこっち-----------------------------------------------------------------------------------------------------------------------------------------
+
+	else
+	{
+
+	//追加
+	SoundVolume( BGM0, 8000, 0);
+	SoundPlayEx( SE2, "K/サーッ（フラッシュバック）.wav", 1000, 0, 1000, false );
+	WaitPlay( SE2 );
+
+
+	//津名川邸地下研究室。
+	Opaque("津名川⑪窓*", 1000, 1000, false);
+	MoveEx("津名川⑪窓/背景", 2000, @-60, @0, false, "Dec2");
+
+
+	//ケーブルをパソコンにつないで、ＨDDからデータを再生する。
+	//ザザザっと資料が落ちるが、気にしない津名川。コーヒーカップがたくさん。
+	//カチ。再生。（この辺、SEでうまく表現したい）
+
+
+	//変更（↓資料たば落とすはなし）
+	//追加
+	SoundPlayEx( SE2, "K/エアコンslow.wav", 1000, 0, 1000, false );
+	//SoundPlayEx( SE0, "K/資料たば落とす.wav", 1000, 0, 1000, false );
+	//WaitPlay( SE0 );
+	SoundPlayEx( SE1, "K/ディスク取り出し.wav", 1000, 0, 1000, false );
+	wait 500;
+	//SoundPlayEx( SE0, "K/キーボード打つ.wav", 1000, 0, 1000, false );
+	SoundPlayEx( SE0, "K/パソコンキーボードcut.wav", 1000, 0, 1000, false );
+
+
+	Opaque("画像◇津名川⑪", 500, 1000, true);
+	wait 300;
+
+	WaitKey();
+
+
+	CreateFrame("画像◇津名川⑫", 100, 400, 100, "I05/5-16-12.bmp");
+	Opaque("画像◇津名川⑫", 0, 0, false);
+
+//	CreateFrame("画像◇背景⑬", 100, 0, 250, "I05/5-16-13.bmp");
+//	Opaque("画像◇背景⑬",0, 0, false);
+
+	wait 300;
+	Opaque("津名川⑪窓*", 800, 0, false);
+	Opaque("画像◇津名川⑪", 800, 0, true);
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇……すご", 110, 270, 50, 245, 115, "PolyRect", invalid, "<TYPE interval=45>……<TYPE interval=65>真害");
+	wait 300;
+
+	Opaque("画像◇津名川⑫", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+
+	//追加
+	SoundVolume( SE2, 8000, 0 );
+
+
+//	Opaque("画像◇背景⑬",300, 1000, true);
+
+	CreateBalloon("津名川セリフ◇これは数値", 110, 160, 200, 315, 133, "FlickerRect", invalid, 
+	"<TYPE interval=44>或展出了<BR>超越数的性能");
+	Request("津名川セリフ◇これは数値","Enter");
+	WaitEffect("津名川セリフ◇*");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇同時に", 110, 0, 347, 368, 160, "FlickerRect", invalid, 
+	"<TYPE interval=45>同行的配合<TYPE interval=20>……<BR><TYPE interval=65>心感的成果也相当出色……就是回事。");
+	Request("津名川セリフ◇同時に","Enter");
+	WaitEffect("津名川セリフ◇*");
+	wait 200;
+	
+	CreateBalloon("津名川セリフ◇もう本当", 110, 287, 440, 306, 140, "FlickerRect", invalid, 
+	"<TYPE interval=45>真的已到了……<BR>完成度，完全可以是名副其了。");
+	Request("津名川セリフ◇もう本当","Enter");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+
+	Opaque("津名川セリフ◇……すご", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇これは数値", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇同時に", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇もう本当", 200, 0, true);
+	Delete("*セ*");	Opaque("画像◇背景⑬", 300, 0, true);
+	Delete("*セ*");
+
+	wait 400;
+	
+	CreateBalloon("津名川セリフ◇……予定", 110, 180, 310, 318, 140, "FlickerRect", invalid, "<TYPE interval=45>……<TYPE interval=65>比原提前了半年以上。");
+	Request("津名川セリフ◇……予定","Enter");
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川⑭", 100,150, 100, "I05/5-16-14.bmp", "Fade", gray,6);
+	Opaque("画像◇津名川⑭", 0, 0, false);
+
+	wait 500;
+
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("画像◇*", 800, 0, true);
+	Delete("*セ*");
+
+	//（最後ちょっと引いて。絵を見せる。研究室の無機質なSE）
+	//追加
+	SoundPlayEx( SE2, "K/エアコンslow.wav", 600, 0, 1000, false );
+	SoundVolume( SE2, 2000, 1000 );
+
+
+	CreateBalloon("津名川セリフ◇挑戦", 110, 455, 383, 272, 130, "PolyRect", 110, "挑<TYPE interval=45>……<TYPE interval=65><BR><TYPE interval=45>……");
+	Request("津名川セリフ◇挑戦","Enter");
+	wait 300;
+
+	Opaque("画像◇津名川⑭", 800, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+	WaitKey();
+
+
+	//追加
+	wait 1000;
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像◇*", 800, 0, true);
+
+	SoundVolume( SE2, 8000, 0 );
+
+	wait 300;
+
+	Delete("*");
+
+	}
+
+
+	Delete("*");
+}
+
+page  だから
+{
+	wait 500;
+	CreateBalloon("セリフ◇に", 101, 100, 103, 375, 185, "Strike", invalid, "<TYPE interval=30>可就算……<BR>……逃避又能有什用……<BR>！");
+	Request("セリフ◇に","BoundEnter");
+	WaitEffect( "*" );
+	wait 800;
+
+	CreateBalloon("セリフ◇ご", 101, 430, 432, 245, 123, "PolyRect", invalid, "……不起<BR>……回去");
+	Request("セリフ◇ご","Enter");
+	WaitEffect( "*" );
+	wait 300;
+
+	wait 400;
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 500, 0, true);
+	Opaque("black", 1500, 1000, true);
+	Delete("セ*");
+
+	Delete("*");
+}
+
+
+page わか
+{
+	wait 500;
+	Opaque("black", 1500, 1000, true);
+
+	//透花メイドHシーンへ。
+	// 上代初エッチフラグ
+	Operate( @121 ++ );
+	// 上代好感度フラグプラス1
+	Operate( @114 ++ );
+
+	Delete("*");                  
+	far_call "S/5-16-H.txt", Main;
+
+	wait 1000;
+	Delete("*");                  
+}
+

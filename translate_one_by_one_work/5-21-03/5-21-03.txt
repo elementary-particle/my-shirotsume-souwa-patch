@@ -1,0 +1,408 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	
+	// 21-3 沙友
+	CreateColor("black", -15, 0, 0, 800, 600, #000000);
+	SetBaseTextInterval( 80 );
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/sayu.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 1000, 1000, false);
+
+
+	//追加
+	SoundPlayEx( BGM1, "M/BGM_06.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM1, 4000, 950 );
+	//SoundStop( BGM0 );
+
+	CreateFrameEx("画像◇沙友②", 100, 120, 110, "I05/5-21-2.bmp","Fade", #886644, 6);
+	Opaque("画像◇沙友②", 0, 0, false);
+
+	wait 1000;
+
+	Opaque("画像◇沙友②", 1000, 1000, true);
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇おやす", 110, 480, 260, 240, 130, "PolyRect", invalid, "おやす･･････<BR>,ん？");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川⑦", 100, 460, 40, "I05/5-21-7.bmp","Fade", #886644, 6);
+	Opaque("画像◇津名川⑦", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇おやす", 300, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("津名川セリフ◇どうした", 110, 212, 100, 253, 130, "PolyRect", 0, "どうした？<BR>...沙友");
+	wait 300;
+
+	Opaque("画像◇津名川⑦", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+	CreateBalloon("沙友セリフ◇せんせー", 110, 250, 385, 242, 123, "Dumpling", invalid, "せんせー･･････");
+	WaitEffect("沙友セリフ◇*");
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇ん？", 110, 423, 480, 200, 106, "PolyRect", invalid, "ん？");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+
+	wait 400;
+
+	Opaque("津名川セリフ◇ど*", 300, 0, false);
+	wait 100;
+	Opaque("沙友セリフ◇せんせー", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇ん？", 300, 0, true);
+	Opaque("画像◇津名川⑦", 300, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("沙友セリフ◇ありがと", 110, 70, 305, 237, 102, "Ellipse", invalid, "<FONT size=15>ありがとー･･････");
+	WaitEffect("沙友セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇ん？いや", 110, 290, 353, 262, 120, "PolyRect", invalid, "ん？,　いやそれは<BR>..こっちの台詞さ");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇沙友は", 110, 380, 450, 235, 115, "PolyRect", invalid, "沙友は頑張ったよ");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("沙友セリフ◇ありがと", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇ん？*", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇沙友は", 300, 0, true);
+	Delete("*セ*");
+
+	
+	CreateBalloon("津名川セリフ◇じゃあ", 110, 450, 270, 230, 120, "PolyRect", invalid, "じゃあね　..おやすみ");
+	WaitEffect("津名川セリフ◇*");
+	wait 600;
+	
+	CreateBalloon("沙友セリフ◇うん", 110, 175, 385, 240, 103, "Ellipse", invalid, "うん<TYPE interval=62>･･････");
+	WaitEffect("沙友セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+
+	CreateFrameEx("画像◇沙友⑭", 100, 0, 250, "I05/5-21-14.bmp","Fade", #886644, 6);
+	Opaque("画像◇沙友⑭", 0, 0, false);
+
+	wait 400;
+
+
+	Opaque("津名川セリフ◇じゃあ", 300, 0, false);
+	wait 100;
+	Opaque("沙友セリフ◇うん", 300, 0, true);
+	Opaque("画像◇沙友②", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇沙友②");
+	wait 200;
+
+	CreateBalloon("沙友セリフ◇あ", 110, 215, 160, 235, 127, "Dumpling", 250, "あ　....せんせー");
+	wait 300;
+
+	Opaque("画像◇沙友⑭", 500, 1000, false);
+	WaitEffect("沙友セリフ◇*");
+	wait 600;
+
+	CreateBalloon("沙友セリフ◇……ごめ", 110, 355, 323, 262, 113, "Ellipse", invalid, "<TYPE interval=45>･･････<TYPE interval=65>ごめんね");
+	WaitEffect("沙友セリフ◇*");
+	wait 500;
+
+
+	CreateBalloon("津名川セリフ◇……", 110, 512, 385, 230, 105, "PolyRect", invalid, "･･････");
+	wait 300;
+
+	Opaque("画像◇津名川⑦", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateColor("bo", -1, 0, 0, 800, 600, "black");
+	Opaque("bo*", 0, 0, false);
+
+	wait 300;
+
+	//仮のフラグ
+//	Operate( @116 = 1 );
+//	Operate( @119 = 1 );
+
+//２周目なら分岐-----------------------------------------------------------------------------------------------------------------------------------------
+//初エッチフラグが立っていると分岐。
+
+	if( @116 == 1 && @119 == 1)
+	
+
+
+	{
+
+	//追加
+	SoundVolume( BGM1, 4000, 0 );
+
+	Opaque("*セリフ◇*", 300, 0, false);
+	Opaque("画像*", 500, 0, true);
+	Opaque("背景", 1800, 0, true);
+	Delete("沙友*");
+	Delete("*");
+
+		// 5-21Hシーン導入
+		CreateColor("back", -10, 0, 0, 800, 600, "black");
+		CreateColor("black",110, 0, 0, 800, 600, "black");
+
+	//	wait 500;
+
+
+		Opaque("black", 800, 300, true);
+		//選択肢-------------------------------------------------------------------------------------
+
+		wait 500;
+
+		CreateBalloonBie ( "選択①", 501, 265, 130, 253, 115, "PolyRect", invalid, 
+					"<FONT color=red><TYPE interval=0>お前は悪くないよ");
+		CreateBalloonBie ( "選択②", 501, 142, 350, 312, 137, "PolyRect", invalid, 
+					"<FONT color=red><TYPE interval=0>･･････せんせいと一緒に<BR>寝るかい");
+
+		Request( "選択*", "Show");
+		Request( "選択*", "Soft");
+		Opaque( "選択*", 0, 0, false );
+		Opaque( "選択*", 1200, 1000, true );
+
+		select
+		{
+
+			case "選択①":
+
+			{
+
+			wait 1000;
+			Opaque("セリフ◇*", 500, 0, true);
+			Opaque("black", 800, 0, true);
+			Delete("セ*");
+
+			call お前;
+
+			}
+
+
+			case "選択②":
+
+			{
+			wait 1000;
+			Opaque("セリフ◇*", 500, 0, true);
+			Opaque("black", 800, 0, true);
+			Delete("セ*");
+
+			call せんせ;
+
+			}
+
+		}
+
+
+	}
+
+
+	else
+
+	{
+
+	Opaque("沙友セリフ◇あ", 300, 0, false);
+	wait 100;
+	Opaque("沙友セリフ◇……ごめ", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇……", 300, 0, true);
+	Opaque("画像*", 500, 0, true);
+	Delete("*セ*");
+	Opaque("bo", 2000, 1000, false);
+
+
+	//追加
+	SoundVolume( BGM1, 4000, 0 );
+
+	wait 2500;	
+	Delete("*");
+
+	}
+
+Delete("*");
+
+
+}
+
+page  お前
+{
+	wait 500;
+	CreateBalloon("セリフ◇コ", 101, 390, 395, 246, 110, "PolyRect", invalid, "お前は悪くないよ");
+	Request("セリフ◇コ","Enter");
+	WaitEffect( "*" );
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 500, 0, true);
+	Delete("セ*");
+
+	Delete("*");
+}
+
+
+page せんせ
+{
+	wait 500;
+	CreateBalloon("セリフ◇今日", 101, 183, 125, 270, 125, "PolyRect", invalid, "<TYPE interval=60>今日はせんせいと<BR>,いっしょに寝るかい？");
+	WaitEffect( "*" );
+	wait 300;
+
+
+	CreateBalloon("セリフ◇ね", 101, 400, 280, 275, 140, "Cloud", invalid, "<TYPE interval=65>ぇ･･････<BR>...ねてくれて<BR>..いいです？");
+	Request("セリフ◇ね","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇今日", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇ね", 300, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇沙友", 101, 125, 280, 252, 120, "PolyRect", invalid, "<TYPE interval=68>沙友が心配だからね");
+	WaitEffect( "*" );
+	wait 300;
+
+
+	CreateBalloon("セリフ◇や", 101, 372, 372, 220, 140, "Cloud", invalid, "やた･･････<BR>,えへへ");
+	Request("セリフ◇や","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇沙友", 300, 0, true);
+	Delete("セリフ◇沙友");
+	wait 100;
+
+
+	//選択肢-------------------------------------------------------------------------------------
+	Opaque("black", 800, 300, true);
+	wait 500;
+
+
+	CreateBalloonBie ( "選択①", 501, 370, 55, 235, 180, "FlowerEllipse", invalid, 
+				"<FONT color=red><TYPE interval=0><FONT size=18 face=\"MS ゴシック\><B>このまま寝る");
+
+	CreateBalloonBie ( "選択②", 501, 115, 205, 235, 180, "FlowerEllipse", invalid, 
+				"<FONT color=red><TYPE interval=0><FONT size=18 face=\"MS ゴシック\><B>キスする");
+
+	Request( "選択*", "Show");
+	Request( "選択*", "Soft");
+	Opaque( "選択*", 0, 0, false );
+	Opaque( "選択*", 1200, 1000, true );
+
+	select
+
+	{
+
+		case "選択①":
+
+		{
+
+		wait 1000;
+		Opaque("セリフ◇*", 500, 0, true);
+		Opaque("black", 800, 0, true);
+		Delete("セ*");
+
+		call 寝る;
+
+		}
+
+
+		case "選択②":
+
+		{
+		wait 1000;
+		Opaque("セリフ◇*", 500, 0, true);
+		Opaque("black", 800, 0, true);
+		Delete("セ*");
+
+		call キス;
+
+		}
+
+	}
+
+}
+
+
+page 寝る
+{
+	wait 500;
+
+	CreateBalloon("セリフ◇沙友", 101, 390, 193, 252, 120, "PolyRect", invalid, "<TYPE interval=65>嬉しそうだな<BR>,沙友");
+	WaitEffect( "*" );
+	wait 300;
+
+
+	CreateBalloon("セリフ◇え", 101, 232, 380, 250, 115, "Cloud", invalid, "<FONT size=15>えへ･･････,<BR>あたかい･･････");
+	Request("セリフ◇え","Enter");
+	WaitEffect( "*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 500, 0, true);
+	Delete("セ*");
+
+	Delete("*");
+}
+
+page キス
+{
+	wait 500;
+
+	//沙友ピンクドレスHシーンへ。
+	//沙友好感度フラグプラス1
+	Operate( @112 += 1 );
+
+	Delete("*");                  
+	far_call "S/5-21-sH.txt", Main;
+
+	wait 1000;
+	Delete("*"); 
+}

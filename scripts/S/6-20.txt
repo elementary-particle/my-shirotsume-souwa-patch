@@ -1,0 +1,909 @@
+//6-20. オリジン
+
+#base_path "../"
+
+
+//===================================================
+class board
+{
+	method Main
+	{
+		CreateWindow( "石板窓", 100, 120, 120, 400, 300, true );
+		CreateNode( "石板窓/Node1", 100, 0, 300 );
+		CreateImage( "石板窓/Node1/Image", 100, 0, out_top, "I06/6-20-4a.bmp" );
+		CreateNode( "石板窓/Node2", 99, 0, 300 );
+		CreateImage( "石板窓/Node2/Image", 99, 0, out_top, "I06/6-20-4b.bmp" );
+		CreateOutlineEx( "石板窓枠", 100, 120, 120, 400, 300, "Vivide", #807060, 2 );
+		Opaque( "石板窓*", 0, 0, false );
+		Zoom( "石板窓/Node2", 0, 1200, false );
+	}
+	
+	
+	method Zoom{
+		Opaque( "石板窓*", 800, 1000, false );
+		Opaque( "石板窓/Node2", 0, 0, false );
+		
+		Zoom( "石板窓/Node1", 4000, 800, true );
+		
+		Opaque( "石板窓/Node2", 0, 1000, false );
+		Zoom( "石板窓/Node2", 3000, 1000, false );
+		Opaque( "石板窓/Node1", 0, 0, false );
+	}
+	
+	
+	method Vanish{
+		Opaque( "石板窓*", 500, 0, true );
+		Delete( "石板窓*" );
+	}
+}
+
+
+//===================================================
+class relief
+{
+	method Main
+	{
+		CreateImage( "光", 99, 0, 120, "I06/6-20-8b.png" );
+		Opaque( "光", 0, 0, false );
+	}
+	
+	method Brink
+	{
+		Opaque( "光", 800, 1000, true );
+		while( 1 )
+		{
+			Opaque( "光", 0, 900, false );
+			wait 33;
+			Opaque( "光", 0, 1000, false );
+			wait 33;
+		}
+	}
+	
+	method Vanish
+	{
+		Opaque( "光", 1000, 0, true );
+		Delete( "光" );
+	}
+}
+
+
+//===================================================
+page Main
+{
+	
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "仮黒", -11, 0, 0, 800, 600, black );
+	
+	//背景：所長室
+	CreateImage( "背景", -10, 0, 0, "B/head.bmp" );
+	Opaque( "背景", 0, 0, false );
+	Opaque( "背景", 1000, 1000, true );
+	
+	Draw();
+	
+	Delete( "仮黒" );
+	
+	wait 1000;
+
+
+	//変更（↓音量下げ）
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_18.ogg", 950, 0, 1000, true );
+
+
+	wait 500;	
+//---------------------------------------------------
+//コンテ1-1
+	
+	//プリクリ
+	CreateBalloon( "グラハム◇シュメール", 101, 280, 70, 280, 140, "PolyRect", 230, "知道<BR>美文明" );
+	Request( "*シュメール", "Erase" );
+	
+	CreateFrame( "グラハム", 100, 140, 140, "I06/6-20-1.bmp" );
+	Opaque( "グラハム", 0, 0, false );
+	
+	CreateFrame( "品藤", 100, 580, 200, "I06/6-20-2.bmp" );
+	Opaque( "品藤", 0, 0, false );
+	
+	Opaque( "グラハム", 500, 1000, false );
+	Move( "グラハム", 2500, 60, @0, false );
+	Move( "品藤", 2500, 500, @0, false );
+	
+	wait 500;
+	
+	Opaque( "品藤", 500, 1000, false );
+	
+	
+	wait 1200;
+	
+	Request( "*シュメール", "TapEnter" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇メソポタ", 101, 300, 410, 250, 140, "Ellipse", 40, "是指美索不米文明<BR>" );
+	WaitEffect( "品藤◇*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*シュメール", 300, 0, false );
+	wait 50;
+	Opaque( "*メソポタ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	
+	CreateBalloon( "グラハム◇そう", 101, 210, 0, 180, 100, "PolyRect", invalid, "没" );
+	WaitEffect( "*◇*" );
+	
+	wait 250;
+	
+	CreateBalloon( "グラハム◇人類", 101, 270, 50, 300, 140, "PolyRect", invalid, 
+		"人最古老的个文明<BR>在6500年前……突然出了" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 600;
+	
+	CreateBalloon( "グラハム◇下水道", 101, 200, 340, 270, 150, "PolyRect", invalid, 
+		"作下水道都配完善的<BR>城邦国家" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*そう", 300, 0, false );
+	wait 50;
+	Opaque( "*人類", 300, 0, false );
+	wait 50;
+	Opaque( "*下水道", 300, 0, true );
+	Delete( "*◇*" );
+	
+	
+	CreateBalloon( "グラハム◇つい", 101, 200, 300, 310, 160, "PolyRect", invalid, 
+		"要知道直到几百年前……<BR>就国家也<BR>没有下水道西" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇驚異的", 101, 170, 410, 240, 110, "PolyRect", invalid, "真是令人" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇ええ", 101, 430, 450, 180, 110, "Ellipse", 60, "是的" );
+	WaitEffect("品藤◇*");
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	Opaque( "*つい", 300, 0, false );
+	wait 50;
+	Opaque( "グラハム", 300, 0, false );
+	Opaque( "*驚異的", 300, 0, false );
+	wait 50;
+	Opaque( "品藤", 300, 0, false );
+	wait 50;
+	Opaque( "*ええ", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "品藤" );
+	Delete( "グラハム" );
+	
+	CreateFrame( "グラハムと品藤", 100, 100, 160, "I06/6-20-3.bmp" );
+	Opaque( "グラハムと品藤", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "グラハムと品藤", 500, 1000, false );
+	
+	wait 400;
+	
+	CreateBalloon( "グラハム◇突如", 101, 250, 40, 170, 100, "PolyRect", invalid, "是突然出的" );
+	WaitEffect( "*" );
+	
+	wait 250;
+	
+	CreateBalloon( "グラハム◇何の", 101, 300, 90, 250, 110, "PolyRect", invalid, "没有任何前兆" );
+	WaitEffect( "*" );
+	
+	wait 650;
+	
+	CreateBalloon( "グラハム◇大きな", 101, 280, 380, 320, 170, "PolyRect", invalid, 
+		"就在那条大河的淤泥之上……<BR>有如此高度文明的<BR>人出了" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*突如", 300, 0, false );
+	wait 50;
+	Opaque( "*何の", 300, 0, false );
+	wait 50;
+	Opaque( "*大きな", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇それまで", 101, 130, 390, 280, 110, "PolyRect", invalid, "在那之前的人嘛" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇石の槍", 101, 190, 450, 270, 140, "PolyRect", invalid, "只是拿着石矛之<BR>打的原始人" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇それが", 101, 470, 380, 300, 150, "PolyRect", invalid, 
+		"果突然之……<TYPE interval=90>、文字、<BR>城邦国家、下水道" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*それまで", 300, 0, false );
+	wait 50;
+	Opaque( "*石の槍", 300, 0, false );
+	wait 50;
+	Opaque( "*それが", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 200;
+	
+	CreateBalloon( "グラハム◇農業", 101, 120, 0, 270, 140, "PolyRect", invalid, "<TYPE interval=90>、文学……<BR>建筑学、生医学" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "グラハム◇知識の", 101, 210, 90, 360, 150, "PolyRect", invalid, 
+		"明明知体系化<BR>概念都不存在<TYPE interval=40>……" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 900;
+	
+	CreateBalloon("グラハム◇では", 101, 270, 360, 300, 150, "PolyRect", invalid, 
+		"些知<BR>究竟是从里来的？");
+	WaitEffect( "グラハム◇*" );
+	
+	wait 800;
+	
+	CreateBalloon( "品藤◇沈黙", 101, 580, 330, 200, 110, "Ellipse", 150, "<TYPE interval=50>……" );
+	WaitEffect( "品藤◇沈黙" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "*農業", 300, 0, false );
+	wait 50;
+	Opaque( "グラハムと品藤", 300, 0, false );
+	wait 50;
+	Opaque( "*知識の", 300, 0, false );
+	wait 50;
+	Opaque( "*では", 300, 0, false );
+	wait 50;
+	Opaque( "*沈黙", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateColor( "黒", -9, 0, 0, 800, 600, black );
+	Opaque( "黒", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "グラハム◇重要", 101, 30, 10, 300, 165, "PolyRect", invalid, 
+		"重要的是<BR>“没有化的程”<BR>一点" );
+	CreateBalloon( "グラハム◇知識と", 101, 450, 160, 330, 150, "PolyRect", invalid, 
+		"知西……<BR>是不会突然生的" );
+	CreateBalloon( "グラハム◇積み", 101, 530, 270, 280, 110, "PolyRect", invalid, "而是不断累起来的" );
+	CreateBalloon( "グラハム◇それが", 101, 360, 410, 280, 170, "PolyRect", invalid,
+		 "但却有会突然……<BR>以高的水平<BR>出来" );
+	Request( "*◇*", "Erase" );
+	
+	
+	CreateClass( "石板", 100, 0, 0, "board" );
+	
+	wait 300;
+	
+	Opaque( "黒", 1500, 1000, true );
+	
+	wait 200;
+	
+	Request( "*重要", "TapEnter" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 500;
+	
+	Request( "石板", "Zoom" );
+	
+	wait 500;
+	
+	Request( "*知識と",  "TapEnter" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 500;
+	
+	Request( "*積み", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	Request( "*それが", "TapEnter" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*重要", 300, 0, false );
+	wait 50;
+	Opaque( "*知識と", 300, 0, false );
+	wait 50;
+	Opaque( "*積み", 300, 0, false );
+	wait 50;
+	Opaque( "*それが", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇シュメール", 101, 370, 70, 360, 160, "PolyRect", invalid, 
+		"以美首……<BR>雅的水晶骨……<BR>有法<TYPE interval=40>……" );
+	WaitEffect("グラハム◇*");
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇トルコ", 101, 470, 230, 300, 150, "PolyRect", invalid, 
+		"土耳其的地下巨大城市……<BR>核的痕迹<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇もっとも", 101, 330, 370, 300, 160, "PolyRect", invalid, 
+		"当然……其中也混着不少<BR>靠不住的无聊西" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	Request( "石板", "Vanish" );
+	Opaque( "*シュメール", 300, 0, false );
+	wait 50;
+	Opaque( "*トルコ", 300, 0, false );
+	wait 50;
+	Opaque( "*もっとも", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateColor( "黒２", 101, 0, 0, 800, 600, black );
+	Delete( "*◇*" );
+	
+	CreateFrame( "品藤", 100, 60, 60, "I06/6-20-5.bmp" );
+	CreateFrame( "グラハム", 100, 500, 140, "I06/6-20-6.bmp" );
+	
+	CreateBalloon( "品藤◇オー", 101, 160, 260, 200, 120, "Ellipse", invalid, "欧" );
+	WaitEffect( "*" );
+	
+	Opaque( "黒２", 800, 0, false );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇そう", 101, 380, 300, 180, 110, "PolyRect", invalid, "没" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon("グラハム◇その", 101, 330, 390, 280, 120, "PolyRect", invalid, "那些知究竟从何而来？");
+	WaitEffect( "グラハム◇*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇なぜ", 101, 410, 460, 310, 120, "PolyRect", invalid, "又何没能承下来？" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-2
+	
+	Opaque( "*オー", 300, 0, false );
+	Opaque( "品藤", 300, 0, false );
+	wait 50;
+	Opaque( "*そう", 300, 0, false );
+	wait 50;
+	Opaque( "グラハム", 300, 0, false );
+	Opaque( "*その", 300, 0, false );
+	wait 50;
+	Opaque( "*なぜ", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "黒２" );
+	Delete( "品藤" );
+	Delete( "グラハム" );
+	
+	wait 300;
+	
+	Opaque( "グラハムと品藤", 500, 1000, false );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇それが", 101, 320, 120, 250, 150, "Ellipse", 300, "<TYPE interval=30>……</TYPE><BR>那就是“起源”？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇それだ", 101, 320, 380, 210, 120, "PolyRect", invalid, "正是“那个”。" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-3
+	
+	Opaque( "*それが", 300, 0, false );
+	wait 50;
+	Opaque( "グラハムと品藤", 300, 0, false );
+	wait 50;
+	Opaque( "*それだ", 300, 0, true );
+	Delete( "*◇*" );
+	Draw();
+	
+	//プリクリ
+	CreateBalloon( "グラハム◆過去の", 105, 70, 140, 220, 140, "PolyRect", invalid, "是去的前文明，<BR>是未来知？" );
+	CreateBalloon( "グラハム◆それとも", 105, 120, 230, 270, 150, "PolyRect", invalid, "亦或是地外星球，<BR>是来自其他次元？" );
+	CreateBalloon( "グラハム◆アカシック", 105, 440, 280, 300, 150, "PolyRect", invalid, 
+		"不管是阿夏，<BR>是的什也。" );
+	CreateBalloon( "グラハム◇とにかく", 105, 70, 130, 320, 170, "PolyRect", invalid, 
+		"之……世上存在着<BR>能取<BR>知的人。" );
+	CreateBalloon( "グラハム◇そのレベル", 105, 470, 260, 330, 170, "PolyRect", invalid, 
+		"若程度浅，<BR>便只会化作知梦或感<BR>之的西不了了之，" );
+	CreateBalloon( "グラハム◇知識", 105, 230, 430, 360, 170, "PolyRect", invalid, 
+		"但若知交信的<BR>常之高……<BR>便会引某断。" );
+	Request( "*◆*", "Erase" );
+	Request( "*◇*", "Erase" );
+	
+	CreateImage( "仮背景", 103, 180, 0, "I06/6-20-7d.bmp" );
+	CreateColor( "黒２", 104, 180, 0, 440, 600, black );
+	CreateImage( "レリーフ", 100, 180, -280, "I06/6-20-7.bmp" );
+	CreateImage( "レリーフ陰", 101, 180, 0, "I06/6-20-7b.png" );
+	CreateImage( "レリーフ光", 102, 180, 0, "I06/6-20-7c.png" );
+	CreateOutlineEx( "レリーフ枠", 100, 180, 0, 440, 600, "Fade", black, 16 );
+	Draw();
+	
+	Opaque( "黒", 1000, 400, false );
+	Opaque( "黒２", 1000, 400, true );
+	Opaque( "仮背景", 2000, 0, false );
+	Opaque( "黒２", 2000, 0, false );
+	
+	Move( "レリーフ", 18800, @0, 0, false );
+	wait 2000;
+	Delete( "仮背景" );
+	
+	Opaque( "レリーフ光", 3000, 400, false );
+	
+	Request( "*過去の", "TapEnter" );
+	WaitEffect( "*過去の" );
+	
+	wait 500;
+	
+	Request( "*それとも", "TapEnter" );
+	WaitEffect( "*それとも" );
+	
+	wait 500;
+	
+	Request( "*アカシック", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 1500;
+	
+	Opaque( "*過去の", 300, 0, false );
+	wait 50;
+	Opaque( "*それとも", 300, 0, false );
+	wait 50;
+	Opaque( "*アカシック", 300, 0, true );
+	Delete( "*◆*" );
+	
+	wait 500;
+	
+	Request( "*とにかく", "TapEnter" );
+	WaitEffect( "*とにかく" );
+	
+	wait 500;
+	
+	Request( "*そのレベル", "TapEnter" );
+	WaitEffect( "*そのレベル" );
+	
+	wait 500;
+	
+	Request( "*知識", "TapEnter" );
+	WaitEffect( "*知識" );
+	
+	WaitMove( "*" );
+	
+	CreateClass( "チカチカ", 99, 0, 0, "relief" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-1
+	
+	Opaque( "*とにかく", 300, 0, false );
+	wait 50;
+	Opaque( "*そのレベル", 300, 0, false );
+	wait 50;
+	Opaque( "*知識", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "黒２" );
+	Draw();
+	
+	//プリクリ
+	CreateBalloon( "グラハム◆周り", 101, 160, 50, 360, 150, "PolyRect", invalid, 
+		"在旁人眼中，他直<BR>就是些令人无法理解的魔法。");
+	CreateBalloon( "グラハム◆そして", 101, 250, 250, 330, 150, "PolyRect", invalid, 
+		"而……他自身也无法<BR>向周的人妥善。");
+	CreateBalloon( "グラハム◆前提条件", 101, 200, 430, 280, 150, "PolyRect", invalid, 
+		"因双方作前提的知<BR>相差在太殊。");
+	CreateBalloon( "グラハム◇彼らは", 101, 270, 170, 280, 160, "PolyRect", invalid, 
+		"他大概自己的知<BR>感到以。" );
+	CreateBalloon("グラハム◇知識が", 101, 360, 350, 300, 150, "PolyRect", invalid, 
+		"明明有知……却无法<BR>将其付践的苦，" );
+	CreateBalloon( "グラハム◇周囲の", 101, 440, 450, 300, 150, "PolyRect", invalid, 
+		"以及与周人之<BR>无法弥合的隔。");
+	Request( "*◆*", "Erase" );
+	Request( "*◇*", "Erase" );
+	Draw();
+	
+	CreateImage( "次レリーフ", 98, -241, 120, "I06/6-20-8.bmp" );
+	CreateOutlineEx( "次レリーフ枠", 98, 0, 120, 800, 380, "Fade", black, 16 );
+	Opaque( "次レリーフ*", 0, 0, false );
+	
+	//レリーフクロスフェード
+	Opaque( "次レリーフ*", 1000, 1000, false );
+	Opaque( "レリーフ*", 1000, 0, false );
+	
+	Move( "次レリーフ", 16600, 0, @0, false );
+	Request( "チカチカ", "Brink" );
+	
+	wait 1000;
+	Delete( "レリーフ*" );
+	
+	Request( "*周り", "TapEnter" );
+	WaitEffect( "*周り" );
+	
+	wait 500;
+	
+	Request( "*そして", "TapEnter" );
+	WaitEffect( "*そして" );
+	
+	wait 600;
+	
+	Request( "*前提条件", "TapEnter" );
+	WaitEffect( "*前提条件" );
+	
+	wait 1500;
+	
+	Opaque( "*周り", 300, 0, false );
+	wait 50;
+	Opaque( "*そして", 300, 0, false );
+	wait 50;
+	Opaque( "*前提条件", 300, 0, true );
+	Delete( "*◆*" );
+	
+	wait 500;
+	
+	Request( "*彼らは", "TapEnter" );
+	WaitEffect( "*彼らは" );
+	
+	wait 500;
+	
+	Request( "*知識が", "TapEnter" );
+	WaitEffect( "*知識が" );
+	
+	wait 500;
+	
+	Request( "*周囲の", "TapEnter" );
+	WaitEffect( "*周囲の" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*彼らは", 300, 0, false );
+	wait 50;
+	Opaque( "*知識が", 300, 0, false );
+	wait 50;
+	Opaque( "*周囲の", 300, 0, true );
+	Delete( "◇" );
+	
+	CreateBalloon( "グラハム□そして", 101, 280, 0, 300, 150, "PolyRect", invalid, 
+		"而最……<BR>他与一切和解，" );
+	WaitEffect( "*そして" );
+	
+	wait 200;
+	
+	CreateBalloon( "グラハム□昇華", 101, 370, 100, 280, 150, "PolyRect", invalid, "了将其升，<BR>而造了“某事物”。" );
+	WaitEffect( "*昇華" );
+	
+	wait 700;
+	
+	CreateBalloon("グラハム□都市", 101, 380, 400, 330, 160, "PolyRect", invalid, 
+		"<TYPE interval=90>都市……髑……<BR>日……有核武器。" );
+	WaitEffect( "*都市" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*そして", 300, 0, false );
+	wait 50;
+	Opaque( "*昇華", 300, 0, false );
+	wait 50;
+	Opaque( "*都市", 300, 0, true );
+	Delete( "*□*" );
+	Draw();
+	
+	CreateWindow( "グラハム窓", 100, 0, 140, 800, 260, true );
+	CreateImage( "グラハム窓/Image", 100, 0, -60, "I06/6-20-9.bmp" );
+	Opaque( "グラハム窓*", 0, 0, false );
+	
+	CreateBalloon( "グラハム◇実に", 101, 40, 30, 260, 150, "PolyRect", invalid, "不得<BR>十分有趣？" );
+	CreateBalloon("グラハム◇正気の", 101, 110, 400, 330, 150, "PolyRect", invalid, 
+		"正常人听了，大概<BR>只会是妄想<TYPE interval=40>……");
+	CreateBalloon( "グラハム◇これには", 101, 380, 440, 300, 150, "PolyRect", invalid, 
+		"但其中，有着只有我自己<BR>才能知的。" );
+	Request( "*◇*", "Erase" );
+	
+	Request( "チカチカ", "Vanish" );
+	Opaque( "次レリーフ", 1000, 0, false );
+	wait 500;
+	Opaque( "グラハム窓*", 1000, 1000, false );
+	
+	wait 300;
+	
+	Move( "グラハム窓/Image", 5900, @0, 0, false );
+	
+	Request( "*実に", "TapEnter" );
+	WaitEffect( "*実に" );
+	
+	wait 500;
+	
+	Request( "*正気の", "TapEnter" );
+	WaitEffect( "*正気の" );
+	
+	wait 500;
+	
+	Request( "*これには", "TapEnter" );
+	WaitEffect( "*これには" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*実に", 300, 0, false );
+	wait 50;
+	Opaque( "*正気の", 300, 0, false );
+	wait 50;
+	Opaque( "*これには", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "次レリーフ" );
+	Delete( "チカチカ" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇なぜ", 101, 60, 400, 250, 140, "PolyRect", invalid, 
+		"至于什人无法理解，" );
+	WaitEffect( "*" );
+	
+	wait 200;
+	
+	CreateBalloon( "グラハム◇説明", 101, 290, 430, 300, 150, "PolyRect", invalid, 
+		"是因就算加以明，他人<BR>也根本无法理解。" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇彼らの", 101, 510, 370, 220, 140, "PolyRect", invalid, 
+		"就和他的知<BR>一。" );
+	WaitEffect("グラハム◇*");
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*なぜ", 300, 0, false );
+	wait 50;
+	Opaque( "*説明", 300, 0, false );
+	wait 50;
+	Opaque( "*彼らの", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateColor( "白", 100, 0, 0, 800, 600, white );
+	Opaque( "白", 0, 0, false );
+	CreateColor( "黒２", 102, 0, 0, 800, 600, black );
+	Opaque( "黒２", 0, 0, false );
+	
+	CreateBalloon("グラハム◇しかし", 103, 80, 10, 330, 180, "PolyRect", invalid, 
+		"但是……<BR>力量与知……<BR>在此无疑地存在着，<BR>是任何人都无法否定的。" );
+	CreateBalloon("グラハム◇だから", 103, 260, 230, 290, 170, "PolyRect", invalid, 
+		"正因如此……古痕才<BR>得以成“的”。");
+	Request( "*◇*", "Erase" );
+	
+	wait 300;
+	
+	Opaque( "白", 3000, 1000, false );
+	
+	Request( "*しかし", "TapEnter" );
+	
+	WaitAction( "*" );
+	
+	wait 500;
+	
+	Opaque( "*しかし", 600, 0, false );
+	Opaque( "黒２", 1500, 1000, false );
+	
+	wait 300;
+	
+	Request( "*だから", "TapEnter" );
+	
+	WaitAction( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*だから", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "グラハム", 200, 140, 0, "I06/6-20-10.bmp" );
+	Opaque( "グラハム", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "グラハム", 500, 1000, false );
+	
+	wait 400;
+	
+	CreateBalloon( "グラハム◇肉体に", 201, 360, 30, 320, 170, "PolyRect", invalid, 
+		"肉体上留下的口，<BR>有……无法完全愈合……<BR>会留下痕。" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇精神", 201, 410, 190, 250, 140, "PolyRect", invalid, 
+		"精神面，同也有<BR>的西。" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 400;
+	
+	CreateBalloon( "グラハム◇トラウマ", 201, 450, 280, 240, 140, "PolyRect", invalid, "也就是所的<BR>。" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇そして", 201, 370, 410, 280, 150, "PolyRect", invalid, "而在魂深，同也<BR>存在着的西。" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*肉体に", 300, 0, false );
+	wait 50;
+	Opaque( "*精神", 300, 0, false );
+	wait 50;
+	Opaque( "グラハム", 300, 0, false );
+	Opaque( "*トラウマ", 300, 0, false );
+	wait 50;
+	Opaque( "*そして", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "グラハム" );
+	
+	wait 300;
+	
+	CreateText( "グラハム◇セリフ", 201, center, 330, 300, 100, "<FONT size=30 color=white><TYPE style='Fade' interval=90>古老魂之痕" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "黒２", 1500, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "グラハム", 100, center, middle, "I06/6-20-11.bmp" );
+	Opaque( "グラハム", 0, 0, false );
+	
+	Opaque( "グラハム", 800, 1000, false );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇それが", 101, 320, 430, 260, 150, "PolyRect", invalid,  "<TYPE interval=90>那将引出Origin" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 7000, 400 );
+	
+	Opaque( "黒２", 1500, 1000, true );
+	Draw();
+	
+	wait 2500;
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

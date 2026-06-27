@@ -1,0 +1,512 @@
+//1-5. ロビーのコンテナと進藤さん
+
+#base_path "../"
+
+page Main
+{
+	// ５．ロビーのコンテナと進藤さん
+
+
+	//背景：古痕ロビー
+	CreateImage("背景", -10, 0, 0, "B/center.bmp");
+
+	wait 1000;
+
+	//SE: 搬入音「ごんごんがんがんごんごん」
+	SoundPlayEx( SE0, "K/ブルドーザー.wav", 1000, 500, 800, true );
+	SoundPlayEx( SE1, "K/ディーゼルエンジン.wav", 1000, -500, 600, true );
+
+
+	CreateFrameEx("移動画◇作業員２人32", 98, 150, 60, "I01/1-5-32b.bmp","Shadow", gray, 8);
+	Opaque("移動画◇作業員２人32", 0, 0, false);
+
+	CreateImage("移動画◇作業員２人32/Window/移動画◇コンテナ32", 100, 0, 0, "I01/1-5-32.bmp");
+	Opaque("移動画◇作業員２人32/Window/移動画◇コンテナ32", 0, 0, false);
+
+	CreateImage("移動画◇作業員２人32/Window/移動画◇作業員32", 99, 0, 0, "I01/1-5-32a.bmp");
+	Opaque("移動画◇作業員２人32/Window/移動画◇作業員32", 0, 0, false);
+
+	CreateFrameEx("画像◇作業員左向33", 100, 440, 270, "I01/1-5-33.bmp","Vivide", gray, 2);
+	Opaque("画像◇作業員左向33", 0, 0, false);
+	
+	//プリクリエイト
+	CreateBalloon("作業員セリフ◇よーし", 101, 51, 206, 237, 125, "PolyRect", "invalid", 
+		"<TYPE interval=80>よーし<WAIT time=300><BR>右側から上げろ");
+	CreateBalloon("作業員セリフ◇ゆっくり", 101, 215, 320, 227, 105, "PolyRect", "invalid", "ゆっくりだ");
+	CreateBalloon("作業員セリフ◇そう", 101, 257, 405, 250, 127, "PolyRect", "invalid", 
+		"そう<TYPE interval=50>･･････</TYPE>...<BR>そう....　<TYPE interval=60>ストップ！");
+	
+	Request( "*セリフ*", "Erase" );
+	
+	wait 1000;
+	
+	
+	Opaque("移動画◇作業員２人32", 500, 1000, false);
+	MoveEx("移動画*", 7100, 60, 135, false, "Acc2");
+
+
+	Request( "*よーし", "TapEnter" );
+	WaitAction("作業員セリフ◇よーし");
+
+
+
+	Opaque("画像◇作業員左向33", 100, 1000, false);
+
+
+	Request( "*ゆっくり", "TapEnter" );
+	WaitAction("作業員セリフ◇ゆっくり");
+
+	wait 1000;
+
+	Opaque("移動画◇作業員２人32/Window/移動画◇コンテナ32", 2000, 0, false);
+
+	Opaque("作業員セリフ*よーし", 500, 0, true);
+	Opaque("作業員セリフ*ゆっくり", 500, 0, true);
+
+
+	Request( "*そう",  "TapEnter" );
+	WaitAction("作業員セリフ◇そう");    
+	
+	//SE: クレーンを止める音
+	SoundPlayEx( SE3, "K/pod01slow.wav", 900, 0, 700, false );
+	SoundPlayEx( SE4, "K/蒸気噴出fast.wav", 800, 0, 1000, false );
+	SoundVolume( SE0, 3000, 0 );
+	SoundFrequency( SE0, 1000, 200 );
+	
+	SoundVolume( SE1, 1500, 850 );
+	SoundPan( SE1, 1500, 0 );
+	
+	wait 1000;
+	
+	
+	WaitKey();
+	
+	
+	Delete("作業員セリフ*ゆっくり");
+	Delete("作業員セリフ*よーし");
+	
+	//プリクリエイト
+	CreateBalloon("作業員セリフ◇くそ", 102, 245, 20, 175, 105, "Rock", "invalid", "<TYPE interval=70>くそっ");
+	CreateBalloon("作業員セリフ◇こんな", 102, 336, 80, 320, 155, "Rock", "invalid", 
+		"こんなでかいコンテナ<BR>...少しはバラせないのかよ");
+	CreateBalloon("作業員セリフ◇中身は", 102, 135, 190, 270, 140, "Rock", "invalid", "中身は何なんです？");
+	CreateBalloon("作業員セリフ◇例に", 104, 280, 302, 270, 140, "PolyRect", "invalid", "<TYPE interval=70>例によって機密だろ！");
+	CreateBalloon("作業員セリフ◇クソ", 104, 135, 434, 317, 150, "PolyRect", "invalid", 
+		"<TYPE interval=70>クソデカくて..クソ重くて..<BR>クソ高い機械だよ！");
+	Request( "*セリフ*", "Erase" );
+	
+	wait 300;
+	
+	
+	MoveEx("移動画*", 10000, 60, 280, false,"DecSin");
+	Opaque("画像◇作業員左向33", 500, 0, false);
+	Opaque("作業員セリフ◇そう", 500, 0, false);
+
+
+	CreateFrameEx("画像◇作業員右向34", 100, 16, 60, "I01/1-5-34.bmp", "Vivide", "gray", 2);
+	Opaque("画像◇作業員右向34", 0, 0, false);
+
+
+
+	Opaque("画像◇作業員右向34", 100, 1000, false);
+
+	Request( "*くそ", "TapEnter" );
+	WaitAction("作業員セリフ◇くそ");
+
+
+	Request( "*こんな", "TapEnter" );
+	WaitAction("作業員セリフ◇こんな");
+
+	wait 500;
+
+
+	Opaque("移動画◇作業員２人32/Window/移動画◇作業員32", 2000, 0, false);
+
+	Request( "*中身は", "TapEnter" );
+	WaitAction("作業員セリフ◇中身は");
+
+
+	Opaque("画像◇作業員*", 1500, 0, false); 
+	Opaque("作業員セリフ◇くそ", 500, 0, false); 
+	Opaque("作業員セリフ◇こんな", 500, 0, false); 
+	
+	wait 500;
+	
+	Request( "*例に", "TapEnter" );
+	WaitAction("作業員セリフ◇例に");
+
+	Request( "*クソ", "TapEnter" );
+	WaitAction("作業員セリフ◇クソ");
+
+	wait 300;
+	
+	
+	WaitKey();
+	
+
+	Opaque("*セリフ*", 300, 0, true);
+	Delete("作業員セリフ*");
+
+	MoveEx("移動画◇作業員２人32", 1500, -1000, 280, false, "Acc4");
+	wait 200;
+
+	Opaque("移動画*", 1000, 0, false);                  
+	
+	SoundVolume( SE1, 5000, 0 );
+	
+	CreateWindow("窓", 100, 170, 45, 420, 200, true);
+	CreateOutlineEx("窓枠", 100, 170, 45, 420, 200, "Fade", "white", 15);
+	CreateImage("窓/品藤正面35", 100, -100, -20, "I01/1-5-35b.bmp");
+	Opaque("窓*", 0, 0, false);
+	
+	//プリクリエイト
+	CreateBalloon("品藤セリフ◇どこの", 101, 40, 70, 218,118, "Ellipse", "invalid", "どこのかしら？");
+	CreateBalloon("品藤セリフ◇あんなの", 101, 481, 143, 298, 176, "Ellipse", 140, 
+		"あんなの...<BR>事前承認ないと<BR>困るんだけどなぁ" );
+	Request( "品藤セリフ*", "Erase" );
+	
+	wait 500;
+
+	Opaque("窓*", 500, 1000, false);
+	Request( "*どこの", "TapEnter" );
+	Move( "窓/品藤正面35", 3600, 0, @0, false );
+	WaitAction("品藤セリフ◇どこの");
+	
+	
+	Request( "*あんなの", "TapEnter" );
+	WaitAction("品藤セリフ◇あんなの");
+	
+	wait 500;
+                                               
+	
+	
+	WaitKey();
+	
+
+                          
+	Delete("画像◇作業員*");
+	Delete("移動画*");
+	SoundStop( SE0 );
+	SoundStop( SE1 );
+
+
+	CreateFrameEx("画像◇スタッフ36", 100, 506, 325, "I01/1-5-36.bmp","Vivide", white, 2);
+	Opaque("画像◇スタッフ36", 0, 0, false);
+
+	CreateFrame("画像◇品藤正面37", 100, 100, 100, "I01/1-5-37a.bmp");
+	Opaque("画像◇品藤正面37", 0, 0, false);
+
+
+	wait 300;
+
+	Opaque("品藤セリフ*どこの", 300, 0, false);
+	Opaque("品藤セリフ*あんなの", 300, 0, true);
+//	MoveEx("画像◇スタッフ36", 800, @-50, @0, false, "Acc2");
+	Opaque("画像◇スタッフ36", 300, 1000, false);
+
+	wait 300;
+
+	CreateBalloon("スタッフセリフ◇あの･･････", 101, 347, 345, 194, 113, "PolyRect", 30, "あの<TYPE interval=70>･･････</TYPE>");
+	WaitAction("スタッフセリフ◇あの･･････");
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+
+	wait 300;
+
+
+	// BGMスタート
+	SoundPlayEx( BGM0, "M/BGM_16.ogg", 1000, 0, 1000, true );
+	wait 500;
+
+//	wait 1000;
+
+	Opaque("窓*", 300, 0, false);
+	Opaque("スタッフセリフ◇あの･･････", 200, 0, false);
+
+	wait 300;
+
+
+	CreateBalloon("品藤セリフ◇･･････あ", 101, 251, 22, 175, 112, "Ellipse", 243, "<TYPE interval=50>･･････</TYPE>あ");
+	wait 300;
+
+	Opaque("画像◇品藤正面37", 500, 1000, false);
+	WaitAction("品藤セリフ◇･･････あ");
+
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇前半の", 101, 336, 70, 257, 136, "Ellipse", "invalid", 
+		"<TYPE interval=80>ごめんなさい</TYPE><BR>....前半のデータ？");
+	WaitAction("品藤セリフ◇前半の");
+                                             
+	Opaque("スタッフセリフ*あの･･････", 300, 0, false);
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇あがって", 101, 201, 358, 226, 120, "Ellipse", invalid, "<TYPE interval=80>あがったのね");
+	WaitAction("品藤セリフ◇あがって");
+
+
+
+                                                     
+	
+
+	WaitKey();
+
+	
+
+
+	CreateFrame("画像◇データ38", 99, 450, 40, "I01/1-5-38.bmp");
+	Opaque("画像◇データ38", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("品藤セリフ*･･････あ", 300, 0, false);
+	Opaque("品藤セリフ*前半の", 300, 0, false);
+	wait 100;
+	Opaque("品藤セリフ*あがって", 300, 0, true);
+ 
+                       
+	Delete("スタッフセリフ*");
+	Delete("品藤セリフ*");
+	Delete("画像*品藤*35");
+	
+
+	CreateBalloon("品藤セリフ◇ここの", 101, 238, 4, 224, 144, "Ellipse", 240, "<TYPE interval=80>ここのデータは？");
+	wait 300;
+
+	Opaque("画像◇データ38", 500, 1000, false);
+	WaitAction("品藤セリフ◇ここの");
+
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇抜けてる", 101, 327, 94, 245, 140, "Ellipse", "invalid", "<TYPE interval=90>抜けてるみたい<BR>だけど");
+	WaitAction("品藤セリフ◇抜けてる");
+	wait 300;
+                                     
+
+	CreateBalloon("スタッフセリフ◇そこは", 103, 315, 375, 245, 150, "PolyRect", 15, "<TYPE interval=90>そこは...　今回から<BR>いらないって");
+	wait 300;
+
+	Opaque("画像◇スタッフ39", 1000, 1000, false);
+	WaitAction("スタッフセリフ◇そこは");
+
+	wait 500;
+
+	CreateBalloon("スタッフセリフ◇別の", 104, 410, 477, 254, 135, "PolyRect", "invalid", 
+		"<TYPE interval=90>別のデータが...<BR>欲しいんだそうです");
+	WaitAction("スタッフセリフ◇別の");
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	CreateFrame("画像◇スタッフ腕41", 100, 460, 175, "I01/1-5-41.bmp");
+	Opaque("画像◇スタッフ腕41", 0, 0, false);
+
+
+	wait 300;
+
+
+/*
+	Opaque("画像◇スタッフ36", 500, 0, false);
+	Opaque("画像◇品藤正面37", 1000, 0, false);
+
+	Opaque("品藤セリフ*ここの", 300, 0, false);
+	Opaque("スタッフセリフ*そこは", 300, 0, false);
+	wait 300;
+
+	Opaque("品藤セリフ*抜け*", 300, 0, false);   
+	Opaque("スタッフセリフ*別の", 300, 0, false);
+	wait 300;
+
+*/
+
+	Delete("*セリフ*");
+	Delete("画像◇スタッフ*36");
+	Delete("画像◇品藤正面37");
+	Delete("画像◇スタッフ*39");
+	wait 100;
+	
+	CreateBalloon("スタッフセリフ◇僕らにも", 106, 488, 63, 270, 160, "PolyRect", "invalid", 
+		"<TYPE interval=80>こっちにも<BR>何のデータか..ほとんど<BR>分からないんです");
+	
+	HermiteMoveEx( "画像◇データ38", 3000, ( 450, 40 ){ -80, 100 }( 150, 130 ){ -200, 0 }, false, "DecSin" );
+	
+	wait 300;
+	
+	Opaque("画像◇スタッフ腕41", 500, 1000, false);
+	WaitAction("スタッフセリフ◇僕らにも");
+
+
+	CreateBalloon("スタッフセリフ◇言われた", 106, 576, 215, 230, 135, "PolyRect", "invalid", 
+		"<TYPE interval=80>言われた通り..<BR>やるだけですよ");
+	wait 300;
+
+	WaitAction("スタッフセリフ◇言われた");
+	
+	wait 300;
+	
+	WaitAction("画像◇データ38");
+
+	CreateBalloon("品藤セリフ◇そうなの", 107, 56, 320, 220, 140, "Ellipse", "invalid", "そうなの<TYPE interval=50>･･････");
+	wait 300;
+
+	Opaque("画像◇品藤正面40", 500, 1000, false);
+	WaitAction("品藤セリフ◇そうなの");
+
+
+	wait 300;
+
+
+	
+
+	WaitKey();
+
+	
+
+
+	CreateFrame("画像◇品藤正面42", 100, 110, 77, "I01/1-5-42a.bmp");
+	Opaque("画像◇品藤正面42", 0, 0, false);
+
+	CreateFrame("画像◇スタッフ顔43", 100, 490, 260, "I01/1-5-43a.bmp");
+	Opaque("画像◇スタッフ顔43", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("*セリフ*", 200, 0, false);
+	Opaque("画像*", 300, 0, true);
+
+
+	Delete("画像◇スタッフ腕41");
+	Delete("画像◇データ38");
+	Delete("*セリフ*");
+
+
+
+	CreateBalloon("品藤セリフ◇わかった", 107, 325, 63, 215, 120, "Ellipse", 223, "<TYPE interval=70>分かったわ");
+	wait 300;
+	
+	Opaque("画像◇品藤正面42", 800, 1000, false);
+	WaitAction("品藤セリフ◇わかった");
+	
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇ありがとう", 107, 413, 137, 218, 110, "Ellipse", "invalid", "<TYPE interval=80>ありがとう");
+	WaitAction("品藤セリフ◇ありがとう");
+
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇ごめんね", 107, 325, 276, 185, 105, "Ellipse", "invalid", "ごめんね");
+	WaitAction("品藤セリフ◇ごめんね");
+
+	wait 400;
+	
+
+	CreateBalloon("スタッフセリフ◇いえ", 107, 644, 413, 165, 104, "PolyRect", "invalid", "いえ");
+	wait 300;
+
+	MoveEx("画像◇スタッフ顔43", 300, 510, @0, false,"Dec3");
+	Opaque("画像◇スタッフ顔43", 300, 1000, false);
+	WaitAction("スタッフセリフ◇いえ");
+
+	/*
+	CreateBalloonEx("書き文字◇ドキ", 107, 667, 208, 116, 85, "PolyRect", "invalid", "<IMG src=\"Image4/doki06.png\">", "None", "clear", "clear");
+	WaitAction("書き文字◇ドキ");
+	*/
+
+	wait 500;
+
+                                              
+	
+
+	WaitKey();
+
+	
+
+	wait 300;
+
+
+	Opaque("*セリフ*わかった", 300, 0, false);
+	Opaque("*セリフ*ありがとう", 300, 0, false);
+	Opaque("*セリフ*ごめんね", 300, 0, false);
+	Opaque("*セリフ*いえ", 300, 0, true);
+
+	Opaque("画像*", 1000, 0, false);
+	Delete("*セリフ*");
+
+	CreateFrame("画像◇廊下44", 100, 35, 0, "I01/1-5-44.bmp");
+	Opaque("画像◇廊下44", 0, 0, false);
+
+	CreateFrame("画像◇品藤横顔45", 100, 427, 177, "I01/1-5-45.bmp");
+	Opaque("画像◇品藤横顔45", 0, 0, false);
+
+
+	wait 500;
+
+	MoveEx("画像◇廊下44", 2000, @0, 35, false,"AccSig");
+	Opaque("画像◇廊下44", 500, 1000, true);
+
+	//SE: 携帯電話の着信音
+	SoundPlayEx( SE0, "K/携帯着信.wav", 1000, -200, 1000, false );
+	WaitPlay( SE0 );
+	
+	CreateBalloon("品藤セリフ◇あ", 107, 640, 100, 140, 100, "Ellipse", "invalid", "あ");
+	WaitAction("品藤セリフ◇あ");
+	
+	wait 100;
+
+	SoundPlayEx( SE0, "K/携帯操作音.wav", 1000, 0, 1000, false );
+	WaitPlay( SE0 );
+	
+	Opaque("画像◇品藤横顔45", 500, 1000, false);
+	wait 600;
+	
+	CreateBalloon("品藤セリフ◇はい", 107, 287, 310, 160, 107, "Ellipse", 20, "はい");
+	WaitAction("品藤セリフ◇はい");
+
+
+	CreateBalloon("品藤セリフ◇もし", 107, 322, 377, 223, 115, "Ellipse", "invalid", "<TYPE interval=90>もしもし</TYPE><TYPE interval=70>･･････");
+	WaitAction("品藤セリフ◇もし");
+
+
+
+	wait 300;
+                     
+	
+
+	WaitKey();
+
+	
+
+	wait 300;
+
+
+	SoundVolume( BGM0, 7000, 0 );
+
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像*", 500, 0, false);
+
+	CreateColorEx("白", -5, 0, 0, 800, 600, "white", "Add");
+	Opaque( "白", 0, 0, false );
+	Opaque( "白", 2000, 1000, true );
+	
+	wait 2000;
+
+	SoundStop( SE1 );
+	SoundStop( BGM0 );
+	
+	Delete("*");
+
+
+
+}
+

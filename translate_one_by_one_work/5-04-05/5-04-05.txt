@@ -1,0 +1,448 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+
+	CreateColor("白", -15, 0, 0, 800, 600,"white");
+
+	//変更（↓BGMストップなし、SE追加）
+	//追加
+	//SoundStop( BGM0 );
+	SoundPlayEx( SE0, "K/自動ドアあく.wav", 950, -1000, 1000, false );
+	WaitPlay( SE0 );
+	SoundVolume( SE0 , 3000, 0);
+
+	//研究所のドア付近から顔だけを覗かせる透花
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/passage.bmp");
+	Opaque("背景", 0, 0, false);
+
+	CreateFrameEx("画像◇透花31", 101, 0, 200, "I05/5-4-31.bmp","Fade", #886644, 5);
+	Opaque("画像◇透花31", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川32", 101, 490, 0, "I05/5-4-32.bmp","Fade", #886644, 5);
+	Opaque("画像◇津名川32", 0, 0, false);
+
+	wait 1000;
+
+
+	//変更
+	SoundPlayEx( BGM1, "M/BGM_08.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM1, 4000, 950);
+
+
+	CreateBalloon("透花セリフ◇御主人様", 110, 135, 110, 215, 113, "Ellipse", 255, "<TYPE interval=67>御主人様");
+	wait 300;
+
+	Opaque("画像◇透花31", 500, 1000, false);
+	WaitEffect("透花セリフ◇*");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇ああ", 110, 315, 187, 232, 125, "PolyRect", 0, "<TYPE interval=7>ああ　.透花か...<BR>テストは？");
+	wait 300;
+
+	Opaque("画像◇津名川32", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("透花セリフ◇終わり", 110, 232, 382, 200, 105, "Ellipse", 170, "<TYPE interval=86>終わりました");
+	WaitEffect("透花セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇ご苦労", 110, 433, 365, 195, 103, "PolyRect", 75, "<TYPE interval=77>ご苦労様");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("透花セリフ◇御主人様", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ああ", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇終わり", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ご苦労", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇エマと", 110, 295, 72, 225, 120, "PolyRect", 350, "<TYPE interval=75>エマと沙友は？");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("透花セリフ◇エマは", 110, 213, 180,310, 148, "Dumpling", 210, 
+	"<TYPE interval=66>エマは納得が<BR>いかないって言って..<BR>もう一度やってます");
+	WaitEffect("透花セリフ◇*");
+	wait 500;
+
+	CreateBalloon("透花セリフ◇沙友は", 110, 280, 290,290, 140, "Dumpling", invalid, "<TYPE interval=57>沙友はそれに..楽しそうに<BR>付き添っています");
+	WaitEffect("透花セリフ◇沙友は");
+	wait 400;
+	
+	CreateBalloon("透花セリフ◇呼んで", 110, 180, 470, 240, 113, "Dumpling", 150, "<TYPE interval=77>呼んで来ますか？");
+	WaitEffect("透花セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+
+	CreateFrameEx("画像◇透花36", 101, 70, 210, "I05/5-4-36.bmp","Fade", #886644, 5);
+	Opaque("画像◇透花36", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川35", 101, 480, 75, "I05/5-4-35.bmp","Fade", #886644, 5);
+	Opaque("画像◇津名川35", 0, 0, false);
+
+
+	wait 300;
+
+	Opaque("津名川セリフ◇エマと", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇エマは", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇沙友は", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇呼んで", 200, 0, true);
+	Opaque("画像◇津名川32", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇津名川32");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇いや", 110, 195, 60, 204, 105, "PolyRect", invalid, "<TYPE interval=80>いや　..いいよ");
+	wait 300;
+
+	Opaque("画像◇津名川35", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇自発的", 110, 250, 145, 290, 140, "PolyRect", 0, "<TYPE interval=65>自発的な行動は...<BR>阻害したくは無いしね");
+	WaitEffect("津名川セリフ◇*");
+
+	Opaque("画像◇透花31", 300, 0, true);
+	wait 300;
+
+	CreateBalloon("透花セリフ◇はい", 110, 257, 387, 160, 95, "Ellipse", 180, "<TYPE interval=67>はい");
+	wait 300;
+
+	Opaque("画像◇透花36", 500, 1000, false);
+	WaitEffect("透花セリフ◇はい");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateColor("黒", 101, 0, 0, 800, 600,"black");
+	Opaque("黒", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇いや", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇自発的", 300, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇はい", 300, 0, true);
+	Opaque("画像◇津名川35", 500, 0, false);
+	Opaque("画像◇透花36", 500, 0, true);
+	Delete("画像◇津名川35");
+	Delete("画像◇透花31");
+	Delete("画像◇透花361");
+	Delete("*セ*");
+	wait 100;
+
+	Opaque("黒", 1500, 1000, true);
+	//透花と廊下を歩きながら会話。
+	Opaque("背景", 0, 1000, false);
+	DrawEffect("黒", 2000, "CurtainRight", 0, 1000);
+	Opaque("黒", 2500, 1000, true);
+	Delete("黒");
+
+
+	//変更（↓頭に位置移動、ここはなし）
+	//追加
+	//SoundPlayEx( BGM1, "M/BGM_08.ogg", 800, 0, 1000, true );
+	//SoundVolume( BGM1, 4000, 950);
+
+
+	CreateBalloon("津名川セリフ◇透花", 110, 455, 272, 245, 117, "PolyRect",invalid, "<TYPE interval=77>透花はどうだった？");
+	wait 300;
+
+	Opaque("画像◇津名川37", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+	
+	CreateBalloon("透花セリフ◇いつも", 110, 220, 395, 248, 125, "Ellipse", invalid, "<TYPE interval=67>いつも通りに<BR>やれたと思います");
+	wait 300;
+
+	Opaque("画像◇透花38", 500, 1000, false);
+	WaitEffect("透花セリフ◇いつも");
+
+	wait 500;
+
+	WaitKey();
+
+  	CreateFrameEx("画像◇背景×", 100,420, 120, "I05/5-4-xxx.bmp","Shadow", gray, 6);
+	Opaque("画像◇背景×", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇透花", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇いつも", 200, 0, true);
+	Opaque("画像◇透花38", 300, 0, true);
+	Delete("画像◇透花38");
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇う", 110, 465, 73, 297, 142, "PolyRect", invalid, 
+	"<TYPE interval=80>うん....<BR>この前もそうだけど");
+	wait 300;
+
+	Opaque("画像◇背景×", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇研究", 110, 160, 205, 310, 133, "PolyRect", invalid, 
+	"<TYPE interval=67>研究員たちもみんな<BR>...透花のことを誉めていたよ");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇一番安定", 110, 410, 328, 267, 130, "PolyRect", invalid, "<TYPE interval=65>一番安定しているって");
+	WaitEffect("津名川セリフ◇一番安定");
+
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇安定", 110, 323, 437, 295, 135, "PolyRect", invalid, "<TYPE interval=55>安定しているって言うのは..<BR>大切なことなんだ");
+	WaitEffect("津名川セリフ◇安定");
+
+
+	wait 500;
+
+	WaitKey();
+
+
+	CreateFrameEx("画像◇津名川39", 100, 80, 0, "I05/5-4-39.bmp","Fade", #886644, 5);
+	Opaque("画像◇津名川39", 0, 0, false);
+
+
+	CreateFrameEx("画像◇透花40", 101, 460, 260, "I05/5-4-40.bmp","Fade", #886644, 5);
+	Opaque("画像◇透花40", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇う", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇研究", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇一番安定", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇安定", 200, 0, false);
+	Opaque("画像◇背景×", 300, 0, true);
+	Delete("画像◇背景×");
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloon("透花セリフ◇御主人様は", 110, 452, 167, 240, 130, "Ellipse", 300, 
+	"<TYPE interval=65>御主人様は<TYPE interval=60>･･･</TYPE><BR>...どうです？");
+	wait 300;
+
+	Opaque("画像◇透花40", 300, 1000, false);
+	WaitEffect("透花セリフ◇御主人様は");
+
+	wait 200;
+	
+	CreateBalloon("津名川セリフ◇ん？", 110, 250, 312, 180, 100, "PolyRect", 110, "ん？");
+	wait 300;
+
+	Opaque("画像◇津名川39", 500, 1000, false);
+	WaitEffect("津名川セリフ◇ん？");
+
+	wait 400;
+
+	CreateBalloon("透花セリフ◇私が", 110, 315, 425, 280, 140, "Ellipse", 50, 
+	"私が<TYPE interval=40>･･････</TYPE><TYPE interval=57><BR>よく出来たと<BR>思いますか？");
+	WaitEffect("透花セリフ◇私が");
+
+	wait 500;
+
+	WaitKey();
+    
+	CreateColor( "黒", 200, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+
+	wait 300;
+
+
+	Opaque("透花セリフ◇御主人様は", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ん？", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇私が", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇透花はよく", 110, 345, 120, 250, 130, "PolyRect", 180, "<TYPE interval=67>透花はよく<BR>..頑張っているよ");
+	WaitEffect("津名川セリフ◇透花はよく");
+	wait 1000;
+
+	Opaque( "黒", 1000, 250, true );
+	//選択肢
+	CreateBalloonBie( "選択肢◇自慢の娘", 201, 222, 270, 260, 130, "PolyRect", invalid, "<TYPE interval=0><FONT color=red>自慢の娘さ</FONT>" );
+	CreateBalloonBie( "選択肢◇自慢の弟子", 201, 50, 387, 260, 130, "PolyRect", invalid, "<TYPE interval=0><FONT color=red>自慢の弟子さ</FONT>" );
+	CreateBalloonBie( "選択肢◇自慢のパートナー", 201, 363, 440, 260, 130, "PolyRect", invalid, "<TYPE interval=0><FONT color=red>自慢のパートナーさ</FONT>" );
+
+	Request( "選択肢*", "Show");
+	Request( "選択肢*", "Soft" );
+	Opaque( "選択肢*", 0, 0, false );
+	Opaque( "選択肢*", 800, 1000, true );
+	
+	select
+	{
+
+
+		case "選択肢◇自慢の娘":
+		{
+
+			Opaque("*セリフ*", 300, 0, false);
+			Opaque("画*", 500, 0, true);
+			Opaque("黒", 1000, 0, true);
+
+			//透花好感度フラグ　プラス1
+			Operate( @111 += 1 );
+			call 自慢の娘;
+		}
+
+
+
+		case "選択肢◇自慢の弟子":
+		{
+
+			Opaque("*セリフ*", 300, 0, false);
+			Opaque("画*", 500, 0, true);
+			Opaque("黒", 1000, 0, true);
+
+
+			call 自慢の弟子;
+		}
+
+
+
+		case "選択肢◇自慢のパートナー":
+		{
+
+			Opaque("*セリフ*", 300, 0, false);
+			Opaque("画*", 500, 0, true);
+			Opaque("黒", 1000, 0, true);
+
+			//透花好感度フラグ　プラス2
+			Operate( @111 += 2 );
+			call 自慢のパートナー;
+		}
+	}
+
+
+	//追加
+	SoundVolume( BGM1, 8000, 0);
+
+
+	Opaque("画像*", 500, 0, false);
+	Opaque("*セリフ*", 500, 0, true);
+	Delete("画像*");
+	Delete("*セ*");
+	wait 500;
+	Delete("*");
+
+}
+
+//選択後=========================================
+page 自慢の娘
+{
+
+	CreateFrameEx("画像◇透花42", 101, 520, 180, "I05/5-4-42.bmp","Fade", #886644, 5);
+	Opaque("画像◇透花42", 0, 0, false);
+
+	wait 500;
+
+	CreateBalloon("透花セリフ◇ふふ", 110, 400, 350, 155, 95, "Ellipse", 0, "ふふ");
+	wait 300;
+
+	Opaque("画像◇透花42", 500, 1000, false);
+	WaitEffect("透花セリフ◇ふふ");
+
+	wait 300;
+	
+	CreateBalloon("透花セリフ◇そうですか", 110, 435, 442, 210, 110, "Ellipse", invalid, "そうですか<TYPE interval=60>･･･");
+	WaitEffect("透花セリフ◇そうですか");
+
+	wait 500;
+
+	WaitKey();
+	
+	}
+	
+//選択後========================================
+page 自慢の弟子
+{
+
+	CreateFrameEx("画像◇透花43", 101, 500, 180, "I05/5-4-43.bmp","Fade", #886644, 5);
+	Opaque("画像◇透花43", 0, 0, false);
+
+	wait 500;
+	
+	CreateBalloon("透花セリフ◇そう…", 110, 395, 380, 240, 110, "Ellipse", 55, "<FONT size=15><TYPE interval=60>そう<TYPE interval=40>･･･<BR></TYPE>ですか");
+	wait 400;
+
+	Opaque("画像◇透花43", 500, 1000, false);
+	WaitEffect("透花セリフ◇*");
+
+	wait 500;
+	
+	CreateBalloon("透花セリフ◇…", 110, 520, 483, 175, 90, "Ellipse", invalid, "<FONT size=15>･･････");
+	WaitEffect("透花セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+	
+	
+}
+
+//選択後======================================
+page 自慢のパートナー
+{
+
+
+	CreateFrameEx("画像◇透花44", 101, 445, 155, "I05/5-4-44.bmp","Fade", #886644, 5);
+	Opaque("画像◇透花44", 0, 0, false);
+	
+	wait 500;
+	
+	CreateBalloon("透花セリフ◇パートナー", 110, 266, 312, 233, 95, "Ellipse", 0, "パートナー<TYPE interval=60>････");
+	wait 300;
+
+	Opaque("画像◇透花44", 500, 1000, false);
+	WaitEffect("透花セリフ◇*");
+
+	wait 400;
+	
+	CreateBalloon("透花セリフ◇えへ", 110, 455, 410, 153, 83, "Ellipse", invalid, "<TYPE interval=50><FONT size=15>えへ");
+	WaitEffect("透花セリフ◇*");
+	wait 500;
+
+	WaitKey();
+	
+}
+
+//=========================================

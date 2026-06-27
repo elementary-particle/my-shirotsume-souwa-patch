@@ -1,0 +1,127 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// 15．倖、ステラ、そして透花。
+	CreateColor( "back", 0, 0, 0, 800, 600, #000000 );
+	SetBaseTextInterval( 70 );
+
+	SoundContinueEx( BGM0, "M/BGM_03.ogg", 950, 0, 1000, true );
+
+	CreateWindow("背景①窓", 100, 0, 250, 800, 160, true);
+//	CreateOutlineEx("背景①窓枠", 100, 0, 250, 180, 350, "Fade", #ffffff, 8);
+	CreateImage("背景①窓/背景", 100, -200, 0, "I07/7-15-1.bmp");
+	Opaque("背景①窓*", 0, 0, false);
+
+	CreateBalloonEx( "津名川セリフ◇誰の", 101, 75, 35, 285, 93, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>究竟用的DNA。" ,"None", clear, gray);
+
+	CreateBalloonEx( "津名川セリフ◇僕に", 101, 75, 85, 330, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>我来，<BR>……是个其棘手的。" ,"None", clear, gray);
+
+	CreateBalloonEx( "津名川セリフ◇エクストラ", 101, 266, 440, 415, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>Extra的能力……<BR>在很大程度上受其左右。" ,"None", clear, gray);
+
+	Request("*セ*","Erase");
+
+	wait 1000;
+
+	//モノローグ
+
+	Opaque("背景①窓*",1000, 1000, false);
+	Move("背景①窓/背景", 9500, @200, @0, false);
+
+
+
+	Request("津名川セリフ◇誰の","Enter");
+	WaitAction("*セ*");
+
+	wait 800;
+
+
+	Request("津名川セリフ◇僕に","Enter");
+	WaitAction("*セ*");
+
+	wait 800;
+	
+
+	Request("津名川セリフ◇エクストラ","Enter");
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+
+
+	wait 100;
+
+	Opaque("*セリフ*", 500, 0, true);
+	Delete("*セリフ*");
+	wait 200;
+
+	CreateBalloonEx( "津名川セリフ◇エレン", 101, 332, 17, 340, 135, "StrainRect", invalid,	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>艾……似乎用了<BR>最秀的基因。" ,"None", clear, gray);
+
+
+	CreateBalloonEx( "津名川セリフ◇しかし", 101, 322, 100, 472, 143, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>可是，真的……凭……<BR>就去基因，真的好。","None", clear, gray );
+
+
+	CreateBalloonEx( "津名川セリフ◇僕は", 101, 112, 440, 330, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>我真的能把那个Extra……<BR>当作“人”……来待。" ,"None", clear, gray );
+
+	Request("*セリフ*","Erase");
+	wait 200;
+
+	Request("津名川セリフ◇エレン","Enter");
+	WaitAction("*セ*");
+
+	wait 800;
+
+	Request("津名川セリフ◇しかし","Enter");
+	WaitAction("*セ*");
+
+	wait 800;
+
+	Request("津名川セリフ◇僕は","Enter");
+	WaitAction("*セ*");
+
+	wait 400;
+
+	WaitKey();
+                                                           
+	CreateFrameEx("画像◇背景②", 100, 280, 260, "I07/7-15-2.bmp", "Shadow", gray,6);
+	CreateEffect("画像◇背景②/ノイズ", 110, 0, 0, 200,300, "LightNoise");
+	Opaque("画像◇背景②", 0, 0, false);
+
+	wait 400;
+
+
+	Opaque("*セリフ*", 500, 0, true);
+	Opaque("*窓*", 800, 0, true);
+	Delete("*セ*");
+	wait 300;
+
+	CreateBalloon( "津名川セリフ◇僕は命", 101, 170, 60, 434, 173, "Mist", invalid, 
+	"<TYPE style=Fade interval=80>也我只是在玩弄生命<BR>而已。" );
+	Request("津名川セリフ◇僕は命","Enter");
+	wait 300;
+
+	Opaque("画像◇背景②", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	wait 300;
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像◇*", 300, 0, true);
+	wait 1000;
+
+	Delete( "*" );
+}

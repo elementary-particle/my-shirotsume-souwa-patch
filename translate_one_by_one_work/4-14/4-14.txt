@@ -1,0 +1,349 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// １４．筒井さんの店③
+	
+	SetBaseTextInterval( 60 );
+
+	CreateColor( "背", -20, 0, 0, 800, 600, "black" );
+
+// 背景指定
+
+	CreateImage("背景", -10, 0, 0, "B/tutui2.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+
+// １段落準備
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_11.ogg", 950, 0, 1000, true );
+
+	wait 1000;
+	
+	CreateWindow( "筒井", 100, 100, 80, 400, 300, true );
+	CreateImage( "筒井/Image", 98, 0, 0, "I04/4-14-1a.bmp" );
+	CreateOutlineEx("筒井枠", 100, 100, 80, 400, 220, "Fade", white, 8);
+
+	Opaque("筒井*", 0, 0, false);
+	Opaque("筒井*", 500, 1000, false);
+	Move( "筒井/Image", 3000, @-56, @0, false );
+
+	wait 500;
+
+	CreateBalloon( "筒井セリフ◇なにか", 101, 370, 50, 260, 120, "FlickerEllipse", 220, "なにか<BR>見つかったかい" );
+	WaitAction("*");
+
+	wait 500;
+
+	CreateFrame( "倉巳", 100, 540, 300, "I04/4-14-2.bmp" );
+	Opaque("倉巳", 0, 0, false);
+	Opaque("倉巳", 500, 1000, false);
+
+	CreateBalloon( "倉巳セリフ◇えあ", 101, 320, 420, 250, 110, "Ellipse", invalid, "え　..あ　..<BR>すみません" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	CreateFrameEx( "本", 100, 120, 60, "I04/4-14-3.bmp", "Fade", #886644, 8 );
+	Opaque("本", 0, 0, false);
+
+	wait 300;
+
+	Opaque( "*なにか", 300, 0, false );
+	wait 50;
+	Opaque( "*えあ", 300, 0, true );
+	
+	Opaque( "倉巳", 300, 0, false );
+	Opaque( "筒井*", 300, 0, false );
+	Opaque( "枠*", 300, 0, true );
+	
+	Delete( "倉巳*" );
+	Delete( "筒井*" );
+	Delete( "枠");
+
+
+
+	CreateBalloon( "倉巳セリフ◇こんなに", 101, 480, 150, 200, 120, "Ellipse", invalid, 
+	"こんな<BR>広げちゃって" );
+	wait 300;
+
+	Opaque("本", 500, 1000, false);
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon( "倉巳セリフ◇つい", 101, 530, 230, 200, 110, "Ellipse", invalid, 
+	"つい<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("倉巳セリフ◇小さい", 101, 215, 342, 380, 150, "Ellipse", invalid, 
+	"小さい頃に読んだ本が結構あって,<BR>なんか　..懐かしくて" );
+	WaitAction("*");
+
+	wait 400;
+	WaitKey();
+	wait 400;
+
+	Opaque( "*こんなに", 300, 0, false );
+	wait 50;
+	Opaque( "*つい", 300, 0, false );
+	wait 50;
+	Opaque( "*小さい", 300, 0, true );
+	Delete( "倉巳*" );
+
+	CreateBalloon( "筒井セリフ◇ほお？", 101, 490, 195, 200, 110, "FlickerEllipse", invalid, "ほお？" );
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon( "筒井セリフ◇ゲーテ", 101, 450, 270, 340, 150, "FlickerEllipse", invalid, 
+	"ゲーテにシェークスピア,<BR>なかなかいい趣味じゃないか");
+	WaitAction("*");
+
+	wait 1000;
+
+	//追加
+	SoundPlayEx( SE0, "K/スプーンカチャカチャ.wav", 950, 0, 1000, false );
+	wait 500;
+
+	CreateFrameEx( "コーヒー", 100, 90, 390, "I04/4-14-4.bmp", "Fade", #886644, 8 );	
+	Opaque("コーヒー", 0, 0, false);
+
+	CreateBalloon("筒井セリフ◇コーヒー", 101, 290, 420, 250, 110, "Ellipse", invalid, "コーヒー　..<BR>飲むかい？");
+	wait 300;
+
+	Opaque("コーヒー", 500, 1000, false);
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*ほお？", 300, 0, false );
+	wait 50;
+	Opaque( "*ゲーテ", 300, 0, false );
+	wait 50;
+	Opaque( "筒井セリフ*", 300, 0, true );
+
+	Opaque( "筒井", 300, 0, false );
+	Opaque( "本", 300, 0, true );
+
+	Delete( "筒井*" );
+	Delete( "本" );
+
+	CreateFrame( "倉巳", 100, 545, 40, "I04/4-14-2.bmp" );
+	Opaque("倉巳", 0, 0, false);
+	Opaque("倉巳", 500, 1000, false);
+
+	MoveEx( "コーヒー", 2500, 500, 320, false, "Dec2" );
+
+	wait 1000;
+
+	CreateBalloon( "倉巳セリフ◇あはい", 101, 322, 27, 265, 135, "Ellipse", 330, 
+	"あ　..はい,<BR><TYPE interval=30>･･････</TYPE>どうも" );
+	WaitAction("*");
+
+	wait 200;
+
+	CreateBalloon( "倉巳セリフ◇ジジィ", 101, 82, 138, 300, 140, "FlickerRect", "invalid", 
+	"このジジィ　..案外<BR>やり手なのかもな" );
+	WaitAction("*");
+
+	wait 500;
+
+	CreateBalloon( "倉巳セリフ◇まいっか", 101, 190, 275, 300, 110, "FlickerRect", "invalid", 
+	"<TYPE interval=30>･･････</TYPE>ま　..いっか<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 200;
+	
+	WaitKey();
+	wait 400;	
+
+	Opaque( "*あはい", 300, 0, false );
+	wait 50;
+	Opaque( "*ジジィ", 300, 0, false );
+	wait 50;
+	Opaque( "*まいっか", 300, 0, true );
+
+	Opaque( "倉巳", 300, 0, false );
+	Opaque( "コーヒー", 300, 0, true );
+	
+	Delete( "倉巳*" );
+	Delete( "コーヒー" );
+	
+	CreateFrame( "筒井", 100, 0, 60, "I04/4-14-5.bmp" );
+	Opaque("筒井", 0, 0, false);
+	Opaque("筒井", 500, 1000, false);
+	
+	wait 500;
+		
+	CreateBalloon( "筒井セリフ◇最近", 101, 25, 305, 325, 120, "FlickerEllipse", 70, 
+	"最近の若者にしては珍しい" );
+	WaitAction( "*" );
+
+	wait 200;
+	
+	CreateBalloon( "倉巳セリフ◇まいったな", 101, 435, 65, 330, 145, "Ellipse", invalid, 
+	"まいったな<TYPE interval=30>･･････</TYPE>...<BR>昔はこれでも文学少年<BR>だったんですよ" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "倉巳セリフ◇それで", 101, 495, 170, 343, 145, "Ellipse", invalid, 
+	"それで<BR>モノ書きを目指してたのが<BR>..なんだかんだで" );
+	WaitAction( "*" );
+
+	wait 300;
+
+	CreateBalloon( "倉巳セリフ◇今じゃ", 101, 352, 320, 380, 157, "Ellipse", invalid, 
+	"今じゃ.食うのがやっとの<BR>..馬鹿みたいな仕事をして<TYPE interval=30>･･････" );
+	WaitAction( "*" );
+
+	wait 200;
+	
+	CreateBalloon( "倉巳セリフ◇邪魔な", 101, 270, 427, 392, 170, "Ellipse", invalid, 
+	"邪魔なだけのプライドですけど,..<BR>それを作ってくれた本には<BR>むしろ感謝してるんです" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 300;
+	
+	Opaque( "*最近", 300, 0, false );
+	wait 50;
+	Opaque( "*まいったな", 300, 0, false );
+	wait 50;
+	Opaque( "*それで", 300, 0, false );
+	wait 50;
+	Opaque( "*今じゃ", 300, 0, false );
+	wait 50;
+	Opaque( "*邪魔な", 300, 0, true );
+
+	Opaque( "倉巳*", 300, 0, true );
+	
+	Delete( "倉巳*" );
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "筒井セリフ◇誇りなんて", 101, 35, 245, 310, 140, "FlickerEllipse", 75, 
+	"誇りなんて人から貰える<BR>ものじゃないんだ" );
+	WaitAction( "*" );
+
+	wait 400;
+
+	CreateBalloon( "筒井セリフ◇大事に", 101, 66, 343, 250, 110, "FlickerEllipse", invalid, "大事にするがいいよ" );
+	WaitAction( "*" );
+
+	wait 300;
+
+	CreateBalloon("倉巳セリフ◇結果は", 101, 380, 210, 280, 130, "Ellipse", 120, 
+	"結果は後から<BR>ついてくる<WAIT time=150>なんて" );
+	WaitAction( "*" );
+	
+	wait 100;
+
+	CreateBalloon( "倉巳セリフ◇負け犬", 101, 510, 300, 320, 140, "Ellipse", invalid, 
+	"負け犬の遠吠えみたいな<BR>セリフも嫌なんですけどね" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque( "*誇りなんて", 300, 0, false );
+	wait 50;
+	Opaque( "*大事に", 300, 0, false );
+	wait 50;
+	Opaque( "*結果は", 300, 0, false );
+	wait 50;
+	Opaque( "*負け犬", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "倉巳セリフ◇まあ", 101, 355, 145, 400, 140, "Ellipse", 120, 
+	"まあ　..どうせ捨てられやしないし..<BR>うまく生きられるわけでもないんで" );
+	WaitAction( "*" );
+	
+	wait 600;
+
+	CreateBalloon( "倉巳セリフ◇そういう", 101, 465, 240, 330, 140, "Ellipse", invalid, 
+	"そういう馬鹿なプライドを<BR>墓場まで持っていきますよ" );
+	WaitAction( "*" );
+
+	wait 800;
+
+	CreateBalloon("筒井セリフ◇筋が", 101, 62, 305, 240, 110, "FlickerEllipse", 75, "筋が通っているな" );
+	WaitAction( "*" );
+
+	wait 800;
+
+	CreateBalloon( "筒井セリフ◇人の", 101, 100, 370, 300, 140, "FlickerEllipse", invalid, 
+	"人の美しさってのは<BR>誇りから生まれる" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*まあ", 300, 0, false );
+	wait 50;
+	Opaque( "*そういう", 300, 0, false );
+	wait 50;
+	Opaque( "*筋が", 300, 0, false );
+	wait 50;
+	Opaque( "*人の", 300, 0, true );
+	
+	Delete( "倉巳*" );
+	Delete( "筒井セリフ*" );
+
+	CreateBalloon( "筒井セリフ◇あんたが", 101, 2, 250, 320, 160, "FlickerEllipse", 60, 
+	"あんたがどんな人間かは<BR>まるで知らんが<BR><WAIT time=600>少なくとも醜くは無いよ" );
+	WaitAction( "*" );
+
+	wait 200;
+
+	CreateFrame( "倉巳", 100, 440, 320, "I04/4-14-6.bmp" );
+	Opaque("倉巳", 0, 0, false);
+	Opaque("倉巳", 500, 1000, false);
+
+	CreateBalloon( "倉巳セリフ◇そりゃ", 101, 495, 145, 200, 110, "Ellipse", invalid, 
+	"そりゃ<TYPE interval=30>･･････" );
+	WaitAction( "*" );
+	
+	wait 300;
+
+	CreateBalloon( "倉巳セリフ◇最高の", 101, 540, 210, 250, 140, "Ellipse", 240, 
+	"<TYPE interval=30>･･････</TYPE>最高の<BR>誉め言葉ですよ" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+
+	CreateColor( "白", -20, 0, 0, 800, 600, "white" );
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0,true);
+	Opaque("倉巳", 800, 0, false);
+	Opaque("筒井", 800, 0, false);	
+	Opaque("背景", 2000, 0, false);	
+	//追加
+	SoundVolume( BGM0, 6000, 0 );
+	wait 2000;
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

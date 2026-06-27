@@ -1,0 +1,167 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	
+	//23.バベルの塔建設。デュラと老人
+	CreateColor("black", -15, 0, 0, 800, 600, black);
+	SetBaseTextInterval( 90 );
+
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_04.ogg", 950, 0, 1000, true );
+	//SoundVolume( BGM0, 4000, 950 );
+	SoundStop( BGM1 );
+
+
+	CreateColorEx("black00", 110, 0, 0, 800, 600, "white", "Sub");
+
+	CreateWindow("グラ①窓", 99, 0, 100, 800, 300, true);
+	CreateImage("グラ①窓/グラ", 100, 0, -10, "I05/5-23-1a.bmp");
+	CreateImage("グラ①窓/鉄骨後", 100, -150, 0, "I05/5-23-1a.png");
+	CreateImage("グラ①窓/鉄骨前", 100, 450, 0, "I05/5-23-1b.png");
+	Opaque("グラ①窓*", 0, 0, false);
+
+	CreateBalloon("グラハムセリフ◇恐ろしい", 110, 450, 140, 250, 130, "Rock", invalid, "<TYPE interval=80 style=Fade>竟能想出如此可怕的……<BR>真是个可怕的男人");
+	Request("*セ*","Erase");
+
+	//バベルの塔製作中の現場にて。グラハム。
+	wait 2000;
+
+	Request("グラハムセリフ◇恐ろしい","Enter");
+	WaitEffect("グラハムセリフ◇*");
+
+	wait 800;
+
+//	WaitKey();
+
+	Opaque("グラハムセリフ◇恐ろしい", 800, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("グラハムセリフ◇こんな", 110, 255, 45, 380, 155, "Rock", invalid, 
+	"被置在地方，<BR>根本无从下手");
+
+	CreateBalloon("グラハムセリフ◇だが", 110, 465, 320, 273, 130, "Rock", invalid, "但万幸的是，<BR>……有");
+	Request("*セ*","Erase");
+
+	wait 500;
+
+ 	Opaque("グラ①窓*", 0, 1000, true);
+	Opaque("black00", 1000, 0, true);
+	Move("グラ①窓/グラ", 10000, -100, @0, false);
+	Move("グラ①窓/鉄骨後", 10000,@-40, @0, false);
+	wait 1000;
+
+
+	Request("グラハムセリフ◇こんな","Enter");
+	wait 300;
+
+	Opaque("グラ②窓*", 500, 1000, false);
+	WaitEffect("グラハムセリフ◇*");
+	wait 600;
+
+	Request("グラハムセリフ◇だが","Enter");
+	WaitEffect("グラハムセリフ◇だが");
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇グラ②", 100, 0, 300, "I05/5-23-2.bmp", "Fade", black, 8);
+	Opaque("画像◇グラ②", 0, 0, false);
+
+	wait 500;
+
+	Opaque("グラハムセリフ◇こんな", 500, 0, false);
+	wait 200;
+	Opaque("グラハムセリフ◇だが", 500, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("グラハムセリフ◇５年", 110, 275, 175, 200, 113, "Rock", invalid, 
+	"五年");
+
+	CreateBalloon("グラハムセリフ◇1年", 110, 415, 250, 210, 115, "Rock", invalid, 
+	"一年<TYPE interval=45>……");
+
+
+	CreateBalloon("グラハムセリフ◇そ", 110, 333,450, 290, 138, "Rock", invalid, 
+	"又或者……<BR>……可能只剩一天了");
+	Request("*セ*","Erase");
+
+	wait 300;
+
+	Request("グラハムセリフ◇５年","Enter");
+	Opaque("画像◇グラ②", 800, 1000, false);
+	WaitEffect("グラハムセリフ◇*");
+	wait 500;
+
+
+	Request("グラハムセリフ◇1年","Enter");
+	WaitEffect("グラハムセリフ◇*");
+	wait 600;
+
+
+	Request("グラハムセリフ◇そ","Enter");
+	WaitEffect("グラハムセリフ◇*");
+	wait 400;
+
+	WaitKey();
+	System( "DisableControl" );
+
+
+	wait 500;
+
+	Opaque("グラハムセリフ◇５年", 500, 0, false);
+	wait 200;
+	Opaque("グラハムセリフ◇1年", 500, 0, false);
+	wait 200;
+	Opaque("グラハムセリフ◇そ", 500, 0, true);
+	Opaque("black00", 2000, 1000, true);
+	Delete("グラ*");
+	Delete("画像◇*");
+	Delete("*セ*");
+
+
+	//追加
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/room2.bmp");
+	Opaque("black00", 2000, 0, false);
+
+
+
+	CreateFrameEx( "画像◇②", 100, 80, 315, "I05/5-23-11.bmp" , "Fade", #000000, 8);
+	Opaque("画像◇②", 0, 0, false);
+
+	CreateFrameEx( "画像◇①", 100, 320, 95, "I05/5-23-10.bmp" , "Fade", #000000, 8);
+	Opaque("画像◇①", 0, 0, false);
+	wait 2000;
+
+	Opaque("画像◇②", 1000, 1000, true);
+
+	CreateBalloon("セリフ◇こんな", 110, 180, 150, 282, 102, "Clay", 340, 
+	"……");
+	Request("セリフ*","Enter");
+	wait 400;
+
+	Opaque("画像◇①", 500, 1000, false);
+	WaitEffect("グラハムセリフ◇*");
+
+
+	SoundPlayEx( BGM1, "M/BGM_35.ogg", 1000, 0, 1000, false );
+
+	wait 2000;
+
+//	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 800, 0, true);
+	Opaque("black00", 3000, 1000, true);
+	wait 3000;
+	SoundStop( BGM0 );
+	Delete("*");
+}

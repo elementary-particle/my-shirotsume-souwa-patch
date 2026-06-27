@@ -1,0 +1,192 @@
+//8-20. 品藤の津名川を思っての行動
+
+#base_path "../"
+
+page Main
+{
+	SetBaseTextInterval( 60 );
+
+	// 背景指定
+	CreateColor( "背", -1, 0, 0, 800, 600, "white" );
+	CreateImage("背景", -1, 0, 0, "B/street4.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+
+	//♪BGM
+	//♪ガヤ
+	//変更
+	SoundContinueEx( SE0, "K/アーケード街２cut.wav", 600, 0, 1000, false );
+	SoundVolume( SE0, 3000, 950 );
+
+
+	wait 1000;
+
+ 	////////////////////////////////////////////////////////////////////////////////////
+	
+	// ♪ロッカーを開ける音
+
+	// ロッカーを開ける品藤
+	CreateFrameEx("CGロッカー", 10, 0, 350, "I08/8-20-1.bmp", "Fade", #000000A0, 8);
+	Opaque("CGロッカー",0,0,false);
+	Opaque("CGロッカー",1000,1000,false);
+	WaitAction("*");
+	
+	CreateBalloon("品藤セリフ◇最後の", 101, 231, 54, 267, 136, "Ellipse", invalid, 
+	"最後の大仕事<TYPE interval=30>･･･</TYPE>か<TYPE interval=30>･･･");
+	Request( "品藤セリフ◇最後の", "Erase" );
+
+	CreateOutlineEx("CG枠", 10, 90, 0, 230, 600, "Fade", #000000A0, 8);
+	CreateImage("CGたたずむ品藤", 20, 90, 0, "I08/8-20-2.bmp");
+	CreateImage("CGたたずむ品藤/ロッカー", 10, 0, 480, "I08/8-20-2b.png");
+	MoveEx("CGたたずむ品藤", 2500, @0, -88, false, "Linear");		//すんません。もったり好きなもんで
+	MoveEx("CGたたずむ品藤/ロッカー", 2500, @0, 518, false, "Linear");
+	// ずらし重ねなのでフェードが使えない…（＾＾；
+	
+	wait 1000;
+	
+	Request("品藤セリフ◇最後の","Enter");
+	WaitAction("*");
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Opaque("品藤セリフ◇最後の", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	wait 500;
+
+
+	CreateColor("白幕", 10, 0, 0, 800, 600, white);
+	Opaque("白幕", 0,0, false);
+	Opaque("白幕", 1000,1000, false);
+	WaitAction("*");
+
+
+	//変更
+	SoundVolume( SE0, 12000, 0 );
+
+
+	// 余計なもの削除
+	Delete("CGロッカー");
+	Delete("CG枠");
+	Delete("背景");
+	Delete("白幕");
+	CreateColor("白幕", -1, 0, 0, 800, 600, white); // 新背景
+	wait 500;
+
+	CreateText("品藤セリフ◇覚悟は", 101, 375, 155, 420, 160, 
+		"<FONT size=20>覚悟は<TYPE interval=30>･･･...</TYPE>ずっと前からできている<BR>,
+	彼を助けようと思った.あの日から<TYPE interval=30>･･･");
+	WaitAction("*");
+	wait 1500;
+	
+	CreateText("品藤セリフ◇これが", 101, 330, 261, 420, 160, 
+		"<FONT size=20>これがおそらく,最後になるだろう,..");
+	WaitAction("*");
+	wait 500;
+
+	CreateColor("白幕2", 30, 0, 0, 800, 600, white);
+	Opaque("白幕2", 0,0, false);
+	Opaque("白幕2", 1000,1000, false);
+
+	CreateText("品藤セリフ◇だけど良い", 101, 350, 290, 420, 160, 
+		"<FONT size=20>だけど良い　..,もう私には,時間さえも<BR>残されていないのだから");
+	WaitAction("*");
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Opaque("*セリフ*", 500, 0, false);
+	wait 500;
+	WaitAction("*");
+	Delete("*セリフ*");
+	Delete("CGたたずむ品藤");
+	Delete("白幕2");
+	wait 500;
+
+	// 血を吹く品藤
+	CreateWindow("CG品藤", 20, 150, 100, 350, 200, true);
+	CreateImage("CG品藤/Image", 0, 0, in_bottom, "I08/8-20-3.bmp");
+	Opaque("CG品藤",0,0,false);
+	Opaque("CG品藤",500,1000,false);
+	WaitAction("*");
+	ShakeMove("CG品藤/Image", 100, @0, @0, 0,0,4,0, false);
+	CreateBalloon("品藤セリフ◇ぐっ", 101, 328, 264, 144, 105, "NoiseEllipse", invalid, 
+	"ぐっ･･･");
+	Request("品藤セリフ◇ぐっ", "Enter");
+	WaitAction("*");
+	ShakeMove("品藤セリフ◇ぐっ", 100, @0, @0, 0,0,4,0, false);
+
+	HermiteMoveEx("CG品藤/Image", 2000, (0,-298){-200,0}(-48,-51){0,200}, true, "AccSig");
+	wait 1000;
+
+	CreateBalloon("品藤セリフ◇急がないと", 101, 380, 358, 280, 130, "Ellipse", invalid, 
+	"･･････急がないとね");
+	Request("品藤セリフ◇急がないと", "Enter");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("品藤セリフ◇ぐっ", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇急がないと", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	wait 500;
+
+	// 品藤の目
+	CreateImage("CG決意の品藤", 50, 0, 82, "I08/8-20-4.bmp");
+	Opaque("CG決意の品藤",0,0,false);
+	Opaque("CG決意の品藤",1000,1000,false);
+	WaitAction("*");
+	Delete("CG品藤");
+
+	// 背景暗く
+	CreateColor("黒幕", -1, 0, 0, 800, 600, black);
+	Opaque("黒幕",0,0,false);
+	Opaque("黒幕",1000,1000,false);
+	WaitAction("*");
+	wait 1000;
+
+	CreateBalloon("品藤セリフ◇さて", 101, 25, 45, 300, 140, "Ellipse", invalid, 
+	"さて行くわよ　,品藤聡美");
+	WaitAction("*");
+	wait 800;
+	
+	CreateBalloon("品藤セリフ◇エイプリル", 101, 380, 420, 300, 140, "Ellipse", invalid, 
+	"エイプリルは今日<BR>お休みなんだからね");
+	WaitAction("*");
+	
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+
+
+	//変更（なし）
+	wait 2000;
+	//SoundVolume( BGM0, 6000, 0 );
+
+
+	CreateColor( "黒色", 200, 0, 0, 800, 600, black );
+	Opaque( "黒色", 0, 0, false );
+	
+	Opaque( "黒色", 3000, 1000, true );
+	
+	// B.O.
+	/*
+	Opaque("CG決意の品藤", 3000, 0, false);
+	Opaque("品藤セリフ◇さて", 3000, 0, false);
+	Opaque("品藤セリフ◇エイプリル", 3000, 0, false);
+	WaitAction("*");
+	*/
+	//終了
+
+
+	//変更（↓なし）
+	//wait 1000;
+	//SoundStop( BGM0 );
+	SoundStop( SE0 );
+
+	Delete("*");
+}

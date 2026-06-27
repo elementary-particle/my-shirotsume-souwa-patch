@@ -1,0 +1,623 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+
+	// 13.　逃げる津名川
+	CreateColor( "back", -15, 0, 0, 800, 600, #000000 );
+	SetBaseTextInterval( 70 );
+
+	CreateColorEx( "bo", 101, 0, 0, 800, 600, #ffffff ,"Sub");
+
+	//追加
+	SoundPlayEx( SE0, "K/９話用雨LP.wav", 950, 0, 900, true );
+	SoundPlayEx( SE2, "K/９話用雨２LP.wav", 950, 0, 900, true );
+
+
+//9-14-1-------------------------------------------------------------------------------------------------------------------------------------------------------
+	CreateWindow("①窓", 99, 0, 160, 800, 200, true);
+//	CreateOutlineEx("①窓枠", 99, 0, 160, 800, 200, "Fade", "white", 6);
+	CreateImage("①窓/背景①", 100, 0, -200, "I09/9-14-1.bmp");
+	CreateImage("①窓/背景②", 100, 0, 0, "I09/9-14-2.bmp");
+	CreateEffect("①窓/雨", 110, 0, 0, 800, 220, "Rain");
+	Opaque("①窓*", 0, 0, false);
+
+	CreateBalloon("セリフ◇少佐", 101, 165, 80, 225, 107, "Pentagon", invalid,"<TYPE interval=30>少佐！");
+	Request("セリフ◇少佐","Erase");
+	wait 1000;
+
+	Opaque("bo", 1500, 0, false);
+	Move("①窓/背景①", 10000, @0, @200, false);
+	Opaque("①窓*", 0, 1000, false);
+	Opaque("①窓/背景②", 0, 0, false);
+
+	wait 2000;
+
+	//変更
+	SoundPlayEx( SE1, "K/トラックLP.wav", 600, 0, 900, true );
+	SoundVolume( SE1, 2000, 950 );
+
+	Opaque("①窓/背景②", 1000, 1000, false);
+	MoveEx("①窓/背景②", 3000, @0, @-50, true, "Dec2");
+
+
+//9-14-2-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	wait 800;
+
+	WaitKey();
+
+	Delete("①窓/背景");
+
+	CreateImage("①窓/背景③", 100, 0, -80, "I09/9-14-3.bmp");
+	Opaque("①窓/背景③", 0, 0, false);
+
+//9-14-3-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	//追加
+	SoundVolume( SE0, 6000, 900 );
+	SoundVolume( SE2, 6000, 900 );
+
+	wait 400;
+
+
+	//変更
+	SoundVolume( SE1, 12000, 0 );
+
+
+	Opaque("①窓/背景③", 1000, 1000, false);
+	Move("①窓/背景③", 3500, @0, @65, false);
+	wait 2000;
+
+	Request("セリフ◇少佐","BoundEnter");
+	WaitEffect( "セ*" );
+
+
+	wait 1000;
+	Opaque("セリフ◇少佐", 500, 0, true);
+
+	CreateBalloon("セリフ◇作戦", 101, 293, 60, 305, 130, "Rock", invalid,"作戦の首尾は..<BR>どうだ");
+	Request("セリフ◇作戦","Enter");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇申しわけ", 101, 190, 320, 255, 110, "FlickerEllipse", invalid,"申し訳ありません");
+	WaitEffect( "セ*" );
+
+	wait 500;
+
+	CreateBalloon("セリフ◇津名川", 101, 15, 382, 326, 138, "FlickerEllipse", invalid,"<TYPE interval=50>津名川の方ですが...<BR>グラハムの方に人数を<BR>割いていたため");
+	WaitEffect( "セ*" );
+
+	wait 100;
+
+	CreateBalloon("セリフ◇隙間", 101, 233, 480, 293, 125, "FlickerEllipse", invalid,"<TYPE interval=50>その隙間を<BR>抜かれる形に<TYPE interval=45>･･････</TYPE>");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	Delete("①窓/背景①");
+	Delete("①窓/背景②");
+
+	WaitKey();
+
+//9-14-4-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	//追加
+	SoundPlayEx( SE1, "K/９話用雷.wav", 850, -1000, 1000, false );
+	SoundPan( SE1, 5000, 1000 );
+
+
+	CreateWindow("④窓", 99, 380, 0, 260, 600, true);
+	CreateOutlineEx("④窓枠", 99, 380, 0, 260, 600, "None", "white", 2);
+	CreateImage("④窓/スパ", 100, 0, -60, "I09/9-14-4.bmp");
+	CreateImage("④窓/スパb", 100, -20, 100, "I09/9-14-4.png");
+	CreateEffect("④窓/雨", 110, 0, 0, 260, 600, "Rain");
+	Opaque("④窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇作戦", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇申しわけ", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇津名川", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇隙間", 200, 0, true);
+ 	Opaque("bo", 800, 1000, true);
+	Opaque("①窓*", 0, 0, true);
+	Delete("①窓*");
+	Delete("セ*");
+	wait 300;
+
+	CreateBalloon("セリフ◇つ", 101, 175, 285, 290, 120, "Rock", invalid,"つくづく使えぬ連中だ");
+	CreateBalloon("セリフ◇あり", 101, 50, 420, 270, 113, "FlickerEllipse", invalid,"申しわけ<BR>ありません<TYPE interval=45>･･････</TYPE>");
+	Request("セ*","Erase");
+
+	wait 100;
+
+	CreateBalloon("セリフ◇獲物", 101, 115, 113, 313, 135, "Rock", invalid,"手負いの獲物相手に<BR>その醜態か");
+	Request("セリフ◇獲物","Enter");
+	wait 300;
+
+	MoveEx("④窓/スパ", 5000, @0, @60, false, "Dec2");
+	MoveEx("④窓/スパb", 2000, @0, @-20, false, "Dec2");
+ 	Opaque("bo", 800, 0, false);
+	Opaque("④窓*", 0, 1000, false);
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	Request("セリフ◇つ","Enter");
+	WaitEffect( "セ*" );
+
+	wait 600;
+
+	Request("セリフ◇あり","Enter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇獲物", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇つ", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇あり", 300, 0, true);
+ 	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇良い", 101, 100, 102, 360, 170, "Rock", invalid,"<TYPE interval=45>･･････</TYPE>まあ　良い...<BR>だが.　グラハムのほうは<BR>捕らえたのだろうな？");
+	Request("セリフ◇良い","Enter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇拍子", 101, 15, 290, 332, 150, "FlickerEllipse", invalid,"はい,　グラハムは自ら..<BR>こちらの手に落ちました");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇考え", 101, 245, 453, 275, 133, "Rock", invalid,"ふん....　何を<BR>考えているのだか");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+
+//9-14-5-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	//追加
+	SoundPlayEx( SE1, "K/９話用雷.wav", 1000, 1000, 900, false );
+	SoundPan( SE1, 7000, -1000 );
+
+
+	CreateWindow("⑤窓", 99, 100, 100, 600, 400, true);
+	CreateOutlineEx("⑤窓枠", 99, 100, 100, 600, 400, "Fade", "white", 6);
+	CreateImage("⑤窓/背景", 100, 0, 0, "I09/9-14-5.bmp");
+	CreateImage("⑤窓/雷", 100, 0, 0, "I09/9-14-5a.bmp");
+	CreateEffect("⑤窓/雨", 110, 0, 0, 600, 400, "Rain");
+	Opaque("⑤窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇良い", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇拍子", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇考え", 200, 0, true);
+ 	Opaque("bo", 800, 1000, true);
+	Opaque("④窓*", 0, 0, true);
+	Delete("セ*");
+	Delete("①窓*");
+	Delete("④窓*");
+	wait 500;
+
+	Opaque("bo", 1000, 0, false);
+	Opaque("⑤窓*", 0, 1000, false);
+	Opaque("⑤窓/雷", 0, 0, false);
+	wait 1000;
+
+	CreateBalloon("セリフ◇監視", 101, 30, 310, 342, 145, "Rock", invalid,"一応..　監視の人数を<BR>増やしておけ");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇はい", 101, 400, 437, 170, 93, "FlickerEllipse", invalid,"はい");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇監視", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇はい", 200, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇いかが", 101, 455, 125, 295, 130, "FlickerEllipse", invalid,"津名川の方は<BR>如何致しましょう？");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇追跡", 101, 230, 220, 310, 133, "Rock", invalid,"一応...　追跡隊を編成し<BR>追わせておけ");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+//	Opaque("⑤窓/雷", 100, 1000, true);
+//	Opaque("⑤窓/雷", 100, 0, true);
+
+
+	CreateBalloon("セリフ◇期待", 101, 353, 300, 300, 125, "Rock", invalid,"成果は期待して<BR>いないがな");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇報告", 101, 160, 437, 312, 138, "Rock", invalid,"捕らえたときは..<BR>報告するといい");
+	WaitEffect( "セ*" );
+
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇いかが", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇追跡", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇期待", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇報告", 200, 0, true);
+	Delete("セ*");
+	wait 100;
+
+	CreateBalloon("セリフ◇計画", 101, 60, 23, 403, 167, "Rock", invalid,"この計画の前では<BR>エクストラの生死など...<BR>ほんの些事に過ぎんのだからな");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇わか", 101, 423, 160, 240, 105, "FlickerEllipse", invalid,"わかりました");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇手配", 101, 410, 232, 280, 122, "FlickerEllipse", invalid,"それでは<BR>..そう手配いたします");
+	WaitEffect( "セ*" );
+
+	wait 800;
+
+	CreateBalloon("セリフ◇本部", 101, 180, 422, 392, 150, "FlickerEllipse", invalid,"雨が酷くなってきましたが<TYPE interval=45>･･････</TYPE>...<BR>本部の方に戻らないのですか？");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+
+//9-14-6-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	CreateWindow("①窓", 99, 0, 160, 800, 220, true);
+//	CreateOutlineEx("①窓枠", 99, 0, 160, 800, 220, "Fade", "white", 6);
+	CreateImage("①窓/背景①", 100, 0, 0, "I09/9-14-3.bmp");
+	CreateEffect("①窓/雨", 110, 0, 0, 800, 220, "Rain");
+	Opaque("①窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇計画", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇わか", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇手配", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇本部", 200, 0, true);
+	Opaque("⑤窓*", 500, 0, true);
+	Delete("セ*");
+	Delete("⑤窓*");
+	wait 100;
+
+	Opaque("①窓*", 500, 1000, true);
+	wait 500;
+
+
+	CreateBalloon("セリフ◇心配", 101, 60, 42, 312, 135, "Rock", invalid,"余計な心配は<BR>..無用だ");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇考える", 101, 150, 125, 293, 125, "Rock", invalid,"私はここで...<BR>考えることがある");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇仕事", 101, 370, 343, 310, 130, "Rock", invalid,"お前は自分の<BR>..仕事をしろ");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	CreateBalloon("セリフ◇はい", 101, 83, 343, 268, 115, "FlickerEllipse", invalid,"はい<BR>...わかりました");
+	WaitEffect( "セ*" );
+
+	wait 300;
+
+	CreateBalloon("セリフ◇後で", 101, 175, 420, 225, 111, "FlickerEllipse", invalid,"それでは<BR>..また定時に");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-14-7-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+	CreateColor( "white01", 101, 0, 0, 800, 600, #ffffff );
+	CreateColor( "white02", -15, 0, 0, 800, 600, #ffffff );
+	Opaque("white*", 0, 0, false);
+
+
+
+
+
+	CreateWindow("⑥窓", 99, 180, 0, 400, 600, true);
+//	CreateOutlineEx("⑥窓枠", 99, 180, 0, 400, 600, "Fade", "white", 6);
+	CreateImage("⑥窓/背景①", 100, 0, -100, "I09/9-14-6.bmp");
+	CreateImage("⑥窓/背景①b", 100, 0, 280, "I09/9-14-6.png");
+	CreateEffect("⑥窓/雨", 110, 0, 0, 400, 600, "Rain");
+	Opaque("⑥窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇心配", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇考える", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇仕事", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇はい", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇後で", 200, 0, true);
+	Opaque("①窓*", 500, 0, true);
+	Delete("セ*");
+	Delete("①窓*");
+	wait 100;
+
+	//追加
+	SoundPlayEx( SE1, "K/９話用雷４.wav", 1000, 1000, 1000, false );
+	SoundPan( SE1, 7000, -1000 );
+
+
+	Opaque("white*", 500, 1000, true);
+	wait 1000;
+
+	Opaque("white*", 1000, 0, false);
+	Move("⑥窓/背景①", 3000, @0, @100, false);
+	Opaque("⑥窓*", 0, 1000, true);
+	wait 3500;
+
+
+	WaitKey();
+
+
+//9-14-8-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	wait 400;
+
+
+	//変更
+	SoundPlayEx( SE4, "K/９話用雷４.wav", 1000, -1000, 1000, false );
+	SoundPan( SE1, 7000, 1000 );
+
+
+	Delete("⑥窓*");
+	Opaque("white*", 500, 1000, true);
+	wait 400;
+
+//9-14-9-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+	wait 500;
+
+	WaitKey();
+
+//9-14-10-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+ 	CreateWindow("④窓", 99, 380, 0, 240, 600, true);
+	CreateOutlineEx("④窓枠", 99, 380, 0, 240, 600, "None", "white", 2);
+	CreateImage("④窓/スパ", 100, 0, -60, "I09/9-14-10.bmp");
+	CreateEffect("④窓/雨", 110, 0, 0, 240, 600, "Rain");
+	Opaque("④窓*", 0, 0, false);
+
+	CreateWindow("⑧窓", 99, 0, 120, 800, 340, true);
+//	CreateOutlineEx("⑧窓枠", 99, 0, 120, 800, 340, "Fade", "white", 6);
+	CreateImage("⑧窓/背景", 100, 0, -60, "I09/9-14-8.bmp");
+	Opaque("⑧窓*", 0, 0, false);
+
+	CreateWindow("⑩窓", 99, 300, 0, 240, 600, true);
+	CreateOutlineEx("⑩窓枠", 99, 300, 0, 240, 600, "Fade", gray, 8);
+	CreateImage("⑩窓/スパ", 100, 0, -80, "I09/9-14-4.bmp");
+	CreateImage("⑩窓/スパb", 100, -20, 80, "I09/9-14-4.png");
+	Opaque("⑩窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("⑥窓*", 0, 0, false);
+	Delete("⑥窓*");
+
+	Opaque("white*", 1000, 0, false);
+	MoveEx("④窓/スパ", 3000, @0, @60, false, "Dec2");
+	Opaque("④窓*", 0, 1000, false);
+	wait 2500;
+
+
+//9-14-11-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	//追加
+	SoundPlayEx( SE3, "K/９話用雷５.wav", 1000, -1000, 1000, false );
+	SoundPan( SE3, 7000, 1000 );
+
+
+	Opaque("white*", 2000, 1000, true);
+	Delete("④窓*");
+	Move("⑧窓/背景", 4000, @0, @60, false);
+	Opaque("⑧窓*", 500, 1000, true);
+	Opaque("white01", 500, 0, true);
+
+//9-14-12-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	//変更
+	//追加？？
+	SoundVolume( SE0, 8000, 0 );
+	SoundVolume( SE2, 8000, 0 );
+	wait 3000;	//てきとう
+
+
+//9-14-13-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+	CreateBalloon("セリフ◇か･･････", 101, 385, 415, 312, 115, "Rock", invalid,"ようやく･･･か<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇か･･････","Erase");
+
+	wait 400;
+
+	MoveEx("⑩窓/スパ", 4000, @0, @80, false, "Dec2");
+	Opaque("⑩窓*",800, 1000, true);
+	wait 500;
+
+	Request("セリフ◇か･･････","Enter");
+	WaitEffect( "セ*" );
+
+	wait 400;
+
+	WaitKey();
+
+//9-14-14-------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	Delete("⑦窓*");
+
+	CreateWindow("⑪窓", 99, 180, 120, 500, 360, true);
+//	CreateOutlineEx("⑪窓枠", 99, 180, 120, 420, 360, "Fade", "white", 6);
+	CreateImage("⑪窓/スパ", 100, 0, 0, "I09/9-14-11.bmp");
+	Opaque("⑪窓*", 0, 0, false);
+
+	CreateWindow("⑫窓", 99, 280, 0, 320, 600, true);
+//	CreateOutlineEx("⑫窓枠", 99, 280, 0, 320, 600, "Fade", "white", 6);
+	CreateImage("⑫窓/スパ", 100, 0, -100, "I09/9-14-12.bmp");
+	CreateColorEx("⑫窓/白", 100, 0, 0,800,600, "white", "Add");
+	Opaque("⑫窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇か･･････", 300, 0, true);
+	Opaque("white*", 500, 1000, true);
+	Opaque("⑧窓*", 0, 0, false);
+	Opaque("⑩窓*", 0, 0, true);
+	Delete("⑧窓*");
+	Delete("⑧窓*");
+
+	CreateBalloon("セリフ◇完成", 101, 72, 217, 234, 113, "Rock", invalid,"完成しました");
+	CreateBalloon("セリフ◇あなた", 101, 397, 375, 363, 150, "Rock", invalid,"あともう少しで...<BR>人は..　ようやく貴方の<BR>膝元に近づけるのです");
+	Request("セリフ◇*","Erase");
+
+	wait 100;
+
+	CreateColor( "黒", -1, 0, 0, 800, 600, #000000 );
+
+	Opaque("white*", 800, 0, false);
+	Opaque("⑪窓*", 0, 1000, true);
+	wait 500;
+
+	Request("セリフ◇完成","Enter");
+	WaitEffect( "セ*" );
+
+	wait 500;
+
+	Request("セリフ◇あなた","Enter");
+	WaitEffect( "セ*" );
+
+	wait 500;
+
+	WaitKey();
+
+//9-14-15-------------------------------------------------------------------------------------------------------------------------------------------------------
+	
+	System( "DisableControl" );
+	SoundPlayEx( BGM0, "M/BGM_35.ogg", 1000, 0, 1000, false );
+	
+	wait 400;
+	
+
+	Opaque("セリフ◇完成", 300, 0, false);
+	wait 100;
+	Opaque("セリフ◇あなた", 300, 0, true);
+	Opaque("bo", 1000, 1000, true);
+	Opaque("⑪窓*",0, 0, true);
+	Delete("⑪窓*");
+
+	Opaque("bo", 0, 0, true);
+	wait 400;
+
+
+	CreateBalloon("セリフ◇父", 101, 240, 143, 280, 120, "Rock", invalid,"<TYPE interval=80 style=Fade>我が父よ");
+	Request("セリフ◇父","Erase");
+	wait 500;
+
+
+	//変更（↓ここはなし）
+	//追加？？
+	SoundVolume( SE0, 2000, 950 );
+	SoundVolume( SE2, 2000, 950 );
+
+
+	Opaque("⑫窓*", 1000, 1000, false);
+	Opaque("⑫窓/白", 0, 0, false);
+	MoveEx("⑫窓/スパ", 4000, @0, @100, false, "Dec2");
+
+	wait 1000;
+
+	Request("セリフ◇父","Enter");
+	WaitEffect( "*" );
+	SoundVolume( SE0, 2000, 0 );
+	SoundVolume( SE2, 2000, 0 );
+
+
+	wait 1500;
+
+//	WaitKey();
+
+	Opaque("セリフ◇父", 500, 0, true);
+	Opaque("⑫窓/白", 1000, 1000, true);
+	Delete("⑫窓/スパ");
+	wait 800;
+//	Opaque("⑫窓*", 100, 0, true);
+	
+	CreateColor( "黒2", 1000, 0, 0, 800, 600, black );
+	Opaque( "黒2", 0, 0, false );
+	Opaque( "黒2", 2000, 1000, true );
+	
+	//変更（↓ここはなし）
+	//追加？？
+	SoundStop( SE0 );
+	SoundStop( SE2 );
+
+	wait 2000;
+	
+	Delete("*");
+
+}

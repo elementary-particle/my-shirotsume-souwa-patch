@@ -1,0 +1,221 @@
+//8-13. 津名川の前に姿をあらわす荒山
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "背景黒", -9, 0, 0, 800, 600, black );
+	CreateImage( "石段", 99, 100, -340, "I08/8-01-1.bmp" );
+	
+	//背景：寺
+	CreateImage( "背景", -10, 0, 0, "B/temple.bmp" );
+	
+	CreateWindow( "荒山", 100, 0, 160, 800, 280, true );
+	CreateImage( "荒山/Image", 100, 0, -120, "I08/8-13-1.bmp" );
+	Opaque( "荒山", 0, 0, false );
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true);
+
+
+	Draw();
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	//プリクリ
+	CreateBalloon( "津名川◇荒山", 101, 30, 100, 220, 120, "PolyRect", "invalid", 
+		"<TYPE interval=30>……</TYPE>荒山" );
+	CreateBalloon( "荒山◇ああ", 101, 100, 340, 290, 140, "Clay", "invalid", 
+		"……自从那起就没了<BR>……津名川宗慈" );
+	CreateBalloon( "津名川◇なんで", 101, 300, 470, 330, 130, "ShockEllipse", "invalid", 
+		"<TYPE interval=40>什会在地方</TYPE><TYPE interval=20>……" );
+	Request( "*◇*", "Erase" );
+
+
+	//変更
+	SoundPlayEx( SE0, "K/８話砂利３歩.wav", 1000, 0, 800, false);
+
+
+	Opaque( "石段", 1500, 0, false );
+	wait 700;
+	Opaque( "荒山", 1500, 1000, false );
+	Move( "荒山/Image", 5000, @0, 0, false );
+	
+	wait 2000;
+	
+	Opaque( "背景黒", 1000, 0, true );
+
+
+	wait 300;
+	
+	Request( "*◇荒山", "TapEnter" );
+	WaitEffect( "*◇荒山" );
+
+	wait 500;
+	
+	Request( "*ああ", "TapEnter" );
+	WaitEffect( "*ああ" );
+	
+	wait 500;
+	
+	Request( "*なんで", "TapEnter" );
+	WaitEffect( "*なんで" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*◇荒山", 300, 0, false );
+	wait 50;
+	Opaque( "*ああ", 300, 0, false );
+	wait 50;
+	Opaque( "*なんで", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "荒山◇それに", 101, 140, 70, 260, 130, "Clay", "invalid", 
+		"不回来<BR>真是天真<TYPE interval=30>……" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川◇お前が", 101, 10, 200, 240, 120, "PolyRect", "invalid", 
+	"什会<TYPE interval=30>……" );
+	WaitEffect( "*" );
+
+	wait 500;
+	
+	CreateBalloon( "荒山◇決着", 101, 180, 330, 260, 130, "Clay", "invalid", 
+		"是来一决的……<BR>打算我？" );
+	WaitEffect( "*" );
+
+	wait 400;
+
+	CreateBalloon( "津名川◇断る", 101, 20, 450, 330, 140, "Ice", "invalid", 
+		"<TYPE interval=30>我拒</TYPE>，我没打算那些孩子<BR>去斗" );
+	WaitEffect( "*" );	
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*それに", 300, 0, false );
+	wait 50;
+	Opaque( "*お前が", 300, 0, false );
+	wait 50;
+	Opaque( "*決着", 300, 0, false );
+	wait 50;
+	Opaque( "*断る", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "荒山◇嘘", 101, 140, 340, 280, 130, "Clay", "invalid", 
+		"玩笑的……津名川宗慈" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "津名川◇何が", 101, 320, 470, 220, 120, "PolyRect", "invalid", 
+		"<FONT size=20><TYPE interval=40>什！？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*嘘", 300, 0, false );
+	wait 50;
+	Opaque( "*何が", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "荒山◇お前", 101, 380, 0, 350, 150, "Clay", "invalid", 
+		"我是，有着<BR>必斗的理由" );
+	CreateBalloon( "荒山◇そして", 101, 510, 90, 280, 160, "Clay", "invalid", 
+		"而我<BR>也有斗的理由<BR>，而且是同的理由" );
+	CreateBalloon( "津名川◇沈黙", 101, 370, 250, 230, 110, "PolyRect", invalid, "<TYPE interval=50>……" );
+	CreateBalloon( "荒山◇さあ", 101, 340, 360, 330, 130, "Clay", "invalid", 
+		"好了……去把那些孩子叫来" );
+	CreateBalloon( "荒山◇手足", 101, 450, 450, 240, 140, "Clay", invalid, "那些作手足的<BR>孩子" );
+	Request( "*◇*", "Erase" );
+	
+	CreateImage( "荒山２", 100, 260, 0, "I08/8-13-2.bmp" );
+	Opaque( "荒山２", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "荒山", 1500, 0, false );
+	wait 700;
+	Opaque( "荒山２", 1500, 1000, false );
+	
+	Move( "荒山２", 6000, 100, -200, false );
+	
+	wait 1500;
+	
+	Request( "*お前", "TapEnter" );
+	WaitEffect( "*お前" );
+	
+	wait 500;
+	
+	Request( "*そして", "TapEnter" );
+	WaitEffect( "*そして" );
+	
+	wait 500;
+	
+	Request( "*沈黙", "TapEnter" );
+	WaitEffect( "*沈黙" );
+	
+	wait 800;
+	
+	Request( "*さあ", "TapEnter" );
+	WaitEffect( "*さあ" );
+	
+	wait 500;
+	
+	Request( "*手足", "TapEnter" );
+	WaitEffect( "*手足" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*お前", 300, 0, false );
+	wait 50;
+	Opaque( "*そして", 300, 0, false );
+	wait 50;
+	Opaque( "*沈黙", 300, 0, false );
+	wait 50;
+	Opaque( "*さあ", 300, 0, false );
+	wait 50;
+	Opaque( "*手足", 300, 0, true );
+	Delete( "*◇*" );
+	Opaque( "荒山２", 800, 0, true );
+	
+	Opaque( "背景黒", 1500, 1000, true );
+	
+	Delete( "*" );
+	
+	//次のシーンに直で続く
+}
+

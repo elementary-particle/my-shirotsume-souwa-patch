@@ -1,0 +1,356 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+class Light
+{
+method Main
+{
+	CreateWindow("背景⑮窓", 100, 230, 280, 280, 200, true);
+	CreateOutlineEx("背景⑮窓枠", 100, 230, 280, 280, 200, "Fade", "white", 6);
+	CreateImage("背景⑮窓/背景⑮", 100, 0, 0, "I05/5-4-15.bmp");
+	CreateImageEx("背景⑮窓/スク", 100, 0, 0, "I05/5-4-15.bmp", "Screen");
+	CreateImageEx("背景⑮窓/乗算", 100, 0, 0, "I05/5-4-15.bmp", "Multiply");
+	Opaque("背景⑮窓*", 0, 0, false);
+
+}
+
+method Flash
+{
+
+	Opaque("背景⑮窓*", 500, 1000, false);
+	wait 500;
+
+while(1)
+
+{
+
+	wait 500;
+	Opaque("背景⑮窓/スク", 800, 200, false);
+	wait 500;
+	Opaque("背景⑮窓/乗算", 800, 400, false);
+	wait 200;
+	Opaque("背景⑮窓/スク", 800, 1000, false);
+	wait 600;
+	Opaque("背景⑮窓/乗算", 800, 1000, true);
+	wait 300;
+}
+}
+}
+
+page Main
+
+{
+
+	//追加（仮）
+	//SoundPlayEx( BGM1, "M/BGM_18.ogg", 800, 0, 1000, true );
+	//SoundVolume( BGM1, 4000, 950);
+	SoundContinueEx( BGM0, "M/BGM_18.ogg", 950, 0, 1000, true );
+
+	//シミュレーション途中の会話
+	CreateColor("黒", -15, 0, 0, 800, 600,"black");
+
+	// 背景指定	
+	CreateImage("背景", -10, 0, 0, "B/ope2.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 1000, 1000, false);
+
+	CreateFrameEx("画像◇津名川⑬", 99, 130, 30, "I05/5-4-13.bmp","Fade", white, 5);
+	Opaque("画像◇津名川⑬", 0, 0, false);
+
+	CreateFrameEx("画像◇研究員⑭", 100, 490 ,150, "I05/5-4-14.bmp","Fade", white, 5);
+	Opaque("画像◇研究員⑭", 0, 0, false);
+
+	wait 1000;
+
+
+	CreateBalloon("津名川セリフ◇どう？", 110, 295, 110, 190, 113, "PolyRect", 180, "どう？");
+	wait 300;
+
+	Opaque("画像◇津名川⑬", 500, 1000, false);
+	WaitEffect("津名川セリフ◇どう？");
+
+	wait 400;
+
+	CreateBalloon("研究員Cセリフ◇導電高分子", 110, 230, 280, 320, 160, "Ellipse", 20, 
+	"<TYPE interval=60>..導電高分子ポリマーの<BR>過渡特性が..すごく良く<BR>なってます");
+
+	wait 300;
+
+	Opaque("画像◇研究員⑭", 500, 1000, false);
+	WaitEffect("研究員Cセリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("研究員Cセリフ◇これ……", 110, 352, 387, 308, 148, "Ellipse", invalid, 
+	"これ<TYPE interval=60>･･････</TYPE>,<BR><TYPE interval=67>神経信号と力のカーブ..<BR>なんですけど");
+	WaitEffect("研究員Cセリフ◇*");
+
+
+	wait 500;
+
+	WaitKey();
+
+	CreateClass("明滅", 110, 0, 0, "Light");
+
+	wait 300;
+
+	Opaque("津名川セリフ*", 200, 0, false);
+	wait 50;
+	Opaque("研究員Cセリフ*", 200, 0, true);
+	Delete("*セリフ*");
+	Request("明滅","Flash");
+	wait 500;
+
+
+	CreateBalloon("津名川セリフ◇ほとんど", 110, 293, 122, 252, 130, "PolyRect", 180, "<TYPE interval=67>ほとんど一致してるね");
+
+	WaitEffect("津名川セリフ◇ほとんど");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇実戦の", 110, 30, 290, 270, 120, "FlickerRect", invalid, "<TYPE interval=55>実戦の経験が..<BR>影響してるんだろうか");
+	WaitEffect("津名川セリフ◇実戦の");
+
+	wait 800;
+
+	CreateBalloon("研究員Cセリフ◇透花ちゃん", 110, 320, 365, 300, 160, "Ellipse", 70, 
+	"<TYPE interval=60>透花ちゃんの能力値が...<BR>一番高く安定してますね");
+	WaitEffect("研究員Cセリフ◇*");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇ほとんど", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇実戦の", 200, 0, false);
+	wait 50;
+	Opaque("研究員Cセリフ◇透花ちゃん", 200, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+	
+	CreateBalloon("研究員Cセリフ◇エマちゃん", 110, 325, 55, 300, 160, "Ellipse", 300, 
+	"<TYPE interval=55>エマちゃんは高いですが<BR>..ばらつきがありますし");
+	WaitEffect("研究員Cセリフ◇*");
+	wait 300;
+
+	CreateBalloon("研究員Cセリフ◇さ", 110, 320, 415, 330, 165, "Ellipse", 60, 
+	"<TYPE interval=50>沙友ちゃんは...ぽつぽつと<BR>飛び出ているものがある<BR>...って感じですか");
+	WaitEffect("研究員Cセリフ◇さ");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateWindow("背景⑰窓", 100, 320, 0, 180, 600, true);
+	CreateOutlineEx("背景⑰窓枠", 100, 320, 0, 180, 600, "Fade", "white", 4);
+	CreateImage("背景⑰窓/背景⑰", 100, 0, 0, "I05/5-4-17.bmp");
+	Opaque("背景⑰窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("研究員Cセリフ◇エマ*", 200, 0, false);
+	wait 50;
+	Opaque("研究員Cセリフ◇さ", 200, 0, true);
+	Opaque("画像◇研究員⑭", 500, 0, false);
+	Opaque("明滅", 500, 0, true);
+	Delete("明滅");
+	Delete("画像◇研究員⑭");
+	Delete("*セリフ*");
+	wait 100;
+
+
+	CreateBalloon("津名川セリフ◇さすがに", 110, 295, 105, 335, 150, "PolyRect", 180, 
+	"<TYPE interval=65>さすがに..今までの古痕の研究も...<BR>伊達じゃなかった..ってとこか");
+	wait 50;
+	WaitEffect("津名川セリフ◇*");
+
+	wait 800;
+
+	Opaque("津名川セリフ◇さすがに", 200, 0, false);
+	wait 300;
+	Opaque("画像◇津名川*", 800, 0, true);
+	Delete("画像◇津名川*");
+	Delete("*セリフ*");
+	Opaque("背景", 1000, 0, false);
+	wait 500;
+
+	Opaque("背景⑰窓*", 1000, 1000, false);
+	Move("背景⑰窓/背景⑰", 8000, @0, @-200, false);
+	wait 1000;
+
+	CreateBalloon("津名川セリフ◇……基底", 110, 375, 155, 280, 128, "PolyRect", invalid, 
+	"<TYPE interval=65>･･･基底遺伝子の差が<BR>..出ているんだな");
+	WaitEffect("津名川セリフ◇……基底");
+	wait 1000;
+
+	Opaque("背景⑰窓*", 1000, 0, false);
+
+	wait 800;
+	Opaque("津名川セリフ◇……基底", 300, 0, true);
+	Delete("津名川セリフ◇……基底");
+	wait 100;
+
+//	WaitKey();
+
+
+	//変更
+	SoundPlayEx( BGM1, "M/BGM_13.ogg", 600, 0, 1000, true );
+	SoundVolume( BGM1, 4000, 950);
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Delete("背景窓*");
+	Delete("背景⑰窓*");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇そもそも", 110, 60, 215, 370, 150, "FlickerRect", invalid, 
+	"<TYPE interval=65>そもそもこの計画では<BR>２体のエクストラを作る予定だった");
+	Request("津名川セリフ◇そもそも","Enter");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇高宮", 110, 260, 410, 375, 142, "FlickerRect", invalid, 
+	"<TYPE interval=65>高宮と同じく　..<BR>古痕が保管する優秀遺伝子を使って");
+	Request("津名川セリフ◇高宮","Enter");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇背景⑱", 100, 200, 180, "I05/5-4-18.bmp","Fade", white, 8);
+	Opaque("画像◇背景⑱", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇そもそも", 500, 0, false);
+	wait 300;
+	Opaque("津名川セリフ◇高宮", 500, 0, true);
+	Delete("津名川セリフ*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇だが", 110, 30, 60, 415, 150, "FlickerRect", invalid, 
+	"<TYPE interval=70>だが..研究の初期で　ある日...<BR>一体の遺伝子が他の遺伝子と差し替えられる<BR>..という事件が起こった");
+	Request("津名川セリフ◇だが","Enter");
+	wait 300;
+
+	Opaque("画像◇背景⑱", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+	
+	
+	CreateBalloon("津名川セリフ◇それは", 110, 115, 382, 266, 120, "FlickerRect", invalid, 
+	"<TYPE interval=77>それは肉体的欠陥を<BR>持ったものだったが");
+	Request("津名川セリフ◇それは","Enter");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇その", 110, 330, 433, 366, 135, "FlickerRect", invalid, 
+	"<TYPE interval=77>科学者的好奇心から<BR>...その遺伝子を少しだけ組替えし..<BR>そのまま育てることにした");
+	Request("津名川セリフ◇その","Enter");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇背景⑲", 100, 300, 90, "I05/5-4-19.bmp","Fade", white, 5);
+	Opaque("画像◇背景⑲", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇だが", 400, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇それは", 400, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇その", 400, 0, true);
+	Opaque("画像◇背景⑱", 400, 0, true);
+
+	Delete("画像◇背景⑱");
+	Delete("*セリフ*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇エマ", 110, 445, 282, 210, 100, "FlickerRect", invalid, 
+	"<TYPE interval=77>それがエマだ");
+	Request("津名川セリフ◇エマ","Enter");
+	wait 300;
+
+	Opaque("画像◇背景⑲", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+
+	wait 800;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇背景⑳", 100, 180, 60, "I05/5-4-20.bmp","None", white, 5);
+	Opaque("画像◇背景⑳", 0, 0, false);
+
+	CreateFrameEx("画像◇背景21", 100, 480, -20, "I05/5-4-21.bmp","None", white, 5);
+	Opaque("画像◇背景21", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇エマ", 500, 0, false);
+	wait 300;
+	Opaque("画像◇背景⑲", 500, 0, true);
+
+	Delete("画像◇背景⑲");
+	Delete("*セリフ*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇そして",110, 60, 257, 322, 123, "FlickerRect", invalid, 
+	"<TYPE interval=77>３人目のエクストラは　..<BR>僕の一存で入れたものだ");
+	Request("津名川セリフ◇そして","Enter");
+	wait 300;
+
+	Opaque("画像◇背景⑳", 1000, 1000, true);
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇も",110, 427, 374, 342, 125, "FlickerRect", invalid, 
+	"<TYPE interval=75>もちろん報告書には<BR>...もっともらしい理由をつけはしたが");
+	Request("津名川セリフ◇も","Enter");
+
+	Opaque("画像◇背景21", 1000, 1000, true);
+	MoveEx("画像◇背景21", 2000, @0, 60, false, "Dec2");
+
+	WaitEffect("*");
+
+	wait 300;
+
+	WaitKey();
+
+	Opaque("津名川セリフ◇そして", 500, 0, false);
+	wait 300;
+	Opaque("津名川セリフ◇も", 500, 0, false);
+	wait 300;
+	Opaque("画像*", 500, 0, true);
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇僕は彼女", 110, 267, 340, 362, 172, "Mist", invalid, 
+	"僕は彼女たちに<BR>何を望んでいるんだろう");
+	Request("津名川セリフ◇僕は*","Enter");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 800;
+	Opaque("津名川セリフ◇僕は彼女", 1500, 0, true);
+
+	WaitKey();
+
+
+	//変更
+	SoundVolume( BGM1, 8000, 0 );
+	SoundPlayEx( BGM0, "M/BGM_15.ogg", 600, 0, 1000, true );
+	SoundVolume( BGM0, 6000, 950);
+
+
+	Delete("*");
+	
+}
+

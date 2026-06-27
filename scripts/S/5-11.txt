@@ -1,0 +1,445 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	
+	//11.高宮の上申を受けると品藤とグラハム
+	CreateColor("black", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 50 );
+	
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/head.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 1000, 1000, false);
+
+
+	//追加
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_20.ogg", 950, 0, 1000, true );
+	//SoundVolume( BGM0, 4000, 950 );
+
+	CreateFrame("画像◇品藤①", 100, 600, 100, "I05/5-11-1-1.bmp");
+	Opaque("画像◇品藤①", 0, 0, false);
+
+	CreateFrameEx("画像◇グラハム②", 100, 100, 200, "I05/5-11-2.bmp", "Fade", #886644, 6);
+	Opaque("画像◇グラハム②", 0, 0, false);
+
+	wait 1000;
+
+	CreateBalloon("品藤セリフ◇Mr", 110, 265, 15, 237, 127, "Ellipse", 300, "<FONT size=18><TYPE interval=40>格拉姆先生！");
+	wait 300;
+
+
+	//追加
+	SoundPlayEx( SE0, "K/ドア開ける５.wav", 1000, 0, 1000, false );
+
+
+	MoveEx("画像◇品藤①", 500, 400, @0, false, "Dec4");
+	Opaque("画像◇品藤①", 300, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 500;
+
+	CreateBalloon("グラハムセリフ◇どうした", 110, 250, 275, 205, 112, "PolyRect", 180, "怎了？");
+	wait 300;
+
+	Opaque("画像◇グラハム②", 500, 1000, false);
+	WaitEffect("グラハムセリフ◇*");
+	wait 200;
+
+	CreateBalloon("グラハムセリフ◇珍しいな", 110, 290, 345, 305, 146, "PolyRect", invalid, "真稀奇……<BR>居然也会大失色");
+	WaitEffect("グラハムセリフ◇*");
+	wait 300;
+
+	CreateBalloon("グラハムセリフ◇明日は", 110, 410, 475, 230, 120, "PolyRect", 180, "明天会下雨");
+	WaitEffect("グラハムセリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇品藤③", 100, 120, 140, "I05/5-11-1-3.bmp", "Fade", #886644, 6);
+	Opaque("画像◇品藤③", 0, 0, false);
+
+	wait 300;
+	Opaque("品藤セリフ◇Mr", 200, 0, false);
+	Opaque("グラハムセリフ◇どうした", 200, 0, false);
+	Opaque("グラハムセリフ◇珍しいな", 200, 0, false);
+	Opaque("グラハムセリフ◇明日は", 200, 0, true);
+	Delete("*セ*");
+
+	Opaque("画像◇グラハム②", 500, 0, false);
+	Opaque("画像◇品藤①", 500, 0, false);
+	Opaque("画像◇品藤③", 500, 1000, true);
+
+
+	CreateBalloon("品藤セリフ◇明日は", 110, 200, 45, 225, 123, "Ellipse", 290, 
+	"<TYPE interval=30>明天是天");
+	WaitEffect("品藤セリフ◇*");
+	wait 200;
+
+	CreateBalloon("品藤セリフ◇そんな", 110, 466, 50, 312, 180, "Ellipse", 233, 
+	"<TYPE interval=55>那事<BR>在无要……<BR>之……<BR>看看个");
+	WaitEffect("品藤セリフ◇*");
+	wait 500;
+
+
+
+	CreateBalloon("品藤セリフ◇高宮から", 110, 300, 387, 242, 133, "Ellipse", invalid, "是高来的……<BR>上申");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("品藤セリフ◇明日は", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇そんな", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇高宮*", 200, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("品藤セリフ◇上申とは", 110, 155, 362, 350, 150, "Potato", 62, 
+	"挂着上申的名……<BR>但其是文");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("品藤セリフ◇もう決定", 110, 373, 440, 305, 130, "Ellipse", invalid, "只是把已决定的事情……<BR>来而已");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇品藤④", 100, 400, 100, "I05/5-11-1-4.bmp", "Fade", #886644, 6);
+	Opaque("画像◇品藤④", 0, 0, false);
+
+	wait 300;
+	Opaque("品藤セリフ◇上申とは", 200, 0, false);
+	Opaque("品藤セリフ◇もう決定", 200, 0, false);
+	Opaque("画像◇品藤③", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇品藤③");
+
+
+	CreateBalloon("グラハムセリフ◇……何", 110, 230, 290, 200, 115, "PolyRect", 245, "<TYPE interval=45>……<TYPE interval=66>什？");
+	wait 300;
+
+	Opaque("画像◇グラハム②", 500, 1000, false);
+	WaitEffect("グラハムセリフ◇*");
+	wait 200;
+
+
+	//追加
+	SoundPlayEx( SE0, "K/紙めくる.wav", 1000, 0, 1000, false );
+	WaitPlay( SE0 );
+
+	Opaque("画像◇品藤④", 300, 1000, true);
+
+	CreateBalloon("グラハムセリフ◇……", 110, 305, 390, 410, 156, "PolyRect", invalid, 
+	"<TYPE interval=45>……</TYPE><TYPE interval=50>““按行”……今11点半起<BR>始”<TYPE interval=60>……</TYPE>！？");
+	WaitEffect("グラハムセリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇グラ⑤", 100, 100, 200, "I05/5-11-1-5.bmp", "Fade", #886644, 6);
+	Opaque("画像◇グラ⑤", 0, 0, false);
+
+	wait 300;
+	Opaque("グラハムセリフ◇……何", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇……", 200, 0, true);
+	Opaque("画像◇グラハム②", 300, 0, false);
+	Opaque("画像◇品藤④", 300, 0, true);
+	Delete("*セ*");
+
+	Opaque("画像◇グラ⑤", 500, 1000, false);
+	CreateBalloon("グラハムセリフ◇軍は", 110, 185, 92, 195, 103, "PolyRect", invalid, "那？");
+	WaitEffect("グラハムセリフ◇*");
+	wait 200;
+
+	CreateBalloon("品藤セリフ◇もう", 110, 490, 140, 283, 144, "Ellipse", 250, 
+	"听已收到<BR>“邀函”了");
+	WaitEffect("品藤セリフ◇*");
+	wait 100;
+
+	CreateBalloon("品藤セリフ◇引", 110, 210, 373, 312, 150, "Ellipse", invalid, 
+	"XR的移交手……<BR>似乎也已妥了");
+	WaitEffect("品藤セリフ◇*");
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇かなり", 110, 383, 463, 253, 128, "Ellipse", invalid, "我已<BR>相当被了");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateWindow("グラ⑥窓", 99, 200, 200, 400, 160, true);
+	CreateOutlineEx("グラ⑥窓枠", 99, 200, 200, 400, 160, "Fade", white, 8);
+	CreateImage("グラ⑥窓/グラ", 100, 0, 0, "I05/5-11-6.bmp");
+	CreateImage("グラ⑥窓/エレン", 100, 0, 0, "I05/5-11-7.bmp");
+	Opaque("グラ⑥窓*", 0, 0, false);
+
+	wait 300;
+	Opaque("グラハムセリフ◇軍は", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇もう", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇引", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇かなり", 200, 0, true);
+	Opaque("画像◇グラ⑤", 800, 0, true);
+	Delete("*セ*");
+	Delete("画像◇*");
+	wait 300;
+
+	Opaque("背景", 2000, 0, true);
+	Delete("背景");
+
+	// 背景高宮研
+	CreateImage("背景", -10, 0, 0, "B/takamiya.bmp");
+	Opaque("背景", 0, 0, false);
+
+	wait 500;
+
+	Opaque("グラ⑥窓*", 1000, 1000, false);
+	Opaque("グラ⑥窓/エレン", 0, 0, false);
+	wait 500;
+
+	CreateBalloon("グラハムセリフ◇まずいな", 110, 447, 385, 260, 125, "Rock", invalid, "下糟了……");
+	Request("グラハムセリフ◇まずいな","Enter");
+	WaitEffect("グラハムセリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+
+	wait 400;
+	Opaque("グラハムセリフ◇まずいな", 800, 0, true);
+	Delete("*セ*");
+	wait 300;
+
+	CreateBalloon("高宮セリフ◇篤子", 110, 95, 66, 275, 112, "Dumpling", invalid, "子<TYPE interval=45>……");
+	Request("高宮セリフ◇篤子","Enter");
+	wait 300;
+
+	Opaque("グラ⑥窓/エレン", 1000, 1000, false);
+	WaitEffect("高宮セリフ◇*");
+	wait 600;
+
+
+	CreateBalloon("高宮セリフ◇今日", 110, 425, 400, 270, 110, "Dumpling", invalid, "<TYPE interval=85>今天……干");
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+	
+	WaitKey();
+
+	Delete("グラ⑥窓/グラ");
+
+	CreateWindow("篤子⑧窓", 99, 540, 60, 180, 400, true);
+	CreateOutlineEx("篤子⑧窓枠", 99, 540, 60, 180, 400, "Fade", gray, 8);
+	CreateImage("篤子⑧窓/篤子", 100, 0, @-200, "I05/5-11-8.bmp");
+	Opaque("篤子⑧窓*", 0, 0, false);
+
+	CreateFrameEx("画像◇エレン⑨", 100, 100, 200, "I05/5-11-9.bmp", "Fade", gray, 8);
+	Opaque("画像◇エレン⑨", 0, 0, false);
+
+	wait 300;
+
+	Opaque("高宮セリフ◇篤子", 500, 0, false);
+	Opaque("高宮セリフ◇今日", 500, 0, true);
+	Opaque("グラ⑥窓*", 800, 0, true);
+	Delete("*セ*");
+	Delete("グラ⑥窓*");
+
+
+
+	CreateBalloon("高宮セリフ◇そうよ", 110, 298, 212, 180, 100, "Ellipse", 220, "没");
+	CreateBalloon("篤子セリフ◇実戦", 110, 328, 333, 327, 150, "Ellipse", 63, 
+	"之前不是……<BR>定延期了……");
+	CreateBalloon("高宮セリフ◇理由が", 110, 207, 460, 270, 140, "Ellipse", 120, "因理由不充分……<BR>我就抓住了个把柄");
+	Request("*セ*","Erase");
+
+	DrawEffect("背景", 1000, "BlindLeft", 1000, 0);
+	Opaque("背景", 1000, 1000, true);
+
+	CreateBalloon("篤子セリフ◇やる", 110, 300, 25, 333, 155, "Ellipse", 300, 
+	"干……<BR>意思是……<BR>道要<BR>！？");
+	wait 300;
+
+	Move("篤子⑧窓/篤子", 8000, @0, -60, false);
+	Opaque("篤子⑧窓*", 500, 1000, false);
+	WaitEffect("篤子セリフ◇*");
+	wait 400;
+
+	Request("高宮セリフ◇そうよ","TapEnter");
+	wait 300;
+
+	Opaque("画像◇エレン⑨", 500, 1000, false);
+	WaitEffect("高宮セリフ◇*");
+	wait 500;
+
+
+	Request("篤子セリフ◇実戦","TapEnter");
+	WaitEffect("篤子セリフ◇*");
+	wait 200;
+
+	Request("高宮セリフ◇理由が","TapEnter");
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+	
+	WaitKey();
+
+	CreateFrameEx("画像◇エレン⑪", 100, 100, 140, "I05/5-11-10.bmp", "Fade", gray, 8);
+	Opaque("画像◇エレン⑪", 0, 0, false);
+
+	wait 300;
+	Opaque("篤子セリフ◇やる", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇そうよ", 200, 0, false);
+	wait 50;
+	Opaque("篤子セリフ◇実戦", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇理由が", 200, 0, true);
+	Opaque("画像◇エレン⑨", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇エレン⑨");
+	wait 300;
+
+	CreateBalloon("高宮セリフ◇あっち", 110, 270, 20, 315, 168, "Ellipse", 255, 
+	"被他那的情况<BR>着鼻子走……<BR>我可不玩笑");
+	wait 300;
+
+	Opaque("画像◇エレン⑪", 500, 1000, false);
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+
+	CreateBalloon("篤子セリフ◇でも", 110, 467, 332, 200, 92, "Ellipse", 45, "可是<TYPE interval=45>……");
+	WaitEffect("篤子セリフ◇*");
+	
+	wait 400;
+	
+	WaitKey();
+
+	wait 300;
+
+	Opaque("高宮セリフ◇あっち", 200, 0, false);
+	wait 50;
+	Opaque("篤子セリフ◇でも", 200, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("高宮セリフ◇何？", 110, 30, 66, 250, 130, "Ellipse", 280, "怎了？<BR>担心？");
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+
+
+	CreateBalloon("高宮セリフ◇大丈夫", 110, 235, 325, 300, 142, "Ellipse", 110, 
+	"没事的……<BR>竟有的新<BR>程序");
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+
+	CreateBalloon("高宮セリフ◇テレ", 110, 90, 405, 295, 144, "Ellipse", invalid, 
+	"心感的成果<BR>也在提升");
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+
+	CreateBalloon("高宮セリフ◇問題", 110, 353, 475, 250, 125, "Ellipse", invalid, "根本<BR>……没有任何");
+	WaitEffect("高宮セリフ◇*");
+
+	wait 400;
+	
+	WaitKey();
+
+	wait 300;
+	Opaque("高宮セリフ◇何？", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇大丈夫", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇テレ", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇問題", 200, 0, true);
+	Opaque("エレン②窓*", 300, 0, false);
+	Opaque("篤子①窓*", 300, 0, false);
+	Delete("*セ*");
+
+
+	CreateBalloon("篤子セリフ◇……命令", 110, 280, 20, 340, 165, "Ellipse", 320, 
+	"<TYPE interval=45>……</TYPE><TYPE interval=55>做出<BR>无命令事<BR>真的没系……？");
+	WaitEffect("篤子セリフ◇*");
+	wait 800;
+	
+	CreateBalloon("高宮セリフ◇命令には", 110, 95, 322, 260, 136, "Ellipse", invalid, 
+	"<TYPE interval=100>命令<BR>必服从");
+	WaitEffect("高宮セリフ◇*");
+
+
+	wait 800;
+	Opaque("篤子セリフ◇……命令", 500, 0, false);
+ 	Opaque("画像◇エレン⑪", 800, 0, false);
+	Opaque("篤子⑧窓*", 800, 0, false);
+	wait 500;
+
+	CreateBalloon("高宮セリフ◇なんて", 110, 273, 422, 267, 140, "Ellipse", invalid, 
+	"<TYPE interval=90>那事<BR>……我可敬不敏。");
+	WaitEffect("高宮セリフ◇*");
+
+	Opaque("背景", 1000, 0, true);
+	wait 400;
+	
+	WaitKey();
+
+	CreateFrameEx("画像◇篤子⑦", 100, 170, 100, "I05/5-11-2-7.bmp", "Vivide", gray,2);
+	Opaque("画像◇篤子⑦", 0, 0, false);
+
+	CreateWindow("エレン⑧窓", 101, 260, 0, 200,520, true);
+	CreateOutlineEx("エレン⑧窓枠",101, 260, 0, 200, 520, "Fade", gray, 6);
+	CreateImage("エレン⑧窓/エレン", 100, 0, @-200, "I05/5-11-12.bmp");
+	Opaque("エレン⑧窓*", 0, 0, false);
+
+	CreateColorEx("white", 150, 0, 0, 800, 600, "white", "Sub");
+	Opaque("white", 0, 0, false);
+
+	wait 300;
+	Opaque("*セ*", 500, 0, true);
+	Delete("*セ*");
+
+	wait 200;
+	Opaque("画像◇篤子⑦", 1000, 1000, false);
+	Opaque("エレン⑧窓*", 1000, 1000, false);
+	Move("エレン⑧窓/エレン", 8000, @0, @150, false);
+
+	CreateBalloon("高宮セリフ◇彼らも", 110, 55, 217, 273, 140, "Ellipse", invalid, "一来……他也明白了。");
+	WaitEffect("高宮セリフ◇*");
+	wait 300;
+
+	CreateBalloon("高宮セリフ◇もうこの", 110, 8, 315, 270, 132, "Ellipse", invalid, "明白已……无法回了。");
+	WaitEffect("高宮セリフ◇*");
+	wait 500;
+
+	CreateBalloon("高宮セリフ◇どのよう", 110, 313, 370, 355, 147, "Ellipse", invalid, 
+	"<TYPE interval=77>无堆砌多少冠冕堂皇的大道理……<BR>也抵不一次行。");
+	WaitEffect("高宮セリフ◇*");
+	wait 200;
+
+	CreateBalloon("高宮セリフ◇逆", 110, 507, 440, 245, 133, "Ellipse", invalid, 
+	"<TYPE interval=68>倒不如反来<BR>……由我来好好教教他。");
+	WaitEffect("高宮セリフ◇*");
+
+
+	wait 400;
+	
+	WaitKey();
+
+
+	//追加
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	wait 300;
+	Opaque("*セ*", 500, 0, true);
+	Opaque("white", 1500, 1000, true);
+	wait 500;
+
+	Delete("*");
+
+}

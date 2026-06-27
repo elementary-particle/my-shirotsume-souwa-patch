@@ -1,0 +1,333 @@
+ #base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//２１．逃げる津名川たち。スパッドの足掻き。エクストラたちを狙い銃を撃つ
+	SetBaseTextInterval( 40 );
+	CreateColor( "back", -10, 0, 0, 800, 600, black );	
+
+
+	//変更
+	SoundContinueEx( SE0, "K/地鳴りLP.wav", 900, 0, 1000, true);
+	SoundContinueEx( SE1, "K/１０話崩壊LP.wav", 900, 0, 800, true);
+
+
+	//SE足音
+	SoundContinueEx( SE10, "K/地下道複数走るLP.wav", 950, -1000, 1000, true);
+	SoundPan( SE10, 2000, 1000 );
+
+
+	CreateFrameEx( "画像◇①", 100, -160, 50, "I10/10-21-1.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇①", 0, 0, false);
+
+	CreateFrameEx( "画像◇②", 100, 450, 220, "I10/10-21-2.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇②", 0, 0, false);
+
+	CreateFrameEx( "画像◇③", 100, 40, 275, "I10/10-21-3.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇③", 0, 0, false);
+
+	CreateFrameEx( "画像◇④", 100, 305, 20, "I10/10-21-4.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇④", 0, 0, false);
+
+	wait 1000;
+
+	// SE足音
+
+	MoveEx("画像◇①", 300, 0, @0, false, "Dec2");
+	Opaque("画像◇①", 300, 1000, true);
+	MoveEx("画像◇②", 500, @0, 270, false, "Dec2");
+	Opaque("画像◇②", 500, 1000, false);
+
+	CreateBalloon("セリフ◇ど", 101, 260, 388, 256, 130, "Ice", 180, "どっ<BR>...どっちだ");
+	Request("セリフ◇ど","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇③", 100, 1000, false);
+	WaitAction("セ*");
+
+	CreateBalloon("セリフ◇こ", 101, 422, 200, 295, 143, "Ice", 60, "こっちだ..<BR>倉巳君！");
+	Request("セリフ◇こ","ShockEnter");
+	wait 300;
+
+	MoveEx("画像◇④", 300, @80, @0, false, "Dec2");
+	Opaque("画像◇④", 300,1000, false);
+	WaitAction("セ*");
+
+	wait 200;
+
+	WaitKey();
+
+
+	//変更
+	SoundVolume( SE10, 6000, 0 );
+	SoundVolume(  SE1, 6000, 0 );
+
+
+	CreateColor( "wo01", -10, 0, 0, 800, 600, white );	
+	CreateColorEx( "wo02", 110, 0, 0, 800, 600, white , "Add");	
+	Opaque("wo*", 0, 0, false);
+
+	CreateImage( "画像◇⑤", 100, 0, 40, "I10/10-21-5.bmp" );
+	Opaque("画像◇⑤", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑥", 100, 60, 230, "I10/10-21-6.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇⑥", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑦", 100, 485, 20, "I10/10-21-7.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇⑦", 0, 0, false);
+
+	wait 200;
+
+	Opaque("wo*", 300, 1000, true);
+	Delete("セ*");
+	Delete("画像◇①");
+	Delete("画像◇②");
+	Delete("画像◇③");
+	Delete("画像◇④");
+	wait 1000;
+	Opaque("wo*", 2000, 0, false);
+	Opaque("画像◇⑤", 0, 1000, false);
+
+	wait 2000;
+
+	CreateBalloon("セリフ◇ヘ", 101, 253, 293, 288, 157, "Ice", 200, "<TYPE interval=20><FONT size=20 face=\"MS ゴシック\>ヘリポートだ！");
+	Request("セリフ◇ヘ","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇⑥", 300, 1000, false);
+	WaitAction("セ*");
+
+	wait 200;
+
+	WaitKey();
+
+	wait 200;
+
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇待て", 101, 277, 125, 270, 143, "Ice", 0, "<FONT size=20 face=\"MS ゴシック\>待て――");
+	Request("セリフ◇待て","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇⑦", 200, 1000, false);
+	WaitAction("セ*");
+
+	CreateBalloon("セリフ◇ど", 101, 250, 425, 290, 143, "Ice", 180, "<TYPE interval=30>どーしたんですか？<BR>,――ん？");
+	WaitAction("セ*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇誰か", 101, 300, 30, 295, 143, "Ice", 305, "誰かいる<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇誰か","Enter");
+	WaitAction("セ*");
+
+
+	CreateBalloon("セリフ◇あ", 101, 540, 290, 235, 122, "Ice", "invalid", "あ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇あ","Enter");
+	WaitAction("セ*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	
+	CreateWindow( "⑧窓", 100, 200, 0, 350, 600, true );
+	CreateOutlineEx("⑧窓枠", 100, 200, 0, 350, 600, "Fade", gray, 6);
+	CreateImage( "⑧窓/a", 100, -100, 0, "I10/10-21-8a.bmp" );
+	Opaque( "⑧窓*", 0, 0, false );
+
+	wait 200;
+
+	Opaque("セリフ◇*", 300, 0, false);
+	Opaque("画像◇*", 500, 0, true);
+	Delete("セ*");
+	Delete("画像◇*");
+
+	CreateBalloon("セリフ◇･･････", 101, 490, 410, 203, 90, "StepEllipse", "invalid", "<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇･･････","Erase");
+	wait 50;
+
+	MoveEx("⑧窓/a", 4000, @100, @0, false, "Dec2");
+	Opaque( "⑧窓*", 1000, 1000, false );
+
+	CreateBalloon("セリフ◇ス", 101, 0, 290, 280, 132, "Ice", "invalid", "スパッド！！");
+	WaitAction("セ*");
+
+	wait 500;
+
+	Request("セリフ◇･･････","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+
+	CreateFrameEx( "画像◇⑦", 100, 485, 20, "I10/10-21-7.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇⑦", 0, 0, false);
+
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇も", 101, 315, 295, 310, 133, "Clay", 60, "もう終わりだよ<TYPE interval=45>･･････</TYPE><BR>スパッド<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇も","Enter");
+	wait 300;
+
+	Opaque("画像◇⑦", 400, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇もう", 101, 410, 375, 400, 165, "Clay", "invalid", "もう<TYPE interval=45>･･････</TYPE>　,..お前にも<TYPE interval=45>･･････</TYPE><BR>..僕にも<TYPE interval=45>･･････</TYPE>　,やれることは<BR>..無いんだ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇もう","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateImage( "⑧窓/b", 100, 0, 0, "I10/10-21-8b.bmp" );
+	Opaque( "⑧窓/b", 0, 0, false );
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, false);
+	Opaque("画像◇*", 500, 0, true);
+	Delete("セ*");
+	Delete("画像◇*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇･･･", 101, 32, 315, 334, 103, "StepEllipse", "invalid", "<TYPE interval=65 style=Fade>･･････････････････いや");
+	Request("セリフ◇･･･","Enter");
+	wait 500;
+
+	Opaque( "⑧窓/b", 600, 1000, false );
+	WaitAction("セ*");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateWindow( "⑨窓", 100, 0, 100, 800, 320, true );
+	CreateImage( "⑨窓/a", 100, -200, 0, "I10/10-21-9.bmp" );
+	Opaque( "⑨窓*", 0, 0, false );
+
+	CreateFrameEx( "画像◇⑩", 100, 80, 0, "I10/10-21-10.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇⑩", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑪", 100, 480, 280, "I10/10-21-11.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇⑪", 0, 0, false);
+
+	Delete("⑧窓/a");
+
+	wait 100;
+
+	Opaque("セリフ◇*", 300, 0, false);
+	Opaque("⑧窓*", 300, 0, true);
+	Delete("セ*");
+	Delete("⑧窓*");
+	wait 50;
+
+	Opaque( "⑨窓*", 500, 1000, false );
+	MoveEx("⑨窓/a", 300, @200, @0, true, "Dec2");
+
+	Opaque("画像◇⑩", 300, 1000, true);
+
+	CreateBalloon("セリフ◇スパ", 101, 230, 365, 300, 150, "Ice", "invalid", "<FONT size=20 face=\"MS ゴシック\>スパッド！！");
+	Request("セリフ◇スパ","ShockEnter");
+	wait 300;
+
+	Opaque("画像◇⑪", 200, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateColor("b",200, 0, 0, 800, 600, "black");
+	Opaque("b", 0,0, true);
+	Opaque("b", 300,250, true);
+	//選択肢-------------------------------------------------------------------------------------
+
+	wait 300;
+
+	CreateBalloonBie ( "選択①", 501, 347, 205, 320, 167, "Ice", invalid, 
+				"<FONT color=red><TYPE interval=0>させるものか･･････っ！");
+	CreateBalloonBie ( "選択②", 501, 210, 40, 362, 200, "Ice", invalid, 
+				"<FONT color=red><TYPE interval=0>お前の弾なんて<BR>当たるものか！！");
+	CreateBalloonBie ( "選択③", 501, 70, 400, 295, 170, "Ice", invalid, 
+				"<FONT color=red><TYPE interval=0>殺してやる･･････ッ！!");
+
+	Request ("選択*", "Show");
+	Request ("選択*", "ShockEnter");
+	WaitAction("選択*");
+	Request ("選択*", "Soft");
+
+	select
+	{
+
+		case "選択①":
+
+		{
+
+		wait 1000;
+		Opaque("セリフ◇*", 200, 0, true);
+		Opaque("b", 500, 0, true);
+		Delete("セ*");
+
+
+		Operate( @123 = 1 );
+		}
+
+
+		case "選択②":
+
+		{
+		wait 1000;
+		Opaque("セリフ◇*", 200, 0, false);
+		Opaque("b", 500, 0, true);
+		Delete("セ*");
+
+		Operate( @123 = 2 );
+
+		}
+
+
+		case "選択③":
+
+		{
+		wait 1000;
+		Opaque("セリフ◇*", 200, 0, false);
+		Opaque("b", 500, 0, true);
+		Delete("セ*");
+
+		Operate( @123 = 3 );
+
+		}
+
+	}
+
+
+	wait 500;
+
+	Opaque("画像◇*", 100, 0, false);
+	Opaque("*窓*", 200, 0, true);
+
+	Delete("*");
+	
+	SoundStop( BGM0 );
+}

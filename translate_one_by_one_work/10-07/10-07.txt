@@ -1,0 +1,312 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//７．侵入する津名川たち
+	CreateColor( "背", -20, 0, 0, 800, 600, "black" );
+	SetBaseTextInterval( 60 );
+
+	//変更（↓前シーンからＢＧＭ継続）
+	SoundContinueEx( BGM0, "M/BGM_26.ogg", 950, 0, 1000, true );
+
+	//背景
+	CreateImage("背景", -10, 0, 0, "B/babel.bmp" );
+	Opaque("背景", 0, 0, false);
+
+	CreateWindow( "①窓", 100, 480, 300, 260, 200, false );
+	CreateOutlineEx( "①窓枠", 100, 480, 300, 260, 200, "Fade", gray,6 );
+	CreateImage( "①窓/エマ", 100, 480, 40, "I10/10-7-1.bmp" );
+	Opaque("①窓*", 0, 0, false);
+	Opaque("①窓/エマ", 0, 0, false);
+
+	wait 1000;
+
+
+
+	//SEトンッ
+	//変更
+	SoundPlayEx( SE0, "K/手刀.wav", 950, 0, 1000, false);
+
+
+	Opaque("①窓*", 200, 1000, false);
+	Opaque("①窓/エマ", 200, 1000, false);
+
+	//SEドサッ（倒れる音）
+	//SoundPlay();
+	wait 200;
+
+
+	CreateBalloon("セリフ◇ト", 101, 220, 205, 280, 135, "Potato", "invalid", 
+	"トン――と,.<BR>これで終了ー");
+	wait 700;
+
+	Move("①窓*", 3000, @0, 80, true);
+	WaitAction("セ*");
+
+
+	//変更
+	SoundPlayEx( SE0, "K/倒れるmix.wav", 900, 0, 1000, false);
+
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇②", 100, 0, 360, "I10/10-7-2.bmp", "Fade", gray,6 );
+	Opaque("画像◇②", 0, 0, false);
+
+	wait 400;
+
+	Opaque("背景", 1000, 1000, true);
+
+	Opaque("セリフ◇ト", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇片", 101, 77, 245, 285, 140, "Ellipse", 250, 
+	"片付きました,<BR>ご主人様");
+	wait 300;
+
+	Opaque("画像◇②", 500, 1000, false);
+	WaitAction("セ*");
+	
+	wait 400;
+
+
+	CreateBalloon("セリフ◇こ", 101, 365, 283, 295, 143, "Cloud", 233, 
+	"<FONT size=18 face=\"MS ゴシック\>こーちも..<BR>おわーたよー");
+	Request("セリフ◇こ","BoundEnter");
+	WaitAction("セ*");
+	
+	wait 400;
+	WaitKey();
+
+	
+	CreateFrameEx( "画像◇③", 100, 0, 40, "I10/10-7-3.bmp" , "Fade", gray,6);
+	Opaque("画像◇③", 0, 0, false);
+
+	CreateFrameEx( "画像◇④", 100, 450, 100, "I10/10-7-4.bmp" , "Fade", gray,6);
+	Opaque("画像◇④", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇片", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇こ", 200, 0, true);
+	Opaque("①窓*", 300, 0, false);
+	Opaque("①窓/エマ", 300, 0, false);
+	Opaque("画像◇②", 300, 0, true);
+	Delete("①窓*");
+	Delete("①窓/エマ");
+	Delete("画像◇②");
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇ご", 101, 240, 120, 295, 143, "PolyRect", 170, 
+	"三人とも<BR>ご苦労様");
+	wait 400;
+
+	Opaque("画像◇③", 500, 1000, false);
+	WaitAction("セ*");
+	
+	wait 400;
+
+	
+	//sEテクテク（沙友の足音）
+	//SoundPlay();
+
+	CreateBalloon("セリフ◇にへ", 101, 350, 280, 280, 130, "Cloud", 45, 
+	"<FONT size=18 face=\"MS ゴシック\>にへへへ～");
+	wait 300;
+
+	Opaque("画像◇④", 500, 1000, false);
+	WaitAction("セ*");
+	
+	wait 400;
+	WaitKey();
+
+	CreateFrameEx( "画像◇⑤", 100, 380, 380, "I10/10-7-5.bmp" , "Fade", gray,6);
+	Opaque("画像◇⑤", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑥", 100, 20, 340, "I10/10-7-6.bmp" , "Fade", gray,6);
+	Opaque("画像◇⑥", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇ご", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇に*", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇あ", 101, 222, 266, 270, 177, "Dumpling", 320, 
+	"あー沙友<BR>ずるーい,　わたしもー");
+	Request("セリフ◇あ","BoundEnter");
+	wait 400;
+
+	Opaque("画像◇⑤", 500, 1000, true);
+	WaitAction("セ*");
+	
+	wait 300;
+
+	CreateBalloon("セリフ◇･･･", 101, 190, 475, 150, 85, "Ellipse", "invalid", 
+	"<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇･･･","Enter");
+	wait 300;
+
+	Opaque("画像◇⑥", 500, 1000, true);
+	WaitAction("セ*");
+
+
+	
+	wait 400;
+	WaitKey();
+	wait 400;
+
+	
+	Opaque("セリフ◇あ", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇･･･*", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇こ", 101,210, 185, 260, 130, "PolyRect", 160,
+	"ははは<BR>..こらこら<TYPE interval=45>･･････</TYPE>");
+	WaitAction("セ*");
+
+
+	wait 400;
+	WaitKey();
+
+ 
+	
+	wait 400;
+
+	Opaque("セリフ◇こ", 200, 0, true);
+	Opaque("画像◇③", 300, 0, false);
+	Opaque("画像◇④", 300, 0, false);
+	Opaque("画像◇⑤", 300, 0, false);
+	Opaque("画像◇⑥", 300, 0, true);
+	Delete("セ*");
+	Delete("画像◇*");
+
+	CreateFrameEx( "画像◇⑦", 100, 0, 140, "I10/10-7-7.bmp" , "Fade", gray,6);
+	Opaque("画像◇⑦", 0, 0, false);
+
+	wait 50;
+
+	CreateBalloon("セリフ◇いや", 101, 35, 60, 410, 167, "Dumpling", 288, 
+	"いやあ..　初めてこんな近くで<BR>彼女達の戦闘を見ましたけど,<BR>やっぱ凄いですね");
+	wait 300;
+
+	Opaque("画像◇⑦", 500, 1000, false);
+	WaitAction("セ*");
+	
+	wait 400;
+
+
+	CreateBalloon("セリフ◇この", 101, 17, 380, 362, 150, "Dumpling", "invalid", 
+	"この人数の兵士が<BR>..あっという間に<BR>片付けられるなんて<TYPE interval=45>･･････</TYPE>");
+	WaitAction("セ*");
+	
+	wait 400;
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇いや", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇この", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+	
+
+	CreateBalloon("セリフ◇エク", 101, 357, 360, 290, 125, "PolyRect", 60, 
+	"エクストラは<BR>そういう存在だからね");
+	WaitAction("セ*");
+	
+	wait 400;
+
+
+	CreateBalloon("セリフ◇でも", 101, 225, 443, 352, 147, "PolyRect", "invalid", 
+	"でもその為の存在<BR>というわけじゃないんだ<BR>,..少なくとも僕はそう思っている");
+	WaitAction("セ*");
+	
+	wait 400;
+	WaitKey();
+	wait 400;
+
+	Opaque("セリフ◇エク", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇でも", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇それは", 101, 123, 63, 295, 143, "Dumpling", 290, 
+	"それは彼女達を<BR>見ていると<BR>わかりますよ");
+	WaitAction("セ*");
+	
+	wait 400;
+
+
+	CreateBalloon("セリフ◇彼女", 101, 10, 160, 295, 143, "Dumpling", "invalid", 
+	"彼女達はちゃんとした..<BR>女の子だ");
+	WaitAction("セ*");
+	
+	wait 400;
+
+	CreateBalloon("セリフ◇そうだね", 101, 423, 389, 295, 143, "PolyRect", 70, 
+	"ああ　そうだね<BR>,..だから<TYPE interval=45>･･････</TYPE>
+	<BR>これで最後にしないとな");
+	WaitAction("セ*");
+	
+	wait 400;
+	WaitKey();
+
+	CreateColorEx( "白減算", 200, 0, 0, 800, 600, "white", "Sub" );
+	Opaque( "白減算", 0, 0, false );
+
+	CreateWindow( "パン窓", 200, 180, 100, 400, 360, true );
+	CreateImage( "パン窓/バベル", 200, 0, -200, "I10/10-7-8.bmp" );
+	Opaque( "パン窓*", 0, 0, false );
+
+	wait 400;
+	Opaque("セリフ◇それは", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇彼女", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇そ*", 200, 0, true);
+	Opaque("画像◇⑦", 500, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	Opaque( "白減算", 2000, 1000, false );
+	//ゆっくりオーバーラップ
+
+	Opaque( "パン窓*", 500, 1000, false );
+	MoveEx("パン窓/バベル", 5000, @0, @-200, true, "Dec2");
+
+
+
+	WaitKey();
+
+	wait 400;
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque("パン窓*", 800, 0, true);
+
+	wait 1000;
+
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+
+	Delete("*");
+}

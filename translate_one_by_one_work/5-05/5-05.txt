@@ -1,0 +1,234 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+
+	//5.グラハムと品藤の会話。
+	CreateColor("黒", -15, 0, 0, 800, 600,"black");
+	
+
+	//BGM
+	SoundPlayEx( BGM1, "M/BGM_24.ogg", 950, 0, 1000, true );
+	SoundStop( BGM0 );
+
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/head.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainUp", 1000, 0);
+
+	CreateFrameEx("画像◇品藤①", 101,370, 20, "I05/5-5-1.bmp","Fade", #886644, 8);
+	Opaque("画像◇品藤①", 0, 0, false);
+
+	CreateFrameEx("画像◇グラハム②", 101,0, 310, "I05/5-5-2.bmp","Fade", #886644, 8);
+	Opaque("画像◇グラハム②", 0, 0, false);
+
+	wait 2500;
+
+
+	CreateBalloon("品藤セリフ◇……という", 110, 234, 88, 265, 140, "Ellipse", 0, "<TYPE interval=40>･･････</TYPE><TYPE interval=55>という結果が..<BR>でているようです");
+	wait 300;
+
+	Opaque("画像◇品藤①", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("グラハムセリフ◇そうか", 110, 335, 405, 190, 100, "PolyRect", 180, "<TYPE interval=70>そうか");
+	wait 300;
+
+	Opaque("画像◇グラハム②", 500, 1000, false);
+	WaitEffect("グラハムセリフ◇*");
+
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("品藤セリフ◇……という", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇そうか", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("品藤セリフ◇高宮の方", 110, 345, 190, 340, 155, "Ellipse", 75, "<TYPE interval=55>高宮の方は...<BR>独自の新しいプログラムを<BR>用意してきましたね");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("グラハムセリフ◇ソフトが", 110, 265, 417, 283, 140, "PolyRect", 163, "<TYPE interval=65>ソフトが重要なのは..<BR>重々承知だが...<BR>たいしたもんだね");
+	WaitEffect("グラハムセリフ◇*");
+	wait 200;
+	
+	CreateBalloon("グラハムセリフ◇高宮の能力", 110, 458, 485, 240, 120, "PolyRect", invalid, "<TYPE interval=72>高宮の能力は<BR>..すばらしいな");
+	WaitEffect("グラハムセリフ◇*");
+	wait 400;
+
+
+	WaitKey();
+
+	CreateFrameEx("画像◇品藤④", 101,380,0, "I05/5-5-4.bmp","Fade", white, 6);
+	Opaque("画像◇品藤④", 0, 0, false);
+
+	wait 300;
+
+	Opaque("品藤セリフ◇高宮*", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇ソ*", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇高*", 200, 0, true);
+	Opaque("画像◇品藤①", 500, 0, true);
+	Delete("画像◇品藤①");
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloon("グラハムセリフ◇それ", 110, 142, 220, 255, 125, "PolyRect", 265, "<TYPE interval=72>それだけに惜しいよ");
+	wait 300;
+
+	Opaque("画像◇グラハム③", 300, 1000, false);
+	WaitEffect("グラハムセリフ◇*");
+
+	wait 800;
+	
+
+	//区切
+	
+	CreateBalloon("品藤セリフ◇……", 110, 610, 290, 160, 90, "Ellipse", invalid, "<TYPE interval=60>･･････");
+	Request("品藤セリフ◇……","Enter");
+	wait 300;
+
+	MoveEx("画像◇品藤④", 800, @0, @20, false, "Dec2");
+	Opaque("画像◇品藤④", 300, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 200;
+
+	CreateBalloon("品藤セリフ◇一体この", 110, 300, 365, 283, 120, "FlickerRect", invalid, "<TYPE interval=55>一体この自信は..<BR>何処から来るのかしら");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 400;
+
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("グラハムセリフ◇それ", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇……", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇一体この", 200, 0, true);
+	Opaque("画像◇*", 800, 0, true);
+	Delete("*セ*");
+	Delete("画像◇*");
+	wait 100;
+
+	CreateBalloon("グラハムセリフ◇不思議かね", 110, 187, 132, 210, 118, "PolyRect", invalid, "<TYPE interval=85>不思議かね");
+	Request("グラハムセリフ◇不思議かね","Enter");
+	WaitEffect("グラハムセリフ◇*");
+	wait 800;
+	
+	CreateBalloon("品藤セリフ◇はい？", 110, 433, 258, 160, 108, "Ellipse", invalid,"<TYPE interval=80>はい？");
+	Request("品藤セリフ◇はい？","Enter");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateWindow("グラハム窓⑤", 100, 100, 240, 600, 250, true);
+	CreateOutlineEx("グラハム窓枠⑤", 100, 100, 240, 600, 250, "Fade", #886644, 8);
+	CreateImage("グラハム窓⑤/グラハム", 100, 0, 0, "I05/5-5-5.bmp");
+	CreateImageEx("グラハム窓⑤/光", 100, -100, 0, "I05/5-5-5a.png", "Screen");
+	Opaque("グラハム窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("グラハムセリフ◇不思議かね", 300, 0, false);
+	Opaque("品藤セリフ◇はい？", 300, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("グラハムセリフ◇私",110,105, 85, 185, 100, "PolyRect", invalid, "<TYPE interval=76>私がだよ");
+	CreateBalloon("グラハムセリフ◇何か",110, 175, 150, 275, 130, "PolyRect", invalid, "<TYPE interval=66>今　何か...<BR>思わなかったかい？");
+	CreateBalloon("品藤セリフ◇いつも不思議", 110, 490, 163, 290, 140, "Ellipse", invalid, "<TYPE interval=62>いつも不思議なのですが<BR>...それは読心術ですか？");
+ 	Request("*セ*","Erase");
+
+	wait 300;
+
+	Opaque("グラハム窓*", 500, 1000, true);
+	Move("グラハム窓⑤/グラハム", 5500, @-100, @0, false);
+	Move("グラハム窓⑤/光", 5500, @100, @0, false);
+	wait 500;
+
+	Request("グラハムセリフ◇私","TapEnter");
+	WaitEffect("グラハムセリフ◇*");
+	wait 100; 
+
+	Request("グラハムセリフ◇何か","TapEnter");
+	WaitEffect("グラハムセリフ◇*");
+	wait 400;
+
+	Request("品藤セリフ◇いつも不思議","TapEnter");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("グラハムセリフ◇何か", 300, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇私", 300, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇*", 300, 0, true);
+	Delete("*セ*");
+	wait 300;
+
+	CreateBalloon("グラハムセリフ◇そうであって", 110, 240, 140, 315, 146, "PolyRect", 250, "<TYPE interval=68>そうであって欲しいが..<BR>残念ながら<BR>...そんなものでは無いな");
+	WaitEffect("グラハムセリフ◇*");
+	wait 500;
+	
+	CreateBalloon("グラハムセリフ◇私にも", 110, 180, 413, 240, 120, "PolyRect", 100, "<TYPE interval=66>私にも<BR>..不思議なのだよ");
+	WaitEffect("グラハムセリフ◇*");
+	wait 300;
+
+	CreateBalloon("グラハムセリフ◇私には", 110, 300, 483, 245, 115, "PolyRect", invalid, "<TYPE interval=67>私には“それ”が<BR>..見えてしまう");
+	WaitEffect("グラハムセリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateColorEx("BO",110, 0, 0, 800, 600,"white", "Sub");
+	Opaque("BO", 0, 0, false);
+
+
+
+	wait 300;
+	Opaque("グラハムセリフ◇*", 1000, 0, false);
+	Opaque("BO", 2000, 1000, false);
+	wait 2000;
+	Opaque("グラハム窓*", 0, 0, false);
+	Opaque("背景", 0, 0, true);
+	wait 500;
+
+	CreateBalloon("グラハムセリフ◇だから", 110, 233, 265, 280, 145, "PolyRect", invalid, "<TYPE interval=77>だから<BR>..こういう組織を<BR>..作ったのだ");
+	Request("グラハムセリフ◇だから","Enter");
+	WaitEffect("グラハムセリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("*セリフ*", 800, 0, false);
+
+	//追加
+	SoundVolume( BGM1, 4000, 0 );
+	wait 2000;
+
+
+	Delete("*");
+}

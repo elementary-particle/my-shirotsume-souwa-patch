@@ -1,0 +1,262 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	// 5-10-2 ( エマ )
+	CreateColor("back", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 60 );
+
+	//エマ好感度フラグ　プラス1
+	Operate( @110 += 1 );
+
+	CreateFrame("画像◇津名川①", 100, 0, 100, "I05/5-10-7.bmp");
+	Opaque("画像◇津名川①", 0, 0, false);
+
+	CreateFrame("画像◇エマ②", 100, 600, 200, "I05/5-10-a.bmp");
+	Opaque("画像◇エマ②", 0, 0, false);
+
+	wait 1000;
+
+
+	//追加
+	SoundVolume( SE0, 8000, 0);
+	SoundPlayEx( BGM0, "M/BGM_09.ogg", 950, 0, 1000, true );
+
+
+	CreateBalloon("エマセリフ◇にゃにゃ", 110, 410, 70, 275, 180, "Ellipse", 280, "<FONT size='18' face='ＭＳ ゴシック'><TYPE interval=55>～……<BR>宗慈☆");
+	Request("BoundEnter","エマセリフ◇にゃにゃ");
+	wait 300;
+
+	MoveEx("画像◇エマ②", 500, 500, 200, false, "Dec4");
+	Opaque("画像◇エマ②", 300, 1000, false);
+	WaitEffect("エマセリフ◇にゃにゃ");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇エ", 110, 90, 280, 225, 115, "PolyRect", 80, "艾……艾？");
+	wait 300;
+
+	Opaque("画像◇津名川①", 300, 1000, false);
+	WaitEffect("津名川セリフ◇エ");
+	wait 400;
+	
+	CreateBalloon("エマセリフ◇お背中", 110, 342, 343, 260, 145, "Dumpling", 70, "我来……<BR>洗洗背～");
+	WaitEffect("エマセリフ◇お背中");
+	wait 400;
+	
+	CreateBalloon("津名川セリフ◇え？", 110, 190, 427, 280, 137, "PolyRect", invalid, "？……，<BR>……要我洗？");
+	WaitEffect("津名川セリフ◇え？");
+	wait 400;
+	
+	WaitKey();
+
+	wait 300;
+	Opaque("エマセリフ◇にゃにゃ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇エ", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇お背中", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇え？", 200, 0, false);
+	wait 50;
+	Opaque("画像◇津名川①", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇津名川①");
+	wait 100;
+
+
+	CreateBalloon("エマセリフ◇綺麗に", 110, 295, 190, 273, 150, "Ellipse", 315, "我会把……<BR>洗得干干的哦～");
+	WaitEffect("エマセリフ◇*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇どこで", 110, -5, 300, 290, 125, "FlickerRect", invalid, "<TYPE interval=55>到底是去儿……<BR>学会方式的……");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+
+
+	CreateBalloon("津名川セリフ◇じゃあ", 110, 110, 385, 268, 128, "PolyRect", invalid, "那……<BR>就拜托了。");
+	WaitEffect("津名川セリフ◇*");
+	wait 200;
+
+	CreateBalloon("エマセリフ◇は～い", 110, 375, 375, 175, 145, "Ellipse", 60, "好～！");
+	WaitEffect("エマセリフ◇*");
+	wait 400;
+	
+
+	WaitKey();
+
+	CreateWindow("エマ④窓", 99, 180, 180, 520, 240, true);
+	CreateOutlineEx("エマ④窓枠", 99, 180, 180, 520, 240, "Fade", "white", 8);
+	CreateImage("エマ④窓/エマ", 100, 0,0, "I05/5-10-2-4.bmp");
+	Opaque("エマ④窓*", 0, 0, false);
+
+	CreateFrame("画像◇津名川⑤", 100, 80, 0, "I05/5-10-11.bmp");
+	Opaque("画像◇津名川⑤", 0, 0, false);
+
+	CreateFrame("画像◇エマ⑥", 100, 500, 200, "I05/5-10-2-6.bmp");
+	Opaque("画像◇エマ⑥", 0, 0, false);
+
+	CreateImage("画像◇ゴシゴシ", 100, 280, 180, "I05/5-10-54.png");
+	Opaque("画像◇ゴシゴシ", 0, 0, false);
+
+	wait 300;
+	Opaque("エマセリフ◇綺麗に", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇どこで", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇じゃあ", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇は～い", 200, 0, false);
+	wait 50;
+	Opaque("画像◇エマ②", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇エマ②");
+	wait 100;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/ごしごし.wav", 950, 0, 1000, false );
+
+
+	Move("エマ④窓/エマ", 2000, @-60, @0, false);
+	Opaque("エマ④窓*", 500, 1000, false);
+	Opaque("画像◇ゴシゴシ", 300, 1000, false);
+	MoveEx("画像◇ゴシゴシ", 400, @10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @5, @-2, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @-10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @5, @-2, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @5, @-2, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @-5, @5, false, "Dec2");
+	wait 200;
+	Opaque("画像◇ゴシゴシ", 1000, 0, false);
+	Opaque("エマ④窓*", 1000, 0, true);
+
+	//津名川の背中をごしごし。
+
+	CreateBalloon("エマセリフ◇おっわり", 110, 475, 32, 195, 115, "Ellipse", invalid, "……束～");
+	Request("エマセリフ◇おっわり","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇エマ⑥", 500, 1000, false);
+	WaitEffect("エマセリフ◇*");
+
+	Opaque("画像◇津名川⑤", 500, 1000, true);
+	
+	CreateBalloon("エマセリフ◇宗慈", 110, 522, 95, 262, 133, "Ellipse", 250, "宗慈的背……<BR>好呀～");
+	WaitEffect("エマセリフ◇*");
+	wait 300;
+
+	CreateBalloon("エマセリフ◇疲れた", 110, 350, 272, 220, 135, "Ellipse", 0, "好累呀～");
+	WaitEffect("エマセリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	CreateFrame("画像◇エマ⑬", 100, 530, 200, "I05/5-10-13.bmp");
+	Opaque("画像◇エマ⑬", 0, 0, false);
+
+	wait 300;
+	Opaque("エマセリフ◇お*", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇宗慈", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇疲れた", 200, 0, false);
+	wait 50;
+	Opaque("エマ④窓*", 500, 0, true);
+	Delete("*セ*");
+	Delete("エマ④窓*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇はは", 110, 350, 115, 275, 137, "PolyRect", 180, "哈哈…………<BR>辛苦了。");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+	Opaque("画像◇エマ⑥", 300, 0, true);
+
+	
+	CreateBalloon("エマセリフ◇にゃ", 110, 33, 382, 185, 115, "Ellipse", 0 ,"～");
+	Request("エマセリフ◇にゃ","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇エマ⑬", 300, 1000, false);
+	WaitEffect("エマセリフ◇*");
+
+
+	wait 400;
+	
+	WaitKey();
+
+	wait 300;
+	Opaque("津名川セリフ◇はは", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇にゃ", 200, 0, true);
+	Opaque("画像◇エマ⑬", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇エマ⑬");        
+	wait 100;
+
+	CreateBalloon("エマセリフ◇ね", 110, 307, 265, 263, 155, "Ellipse", 0, "那个……那个……宗慈，<BR>……心情好点了？");
+	wait 300;
+
+	Opaque("画像◇エマ⑥", 300, 1000, true);
+	WaitEffect("エマセリフ◇*");
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇あ", 110, 90, 357, 245, 135, "PolyRect", 90, "…………<BR>精神多了。");
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+	CreateBalloon("エマセリフ◇そう？", 110, 392, 415, 235, 130, "Ellipse", invalid, "是？<BR>太好了～");
+	WaitEffect("エマセリフ◇*");
+
+	wait 400;
+	
+	WaitKey();
+
+	wait 300;
+	Opaque("エマセリフ◇ね", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇あ", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇そう？", 200, 0, true);
+	Opaque("画像*", 500, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+		//区切
+	
+	CreateBalloon("津名川セリフ◇元気", 110, 215, 220, 277, 120, "FlickerRect", invalid, "原来是了……<BR>我振作起来才做的……");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇そうだな", 110, 120, 350, 170, 100, "FlickerRect", invalid, "也是。");
+	WaitEffect("津名川セリフ◇*");
+	wait 800;
+	
+	CreateBalloon("津名川セリフ◇落ち込んで", 110, 353, 440, 270, 110, "FlickerRect", invalid, "看来……<BR>没法一直消下去了。");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+	
+	WaitKey();
+
+
+	//追加
+	SoundVolume( BGM0, 8000, 0);
+
+
+	wait 300;
+	Opaque("津名川セリフ◇元気", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇そうだな", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇落ち込んで", 300, 0, true);
+	Delete("*セ*");
+	wait 1000;
+
+
+
+	Delete("*");
+}
+

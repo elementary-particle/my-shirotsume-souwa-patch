@@ -1,0 +1,608 @@
+ #base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//２１－１－１.津名川の死（一回目のエンディング）
+	SetBaseTextInterval( 55 );
+	CreateColor( "back", -10, 0, 0, 800, 600, black );	
+
+
+	//変更
+	SoundContinueEx( SE0, "K/地鳴りLP.wav", 900, 0, 1000, true);
+
+
+	//SE銃
+
+
+
+	CreateWindow( "①窓", 100, 40, 40, 500, 280, true );
+	CreateImage( "①窓/①", 100, -10, -10, "I10/10-21-1-1-1.bmp" );
+	CreateColorEx( "①窓/white", 110, -10, -10, 540, 300, white, "Add" );	
+	CreateOutlineEx("①窓枠", 100, 40, 40, 500, 280, "Fade", #000000, 6);
+	Opaque( "①窓*", 0, 0, false );
+
+	CreateWindow( "②窓", 100, 380, 280, 420, 250, true );
+	CreateImage( "②窓/②", 100, -10, -10, "I10/10-21-1-1-2.bmp" );
+	CreateOutlineEx("②窓枠", 100, 380, 280, 420, 250, "Fade", #000000, 6);
+	Opaque( "②窓*", 0, 0, false );
+
+	CreateBalloon("セリフ◇く", 301, 240, 410, 257, 110, "Ice", "invalid", "<TYPE interval=20><FONT size=22 face=\"MS ゴシック\>くっ！");
+	Request("セリフ◇く","Erase");
+	wait 500;
+
+
+	//変更
+	SoundPlayEx( SE10, "K/１０話とどめ銃２.wav", 1000, 0, 1000, false);
+	SoundVolume( SE0, 12000, 0 );
+
+
+	Opaque( "①窓*", 100, 1000, true );
+	ShakeMove("①窓/①", 200, @0, @0, 0, 0, 16, 16, false);
+	Opaque("①窓/white", 50, 1000, true);
+	Opaque("①窓/white", 50, 0, true);
+	Opaque("①窓/white", 50, 1000, true);
+	Opaque("①窓/white", 50, 0, true);
+	Opaque("①窓/white", 50, 1000, true);
+	Opaque("①窓/white", 50, 0, true);
+
+
+	Request("セリフ◇く","ShockEnter");
+	Opaque( "②窓*", 100, 1000, false );
+ 	ShakeMove("②窓/②",400, @0, @0, 15, 12, 2, 1, true);
+
+	wait 300;
+
+	WaitKey();
+
+
+	CreateColor( "wo01", -10, 0, 0, 800, 600, white );	
+	CreateColor( "wo02", 110, 0, 0, 800, 600, white );	
+	Opaque( "wo*", 0, 0, false );
+
+	CreateImage( "血①", 200, 385, 207, "I10/10-21-1-1-a.bmp" );
+  	CreateImage( "血②", 200, 195, 390, "I10/10-21-1-1-b.bmp" );
+  	CreateImage( "血③", 200, 507, 44, "I10/10-21-1-1-c.bmp" );
+  	CreateImage( "血④", 200, 100, 33, "I10/10-21-1-1-d.bmp" );
+	Opaque( "血*", 0, 0, true );
+
+	CreateFrameEx( "画像◇⑥", 200, 60, 525, "I10/10-21-1-1-6.bmp" , "Fade", #000000, 4);
+	CreateFrameEx( "画像◇⑦", 200, 300, 580, "I10/10-21-1-1-8.bmp" , "Fade", #000000, 4);
+	CreateFrameEx( "画像◇⑧", 200, 530, -570, "I10/10-21-1-1-7.bmp", "Fade", #000000, 4 );
+	Opaque( "画像◇*", 0, 0, true );
+
+	wait 300;
+
+	Opaque( "wo*", 0, 1000, true );
+	Delete("セ*");
+	Delete("①窓*");
+	Delete("②窓*");
+	wait 50;
+	Opaque( "血①", 50, 1000, false );
+	wait 30;
+	Opaque( "血②", 50, 1000, false );
+	wait 30;
+	Opaque( "血③", 50, 1000, false );
+	wait 30;
+	Opaque( "血④", 50, 1000, true );
+	wait 200;
+
+	Opaque( "画像◇⑥", 100, 1000, false );
+	MoveEx("画像◇⑥", 200, @0, 25, false, "Dec2");
+	wait 100;
+	Opaque( "画像◇⑧", 100, 1000, false );
+	MoveEx("画像◇⑧", 200, @0,70, false, "Dec2");
+	wait 100;
+    	Opaque( "画像◇⑦", 100, 1000, false );
+	MoveEx("画像◇⑦", 200, @0, -20, true, "Dec2");
+
+
+	CreateBalloon("セリフ◇ご", 301, 185, 420, 395, 143, "Ice", "invalid", "<TYPE interval=30><FONT size=22 face=\"MS ゴシック\>ご主人さまぁっ！！！");
+	Request("セリフ◇ご","ShockEnter");
+ 	ShakeMove("セリフ◇ご",1000, @0, @0, 15, 12, 2, 1, true);
+	WaitAction("セ*");
+
+
+	wait 300;
+
+	WaitKey();
+ 
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_03.ogg", 950, 0, 1000, true );
+
+
+	Delete("wo02");
+	CreateColor( "wo02", 310, 0, 0, 800, 600, white );	
+	Opaque( "wo02", 0, 0, true );
+
+  	CreateImage( "画像◇⑨", -1, 0, 0, "I10/10-21-1-1-9.bmp" );
+	Opaque( "画像◇⑨", 0, 0, true );
+
+	wait 200;
+
+	Opaque( "wo*", 2000, 1000, true );
+ 	Delete("血*");
+ 	Delete("セ*");
+ 	Delete("画像◇⑥");
+ 	Delete("画像◇⑦");
+ 	Delete("画像◇⑧");
+	wait 500;
+	Opaque( "wo*", 1500, 0, false );
+	Opaque( "画像◇⑨", 0, 1000, true );
+	wait 2000;
+
+	CreateBalloon("セリフ◇大丈夫", 101, 52, 170, 280, 120, "Clay", 50, "大丈夫<TYPE interval=45>･･････</TYPE>...<BR>か<TYPE interval=45>･･････</TYPE>？");
+	Request("セリフ◇大丈夫","Enter");
+	WaitAction("セ*");
+
+	CreateBalloon("セリフ◇な", 301, 195, 425, 320, 150, "Ice", 130, "なんで！...　<BR>なんで私達を<BR>かばったんですか！");
+	Request("セリフ◇な","BoundEnter");
+	WaitAction("セ*");
+
+	CreateBalloon("セリフ◇ど", 301, 495, 125, 233, 100, "RippleEllipse", 155, "どうして<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇ど","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	CreateBalloon("セリフ◇だ", 101, -10, 22, 278, 120, "Clay", 315, "どうして<TYPE interval=45>･･････</TYPE>...<BR>だろうな<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇だ","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇気", 101, 295, 142, 325, 135,"Clay", "invalid", "気がついたら<TYPE interval=45>･･････</TYPE>,<BR>身体が動いていた<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇気","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇お前", 101, 240, 235, 289, 123,"Clay", "invalid", "お前達を<BR>庇うように<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇お前","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+
+	CreateBalloon("セリフ◇早く", 101, 470, 20, 260, 115, "RippleEllipse", 220, "早く――<BR>,早く治療を――");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇弾", 101, 540, 92, 257, 120, "RippleEllipse", "invalid", "弾が小さいから..<BR>なんとか<TYPE interval=45>･･････</TYPE>");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇無理", 101, 115, 190, 265, 125, "Clay", 70, "無理だよ<TYPE interval=45>･･････</TYPE>...<BR>透花<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇無理","Enter");
+	WaitAction("セ*");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+
+	CreateBalloon("セリフ◇前", 101, -35, 147, 350, 152,"Clay", 45, "どうやら<TYPE interval=45>･･････</TYPE>..<BR>前にお前達に使われたものと..<BR>同じらしい<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇前","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇毒", 101, 125, 245, 305, 130, "Clay", "invalid", "毒が<TYPE interval=45>･･････</TYPE><BR>..回ってきたようだ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇毒","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇そ", 101, 412, 175, 243, 110,"Clay", 110, "そ　そんな<TYPE interval=45>･･････</TYPE>");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	CreateBalloon("セリフ◇せ", 101, 360, 158, 288, 135, "RippleEllipse", 283, "<TYPE interval=60>だめー.. せんせー！..<BR>しんだらだめー！");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇沙友", 101, 95, 213, 295, 135, "Clay", 75, "はは<TYPE interval=45>･･････</TYPE>..<BR>沙友<TYPE interval=45>･･････</TYPE>,<BR>ごめんな<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇沙友","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+
+	CreateBalloon("セリフ◇後悔", 101, 40, 177, 317, 135, "Clay", 66, "だけど<TYPE interval=45>･･････</TYPE>,<BR>後悔はしてないよ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇後悔","Enter");
+	WaitAction("セ*");
+
+
+	wait 500;
+
+	CreateBalloon("セリフ◇本当", 101, 243, 244, 237, 110, "Clay", "invalid", "本当に<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇本当","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	CreateBalloon("セリフ◇同じ", 101, -30, 3, 332, 147, "Clay", 312, "また<TYPE interval=45>･･････</TYPE>,<BR>もう一度<TYPE interval=45>･･････</TYPE><BR>,同じことがあったら――");
+	Request("セリフ◇同じ","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇また", 101, 45, 190, 300, 123, "Clay", "invalid", "また僕は<BR>同じ選択をするよ――");
+	Request("セリフ◇また","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇様", 101, 335, 215, 240, 110, "RippleEllipse", 80, "ご主人様ぁ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇様","BoundEnter");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	WaitKey();
+
+
+//	Delete("wo02");
+//	CreateColor( "wo02", 100, 0, 0, 800, 600, white );	
+//	Opaque( "wo02", 0, 0, true );
+
+	CreateFrameEx( "画像◇⑩", 100, 240, 40, "I10/10-21-1-1-10.bmp" , "Fade", #000000, 4);
+	Opaque( "画像◇⑩", 0, 0, true );
+
+	CreateFrameEx( "画像◇⑪", 100, -10, 150, "I10/10-21-1-1-11.bmp" , "Fade", #000000, 4);
+	Opaque( "画像◇⑪", 0, 0, true );
+
+	CreateFrameEx( "画像◇⑫",100, 440, 310, "I10/10-21-1-1-12.bmp" , "Fade", #000000, 4);
+	Opaque( "画像◇⑫", 0, 0, true );
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+//	Opaque( "wo*", 1000, 1000, true );
+//	Opaque("画像◇⑨", 1000, 0, true);
+//	Delete("画像◇⑨");
+
+	CreateBalloon("セリフ◇自由", 101, 33, 303, 310, 145, "Clay", 55, "お前達は<BR>もう自由だ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇自由","Enter");
+	wait 300;
+
+	Opaque( "画像◇⑩", 500, 1000, true );
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇好きの", 101, 150, 400, 323, 140, "Clay", "invalid", "好きなことをし<BR>好きに生きなさい<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇好きの","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+
+	CreateBalloon("セリフ◇や", 101, 62, 395, 297, 143, "Ice", 120, "<FONT size=18 face=\"MS ゴシック\>やだぁ！..<BR>やだよぉっ！");
+	Request("セリフ◇や","BoundEnter");
+	wait 300;
+
+	Opaque( "画像◇⑪", 300, 1000, true );
+	WaitAction("セ*");
+
+
+	CreateBalloon("セリフ◇せ", 101, 277, 330, 245, 143, "RippleEllipse",315, "<FONT size=18 face=\"MS ゴシック\>せんせー！");
+	Request("セリフ◇せ","BoundEnter");
+	wait 300;
+
+	Opaque( "画像◇⑫", 300, 1000, true );
+	WaitAction("セ*");
+
+
+	CreateBalloon("セリフ◇しゅ", 101, 490, 10, 260, 100, "RippleEllipse", 290, "ごしゅ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇しゅ","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇⑬", 100, 550, 170, "I10/10-21-1-1-13.bmp" , "Fade", #000000, 4);
+	Opaque( "画像◇⑬", 0, 0, true );
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Opaque("画像◇⑩", 800, 0, false);
+	Opaque("画像◇⑪", 800, 0, false);
+	Opaque("画像◇⑫", 800, 0, true);
+	Delete("セ*");
+	Delete("画像◇⑩");
+	Delete("画像◇⑪");
+	Delete("画像◇⑫");
+	wait 200;
+
+	CreateBalloon("セリフ◇倉巳", 101, 90, 195, 310, 143,"Clay", 80, "倉巳君<TYPE interval=45>･･････</TYPE>,<BR>後は頼んだよ<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇倉巳","Enter");
+	WaitAction("セ*");
+
+	wait 400;
+
+
+	CreateBalloon("セリフ◇は", 101, 315, 435, 270, 115, "RippleEllipse", 20, "<FONT size=15>は<TYPE interval=45>･･････</TYPE>,<BR>はい<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇は","Enter");
+	wait 300;
+
+	Opaque( "画像◇⑬", 500, 1000, true );
+	WaitAction("セ*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 500;
+
+	Opaque("セリフ◇*", 500, 0, false);
+	Opaque("画像◇⑬", 800, 0, true);
+	Opaque("画像◇*", 1500, 0, true);
+	Delete("セ*");
+
+
+//好感度で変化----------------------------------------------------------------------------------------------------------------------------------------------------------------
+//エマ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	if( @110 >= @111 && @110 >= @112 )
+
+	{
+
+	CreateFrameEx( "画像◇⑭b", 100, 0, 350, "I10/10-21-1-1-14b.bmp" , "Fade", #000000, 4);
+	Opaque( "画像◇⑭b", 0, 0, true );
+
+	wait 200;
+
+	CreateBalloon("セリフ◇･･･", 101, 273, 285, 230, 100, "RippleEllipse", invalid, "<TYPE interval=65 style=Fade>･･････</TYPE>");
+	Request("セリフ◇･･･","Enter");
+	wait 300;
+
+	Opaque( "画像◇⑭b", 800, 1000, true );
+	WaitAction("セ*");
+
+	wait 200;
+
+	WaitKey();
+
+	CreateImage( "画像◇⑮b", 100, 0, 80, "I10/10-21-1-1-15b.bmp" );
+	CreateImage( "画像◇⑮bb", 100, 0, 80, "I10/10-21-1-1-15bb.bmp" );
+	Opaque( "画像◇⑮*", 0, 0, true );
+
+	wait 200;
+
+	Opaque("セリフ◇*", 800, 0, false);
+	Opaque("画像◇⑭b", 1200, 0, true);
+	wait 400;
+
+	Opaque( "画像◇⑮*", 1500, 1000, false );
+	Opaque( "画像◇⑮bb", 0, 0, true );
+
+	wait 1500;
+
+	WaitKey();
+
+	wait 300;
+
+
+	//変更
+	SoundVolume( BGM0, 12000, 0 );
+
+
+	Opaque( "画像◇⑮bb", 2000, 1000, true );
+	Delete("画像◇⑮b");
+	wait 100;
+
+	Opaque("画像◇⑮bb", 3500, 0, true);
+	wait 2000;
+
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+
+	Delete("*");
+	}
+
+//エマここまで----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+//透花----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	else if( @111 >= @112 )
+
+	{
+
+	CreateFrameEx( "画像◇⑭a", 100, 0, 350, "I10/10-21-1-1-14a.bmp" , "Fade", #000000, 4);
+	Opaque( "画像◇⑭a", 0, 0, true );
+
+	wait 200;
+
+	CreateBalloon("セリフ◇･･･", 101, 273, 285, 230, 100, "RippleEllipse", invalid, "<TYPE interval=65 style=Fade>･･････</TYPE>");
+	Request("セリフ◇･･･","Enter");
+	wait 300;
+
+	Opaque( "画像◇⑭a", 800, 1000, true );
+	WaitAction("セ*");
+
+	wait 200;
+
+	WaitKey();
+
+	CreateImage( "画像◇⑮a", 100, 0, 80, "I10/10-21-1-1-15a.bmp" );
+	CreateImage( "画像◇⑮aa", 100, 0, 80, "I10/10-21-1-1-15aa.bmp" );
+	Opaque( "画像◇⑮*", 0, 0, true );
+
+	wait 200;
+
+	Opaque("セリフ◇*", 800, 0, false);
+	Opaque("画像◇⑭a", 1200, 0, true);
+	wait 400;
+
+	Opaque( "画像◇⑮*", 1500, 1000, false );
+	Opaque( "画像◇⑮aa", 0, 0, true );
+
+	wait 1500;
+
+	WaitKey();
+
+	wait 300;
+
+
+	//変更
+	SoundVolume( BGM0, 12000, 0 );
+
+
+	Opaque( "画像◇⑮aa", 2000, 1000, true );
+	Delete("画像◇⑮a");
+	wait 100;
+
+	Opaque("画像◇⑮aa", 3500, 0, true);
+	wait 2000;
+
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+
+	Delete("*");
+
+	}
+
+//透花ここまで----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+//沙友----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+//７月3日：好感度によっては沙友の顔が出なかったのを修正（小林）
+
+	else
+
+	{
+
+	CreateFrameEx( "画像◇⑭c", 100, 0, 350, "I10/10-21-1-1-14c.bmp" , "Fade", #000000, 4);
+	Opaque( "画像◇⑭c", 0, 0, true );
+
+	wait 200;
+
+	CreateBalloon("セリフ◇･･･", 101, 273, 285, 230, 100, "RippleEllipse", invalid, "<TYPE interval=65 style=Fade>･･････</TYPE>");
+	Request("セリフ◇･･･","Enter");
+	wait 300;
+
+	Opaque( "画像◇⑭c", 800, 1000, true );
+	WaitAction("セ*");
+
+	wait 200;
+
+	WaitKey();
+
+	CreateImage( "画像◇⑮c", 100, 0, 80, "I10/10-21-1-1-15c.bmp" );
+	CreateImage( "画像◇⑮cc", 100, 0, 80, "I10/10-21-1-1-15cc.bmp" );
+	Opaque( "画像◇⑮*", 0, 0, true );
+
+	wait 200;
+
+	Opaque("セリフ◇*", 800, 0, false);
+	Opaque("画像◇⑭c", 1200, 0, true);
+	wait 400;
+
+	Opaque( "画像◇⑮*", 1500, 1000, false );
+	Opaque( "画像◇⑮cc", 0, 0, true );
+
+	wait 1500;
+
+	WaitKey();
+
+	wait 300;
+
+
+	//変更
+	SoundVolume( BGM0, 12000, 0 );
+
+
+	Opaque( "画像◇⑮cc", 2000, 1000, true );
+	Delete("画像◇⑮c");
+	wait 100;
+
+	Opaque("画像◇⑮cc", 3500, 0, true);
+	wait 2000;
+
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+	Delete("*");
+
+	}
+
+//沙友ここまで----------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+	
+}

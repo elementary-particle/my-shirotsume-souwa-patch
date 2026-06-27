@@ -1,0 +1,200 @@
+
+ #base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+	//　10-24-1．筒井書店での倉巳と筒井（津名川が生きてる場合）
+	SetBaseTextInterval( 65 );
+	CreateColor( "back", -10, 0, 0, 800, 600, white );	
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_11.ogg", 600, 0, 1000, true);
+	SoundVolume( BGM0, 6000, 950 );
+
+
+	//背景
+	CreateImage("背景", -10, 0, 0, "B/tutui2.bmp" );
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000,1000, false);
+
+	CreateFrameEx( "画像◇①", 100, 0, 40, "I10/10-24-1.bmp", "Fade", #886644,6 );
+	Opaque("画像◇①", 0, 0, false);
+
+	CreateFrameEx( "画像◇②", 100, 200, 80, "I10/10-24-2.bmp", "Fade", #886644,6 );
+	Opaque("画像◇②", 0, 0, false);
+
+	CreateFrameEx( "画像◇③", 100, 100, 0, "I10/10-24-3.bmp", "Fade", #886644,6 );
+	Opaque("画像◇③", 0, 0, false);
+
+	wait 2000;
+
+	CreateBalloon("セリフ◇良", 101, 475, 245, 335, 155, "Dumpling", "invalid", "……<TYPE interval=45>……</TYPE>，<BR>真的算好");
+	WaitAction("セ*");
+
+	wait 200;
+
+
+	CreateBalloon("セリフ◇さ", 101, 195, 310, 250, 110, "FlickerEllipse", 130, "<TYPE interval=45>……</TYPE>个嘛");
+	wait 300;
+
+	Opaque("画像◇①", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 200;
+
+
+	CreateBalloon("セリフ◇何", 101, 40, 375, 387, 160, "FlickerEllipse", "invalid", "究竟什才是真正的好……<BR>只有接受的一方才能决定");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇良", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇さ", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇何", 300, 0, false);
+	Opaque("画像◇①", 500, 0, true);
+	Delete("セリフ◇*");
+	wait 50;
+
+	Opaque("画像◇②", 800, 1000, true);
+	wait 200;
+
+	CreateBalloon("セリフ◇この", 101, 260, 10, 375, 153, "FlickerEllipse", "invalid", "世上既没有的正……<BR>也没有的……");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇ただ", 101, 443, 107, 290, 125, "FlickerEllipse", 280, "只是……<BR>“只有<BR>与解”了");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇うん", 101, 107, 340, 310, 124, "Dumpling", 60, "<TYPE interval=45>……</TYPE><BR>，是<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇うん","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇この", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇ただ", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇うん", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇誰も", 101, 70, 54, 337, 148, "Dumpling", 330, "都没有，<BR>但……也没有做");
+	Request("セリフ◇誰も","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇よかった", 101, 0, 210, 310, 140, "Dumpling", "invalid", "然也……<BR>不出“真好”<BR>");
+	Request("セリフ◇よかった","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇だけど", 101, 100, 305, 300, 140, "Dumpling", "invalid", "但……<BR>也是Happy End");
+	Request("セリフ◇だけど","Enter");
+	WaitAction("セ*");
+
+	wait 400;
+
+	CreateBalloon("セリフ◇そう", 101, 520, 435, 265, 113, "FlickerEllipse", 110, "是");
+	Request("セリフ◇そう","Enter");
+	WaitAction("セ*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("セリフ◇誰も", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇よ*" ,300, 0, false);
+	wait 50;
+	Opaque("セリフ◇だ*", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇そ*", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 50;
+
+	CreateBalloon("セリフ◇そ", 101, 460, 73, 375, 182, "FlickerEllipse", "invalid", "了了<BR>起来，那个当事人<BR>津名川君<BR>最近都没人影<TYPE interval=45>……</TYPE>");
+	WaitAction("セ*");
+
+	wait 200;
+
+
+	CreateBalloon("セリフ◇ああ", 101, 5, 250, 295, 143, "Dumpling", 72, "，津名川<BR>他");
+	wait 300;
+
+	Opaque("画像◇③", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 200;
+
+	WaitKey();
+
+	wait 200;
+
+	Opaque("セリフ◇そ*", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇あ*", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇旅行", 101, 292, 147, 312, 143, "Dumpling", 155, "<TYPE interval=80>好像……<BR>去旅行了哦");
+	WaitAction("セ*");
+
+	wait 500;
+
+	CreateBalloon("セリフ◇南の島", 101, 242, 280, 300, 135, "Dumpling", "invalid", "<TYPE interval=75>去南方的<BR>度假了");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateColor( "wo01", 110, 0, 0, 800, 600, white );	
+	CreateColor( "wo02", -1, 0, 0, 800, 600, white );	
+	Opaque("wo*", 0, 0, false);
+
+	wait 300;
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque("セリフ◇旅行*", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇南の島*", 300, 0, true);
+	Delete("セリフ◇*");
+	wait 50;
+
+	Opaque("wo*", 3000, 1000, true);
+	wait 1000;
+
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+	
+	Delete("*");
+}

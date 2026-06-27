@@ -1,0 +1,975 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+
+
+	// ２２．プール。
+	CreateColor("back01", -10, 0, 0, 800, 300, "black");
+	CreateColor("back02", -10, 0, 300, 800, 300, "black");
+
+	// 背景指定
+//	CreateImage("背景", -5, 0, 0, "dummy/dummy_ back.bmp");
+//	Opaque("背景", 0, 0, false);
+//	Opaque("背景", 2000, 1000, false);
+
+
+
+	// BGM: 
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_18.ogg", 950, 0, 1000, true);
+
+
+	CreateFrameEx("画像◇エレン①", 100, 0, 20, "I03/3-22-1.bmp", "Fade", "white",4);
+	Opaque("画像◇エレン①", 0, 0, false);
+
+	CreateWindow("知佳知登窓②", 100, 460, 360, 340, 140, true);
+	CreateOutlineEx("知佳知登窓枠②", 100, 460, 360, 340, 140, "Fade", "white", 6);
+	CreateImage("知佳知登窓②/知佳知登②", 100, 0, -80, "I03/3-22-2.bmp");
+	Opaque("知佳知登窓*", 0, 0, false);
+
+	CreateColorEx("white", -15, 0, 0, 800, 600, "white", "Add");
+
+	wait 1000;
+
+	//変更（↓この辺一帯）
+	SoundPlayEx( SE1, "K/すいー.wav", 950, 0, 600, false);
+/*
+	//追加
+	SoundPlayEx( SE0, "K/水滴１滴rev3.wav", 950, -1000, 1000, false);
+	wait 100;
+	SoundPan( SE0, 2000, 1000);
+	SoundPlayEx( SE1, "K/水滴１滴rev3.wav", 950, 1000, 1000, false);
+	SoundPan( SE1, 2000, -1000);
+	//SoundPlayEx( SE0, "K/水滴１滴cut.wav", 950, 0, 1000, false);
+*/
+
+
+	Move("画像◇エレン①", 2000, @0, 60, false);
+	Opaque("画像◇エレン①", 1500, 1000, true);
+
+	wait 300;
+
+//	
+//	WaitKey();
+//	
+
+
+	wait 300;
+
+	//変更
+	SoundPlayEx( SE2, "K/すいー.wav", 950, 0, 1000, false);
+
+	Opaque("知佳知登窓*", 500, 1000, false);
+	BezierMoveEx("知佳知登窓②/知佳知登②", 2000, (0,-60){-10,-20}{-60,-40}(-70,-30), true, "AccSig");
+
+	Opaque("知佳知登窓*", 1000, 0, false);
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	CreateFrame("画像◇背景③", 90, -50, 300, "I03/3-22-3.bmp");
+	Opaque("画像◇背景③", 0, 0, false);
+
+	CreateImage("画像◇津名川④", 100, 300, 130, "I03/3-22-4.png");
+	Opaque("画像◇津名川④", 0, 0, false);
+
+	wait 300;
+
+	Move("画像◇エレン①", 4000, @0, @100, false);
+	Opaque("画像◇エレン①", 1000, 0, true);
+//	Opaque("画像◇知佳知登②", 500, 0, true);
+
+//	Move("back01", 2300, @0, @-300, false);
+//	Move("back02", 2300, @0, @300, false);
+//	wait 1000;
+
+	Opaque("back*", 1000, 0, true);
+	Move("画像◇背景③", 2000, 0, @0, false);
+	Opaque("画像◇背景③", 1000, 1000, false);
+
+
+	wait 500;
+//	
+
+//	WaitKey();
+
+//	
+
+	Delete("back*");
+	Delete("画像◇エレン①");
+	Delete("画像◇知佳知登②");
+
+
+	wait 1000;
+
+	//変更
+	SoundPlayEx( SE9, "K/プールノイズ音２LP.wav", 600, 0, 1000, true);
+	SoundVolume( SE9, 8000, 950 );
+
+	Opaque("画像◇津名川④", 500, 1000, false);
+	MoveEx("画像◇津名川④", 2000, @0, 90, false, "Dec3");
+	DrawEffect("画像◇津名川④", 2000, "CurtainUp", 1000, 0);
+
+	CreateBalloon("津名川セリフ◇う", 101, 60, 180, 333, 152, "PolyRect", 15, "<TYPE interval=65>う･･････　..情けない体だ･･･,<BR>あんまり無茶は止めておこう･･･");
+	WaitAction("津名川セリフ◇う");
+
+	wait 500;
+
+	//変更（↓SEなしのほうが良いかも）
+/*
+	//追加
+	//SoundPlayEx( SE0, "K/チャプ.wav", 950, 0, 1000, false);
+	SoundPlayEx( SE0, "K/湯船にお湯あふれるcut2.wav", 900, 0, 800, false);
+	wait 500;
+*/
+
+	CreateBalloon("津名川セリフ◇ん", 101, 460, 325, 165, 100, "PolyRect", "invalid", "<TYPE interval=0>ん？");
+	WaitAction("津名川セリフ◇ん");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇他にも", 101, 525, 385, 252, 115, "FlickerRect", "invalid", "<TYPE interval=70>他にも客がいたのか･･･");
+	WaitAction("津名川セリフ◇他にも");
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	CreateWindow("エレン窓⑤", 100, 250, 0, 360, 600, true);
+	CreateOutlineEx("エレン窓枠⑤", 100, 250, 0, 360, 600, "Fade", #000000, 4);
+	CreateImage("エレン窓⑤/エレン⑤", 100, 0, 0, "I03/3-22-5.bmp");
+	Opaque("エレン窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇う", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ん", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇他にも", 300, 0, false);
+	Opaque("画像◇背景③", 500, 0, false);
+	Opaque("画像◇津名川④", 500, 0, true);
+	wait 200;
+
+	Delete("画像◇津名川④");
+	Delete("*セ*");
+
+	Opaque("エレン窓*", 1000, 1000, true);
+	Move("エレン窓⑤/エレン⑤", 4000, @0, @-100, false);
+	wait 1000;
+
+	CreateBalloon("エレンセリフ◇あら", 101, 512, 60, 233, 108, "Ellipse", 210, "<TYPE interval=76>･･･あら...　津名川");
+	WaitAction("エレンセリフ◇あら");
+
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇高宮", 101, 135, 415, 263, 130, "PolyRect", "invalid", "<TYPE interval=56>高宮っ？...<BR>どうしてここに<TYPE interval=45>･･････");
+	WaitAction("津名川セリフ◇高宮");
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	CreateWindow("津名川窓⑥", 100, 320, 110, 240, 100, true);
+	CreateOutlineEx("津名川窓枠⑥", 100, 320, 110, 240, 100, "Vivide", "white", 2);
+	CreateImage("津名川窓⑥/津名川⑥", 100, -100, 0, "I03/3-22-6.bmp");
+	Opaque("津名川窓*", 0, 0, false);
+
+	CreateFrameEx("画像◇知佳知登⑦", 101, 450, 280, "I03/3-22-7.bmp", "Vivide", "white", 2);
+	Opaque("画像◇知佳知登⑦", 0, 0, false);
+
+	wait 300;
+
+	Opaque("画像◇背景③", 300, 0, false);
+	wait 50;
+	Opaque("エレンセリフ◇あら", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇高宮", 300, 0, true);
+
+	Delete("画像◇背景③");
+	Delete("*セ*");
+
+	CreateBalloon("津名川セリフ◇奇遇", 101, 480, 173, 220, 105, "PolyRect", "invalid", "<TYPE interval=76>奇遇<TYPE interval=45>･･････");
+	WaitAction("津名川セリフ◇奇遇");
+
+	wait 300;
+
+	Opaque("津名川窓*", 200, 1000, true);
+	MoveEx("エレン窓*", 1000, 50, @0, false,"Dec4");
+	MoveEx("津名川窓⑥/津名川⑥", 1000, @100, @0, true,"Dec4");
+
+	wait 300;
+
+//	DrawEffect("画像◇知佳知登⑦", 1000, "DitherRandom", 1000, 0);
+	MoveEx("画像◇知佳知登⑦", 1000, 370, @0, false, "Dec3");
+	Opaque("画像◇知佳知登⑦", 1500, 1000, false);
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇な", 101, 240, 393, 245, 110, "PolyRect", "invalid", "<TYPE interval=56>･･･な..<TYPE interval=77>わけないよな");
+	WaitAction("津名川セリフ◇な");
+
+	wait 600;
+
+	
+
+	WaitKey();
+
+	
+
+	Delete("画像◇津名川④");
+	Delete("エレンセリフ◇あら");
+	Delete("津名川セリフ◇高宮");
+
+	wait 300;
+
+	Opaque("津名川窓*", 500, 0, false);
+	Opaque("津名川セリフ◇奇遇", 300, 0, true);
+	Opaque("津名川セリフ◇な", 300, 0, true);
+
+	Delete("津名川窓*");
+	Delete("*セ*");
+
+	CreateBalloon("エレンセリフ◇いいえ", 101, 360, 75, 196, 105, "Ellipse", 183, "<TYPE interval=65>いいえ...<BR>奇遇よ");
+	WaitAction("エレンセリフ◇いいえ");
+
+	wait 300;
+	Move("画像◇知佳知登⑦", 4000, @0, @100, false);
+	Opaque("画像◇知佳知登⑦", 1500, 0, false);
+
+	CreateBalloon("エレンセリフ◇私が", 101, 420, 160, 300, 130, "Ellipse", "invalid", "<TYPE interval=55>私がプールにいちゃ..<BR>いけないわけ？");
+	WaitAction("エレンセリフ◇私が");
+
+	wait 500;
+
+	
+
+	WaitKey();
+
+	
+
+	Delete("津名川窓*");
+	Delete("画像◇知佳知登⑦");
+	Delete("津名川セリフ◇奇遇");
+	Delete("津名川セリフ◇な");
+
+	CreateImage("エレン窓⑤/エレン⑧", 100, 0, @-100, "I03/3-22-8.bmp");
+	Opaque("エレン窓⑤/エレン⑧", 0, 0, false);
+
+//	CreateFrame("画像◇津名川⑨", 100, 460, 60, "I03/3-22-9.bmp");
+//	Opaque("画像◇津名川⑨", 0, 0, false);
+
+	wait 300;
+
+	Opaque("エレンセリフ◇いいえ", 300, 0, false);
+	Opaque("エレンセリフ◇私が", 300, 0, true);
+
+	Delete("*セ*");
+
+//	Opaque("画像◇津名川⑨", 500, 1000, false);
+	CreateBalloon("津名川セリフ◇しかし", 101, 370, 60, 285, 135, "PolyRect", "invalid", "<TYPE interval=56>しかし<BR>めずらしいじゃないか");
+	WaitAction("津名川セリフ◇しかし");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇高宮", 101, 475, 175, 289, 140, "PolyRect", "invalid", "<TYPE interval=66>高宮がその子たちと<BR>遊ぶなんて");
+	WaitAction("津名川セリフ◇高宮");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇そう", 101, 328, 300, 290, 140, "PolyRect", "invalid", "<TYPE interval=58>そういうことは<BR>しないのかと思ってたよ");
+	WaitAction("津名川セリフ◇そう");
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	wait 300;
+
+	Opaque("津名川セリフ◇しかし", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇高宮", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇そう", 200, 0, true);
+	Delete("*セ*");
+
+	Opaque("エレン窓⑤/エレン⑧", 1000, 1000, true);
+	Move("エレン窓⑤/エレン⑧", 4000, @0, @80, false);
+
+	wait 500;
+
+	CreateBalloon("エレンセリフ◇たまにはね", 101, 330, 360, 220, 106, "Ellipse", 120, "<TYPE interval=88>たまにはね");
+	WaitAction("エレンセリフ◇たまにはね");
+
+	wait 200;
+
+	CreateBalloon("エレンセリフ◇いつも", 101, 352, 454, 316, 130, "Ellipse", "invalid", "<TYPE interval=68>いつもテストテストじゃ...<BR>飽きるでしょ");
+	WaitAction("エレンセリフ◇いつも");
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	Delete("エレン窓⑤/エレン⑤");
+	Delete("エレンセリフ◇いいえ");
+	Delete("エレンセリフ◇私が");
+
+	CreateWindow("津名川窓⑩", 100, 460, 160, 340, 180, true);
+	CreateOutlineEx("津名川窓枠⑩", 100, 460, 160, 340, 180, "Fade", "gray", 4);
+	CreateImage("津名川窓⑩/津名川⑩", 100, @-40, 0, "I03/3-22-10.bmp");
+	Opaque("津名川窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("画像◇津名川⑨", 500, 0, false);
+	Opaque("津名川セリフ◇しかし", 300, 0, false);
+	Opaque("津名川セリフ◇高宮", 300, 0, false);
+	Opaque("津名川セリフ◇そう", 300, 0, true);
+	Opaque("エレンセリフ◇たまにはね", 300, 0, false);
+	Opaque("エレンセリフ◇いつも", 300, 0, true);
+
+	Delete("*セ*");
+	Delete("画像◇津名川⑨");
+	wait 100;
+
+	Opaque("津名川窓*", 500, 1000, true);
+	Move("津名川窓⑩/津名川⑩", 4000, @40, @0, false);
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇そうかい", 101, 550, 80, 226, 110, "PolyRect", "invalid", "<TYPE interval=45>･･････<TYPE interval=65>ん...<BR>そうかい");
+	WaitAction("津名川セリフ◇そうかい");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇考え", 101, 350, 357, 220, 110, "FlickerRect", "invalid", "<TYPE interval=56>考えすぎかな");
+	WaitAction("津名川セリフ◇考え");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇ほんと", 101, 486, 423, 295, 113, "FlickerRect", "invalid", "<TYPE interval=55>ホントに..偶然かもしれない");
+	WaitAction("津名川セリフ◇ほんと");
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	Delete("画像◇津名川⑨");
+	Delete("津名川セリフ◇しかし");
+	Delete("津名川セリフ◇高宮");
+	Delete("津名川セリフ◇そう");
+	Delete("エレンセリフ◇たまにはね");
+	Delete("エレンセリフ◇いつも");
+
+	wait 300;
+
+
+	//変更（↓SE9の部分）
+	//追加
+	SoundVolume( BGM0, 12000, 0 );
+	SoundVolume( SE9, 12000, 0 );
+
+
+	Opaque("津名川セリフ◇そうかい", 300, 0, false);
+	Opaque("津名川セリフ◇考え", 300, 0, true);
+	Opaque("津名川セリフ◇ほんと", 300, 0, true);
+
+	Delete("*セ*");
+
+	CreateBalloon("津名川セリフ◇すまない", 101, 330, 283, 230, 125, "PolyRect", 10, "<TYPE interval=60>すまない...<BR>変なこと言って");
+	WaitAction("津名川セリフ◇すまない");
+
+	wait 300;
+
+	CreateBalloon("エレンセリフ◇いいのよ", 101, 10, 344, 180, 97, "Ellipse", 50, "<TYPE interval=88>いいのよ");
+	WaitAction("エレンセリフ◇いいのよ");
+
+	wait 700;
+
+	CreateBalloon("エレンセリフ◇ほら", 101, 140, 380, 340, 153, "Ellipse", "invalid", "<TYPE interval=45>･･････<TYPE interval=65>ほら....<BR>あなたのかわいい<BR>子猫ちゃん達が来たわよ");
+	WaitAction("エレンセリフ◇ほら");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇･･････", 101, 405, 465, 195, 100, "PolyRect", "invalid", "<TYPE interval=65>･･････");
+	WaitAction("津名川セリフ◇･･････");
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	Delete("津名川セリフ◇そうかい");
+	Delete("津名川セリフ◇考え");
+	Delete("津名川セリフ◇ほんと");
+
+	wait 300;
+
+
+	//追加
+	SoundVolume( BGM0, 12000, 0 );
+
+
+
+	Opaque("津名川セリフ◇すまない", 300, 0, false);
+	wait 50;
+	Opaque("エレンセリフ◇いいのよ", 300, 0, false);
+	wait 50;
+	Opaque("エレンセリフ◇ほら", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇･･････", 300, 0, true);
+	wait 50;
+	Opaque("津名川窓*", 500, 0, true);
+	wait 300;
+
+	Delete("*セ*");
+	Delete("津名川窓*");
+
+	CreateBalloon("エレンセリフ◇じゃあ", 101, 335, 390, 240, 103, "Ellipse", "invalid", "じゃあ,　またね");
+	wait 200;
+
+	Opaque("エレン窓*", 1500, 0, false);
+	WaitAction("エレンセリフ◇じゃあ");
+
+	wait 600;
+
+	
+
+	WaitKey();
+
+	
+
+	Delete("津名川窓*");
+	Delete("エレン窓*");
+	Delete("津名川セリフ◇すまない");
+	Delete("エレンセリフ◇いいのよ");
+	Delete("エレンセリフ◇ほら");
+	Delete("津名川セリフ◇･･････");
+
+
+
+	//変更
+	//追加
+	SoundPlayEx( BGM1, "M/BGM_23.ogg", 600, 0, 1000, true);
+	SoundVolume( BGM1, 4000, 950 );
+	SoundVolume( SE9, 4000, 950 );
+
+
+	CreateWindow("三人窓⑪", 100, 260, 0, 520, 600, true);
+	CreateOutlineEx("三人窓枠⑪", 100, 260, 0, 520, 600, "Fade", #886644, 6);
+	CreateImage("三人窓⑪/三人⑪", 100, 0, @-120, "I03/3-22-11.bmp");
+	Opaque("三人窓*", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑫", 100, 50, 200, "I03/3-22-12.bmp", "Fade", gray, 4);
+	Opaque("画像◇津名川⑫", 0, 0, false);
+
+	wait 600;
+
+	Opaque("エレンセリフ◇じゃあ", 300, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("エマセリフ◇そーじ", 101, 280, 195, 254, 175, "Ellipse", 56, "<TYPE interval=50><FONT face=\"MS ゴシック\" size=20>そーじさーん！");
+	Request("エマセリフ◇そーじ","BoundEnter");
+	WaitAction("エマセリフ◇そーじ");
+
+	Opaque("三人窓*", 500, 1000, false);
+	Move("三人窓⑪/三人⑪", 2500, @0, @60, false);
+	wait 1000;
+	Opaque("エマセリフ◇そーじ", 500, 0, true);
+
+	Opaque("画像◇津名川⑫", 500, 1000, false);
+	CreateBalloon("津名川セリフ◇お", 101, 148, 395, 210, 102, "PolyRect", 125, "お<TYPE interval=45>･･････");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("沙友セリフ◇じゃん", 101,420, 370, 277, 140, "Cloud", 70, "<TYPE interval=55><FONT size=18 face=\"MS ゴシック\">じゃんじゃ<BR>じゃ～ん！");
+	Request("沙友セリフ◇じゃん","BoundEnter");
+	WaitAction("沙友セリフ◇じゃん");
+	wait 500;
+
+	Opaque("沙友セリフ◇じゃん", 500, 0, false);
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	Delete("エレンセリフ◇じゃあ");
+
+	wait 300;
+
+	Opaque("エマセリフ◇そーじ", 200, 0, false);
+	Opaque("津名川セリフ◇お", 200, 0, false);
+	Opaque("沙友セリフ◇じゃん", 200, 0, true);
+	Opaque("画像◇津名川⑫", 300, 0, true);
+	// コマ移動
+	Move("三人窓*", 4000, 180, @0, false);
+
+	CreateBalloon("津名川セリフ◇ほー", 101, -10, 228, 270, 130, "PolyRect", "invalid", "<TYPE interval=65>ほー..　みんな<BR>かわいいもんだね");
+	WaitAction("津名川セリフ◇ほー");
+
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇透花", 101, 20, 345, 270, 132, "PolyRect", "invalid", "<TYPE interval=62>透花がそういう<BR>水着なのは..意外だね");
+	WaitAction("津名川セリフ◇透花");
+
+	wait 500;
+
+	CreateBalloon("透花セリフ◇すい", 101, 270, 460, 232, 115, "Ellipse", 110, "<TYPE interval=88><FONT size=15>..す<BR>...すいませ･･･");
+	WaitAction("透花セリフ◇すい");
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	Delete("画像◇津名川⑫");
+	Delete("エマセリフ◇そーじ");
+	Delete("津名川セリフ◇お");
+	Delete("沙友セリフ◇じゃん");
+
+
+	//追加
+	SoundStop( BGM0 );
+
+
+	CreateFrameEx("画像◇透花⑬", 100, 20, 65, "I03/3-22-13.bmp", "Vivide", #ffffff, 2);
+	Opaque("画像◇透花⑬", 0, 0, false);
+
+	CreateFrameEx("画像◇エマ⑭", 100, 100, 320, "I03/3-22-14.bmp", "Vivide", #ffffff, 2);
+	Opaque("画像◇エマ⑭", 0, 0, false);
+
+	CreateFrameEx("画像◇沙友⑮", 100, 490, 275, "I03/3-22-15.bmp", "Vivide", #ffffff, 2);
+	Opaque("画像◇沙友⑮", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇ほー", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇透花", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇すい", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	Opaque("画像◇透花⑬", 500, 1000, false);
+	MoveEx("画像◇透花⑬", 1000, @0, 100, false, "Dec3");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇いや", 101, 60, 185, 232, 110, "PolyRect", 70, "<TYPE interval=77>いや..<BR>かわいいよ");
+	WaitAction("津名川セリフ◇いや");
+
+	wait 500;
+
+
+
+	CreateBalloon("エマセリフ◇にゃーん", 101, 270, 200, 255, 155, "Ellipse", 245, "<TYPE interval=35>にゃーん...　<TYPE interval=20>ずるい！.....<BR><TYPE interval=88>わーたーしーもー！");
+	wait 300;
+
+	Opaque("画像◇エマ⑭", 300, 1000, false);
+	MoveEx("画像◇エマ⑭", 500, 130, 290, true, "Dec4");
+	WaitAction("エマセリフ◇にゃーん");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇はいはい", 101, 410, 283, 188, 110, "PolyRect", "invalid", "<TYPE interval=77>はいはい");
+	WaitAction("津名川セリフ◇はいはい");
+
+	wait 400;
+	Opaque("*セリフ*", 300, 0, false);
+	wait 50;
+	Opaque("画像◇エマ⑭", 300, 0, false);
+	Opaque("画像◇透花⑬", 300, 0, false);
+	wait 100;
+
+
+	CreateBalloon("沙友セリフ◇せんせい", 101, 290, 357, 233, 143, "Ellipse", 0, "せんせいも.<BR>ぱんつ～！");
+	wait 200;
+
+	Move("画像◇沙友⑮", 1000, 470, @0, false);
+	Opaque("画像◇沙友⑮", 500, 1000, false);
+	WaitAction("沙友セリフ◇せんせい");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇そ", 101, 215, 450, 208, 112, "PolyRect", "invalid", "<FONT size=15>はは..<BR>そうだよ");
+	WaitAction("津名川セリフ◇そ");
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	CreateImage("画像◇背景⑯", 100, 0, 160, "I03/3-22-16.bmp");
+	Opaque("画像◇背景⑯", 0, 0, false);
+
+	Delete("津名川セリフ◇ほー");
+	Delete("津名川セリフ◇透花");
+	Delete("透花セリフ◇すい");
+
+	wait 300;
+
+	Opaque("津名川セリフ◇いや", 200, 0, false);
+	Opaque("エマセリフ◇にゃーん", 200, 0, false);
+	Opaque("津名川セリフ◇はいはい", 200, 0, false);
+	Opaque("沙友セリフ◇せんせい", 200, 0, false);
+	Opaque("津名川セリフ◇そ", 200, 0, true);
+	Opaque("画像◇透花⑬", 300, 0, false);
+	Opaque("画像◇エマ⑭", 300, 0, false);
+	Opaque("画像◇沙友⑮", 300, 0, true);
+	Opaque("三人窓*", 500, 0, true);
+
+
+	Opaque("画像◇背景⑯", 1000, 1000, false);
+	Move("画像◇背景⑯", 2000, @0, 230, true);
+
+	Delete("*セ*");
+	Delete("画像◇透花⑬");
+	Delete("画像◇エマ⑭");
+	Delete("画像◇沙友⑮");
+	wait 100;
+
+/*
+
+	CreateBalloon("エマセリフ◇ねね", 101, 502, -40, 270, 205, "Ellipse", 200, "<TYPE interval=77>ねっ..　そーじさんは..<BR>どの水着が好き？");
+	WaitAction("エマセリフ◇ねね");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇そうだな", 101, 48, 385, 245, 127, "PolyRect", "invalid", "<TYPE interval=88>え...<BR>そうだなぁ･･････");
+	WaitAction("津名川セリフ◇そうだな");
+
+ 	wait 800;
+
+	
+
+	WaitKey();
+
+	
+
+	Delete("画像◇透花⑬");
+	Delete("画像◇エマ⑭");
+	Delete("画像◇沙友⑮");
+	Delete("津名川セリフ◇いや");
+	Delete("エマセリフ◇にゃーん");
+	Delete("津名川セリフ◇はいはい");
+	Delete("沙友セリフ◇せんせい");
+	Delete("津名川セリフ◇そ");
+
+	CreateColor("黒", 500, 0, 0, 800, 600, "black");
+	Opaque("黒", 0, 0, false);
+
+	wait 300;
+
+	Opaque("エマセリフ◇ねね", 300, 0, false);
+	Opaque("津名川セリフ◇そうだな", 300, 0, true);
+	Delete("*セリフ*");
+
+	// 選択肢
+/*
+
+	Opaque("黒", 500, 250, true);
+	wait 500;
+
+	CreateBalloonBie ( "選択◇エマ", 501,  440, -20, 280, 160, "PolyRect", invalid, 
+				"<TYPE interval=0><FONT color=red>エマの水着がかわいいよ");
+	CreateBalloonBie ( "選択◇透花", 501, 30, 160, 300, 160, "PolyRect", invalid, 
+				"<TYPE interval=0><FONT color=red>透花の水着がかわいいよ");
+	CreateBalloonBie ( "選択◇沙友", 501, 480, 300, 300, 160, "PolyRect", invalid, 
+				"<TYPE interval=0><FONT color=red>沙友のがかわいいよ");
+	CreateBalloonBie ( "選択◇みんな", 501, 120, 410, 300, 160, "PolyRect", invalid, 
+				"<TYPE interval=0><FONT color=red>みんなかわいいから<BR>決められないよ");
+
+	// じりじり移動
+	wait 500;
+
+	Request( "選択*", "Show");
+	Request( "選択*", "Soft");
+	Opaque( "選択*", 0, 0, false );
+	Opaque( "選択*", 800, 1000, true );
+
+	// 選択
+	select
+
+	{
+		case "選択◇エマ":
+		{
+		Opaque("黒", 1000, 0, true);
+
+		}
+
+		case "選択◇透花":
+		{
+		Opaque("黒", 1000, 0, true);
+
+		}
+
+		case "選択◇沙友":
+		{
+		Opaque("黒", 1000, 0, true);
+
+		}
+
+		case "選択◇みんな":
+		{
+		Opaque("黒", 1000, 0, true);
+
+		}
+	}
+
+
+*/
+
+
+	wait 500;
+
+	
+
+	WaitKey();
+
+	
+
+	Delete("三人窓*");
+
+	CreateImage("画像◇透花⑰", 100, 63, 120, "I03/3-22-17.bmp");
+	Opaque("画像◇透花⑰", 0, 0, false);
+
+	CreateImage("画像◇エマ⑱", 100, 350, 385, "I03/3-22-18.bmp");
+	Opaque("画像◇エマ⑱", 0, 0, false);
+
+	CreateImage("画像◇沙友⑲", 100, 490, 180, "I03/3-22-19.bmp");
+	Opaque("画像◇沙友⑲", 0, 0, false);
+
+	wait 300;
+
+	CreateBalloon("透花セリフ◇きゃ", 101, 20, 312, 162, 114, "Ellipse", 60, "<TYPE interval=22>..きゃあっ");
+	Request("BoundEnter","透花セリフ◇きゃ");
+	wait 200;
+
+	//変更
+	SoundPlayEx( SE1, "K/ばしゃっ２.wav", 950, 0, 1000, false);
+
+	Opaque("画像◇透花⑰", 300, 1000, false);
+	MoveEx("画像◇透花⑰", 400, @0, 65, false, "Dec3");
+	DrawEffect("画像◇透花⑰", 300, "LinearDown", 600, 0);
+	WaitAction("透花セリフ◇きゃ");
+
+	wait 100;
+
+	DrawEffect("画像◇エマ⑱", 200, "LinearRight", 500, 0);
+	MoveEx("画像◇エマ⑱", 300, 390, @0, false, "Dec4");
+	Opaque("画像◇エマ⑱", 300, 1000, false);
+
+	CreateBalloon("エマセリフ◇わ", 101, 440, 315, 142, 120, "Ellipse", 244, "わぷっ");
+	Request("BoundEnter","エマセリフ◇わ");
+	WaitAction("エマセリフ◇わ");
+
+	wait 700;
+
+	//変更
+	SoundPlayEx( SE2, "K/すいー.wav", 1000, 1000, 700, false);
+
+	Opaque("画像◇沙友⑲", 500, 1000, false);
+	BezierMove ("画像◇沙友⑲", 1500, (660,200){600,300}{550,150}(490,180), false);
+
+	//変更
+	wait 500;
+	SoundPlayEx( SE1, "K/すいー.wav", 1000, 0, 900, false);
+
+	CreateBalloon("沙友セリフ◇あはは", 101, 555, 85, 220, 150, "Cloud", 230, "<TYPE interval=120><FONT size=18 face=\"MS ゴシック\>えぁははは");
+	WaitAction("沙友セリフ◇あはは");
+
+	wait 500;
+
+	
+
+	WaitKey();
+
+	
+
+//	CreateImage("画像◇津名川⑳", 100, 160, 280, "dummy/dummy_sh1.bmp");
+//	Opaque("画像◇津名川⑳", 0, 0, false);
+
+	CreateImage("画像◇エマ21", 100, 382, 357, "I03/3-22-21.bmp");
+	Opaque("画像◇エマ21", 0, 0, false);
+
+	CreateImage("画像◇透花22", 100, -10, 67, "I03/3-22-22.bmp");
+	Opaque("画像◇透花22", 0, 0, false);
+
+	wait 500;
+
+
+	Opaque("透花セリフ◇きゃ", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇わ", 200, 0, false);
+	wait 50;
+	Opaque("沙友セリフ◇あはは", 200, 0, false);
+	wait 50;
+	Opaque("画像◇透花⑰", 300, 0, false);
+	Opaque("画像◇エマ⑱", 300, 0, false);
+	Opaque("画像◇沙友⑲", 300, 0, true);
+
+	Delete("*セ*");
+	Delete("画像◇透花⑰");
+	Delete("画像◇エマ⑱");
+	Delete("画像◇沙友⑲");
+
+//	Opaque("画像◇津名川⑳", 500, 1000, false);
+	CreateBalloon("津名川セリフ◇なんだ", 101, 413, 130, 262, 135, "PolyRect",invalid, "<TYPE interval=66>なんだ.　沙友は..<BR>全然泳げてるな");
+	WaitAction("津名川セリフ◇なんだ");
+
+	wait 300;
+
+	Move("画像◇エマ21", 800, @0, 387, false);
+	Opaque("画像◇エマ21", 500, 1000, false);
+	CreateBalloon("エマセリフ◇難しい", 101, 545, 265, 208, 170, "Ellipse", 250, "むずかしい･･･");
+	WaitAction("エマセリフ◇難しい");
+
+	wait 500;
+
+	Move("画像◇透花22", 1000, 30, @0, false);
+	Opaque("画像◇透花22", 500, 1000, false);
+	CreateBalloon("透花セリフ◇およ", 101, 40, 320, 260, 110, "Ellipse", 62, "私　泳げないです～");
+	WaitAction("透花セリフ◇およ");
+
+
+	wait 500;
+
+	
+
+	WaitKey();
+
+	
+
+
+	Delete("透花セリフ◇きゃ");
+	Delete("エマセリフ◇わ");
+	Delete("沙友セリフ◇あはは");
+
+	CreateFrame("画像◇背景23", 100, 85, 140, "I03/3-22-23.bmp");
+	Opaque("画像◇背景23", 0, 0, false);
+
+	CreateFrameEx("画像◇透花24", 100, 350, 275, "I03/3-22-24.bmp", "Vivide", #ffffff, 2);
+	Opaque("画像◇透花24", 0, 0, false);
+
+	wait 500;
+
+//	Opaque("画像◇津名川⑳", 500, 0, false);
+
+	Opaque("津名川セリフ◇なんだ", 200, 0, false);
+	Opaque("エマセリフ◇難しい", 200, 0, false);
+	Opaque("透花セリフ◇およ", 200, 0, true);
+	Opaque("画像◇エマ21", 300, 0, false);
+	Opaque("画像◇透花22", 300, 0, true);
+
+	Delete("*セ*");
+	Delete("画像◇津名川⑳");
+	Delete("画像◇エマ21");
+	Delete("画像◇透花22");
+
+	Opaque("画像◇背景23", 500, 1000, false);
+	// Move("画像◇", 1000, @0, @0, true);
+
+	CreateBalloon("津名川セリフ◇手を", 101, 0, 247, 287, 140, "PolyRect", 80, "<TYPE interval=77>手　持っててあげるから<BR>バタ足してごらん");
+	WaitAction("津名川セリフ◇手を");
+
+	wait 500;
+
+	Opaque("画像◇透花24", 500, 1000, false);
+	// Move("画像◇", 1000, @0, @0, true);
+
+	CreateBalloon("透花セリフ◇あはい", 101, 193, 433, 213, 95, "Ellipse", 20, "<FONT size=15>あ　はい･･･");
+	WaitAction("透花セリフ◇あはい");
+
+	wait 300;
+
+	//変更
+	SoundPlayEx( SE1, "K/ばた足.wav", 950, 0, 1000, false);
+	wait 3000;
+	SoundStop( SE9 );
+
+	WaitKey();
+
+	
+
+
+	Delete("津名川セリフ◇なんだ");
+	Delete("エマセリフ◇難しい");
+	Delete("透花セリフ◇およ");
+
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, false);
+	wait 50;
+	Opaque("画像◇背景23", 500, 0, false);
+	Opaque("画像◇透花24", 500, 0, true);
+
+	Delete("*セ*");
+
+	CreateBalloon("津名川セリフ◇そうそう", 101,200,430, 230, 100, "PolyRect", invalid, "そう..　そう<TYPE interval=45>･･････");
+	WaitAction("津名川セリフ◇そうそう");
+
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	wait 300;
+
+
+	Opaque("*セリフ*", 1000, 0, false);
+	Opaque("画像*", 1500, 0, false);
+
+
+	// BGM消え
+	//追加
+	SoundVolume( BGM1, 6000, 0);
+
+
+	wait 2000;
+
+
+	Delete("*");
+
+
+}
+
+

@@ -1,0 +1,622 @@
+ #base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//２１－２．　エクストラの身体能力を信じる。
+	SetBaseTextInterval( 55 );
+	CreateColor( "back", -10, 0, 0, 800, 600, black );	
+
+
+	//変更
+	SoundContinueEx( SE0, "K/地鳴りLP.wav", 900, 0, 1000, true);
+
+
+	wait 1000;
+
+
+	CreateWindow( "①窓", 100, 0, 40, 500, 280, true );
+	CreateImage( "①窓/①", 100, -10, -10, "I10/10-21-1-1-1.bmp" );
+	CreateColorEx( "①窓/white", 110, -10, -10, 540, 300, white, "Add" );	
+	CreateOutlineEx("①窓枠", 100, 0, 40, 500, 280, "Fade", #000000, 6);
+	Opaque( "①窓*", 0, 0, false );
+
+
+	CreateWindow( "②窓", 100, 340, 220, 420, 250, true );
+	CreateImage( "②窓/②", 100, -10, -10, "I10/10-21-2-2.bmp" );
+	CreateOutlineEx("②窓枠", 100, 340, 220, 420, 250, "Fade", #000000, 6);
+	Opaque( "②窓*", 0, 0, false );
+
+	CreateBalloon("セリフ◇き", 301, 120, 387, 385, 143, "Ice", "invalid", "<TYPE interval=20><FONT size='24' face='ＭＳ ゴシック'>呀！");
+	Request("セリフ◇き","Erase");
+	wait 500;
+
+
+	//変更
+	SoundPlayEx( SE10, "K/１０話とどめ銃２.wav", 1000, 0, 1000, false);
+	//SoundVolume( SE0, 12000, 0 );
+
+
+	Opaque( "①窓*", 100, 1000, true );
+	ShakeMove("①窓/①", 200, @0, @0, 0, 0, 16, 16, false);
+	Opaque("①窓/white", 50, 1000, true);
+	Opaque("①窓/white", 50, 0, true);
+	Opaque("①窓/white", 50, 1000, true);
+	Opaque("①窓/white", 50, 0, true);
+	Opaque("①窓/white", 50, 1000, true);
+	Opaque("①窓/white", 50, 0, true);
+
+
+	Request("セリフ◇き","ShockEnter");
+
+	Opaque( "②窓*", 100, 1000, false );
+ 	ShakeMove("②窓/②",400, @0, @0, 15, 12, 2, 1, true);
+	WaitAction("セ*");
+
+	wait 200;
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇④", 100, 70, 280, "I10/10-21-2-4.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇④", 0, 0, false);
+
+	wait 200;
+
+	Opaque("セリフ◇*", 100, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇エ", 301, 180, 170, 420, 200, "Ice", "invalid", "<TYPE interval=10><FONT size='24' face='ＭＳ ゴシック'>艾！…… 透花！…… 沙友！");
+	Request("セリフ◇エ","ShockEnter");
+ 	ShakeMove("セリフ◇エ",1400, @0, @0, 15, 12, 2, 1, false);
+	wait 300;
+
+	Opaque("画像◇④", 200, 1000, false);
+	WaitAction("セ*");
+
+	wait 200;
+
+//	WaitKey();
+
+	CreateColor( "black02", 110, 0, 0, 800, 600, black );
+	Opaque("black*", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑤", 100, 25, 90, "I10/10-21-2-6.bmp" , "Fade", #000000,6 );
+	Opaque("画像◇⑤", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑥", 100, 170, 355, "I10/10-21-2-5.bmp" , "Fade", #000000,6 );
+	Opaque("画像◇⑥", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑦", 100, 400, 200, "I10/10-21-2-7.bmp" , "Fade", #000000,6 );
+	Opaque("画像◇⑦", 0, 0, false);
+
+	wait 200;
+
+	Opaque("black*", 1000, 1000, true);
+	Delete("②窓*");
+	Delete("①窓*");
+	Delete("画像◇④");
+	Opaque("black02", 0, 0, false);
+	wait 200;
+	MoveEx("セ*", 500, @0, @10, false, "Dec2");
+	Opaque("セ*", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	CreateBalloon("セリフ◇大丈夫", 101, 105, 137, 300, 130, "RippleEllipse", 240, "<FONT size=15><TYPE interval=70>没事的<BR>……点小事不算什――<BR>，<TYPE interval=50><TYPE interval=45>……</TYPE>");
+	Request("セリフ◇大丈夫","Enter");
+	wait 300;
+
+	Opaque("画像◇⑤", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇からだ", 101, 65, 388, 272, 120, "RippleEllipse", 310, "<FONT size=15>身体<TYPE interval=45>……</TYPE>，<BR>好<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇からだ","Enter");
+	wait 300;
+
+	Opaque("画像◇⑥", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloon("セリフ◇何", 101, 537, 400, 250, 115, "RippleEllipse", 110, "<FONT size=15>什<TYPE interval=45>……</TYPE>，<BR>是<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇何","Enter");
+	wait 300;
+
+	Opaque("画像◇⑦", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, true);
+	Delete("セ*");
+	wait 300;
+
+	CreateBalloon("セリフ◇この前", 101, 300, 162, 295, 143, "RippleEllipse", 300, "<FONT size=15>上次那个<TYPE interval=45>……</TYPE>……<BR>家<TYPE interval=45>……</TYPE>，好像<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇この前","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+//	CreateBalloon("セリフ◇大", 101, 242, 162, 295, 143, "Ice", "invalid", "大丈夫か！？");
+//	Request("セリフ◇大","BoundEnter");
+//	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇は", 101, 422, 510, 232, 90, "RippleEllipse", 175, "<FONT size=15>哈……哈<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇は","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇⑧", 100, 0, 110, "I10/10-21-2-8a.bmp" , "Fade", #000000,6 );
+	Opaque("画像◇⑧", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑨", 100, 500, 0, "I10/10-21-2-9.bmp" , "Fade", #000000,6 );
+	Opaque("画像◇⑨", 0, 0, false);
+
+	wait 300;
+
+	Opaque("セリフ◇*", 300, 0, false);
+	Opaque("画像◇*", 800, 0, true);
+	Delete("セ*");
+	Delete("画像◇⑤");
+	Delete("画像◇⑥");
+	Delete("画像◇⑦");
+	wait 100;
+
+	DrawEffect("画像◇⑧", 800, "ShaveAll", 1000, 0);
+	Opaque("画像◇⑧", 800, 1000, true);
+	wait 200;
+
+	CreateBalloon("セリフ◇何を", 101, 230, 220, 343, 170, "Ice", 30, "<TYPE interval=30><FONT size='22' face='ＭＳ ゴシック'><BR>了什！！");
+	Request("セリフ◇何を","BoundEnter");
+ 	ShakeMove("セリフ◇何を",1400, @0, @0, 15, 12, 2, 1, false);
+	wait 200;
+
+	Opaque("画像◇⑨", 100, 1000, false);
+	WaitAction("セ*");
+
+	wait 200;
+
+	WaitKey();
+
+	wait 300;
+
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇赤目", 101, 83, 117, 385, 133, "StepEllipse", 250, "<TYPE interval=60><FONT size=15>赤眼……<BR>比之前中的家……<BR>要上十倍……</TYPE>");
+	Request("セリフ◇赤目","Enter");
+	WaitAction("セ*");
+
+	wait 500;
+
+	CreateBalloon("セリフ◇解毒", 101, 243, 245, 265, 105, "StepEllipse", "invalid", "<TYPE interval=70><FONT size=15>解毒……<BR>没有……</TYPE>");
+	Request("セリフ◇解毒","Enter");
+	WaitAction("セ*");
+
+	wait 100;
+
+	CreateBalloon("セリフ◇な", 101, 390, 355, 295, 143, "Ice", 75, "<TYPE interval=30><FONT size='20' face='ＭＳ ゴシック'>什！");
+	Request("セリフ◇な","BoundEnter");
+	WaitAction("セ*");
+	
+	wait 200;
+
+	WaitKey();
+
+	wait 200;
+
+	Delete("セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇不自然", 101, 150, 350, 362, 130, "StepEllipse", 135, "<FONT size=15><TYPE interval=60>不自然的生……<BR>回其有之所……</TYPE>");
+	Request("セリフ◇不自然","Enter");
+	WaitAction("セ*");
+
+	wait 400;
+
+	CreateBalloon("セリフ◇ふふ", 101, 307, 438, 225, 100, "StepEllipse", "invalid", "<FONT size=15>呵呵呵……</TYPE>");
+	Request("セリフ◇ふふ","Enter");
+	WaitAction("セ*");
+
+	wait 200;
+
+
+	//変更
+	SoundPlayEx( SE11, "K/サーッ（フラッシュバック）.wav", 900, 0, 1000, false);
+
+
+	CreateBalloon("セリフ◇！", 101, 560, 370, 225, 130, "Ice", 100, "<TYPE interval=10><FONT size='18' face='ＭＳ ゴシック'>！");
+	Request("セリフ◇！","ShockEnter");
+	WaitAction("セ*");
+
+
+	wait 200;
+
+	WaitKey();
+
+
+	CreateWindow( "⑩窓", 100, 180, 280, 420, 220, true );
+	CreateImage( "⑩窓/⑩", 100, -10, -10, "I10/10-21-2-10.bmp" );
+	CreateOutlineEx("⑩窓枠", 100, 180, 280, 420, 220, "Fade", #000000, 6);
+	Opaque( "⑩窓*", 0, 0, false );
+
+	wait 200;
+
+
+	Delete("セ*");
+	wait 50;
+
+
+	//変更
+	SoundPlayEx( SE12, "K/弾倉にこめrev.wav", 1000, 0, 1000, false);
+
+
+	MoveEx("⑩窓/⑩", 300, @-90, @0, false, "Dec4");
+	DrawEffect("⑩窓/⑩", 300, "Wave", 1000, 0);
+	Opaque( "⑩窓*", 200,1000, false );
+
+	wait 500;
+
+	WaitKey();
+
+	CreateColor( "wo01", -10, 0, 0, 800, 600, white );	
+	CreateColor( "wo02", 110, 0, 0, 800, 600, white );	
+	Opaque( "wo*", 0, 0, false );
+
+
+	CreateWindow( "⑪窓", 100, 0, 120, 800, 410, true );
+	CreateImage( "⑪窓/⑪", 100, -10, -10, "I10/10-21-2-11.bmp" );
+	CreateColorEx( "⑪窓/white", 110, -10, -10, 850, 430, white, "Add" );	
+//	CreateOutlineEx("⑪窓枠", 100, 180, 280, 420, 220, "Fade", #000000, 6);
+	Opaque( "⑪窓*", 0, 0, false );
+
+	wait 200;
+
+
+	//変更
+	SoundPlayEx( SE10, "K/１０話とどめ銃６.wav", 1000, 0, 1000, false);
+
+
+	Opaque( "wo*", 200, 1000, true );
+	Delete("画像◇⑧");
+	Delete("画像◇⑨");
+	Delete("⑩窓*");
+	wait 50;
+	Opaque( "wo*", 200, 0, false );
+
+	Opaque( "⑪窓*", 100, 1000, true );
+	ShakeMove("⑪窓/⑪", 600, @0, @0, 0, 0, 16,5, false);
+	Opaque("⑪窓/white", 50, 1000, true);
+	Opaque("⑪窓/white", 50, 0, true);
+	Opaque("⑪窓/white", 50, 1000, true);
+	Opaque("⑪窓/white", 50, 0, true);
+	Opaque("⑪窓/white", 50, 1000, true);
+	Opaque("⑪窓/white", 50, 0, true);
+	Opaque("⑪窓/white", 50, 1000, true);
+	Opaque("⑪窓/white", 50, 0, true);
+	Opaque("⑪窓/white", 50, 1000, true);
+	Opaque("⑪窓/white", 50, 0, true);
+	Opaque("⑪窓/white", 50, 1000, true);
+	Opaque("⑪窓/white", 50, 0, true);
+
+	wait 200;
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇⑫", 100, 35, 0, "I10/10-21-2-12.bmp" , "Fade", #000000,6 );
+	Opaque("画像◇⑫", 0, 0, false);
+
+	CreateFrameEx( "画像◇⑬", 100, 412, 215, "I10/10-21-2-13.bmp" , "Fade", #000000,6 );
+	Opaque("画像◇⑬", 0, 0, false);
+
+	wait 200;
+
+	CreateBalloon("セリフ◇津名川", 101, 250, 80, 327, 153, "Ice", "invalid", "<TYPE interval=20>津名川先生！！，<BR>那家已死了！");
+	Request("セリフ◇津名川","ShockEnter");
+	wait 200;
+
+	Opaque("画像◇⑫", 100, 1000, false);
+	WaitAction("セ*");
+
+
+	CreateBalloon("セリフ◇もう", 101, 185, 300, 280, 132, "Ice", "invalid", "<TYPE interval=20>冷静一点！");
+	Request("セリフ◇もう","BoundEnter");
+	WaitAction("セ*");
+
+	wait 100;
+
+	WaitKey();
+
+	wait 200;
+
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇落ち", 101, 145, 300, 340, 165, "Ice", 355, "<FONT size='18' face='ＭＳ ゴシック'><TYPE interval=20>候怎可能<BR>冷静得下来！");
+	Request("セリフ◇落ち","BoundEnter");
+	wait 200;
+
+	Opaque("画像◇⑬", 100, 1000, false);
+	WaitAction("セ*");
+
+	CreateBalloon("セリフ◇･･････", 101, 322, 452, 268, 133, "Ice", "invalid", "<FONT size=15><TYPE interval=45>……</TYPE>什<TYPE interval=45>……</TYPE>……<BR>会成<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇･･････","Enter");
+	WaitAction("セ*");
+
+	wait 100;
+
+	WaitKey();
+
+	wait 200;
+
+	Opaque("セリフ◇*", 500, 0, true);
+	Opaque("black02", 2000, 1000, true);
+	Delete("セ*");
+	Delete("画像◇*");
+	Delete("*窓*");
+
+
+	//SE風の音
+	//変更
+	SoundPlayEx( SE2, "K/吹き付ける風LP.wav", 600, 0, 1000, true );
+	SoundVolume( SE2, 6000, 900 );
+	SoundVolume( SE0, 12000, 0 );
+
+
+	CreateWindow( "⑮窓", 100, 60, 0, 400, 600, true );
+	CreateImage( "⑮窓/⑮", 100, 0, 0, "I10/10-21-2-15.bmp" );
+//	CreateOutlineEx("⑪窓枠", 100, 180, 280, 420, 220, "Fade", #000000, 6);
+	Opaque( "⑮窓*", 0, 0, false );
+
+	wait 500;
+
+	CreateBalloonEx("セリフ◇ごめ", 101, 433, 100, 335, 125, "Ice", "invalid", "<FONT color=white><TYPE style=Fade interval=80>不起……<BR>我的身体……<BR>不了<TYPE interval=65>……</TYPE>","None", clear, gray);
+	CreateBalloon("セリフ◇いい", 101, 0, 323, 310, 135, "Clay", 75, "<TYPE interval=80>没事的<TYPE interval=65>……</TYPE>，<BR><TYPE interval=80>不用道歉<TYPE interval=65>……</TYPE>");
+	Request("セ*","Erase");
+
+
+	Opaque("black02", 1500, 0, false);
+	Opaque( "⑮窓*", 0, 1000, false );
+	MoveEx("⑮窓/⑮", 8000, @0, @-100, false, "Dec2");
+	wait 2000;
+
+
+	Request("セリフ◇ごめ","Enter");
+	WaitAction("セ*");
+
+	wait 400;
+
+
+	Request("セリフ◇いい","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇*", 800, 0, true);
+	Delete("セ*");
+	wait 200;
+
+
+	CreateBalloon("セリフ◇くそ", 101, -10, 230, 322, 143, "Clay", 75, "可<TYPE interval=45>……</TYPE>……<BR>什<TYPE interval=45>……</TYPE>……<BR>会成<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇くそ","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+
+	CreateBalloonEx("セリフ◇せん", 101, 460, 325, 295, 143, "Ice", "invalid", "<FONT color=white><TYPE style=Fade interval=80>老<TYPE interval=65>……</TYPE><BR>，<TYPE interval=80>哭了<TYPE interval=65>……</TYPE>","None", clear, gray);
+	Request("セリフ◇せん","Enter");
+	WaitAction("セ*");
+
+	wait 800;
+
+
+	CreateBalloon("セリフ◇沙友", 101, 280, 463, 228, 110, "Clay", "invalid", "<TYPE interval=80>沙友<TYPE interval=65>……</TYPE>");
+	Request("セリフ◇沙友","Enter");
+	WaitAction("セ*");
+
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇⑰", 100, 140, 375, "I10/10-21-2-17.bmp" , "Fade", #000000,6 );
+	Opaque("画像◇⑰", 0, 0, false);
+
+	wait 200;
+
+
+	Opaque("セリフ◇*", 800, 0, true);
+	Delete("セ*");
+	wait 200;
+
+
+	CreateBalloonEx("セリフ◇宗慈", 101, 462, 220, 295, 143, "Ice", "invalid", "<FONT color=white><TYPE style=Fade interval=80>宗慈先生……<BR>手……握一下……</TYPE>","None", clear, gray);
+	Request("セリフ◇宗慈","Enter");
+	WaitAction("セ*");
+
+	wait 400;
+
+
+	Opaque("画像◇⑰", 800, 1000, true);
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 800, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	CreateBalloonEx("セリフ◇あ", 101, 460, 125, 295, 143, "Ice", "invalid", "<FONT color=white><TYPE style=Fade interval=80>好温……暖……","None", clear, gray);
+	Request("セリフ◇あ","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇く･･･", 101, 280, 230, 240, 103, "RippleEllipse", 110, "唔<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇く･･･","Enter");
+	WaitAction("セ*");
+	wait 400;
+
+	WaitKey();
+
+
+
+	wait 300;
+
+
+	Opaque("セリフ◇*", 800, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	CreateBalloon("セリフ◇め", 101, -25, 162, 255, 123, "RippleEllipse", "invalid", "不起<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇め","Enter");
+	WaitAction("セ*");
+
+	wait 500;
+
+	CreateBalloon("セリフ◇僕", 101, 145, 280, 393, 163, "RippleEllipse", "invalid", "我<TYPE interval=45>……</TYPE>……<BR>太相信的能力了<TYPE interval=45>……</TYPE>，<BR>不，是太相信自己的能力了<TYPE interval=45>……</TYPE>……<BR>真是太自以是了<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇僕","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 500, 0, true);
+	Delete("セ*");
+	wait 200;
+
+
+	CreateBalloon("セリフ◇お前", 101, 10, 220, 360, 160, "RippleEllipse", 73, "<TYPE interval=45>……</TYPE><BR>一旦力量弱，<BR>也不是普通的女孩子<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇お前","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇最低", 101, 400, 310, 230, 110, "RippleEllipse", "invalid", "我真是太差了<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇最低","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx( "画像◇⑯", 100, 400, 40, "I10/10-21-2-16.bmp" , "Fade", #000000,6 );
+	Opaque("画像◇⑯", 0, 0, false);
+
+	wait 300;
+
+	Opaque("セリフ◇*", 500, 0, false);
+	Opaque("⑮窓*", 800, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	CreateBalloon("セリフ◇最", 101, 115, 157, 337, 150, "RippleEllipse", 0, "太差了<TYPE interval=45>……</TYPE>……<BR>我真是个最差的人<TYPE interval=45>……</TYPE><BR>……不起<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇最","Enter");
+	wait 300;
+
+	Opaque("画像◇⑯", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 500;
+
+	CreateBalloon("セリフ◇めん", 101, 400, 295, 225, 110, "RippleEllipse", "invalid", "不起<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇めん","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇こん", 101, 463, 360, 312, 135, "RippleEllipse", "invalid", "像我的家<TYPE interval=45>……</TYPE>，<BR>竟然是主人<TYPE interval=45>……</TYPE>");
+	Request("セリフ◇こん","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("wo*", 2000, 1000, true); 
+	Delete("セ*");
+	Delete("画像◇*");
+	wait 500;
+
+	CreateBalloonEx("セリフ◇いい", 501, 207, 187, 295, 143, "Ice", "invalid", "<TYPE style=Fade interval=80><FONT size=17>不……</TYPE>","None", clear, gray);
+	Request("セリフ◇いい","Enter");
+	WaitAction("セ*");
+
+
+	wait 500;
+
+
+	CreateBalloonEx("セリフ◇最高", 501, 210, 275, 295, 143, "Ice", "invalid", "<TYPE style=Fade interval=80><FONT size=17>最好的……</TYPE>","None", clear, gray);
+	Request("セリフ◇最高","Enter");
+	WaitAction("セ*");
+
+	wait 500;
+
+	CreateBalloonEx("セリフ◇･････････", 501, 240, 354, 347, 143, "Ice", "invalid", "<TYPE style=Fade interval=80><FONT size=17>……是最好的…………</TYPE>","None", clear, gray);
+	Request("セリフ◇･････････","Enter");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateImage( "画像◇⑰", 500, 120, 20, "I10/10-21-2-18.bmp" );
+	Opaque("画像◇⑰", 0, 0, false);
+
+	CreateImage("背景",-1, 0, 0, "I10/end_1.bmp");
+	Opaque("背景", 0, 0, false);
+
+	CreateColor( "白背景", -5, 0, 0, 800, 600, white );
+
+	wait 300;
+
+
+	//変更
+	SoundVolume( SE2, 1000, 0 );
+
+
+	Opaque("セリフ◇*", 800, 0, true);
+	Opaque("セリフ◇", 300, 0, false);
+	Opaque("画像◇⑰", 500, 1000, true);
+	wait 300;
+	Opaque("画像◇⑰", 600, 0, true);
+	Opaque("wo*", 2000, 0, true);
+
+	wait 1000;
+
+	Opaque("背景", 3000, 1000, true);
+	wait 500;
+	Opaque("背景", 1000, 0, true);
+	wait 2000;
+	Delete("*"); 
+
+	//一周目終了
+//	Operate( $116 = 1 );	
+}

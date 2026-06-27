@@ -1,0 +1,406 @@
+//1-14. ＥＵロボとの戦闘
+
+#base_path "../"
+
+page Main
+{
+	// １４．ＥＵロボとの戦闘
+
+
+	//シャワー室（非常灯）
+	CreateImage( "背景", -10, 0, 0, "B/shower2.bmp" );
+ 
+
+	// BGM
+	SoundPlayEx(BGM0, "M/BGM_14.ogg", 1000, 0, 1000, true);
+
+
+	CreateNode("中心①", 100, 400, 235);
+	CreateNode("中心②", 100, 245, 380);
+	CreateNode("中心③", 100, 590, 462);
+	CreateNode("中心④", 100, 320, 170);
+
+	CreateImage("中心①/戦闘39", 100, center, middle, "I01/1-14-39.bmp");
+	Opaque("中心①/戦闘39", 0, 0, false);
+
+	CreateWindow("中心②/透花窓", 101, center, middle, 300, 140, true);
+	CreateOutlineEx("中心②/透花窓枠", 100, -150, -70, 300, 140, "Vivide", "white", "2");
+	CreateNode("中心②/透花窓/中心⑥", 100, center, middle);
+	CreateImage("中心②/透花窓/中心⑥/透花41", 99, -220, -75, "I01/1-14-40b.bmp");
+	Opaque("中心②/透花窓*", 0, 0, false);
+
+
+	CreateWindow("中心③/エマ窓", 101, center, middle, 420, 130, true);
+	CreateOutlineEx("中心③/エマ窓枠", 100, -210, -65, 420, 130, "Vivide", "white", "2");
+	CreateNode("中心③/エマ窓/中心⑤", 100, center, middle);
+	CreateImage("中心③/エマ窓/中心⑤/エマ41", 99, center, middle, "I01/1-14-41b.bmp");
+	Opaque("中心③/エマ窓*", 0, 0, false);
+	Zoom("中心③/エマ窓/中心⑤", 0, 500, false);
+	Rotate("中心③/エマ窓/中心⑤", 300, 9, true);
+	
+	ZoomEx( "中心③/エマ窓", 0, 1000, 300, false, "Linear" );
+	Move( "中心③/エマ窓", 0, @0, @45, false );
+	ZoomEx( "中心③/エマ窓枠", 0, 1000, 300, false, "Linear" );
+	Move( "中心③/エマ窓枠", 0, @0, @45, false );
+	wait 100;
+
+
+
+	DrawEffect( "中心①/戦闘39", 300, "RectCenter", 1000, 0 );
+	Opaque("中心①/戦闘39", 0, 1000, false);
+	ShakeMove( "中心①/戦闘39", 1000, @0, @0, 0, 0, 8, 5, false );
+	wait 100;
+
+	SoundPlayEx(SE0, "K/se_wallbreak2.wav", 1000, 0, 1000, false);
+	wait 500;
+
+
+
+	CreateBalloon("透花セリフ◇う", 101, -15, 315, 205, 95, "PolyRect", "invalid", "<FONT size=15><TYPE interval=50>･･････</TYPE>っう");
+	wait 300;
+
+	Opaque("中心②/透花窓*", 200, 1000, false);
+	ShakeMove("中心②/透花窓/中心⑥", 600, 200, 30, 10, 5, 3, 1, true);
+	WaitAction("透花セリフ◇う");
+
+	ZoomEx( "中心③/エマ窓", 300, 1000, 1000, false, "Linear" );
+	Move( "中心③/エマ窓", 300, @0, -65, false );
+	ZoomEx( "中心③/エマ窓枠", 300, 1000, 1000, false, "Linear" );
+	Move( "中心③/エマ窓枠", 300, @0, -65, false );
+
+	Opaque("中心③/エマ窓*", 100, 1000, false);
+	Zoom("中心③/エマ窓/中心⑤", 150, 1000, false);
+	Move("中心③/エマ窓/中心⑤", 300, @-40, @5, false);
+	Rotate("中心③/エマ窓/中心⑤", 300, 0, true);
+	
+	CreateBalloon("エマセリフ◇とーか", 101, 375, 288, 260, 190, "Pentagon", 275, "<TYPE interval=20><FONT size=26>とーかっ！");
+	Rotate("エマセリフ◇とーか", 0, -25, false);
+	Request("エマセリフ◇とーか","ShockEnter");
+	WaitAction("エマセリフ◇とーか");
+
+	wait 200;
+
+	CreateBalloon("エマセリフ◇この", 101, 328, 485, 180, 107, "Pentagon", "invalid", "<TYPE interval=50>この</TYPE><TYPE interval=20>･･････");
+	WaitAction("エマセリフ◇この");
+
+
+
+	
+	WaitKey();
+	
+
+
+ 	CreateWindow("窓", 100, 480, 20, 300, 160, true);
+	CreateOutline("窓枠", 100, 480, 20, 300, 160);    
+	CreateImage("窓/画像42", 99, 0, -80, "I01/1-14-42.bmp");
+	Opaque("窓*", 0, 0, false);
+
+
+	CreateWindow("中心④/戦闘窓", 102, center, middle, 360, 220, true);
+	CreateOutlineEx("中心④/戦闘窓枠", 102, -180, -110, 360, 220, "Emboss", "black", 4);
+	CreateNode("中心④/戦闘窓/中心⑦", 102, center, middle);
+	CreateImage("中心④/戦闘窓/中心⑦/戦闘41", 102, -190, -115, "I01/1-14-43.bmp");
+	Opaque("中心④/戦闘窓*", 0, 0, false);
+
+
+
+	wait 300;
+
+	Opaque("*セリフ*", 50, 0, false);
+	CreateBalloon("エマセリフ◇おおお", 101, 164, 0, 275, 185, "Pentagon", "invalid", 
+		"<TYPE interval=120><FONT face=\"MS ゴシック\" size=24>お...ぉ</FONT><FONT face=\"MS ゴシック\" size=29>お");
+	ShakeMove("エマセリフ◇おおお", 2000, 164, 0, 0, 0, 8, 10, false);
+	ShakeMove( "中心③", 2000, @0, @0, 0, 0, 4, 6, false );
+	WaitEffect( "*おおお" );
+	
+	//SE
+	SoundPlayEx(SE0, "K/se_wallattack.wav", 1000, 0, 1000, false );
+
+
+	Opaque("窓*", 200, 1000, false);
+	MoveEx("窓*/画像*", 100, @-150, @60, true,"Acc4");
+	
+	//SE: 
+	SoundPlayEx(SE3, "K/鉄板殴りori.wav", 1000, -1000, 1000, false );
+	
+	MoveEx("窓*/画像*", 80, @100, @-20, true,"Acc4");
+
+	Move("窓*", 50, @-10, @20, false);
+	Move("窓枠*", 50, @-10, @20, false);
+	Move("窓*/画像*", 50, @0, @-30, true);
+
+	Move("窓*", 50, @10, @-20, false);
+	Move("窓枠*", 50, @10, @-20, false);
+	Move("窓*/画像*", 50, @0, @30, false);
+
+//	WaitAction("*");
+	wait 100;
+
+
+	Opaque("中心④/戦闘窓*", 100, 1000, true);
+	Zoom("中心④/戦闘窓/中心⑦", 50, 1100, false);
+//	Rotate("中心④/戦闘窓/中心⑦", 150, 720, false);
+
+	Move("中心④/戦闘窓*", 40, @20, @-30, false );
+	Move("中心④/戦闘窓*", 40, @-10, @20, false );
+	Move("中心④/戦闘窓*", 40, @20, @-30, false );
+	Move("中心④/戦闘窓*", 40, @-10, @20, false );
+
+//	WaitAction("*");
+	wait 200;
+
+	Delete("窓*");
+	Delete("エマセリフ*");
+
+// コマ全て、縦に伸びながらフェードアウト。
+
+
+
+	ZoomEx("中心①", 400, 0, 3000, false, "Acc4");
+	ZoomEx("中心②", 400, 0, 3000, false, "Acc4");
+	ZoomEx("中心③", 400, 0, 3000, false, "Acc4");
+//	ZoomEx("別窓*", 400, 0, 3000, false, "Acc4");
+	ZoomEx("中心④", 400, 0, 3000, false, "Acc4");
+
+
+	MoveEx("中心①", 400, @0, @9000, false, "Acc4");
+	MoveEx("中心②", 400, @0, @-600, false, "Acc4");
+	MoveEx("中心③", 400, @0, @-600, false, "Acc4");
+//	MoveEx("別窓*", 400, @0, @-600, false, "Acc4");
+	MoveEx("中心④", 400, @0, @600, false, "Acc4");
+
+	WaitAction("*");
+//	Opaque("背景", 300, 0, true);
+
+	wait 300;
+
+	/*
+	
+	WaitKey();
+	
+	*/
+
+	CreateImage("画像◇戦闘44", 100, -35, 20, "I01/1-14-44b.bmp");
+	Opaque("画像◇戦闘44", 0, 0, false);
+
+
+	Delete("*中心*");
+	Delete("*39");
+	Delete("*40");
+	Delete("*41");
+	Delete("*窓*");
+	Delete("*43");
+	Delete("*セリフ*");
+	
+	//SE: 壁を突き破る音
+	/*
+	SoundPlayEx( SE3, "Kt/落石cut.wav", 1000, -800, 1000, false );
+	SoundPlayEx( SE4, "Kt/落石slow.wav", 1000,  800, 1000, false );
+	*/
+	SoundPlayEx( SE3, "K/se_wallbreak3.wav", 1000, 0, 1000, false );
+
+	CreateFrameEx("画像◇津名川46", 101, -165, 152, "I01/1-14-46.bmp", "Vivide", "white",2);
+	Opaque("画像◇津名川46", 0, 0, false);
+
+	CreateFrameEx("３人47", 100, 60, 310, "I01/1-14-47.bmp", "Fade", "black", 5);
+	Opaque("３人47", 0, 0, false);
+
+	wait 300;
+
+	DrawEffectEx( "画像◇戦闘44", 1000, "CurtainLeft", 1000, 0 , "Acc2");
+	Opaque( "画像◇戦闘44", 1000, 1000, false );
+	ShakeMoveEx( "画像◇戦闘44", 6000, @0, @20, 10, 15, 0, 0, false, "Dec4" );
+	
+	WaitEffect( "*" );
+	
+	//SE
+	SoundPlayEx( SE2, "K/se_wallbreak2.wav", 1000, 0, 1000, false );
+
+	//SoundPan( SE2, 5000, 500 );
+	/*
+	SoundPan( SE3, 3000,  800 );
+	SoundPan( SE4, 3000, -800 );
+	*/
+	//SoundPan( SE1, 4500, 1000 );
+	
+	wait 500;
+
+	
+	WaitKey();
+	
+	
+	SoundVolume( SE3, 3000, 0 );
+//	SoundVolume( SE4, 3000, 0 );
+	
+	wait 300;
+	
+/*
+	CreateBalloon("津名川セリフ◇く", 101, 20, 283, 110, 100, "PolyRect", 30, "<TYPE interval=0>くっ");
+	wait 100;
+
+*/
+
+
+	CreateBalloon( "津名川セリフ◇厄日", 101, -19, 325, 254, 115, "PolyRect", 67, "<TYPE interval=0>くっ<BR>.....<TYPE interval=20>厄日かって･･････！");
+	wait 300;
+
+	MoveEx("画像◇津名川46", 250, @100, @0, false, "Dec3");
+	Opaque("画像◇津名川46", 250, 1000, false);
+	WaitAction("津名川セリフ◇厄日");
+
+	wait 500;
+
+
+	CreateBalloon("津名川セリフ◇おまえ達", 101, 275, 219, 292, 138, "PolyRect", 194, "<TYPE interval=35>おまえ達...　モードは<BR>切り替えてるなっ！？");
+	WaitAction("津名川セリフ◇おまえ達");
+	wait 100;
+
+
+	Opaque( "津名川セリフ◇く", 100, 0, false );
+	Opaque( "津名川セリフ◇厄日", 100, 0, false );
+
+	CreateBalloon("三人セリフ◇はい", 101, 154, 360, 150, 100, "Ellipse", "invalid", "<TYPE interval=10><FONT size=16>はい！");
+	CreateBalloon("三人セリフ◇うん", 101, 639, 310, 150, 100, "Ellipse", "invalid", "<TYPE interval=10><FONT size=16>うん！");
+	CreateBalloon("三人セリフ◇とっくに", 101, 270, 480, 260, 110, "Ellipse", "invalid", "<TYPE interval=10><FONT size=16>とっくに･･････っ！");
+	Request("三人セリフ*","BoundEnter");
+
+	Opaque("３人47", 300, 1000, false);
+	
+	WaitAction("三人セリフ◇とっくに");
+
+	SoundStop( SE3 );
+	wait 200;
+
+
+	
+	WaitKey();
+	
+
+
+	wait 200;
+
+	Opaque("*セリフ*", 100, 0, true);
+	Opaque("画像◇津名川46", 200, 0, true);
+	Delete("*セリフ*");
+
+
+	CreateBalloon("津名川セリフ◇よく", 101, 140, 143, 253, 130, "PolyRect", "invalid", "<TYPE interval=20><FONT size=17>こうなったら<BR>やるしかない！");
+	Request("津名川セリフ◇よく","BoundEnter");
+	WaitAction("津名川セリフ◇よく");
+
+
+	CreateBalloon("津名川セリフ◇敵", 101, -5, 247, 244, 130, "PolyRect", "invalid", "<TYPE interval=35>こいつは敵だ！....<BR><FONT size=17><TYPE interval=20>倒す！");
+	WaitAction("*");
+	
+	wait 200;
+	
+	CreateBalloon("津名川セリフ◇破壊", 101, 85, 313, 243, 130, "PolyRect", "invalid", "<FONT size=17><TYPE interval=20>目標を.<BR>破壊するんだ！");
+	WaitAction("津名川セリフ◇破壊");
+	
+	wait 100;
+	
+	
+	WaitKey();
+	
+
+	Opaque("画像◇津名川46", 200, 0, true);
+	
+
+	CreateFrameEx("エマ顔48", 100, 500, 230, "I01/1-14-48.bmp", "Vivide", "white",4);
+	Opaque("エマ顔48", 0, 0, false);
+
+	CreateFrameEx("透花顔49", 100, 30, -50, "I01/1-14-49.bmp" ,"Vivide", "white",4);
+	Opaque("透花顔49", 0, 0, false);
+
+
+	wait 100;
+
+	Opaque("画像◇戦闘45", 100, 0, false);
+	Opaque("*セリフ*", 100, 0, false);
+	Opaque("画像◇津名川46", 100, 0, true);
+
+	Delete("画像◇戦闘45");
+	Delete("*セリフ*");
+	Delete("画像◇津名川46");
+
+	CreateBalloon("透花セリフ◇いきます", 101, 10, 210, 250, 169, "Pentagon", invalid, "<TYPE interval=30><FONT size=20 face='ＭＳ　ゴシック'>いきますっ！");
+	Request( "*いきます", "Erase" );
+	
+	CreateBalloon("エマセリフ◇よおーし", 101, 527, 113, 238, 150, "Ellipse", invalid, "<TYPE interval=20><FONT size=24 face='ＭＳ　ゴシック'><B>よおーし！");
+	Request("エマセリフ◇よおーし","BoundEnter");
+	wait 200;
+
+	MoveEx("エマ顔48", 300, 370, @0, false, "Dec3");
+	Opaque("エマ顔48", 200, 1000, true );
+	
+	wait 300;
+	
+	MoveEx("透花顔49", 300, @0, 60, false, "Acc4");
+	Opaque("透花顔49", 200, 1000, false);
+	
+	wait 50;
+	
+	Request("透花セリフ◇いきます","TapEnter");
+
+	WaitAction("*");
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+	//SE:
+	SoundPlayEx( SE1, "K/se_roboattack2.wav", 1000, 0, 1000, false);
+	
+	wait 900;
+	
+	Opaque( "*セリフ*", 100, 0, false );
+	
+	//エマ横ブレ消滅
+	Opaque( "エマ顔48/Outline", 100, 0, false );
+	DrawEffect( "エマ顔48", 500, "ShakeHLine", 0, 1000 );
+//	MoveEx( "エマ顔48", 800, @500, @0, false, "Acc4" );
+	Opaque( "エマ顔48", 900, 0, false );
+	
+	//透花横ブレ消滅
+	Opaque( "透花顔49/Outline", 100, 0, false );
+	DrawEffect( "透花顔49", 500, "ShakeHLine", 0, 1000 );
+//	MoveEx( "透花顔49", 800, @-500, @0, false, "Acc4" );
+	Opaque( "透花顔49", 900, 0, false );
+	wait 400;
+
+	//三人削れ消滅
+	Opaque( "３人47/Outline", 100, 0, false );
+	DrawEffect( "３人47", 500, "CurtainDown", 0, 1000 );
+	Opaque( "透花顔49", 500, 0, true );
+
+	//背景ラスタ
+	DrawEffectEx("画像◇戦闘44", 500, "RectCenter", 0, 1000, "Dec4");
+	Opaque("画像◇戦闘44", 800, 0, false);
+
+	WaitEffect( "*" );
+	Draw();
+	wait 100;
+	
+	//BGMは次シーンにまで続く
+	SoundVolume( BGM0, 10000, 900 );
+
+//	wait 500;
+		
+//	
+//	WaitKey();
+//	
+	
+	CreateColorEx( "白減算", 200, 0, 0, 800, 600, "white", "Sub" );
+	Opaque( "白減算", 0, 0, false );
+	Opaque( "白減算", 1000, 1000, true );
+	
+	
+	Delete("*");
+
+
+
+}
+
+

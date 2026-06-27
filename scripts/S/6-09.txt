@@ -1,0 +1,463 @@
+//6-9. 終了後、品藤を誘う
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：プラネタリウム
+	CreateImage( "背景", -10, 0, 0, "B/planetarium.bmp" );
+	
+	Draw();
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+//	CreateColor( "白左", -9, 0, 0, 260, 600, white );
+//	CreateColor( "白右", -9, 540, 0, 260, 600, white );
+	CreateColor( "白左", -9, -400, 0, 400, 600, white );
+	CreateColor( "白右", -9, 800, 0, 400, 600, white );
+	Opaque( "白*", 0, 900, false );
+	
+//	DrawEffectEx( "白左", 900, "LinearLeft", 1000, 0, AccSin );
+//	DrawEffectEx( "白右", 900, "LinearRight", 1000, 0, AccSin );
+	
+//	WaitEffect( "白*" );
+	MoveEx( "白左", 900, @260, @0, false, AccSin );
+	MoveEx( "白右", 900, @-260, @0, false, AccSin );
+	
+	WaitMove( "*" );
+	Draw();
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_29x.ogg", 950, 0, 1000, true );
+
+
+	wait 500;
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	wait 500;
+	
+	CreateImage( "津名川", 100, 516, 60, "I06/6-09-1.bmp" );
+	CreateOutlineEx( "津名川枠", 100, 516, 60, 220, 300, "Fade", #000040, 10 );
+	Opaque( "津名川*", 0, 0, false );
+	
+	CreateImage( "品藤", 100, 44, 180, "I06/6-09-2.bmp" );
+	CreateOutlineEx( "品藤枠", 100, 44, 180, 220, 300, "Fade", #000040, 10 );
+	Opaque( "品藤*", 0, 0, false );
+	
+	CreateBalloon( "津名川◇あー", 101, 360, 140, 180, 130, "PolyRect", 350, "<BR>品藤" );
+	wait 200;
+	
+	Opaque( "津名川", 500, 1000, false );
+	Opaque( "津名川枠", 500, 1000, false );
+	Move( "津名川", 1000, 500, @0, false );
+	Move( "津名川枠", 1000, 500, @0, false );
+	
+	WaitEffect( "*あー" );
+	
+	wait 800;
+	
+	Opaque( "品藤", 500, 1000, false );
+	Opaque( "品藤枠", 500, 1000, false );
+	Move( "品藤", 1000, 60, @0, false );
+	Move( "品藤枠", 1000, 60, @0, false );
+	
+	wait 200;
+	
+	CreateBalloon( "品藤◇何", 101, 220, 420, 180, 110, "Ellipse", 140, "怎了？" );
+	WaitEffect( "*何" );
+	
+	wait 600;
+	
+	CreateBalloon( "津名川◇いや", 101, 400, 290, 220, 140, "PolyRect", invalid, "不，那个……<BR>怎" );
+	WaitEffect( "*いや" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇折角", 101, 460, 380, 320, 160, "PolyRect", invalid, "得有机会……<BR>想要不要一起去吃个" );
+	WaitEffect( "*折角" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*あー", 300, 0, false );
+	wait 50;
+	Opaque( "*何", 300, 0, false );
+	wait 50;
+	Opaque( "*いや", 300, 0, false );
+	wait 50;
+	Opaque( "*折角", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateBalloon( "品藤◇誘って", 101, 220, 310, 220, 150, "Ellipse", 160, "是在邀我？" );
+	WaitEffect( "*◇*" );
+	
+	CreateColor( "黒", 200, 0, 0, 800, 600, black );
+	Opaque( "黒", 0, 0, false );
+	
+	wait 700;
+	
+	Opaque( "黒", 1000, 250, false );
+	
+	// ★SSP
+	CreateBalloonBie( "品藤SSP1◇なんか", 201, 170, 60, 280, 150, "Ellipse", invalid, "<TYPE interval=0><FONT color=blue>得那群女孩<BR>有点意不去" );
+	CreateBalloonBie( "品藤SSP2◇なんだか", 201, 290, 210, 280, 150, "Ellipse", invalid, "<TYPE interval=0><FONT color=blue>得人<BR>回想起去" );
+	CreateBalloonBie( "品藤SSP3◇そうね", 201, 330, 400, 240, 120, "Ellipse", invalid, "<TYPE interval=0><FONT color=blue>是……" );
+
+	Request( "品藤SSP*", "Show");
+	Request( "品藤SSP*", "Soft" );
+	Opaque( "品藤SSP*", 0, 0, false );
+	Opaque( "品藤SSP*", 800, 1000, true );
+	
+	wait 500;
+	
+// ７月６日修正: ダミーフラグの消し忘れ（小林）
+// Operate( @113 = 0 );
+
+	if( @113 >= 3 )
+	{
+		call SelectSSP2of3;
+		call SSP2;
+	}
+	else if( @113 >= 1 )
+	{
+		call SelectSSP1of3;
+		call SSP1;
+	}
+	else{
+		call SelectSSP3of3;
+		call SSP3;
+	}
+	/*
+	select
+	{
+		case "品藤SSP1◇なんか":
+		{
+			call SSP1;
+		}
+		case "品藤SSP2◇なんだか":
+		{
+			call SSP2;
+		}
+		case "品藤SSP3◇そうね":
+		{
+			call SSP3;
+		}
+	}
+	*/
+	MoveEx( "白左", 800, @140, @0, false, DecSin );
+	MoveEx( "白右", 800, @-140, @0, true, DecSin );
+	Opaque( "白*", 800, 1000, true );
+	
+	wait 1000;
+	
+	Delete( "*" );
+	
+}
+
+page SelectSSP1of3
+{
+	Request( "*SSP1*", "SetFocus" );
+	wait 700;
+	Request( "*SSP2*", "SetFocus" );
+	Request( "*SSP1*", "KillFocus" );
+	wait 1000;
+	Request( "*SSP3*", "SetFocus" );
+	Request( "*SSP2*", "KillFocus" );
+	wait 600;
+	Request( "*SSP1*", "SetFocus" );
+	Request( "*SSP3*", "KillFocus" );
+	wait 800;
+	Request( "*SSP1*", "Select" );
+	Request( "*SSP2*", "Unselect" );
+	Request( "*SSP3*", "Unselect" );
+}
+
+page SelectSSP2of3
+{
+	Request( "*SSP2*", "SetFocus" );
+	wait 1000;
+	Request( "*SSP3*", "SetFocus" );
+	Request( "*SSP2*", "KillFocus" );
+	wait 600;
+	Request( "*SSP1*", "SetFocus" );
+	Request( "*SSP3*", "KillFocus" );
+	wait 700;
+	Request( "*SSP2*", "SetFocus" );
+	Request( "*SSP1*", "KillFocus" );
+	wait 500;
+	Request( "*SSP2*", "Select" );
+	Request( "*SSP1*", "Unselect" );
+	Request( "*SSP3*", "Unselect" );
+}
+
+page SelectSSP3of3
+{
+	Request( "*SSP1*", "SetFocus" );
+	wait 800;
+	Request( "*SSP2*", "SetFocus" );
+	Request( "*SSP1*", "KillFocus" );
+	wait 600;
+	Request( "*SSP1*", "SetFocus" );
+	Request( "*SSP2*", "KillFocus" );
+	wait 600;
+	Request( "*SSP2*", "SetFocus" );
+	Request( "*SSP1*", "KillFocus" );
+	wait 800;
+	Request( "*SSP3*", "SetFocus" );
+	Request( "*SSP2*", "KillFocus" );
+	wait 800;
+	Request( "*SSP3*", "Select" );
+	Request( "*SSP1*", "Unselect" );
+	Request( "*SSP2*", "Unselect" );
+}
+
+//===================================================
+page SSP1
+{
+	wait 500;
+	Opaque( "黒", 1000, 0, true );
+	
+	Opaque( "*誘って", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "品藤２", 100, 60, 180, "I06/6-09_1-1.bmp" );
+	Opaque( "品藤２", 0, 0, false );
+	
+	CreateImage( "津名川２", 100, 500, 60, "I06/6-09_1-2.bmp" );
+	Opaque( "津名川２", 0, 0, false );
+	
+	wait 200;
+	
+	Opaque( "品藤２", 800, 1000, false );
+	wait 300;
+	
+	CreateBalloon( "品藤◇なんか", 101, 260, 350, 280, 150, "Ellipse", 160, "得那群女孩<BR>有点意不去" );
+	WaitEffect( "*なんか" );
+	
+	wait 400;
+	
+	Opaque( "津名川２", 800, 1000, false );
+	wait 400;
+	
+	CreateBalloon( "津名川◇ん", 101, 340, 130, 200, 140, "PolyRect", 350,"？……<BR>什？" );
+	WaitEffect( "*ん" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇相変わらず", 101, 190, 450, 250, 110, "Ellipse", invalid, "<FONT size=15>是老子<TYPE interval=40>……" );
+	WaitEffect( "*相変わらず" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*なんか", 300, 0, false );
+	wait 50;
+	Opaque( "*ん", 300, 0, false );
+	wait 50;
+	Opaque( "*相変わらず", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "津名川" );
+	Delete( "品藤" );
+	
+	wait 100;
+	
+	CreateBalloon( "品藤◇ま", 101, 250, 370, 300, 150, "Ellipse", 150, "算了，好……<BR>那就接受的邀" );
+	WaitEffect( "*ま" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "品藤２", 500, 0,false );
+	Opaque( "品藤枠", 500, 0, false );
+	wait 50;
+	Opaque( "*ま", 300, 0, false );
+	wait 50;
+	Opaque( "津名川２", 500, 0, false );
+	Opaque( "津名川枠", 500, 0, true );
+	Delete( "津名川*" );
+	Delete( "品藤*" );
+	
+}
+
+
+//===================================================
+page SSP2
+{
+	wait 500;
+	Opaque( "黒", 1000, 0, true );
+	
+	Opaque( "*誘って", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "品藤２", 100, 60, 180, "I06/6-09_2-1.bmp" );
+	Opaque( "品藤２", 0, 0, false );
+	
+	CreateImage( "津名川２", 100, 500, 60, "I06/6-09_2-2.bmp" );
+	Opaque( "津名川２", 0, 0, false );
+	
+	wait 200;
+	
+	Opaque( "品藤２", 800, 1000, false );
+	wait 300;
+	
+	CreateBalloon( "品藤◇なんだか", 101, 250, 390, 280, 150, "Ellipse", 160, "得人<BR>回想起去" );
+	WaitEffect( "*なんだか" );
+	
+	wait 400;
+	
+	Opaque( "津名川２", 800, 1000, false );
+	wait 200;
+	
+	CreateBalloon( "津名川◇そうだね", 101, 340, 270, 210, 110, "PolyRect", 40,"<TYPE interval=30>……</TYPE>是" );
+	WaitEffect( "*そうだね" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*そうだね", 300, 0, false );
+	wait 50;
+	Opaque( "*なんだか", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "津名川" );
+	Delete( "品藤" );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇ふふ", 101, 270, 300, 160, 110, "Ellipse", 190, "呵呵" );
+	WaitEffect( "*ふふ" );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇それじゃ", 101, 290, 360, 290, 150, "Ellipse", invalid, "那……<BR>就接受的邀" );
+	WaitEffect( "*それじゃ" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "品藤２", 500, 0,false );
+	Opaque( "品藤枠", 500, 0, false );
+	wait 50;
+	Opaque( "*ふふ", 300, 0, false );
+	wait 50;
+	Opaque( "*それじゃ", 300, 0, false );
+	wait 50;
+	Opaque( "津名川２", 500, 0, false );
+	Opaque( "津名川枠", 500, 0, true );
+	Delete( "津名川*" );
+	Delete( "品藤*" );
+	
+}
+
+
+//===================================================
+page SSP3
+{
+	wait 500;
+	Opaque( "黒", 1000, 0, true );
+	
+	Opaque( "*誘って", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "品藤２", 100, 60, 180, "I06/6-09_3-1.bmp" );
+	Opaque( "品藤２", 0, 0, false );
+	
+	CreateImage( "津名川２", 100, 500, 60, "I06/6-09_3-2.bmp" );
+	Opaque( "津名川２", 0, 0, false );
+	
+	wait 200;
+	
+	Opaque( "品藤２", 800, 1000, false );
+	wait 300;
+	
+	CreateBalloon( "品藤◇そうね", 101, 190, 440, 200, 110, "Ellipse", 120, "是<TYPE interval=40>……" );
+	WaitEffect( "*そうね" );
+	
+	wait 400;
+	
+	Opaque( "津名川２", 800, 1000, false );
+	wait 300;
+	
+	CreateBalloon( "津名川◇あ", 101, 270, 130, 240, 150, "PolyRect", 350,"……<BR>不是非要勉" );
+	WaitEffect( "*あ" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*あ", 300, 0, false );
+	wait 50;
+	Opaque( "*そうね", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "津名川" );
+	Delete( "品藤" );
+	
+	wait 100;
+	
+	CreateBalloon( "品藤◇ん", 101, 220, 110, 240, 150, "Ellipse", invalid, "……<BR>在意" );
+	WaitEffect( "*ん" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇せっかく", 101, 270, 310, 280, 150, "Ellipse", 160, "竟得邀我" );
+	WaitEffect( "*せっかく" );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇断る", 101, 190, 410, 290, 150, "Ellipse", invalid, "拒了不是太可惜了？" );
+	WaitEffect( "*断る" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*ん", 300, 0, false );
+	wait 50;
+	Opaque( "品藤２", 500, 0,false );
+	Opaque( "品藤枠", 500, 0, false );
+	wait 50;
+	Opaque( "*せっかく", 300, 0, false );
+	wait 50;
+	Opaque( "*断る", 300, 0, false );
+	wait 50;
+	Opaque( "津名川２", 500, 0, false );
+	Opaque( "津名川枠", 500, 0, true );
+	Delete( "津名川*" );
+	Delete( "品藤*" );
+	
+}
+
+

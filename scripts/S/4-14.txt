@@ -1,0 +1,349 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// ‚P‚SD“›ˆä‚³‚ñ‚Ì“X‡B
+	
+	SetBaseTextInterval( 60 );
+
+	CreateColor( "”w", -20, 0, 0, 800, 600, "black" );
+
+// ”wŒiw’è
+
+	CreateImage("”wŒi", -10, 0, 0, "B/tutui2.bmp");
+	Opaque("”wŒi", 0, 0, false);
+	Opaque("”wŒi", 2000, 1000, false);
+
+
+// ‚P’i—€”õ
+
+	//’Ç‰Á
+	SoundPlayEx( BGM0, "M/BGM_11.ogg", 950, 0, 1000, true );
+
+	wait 1000;
+	
+	CreateWindow( "“›ˆä", 100, 100, 80, 400, 300, true );
+	CreateImage( "“›ˆä/Image", 98, 0, 0, "I04/4-14-1a.bmp" );
+	CreateOutlineEx("“›ˆä˜g", 100, 100, 80, 400, 220, "Fade", white, 8);
+
+	Opaque("“›ˆä*", 0, 0, false);
+	Opaque("“›ˆä*", 500, 1000, false);
+	Move( "“›ˆä/Image", 3000, @-56, @0, false );
+
+	wait 500;
+
+	CreateBalloon( "“›ˆäƒZƒŠƒt‚È‚É‚©", 101, 370, 50, 260, 120, "FlickerEllipse", 220, "Q“<BR>Yğ@—¹ğL" );
+	WaitAction("*");
+
+	wait 500;
+
+	CreateFrame( "‘q–¤", 100, 540, 300, "I04/4-14-2.bmp" );
+	Opaque("‘q–¤", 0, 0, false);
+	Opaque("‘q–¤", 500, 1000, false);
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt‚¦‚ ", 101, 320, 420, 250, 110, "Ellipse", invalid, "ğfcc“ß˜¢cc<BR>•sDˆÓv" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	CreateFrameEx( "–{", 100, 120, 60, "I04/4-14-3.bmp", "Fade", #886644, 8 );
+	Opaque("–{", 0, 0, false);
+
+	wait 300;
+
+	Opaque( "*‚È‚É‚©", 300, 0, false );
+	wait 50;
+	Opaque( "*‚¦‚ ", 300, 0, true );
+	
+	Opaque( "‘q–¤", 300, 0, false );
+	Opaque( "“›ˆä*", 300, 0, false );
+	Opaque( "˜g*", 300, 0, true );
+	
+	Delete( "‘q–¤*" );
+	Delete( "“›ˆä*" );
+	Delete( "˜g");
+
+
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt‚±‚ñ‚È‚É", 101, 480, 150, 200, 120, "Ellipse", invalid, 
+	"”cğĞòÏ“¾<BR>ğJğ@ğE" );
+	wait 300;
+
+	Opaque("–{", 500, 1000, false);
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt‚Â‚¢", 101, 530, 230, 200, 110, "Ellipse", invalid, 
+	"•s’m•sğ\A<TYPE interval=30>cc" );
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("‘q–¤ƒZƒŠƒt¬‚³‚¢", 101, 215, 342, 380, 150, "Ellipse", invalid, 
+	"¬ğDŒóòqğG“IğĞğ[’ğ‘½“IC<BR>ğIğ\“¾cc—L±ñt”O" );
+	WaitAction("*");
+
+	wait 400;
+	WaitKey();
+	wait 400;
+
+	Opaque( "*‚±‚ñ‚È‚É", 300, 0, false );
+	wait 50;
+	Opaque( "*‚Â‚¢", 300, 0, false );
+	wait 50;
+	Opaque( "*¬‚³‚¢", 300, 0, true );
+	Delete( "‘q–¤*" );
+
+	CreateBalloon( "“›ˆäƒZƒŠƒt‚Ù‚¨H", 101, 490, 195, 200, 110, "FlickerEllipse", invalid, "šGH" );
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon( "“›ˆäƒZƒŠƒtƒQ[ƒe", 101, 450, 270, 340, 150, "FlickerEllipse", invalid, 
+	"‰Ìí˜aä³m”äòĞC<BR>•i–¡‘Š“–•sğÄšv");
+	WaitAction("*");
+
+	wait 1000;
+
+	//’Ç‰Á
+	SoundPlayEx( SE0, "K/ƒXƒv[ƒ“ƒJƒ`ƒƒƒJƒ`ƒƒ.wav", 950, 0, 1000, false );
+	wait 500;
+
+	CreateFrameEx( "ƒR[ƒq[", 100, 90, 390, "I04/4-14-4.bmp", "Fade", #886644, 8 );	
+	Opaque("ƒR[ƒq[", 0, 0, false);
+
+	CreateBalloon("“›ˆäƒZƒŠƒtƒR[ƒq[", 101, 290, 420, 250, 110, "Ellipse", invalid, "ğ–ğ—cc<BR>—vŠ…“_ğLH");
+	wait 300;
+
+	Opaque("ƒR[ƒq[", 500, 1000, false);
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*‚Ù‚¨H", 300, 0, false );
+	wait 50;
+	Opaque( "*ƒQ[ƒe", 300, 0, false );
+	wait 50;
+	Opaque( "“›ˆäƒZƒŠƒt*", 300, 0, true );
+
+	Opaque( "“›ˆä", 300, 0, false );
+	Opaque( "–{", 300, 0, true );
+
+	Delete( "“›ˆä*" );
+	Delete( "–{" );
+
+	CreateFrame( "‘q–¤", 100, 545, 40, "I04/4-14-2.bmp" );
+	Opaque("‘q–¤", 0, 0, false);
+	Opaque("‘q–¤", 500, 1000, false);
+
+	MoveEx( "ƒR[ƒq[", 2500, 500, 320, false, "Dec2" );
+
+	wait 1000;
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt‚ ‚Í‚¢", 101, 322, 27, 265, 135, "Ellipse", 330, 
+	"ğfccD“IC<BR><TYPE interval=30>cc</TYPE>ğ¨ğ¨" );
+	WaitAction("*");
+
+	wait 200;
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒtƒWƒWƒB", 101, 82, 138, 300, 140, "FlickerRect", "invalid", 
+	"ğJ˜Vñ@ccğ†•s’è<BR>ğ[’ğ•sDğ•tğF" );
+	WaitAction("*");
+
+	wait 500;
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt‚Ü‚¢‚Á‚©", 101, 190, 275, 300, 110, "FlickerRect", "invalid", 
+	"<TYPE interval=30>cc</TYPE>Z—¹ccAğJğKğQ<TYPE interval=30>cc" );
+	WaitAction("*");
+
+	wait 200;
+	
+	WaitKey();
+	wait 400;	
+
+	Opaque( "*‚ ‚Í‚¢", 300, 0, false );
+	wait 50;
+	Opaque( "*ƒWƒWƒB", 300, 0, false );
+	wait 50;
+	Opaque( "*‚Ü‚¢‚Á‚©", 300, 0, true );
+
+	Opaque( "‘q–¤", 300, 0, false );
+	Opaque( "ƒR[ƒq[", 300, 0, true );
+	
+	Delete( "‘q–¤*" );
+	Delete( "ƒR[ƒq[" );
+	
+	CreateFrame( "“›ˆä", 100, 0, 60, "I04/4-14-5.bmp" );
+	Opaque("“›ˆä", 0, 0, false);
+	Opaque("“›ˆä", 500, 1000, false);
+	
+	wait 500;
+		
+	CreateBalloon( "“›ˆäƒZƒŠƒtÅ‹ß", 101, 25, 305, 325, 120, "FlickerEllipse", 70, 
+	"ğSİ“I”NğNl—¢‰Â•s‘½ğÀğf" );
+	WaitAction( "*" );
+
+	wait 200;
+	
+	CreateBalloon( "‘q–¤ƒZƒŠƒt‚Ü‚¢‚Á‚½‚È", 101, 435, 65, 330, 145, "Ellipse", invalid, 
+	"^ğ´lğ›ğ§î<TYPE interval=30>cc</TYPE>cc<BR>‘z“–”N‰ä–ç¥˜¢<BR>•¶Šw­”NğF" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt‚»‚ê‚Å", 101, 495, 170, 343, 145, "Ellipse", invalid, 
+	"@—ˆ<BR>‰ä‘\ğu—§u—v“–˜¢ì‰ÆC<BR>ğ‰Êccò_·ò`ğÄ’n" );
+	WaitAction( "*" );
+
+	wait 300;
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt¡‚¶‚á", 101, 352, 320, 380, 157, "Ellipse", invalid, 
+	"ğSİ‹pŠ±’…±<BR>•×ğÙŒĞŒû“Iccå¿Hì<TYPE interval=30>cc" );
+	WaitAction( "*" );
+
+	wait 200;
+	
+	CreateBalloon( "‘q–¤ƒZƒŠƒt×–‚‚È", 101, 270, 427, 392, 170, "Ellipse", invalid, 
+	"ğ‰‘RğJòÑ˜üğSİ‘ü‰ïŠV–cc<BR>’A‰ä”½§œkŠ´ğ¨<BR>“ß±‘Y‘¢—¹›€“IğĞ" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 300;
+	
+	Opaque( "*Å‹ß", 300, 0, false );
+	wait 50;
+	Opaque( "*‚Ü‚¢‚Á‚½‚È", 300, 0, false );
+	wait 50;
+	Opaque( "*‚»‚ê‚Å", 300, 0, false );
+	wait 50;
+	Opaque( "*¡‚¶‚á", 300, 0, false );
+	wait 50;
+	Opaque( "*×–‚‚È", 300, 0, true );
+
+	Opaque( "‘q–¤*", 300, 0, true );
+	
+	Delete( "‘q–¤*" );
+	Delete( "*ƒZƒŠƒt*" );
+
+	CreateBalloon( "“›ˆäƒZƒŠƒtŒÖ‚è‚È‚ñ‚Ä", 101, 35, 245, 310, 140, "FlickerEllipse", 75, 
+	"òÑ˜ü‰Â•s¥ğŠl<BR>”\òÒ—\“Iğ¥¼" );
+	WaitAction( "*" );
+
+	wait 400;
+
+	CreateBalloon( "“›ˆäƒZƒŠƒt‘å–‚É", 101, 66, 343, 250, 110, "FlickerEllipse", invalid, "DD’¿É›€ğQ" );
+	WaitAction( "*" );
+
+	wait 300;
+
+	CreateBalloon("‘q–¤ƒZƒŠƒtŒ‹‰Ê‚Í", 101, 380, 210, 280, 130, "Ellipse", 120, 
+	"gğ‰Ê©‘R‰ï<BR>”V§—ˆhYğ@“I<WAIT time=150>" );
+	WaitAction( "*" );
+	
+	wait 100;
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt•‰‚¯Œ¢", 101, 510, 300, 320, 140, "Ellipse", invalid, 
+	"ğJğV‘œğøŒ¢ñ®–iˆêğK“I<BR>‘äñÈC‰ä–ç’ğò‡ò““I" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque( "*ŒÖ‚è‚È‚ñ‚Ä", 300, 0, false );
+	wait 50;
+	Opaque( "*‘å–‚É", 300, 0, false );
+	wait 50;
+	Opaque( "*Œ‹‰Ê‚Í", 300, 0, false );
+	wait 50;
+	Opaque( "*•‰‚¯Œ¢", 300, 0, true );
+	
+	Delete( "*ƒZƒŠƒt*" );
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt‚Ü‚ ", 101, 355, 145, 400, 140, "Ellipse", 120, 
+	"švcc”½³–çòÓ•s{cc<BR>èÏ›€–ç•s”\Šˆ“¾XD" );
+	WaitAction( "*" );
+	
+	wait 600;
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt‚»‚¤‚¢‚¤", 101, 465, 240, 330, 140, "Ellipse", invalid, 
+	"‰ä‰ï”cğJğV‹ğå¿“IòÑ˜ü<BR>ñ›ğÒñò•æ—¢“I" );
+	WaitAction( "*" );
+
+	wait 800;
+
+	CreateBalloon("“›ˆäƒZƒŠƒt‹Ø‚ª", 101, 62, 305, 240, 110, "FlickerEllipse", 75, "ğ†“¾—L—" );
+	WaitAction( "*" );
+
+	wait 800;
+
+	CreateBalloon( "“›ˆäƒZƒŠƒtl‚Ì", 101, 100, 370, 300, 140, "FlickerEllipse", invalid, 
+	"l“I”üòP<BR>³¥Œ¹˜°òÑ˜ü" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*‚Ü‚ ", 300, 0, false );
+	wait 50;
+	Opaque( "*‚»‚¤‚¢‚¤", 300, 0, false );
+	wait 50;
+	Opaque( "*‹Ø‚ª", 300, 0, false );
+	wait 50;
+	Opaque( "*l‚Ì", 300, 0, true );
+	
+	Delete( "‘q–¤*" );
+	Delete( "“›ˆäƒZƒŠƒt*" );
+
+	CreateBalloon( "“›ˆäƒZƒŠƒt‚ ‚ñ‚½‚ª", 101, 2, 250, 320, 160, "FlickerEllipse", 60, 
+	"ğ‰‘R‰äŠ®‘S•s’m“¹<BR>ğ³¥˜¢œƒğK“Il<BR><WAIT time=600>’AŠ­›ó•s‰Nè›" );
+	WaitAction( "*" );
+
+	wait 200;
+
+	CreateFrame( "‘q–¤", 100, 440, 320, "I04/4-14-6.bmp" );
+	Opaque("‘q–¤", 0, 0, false);
+	Opaque("‘q–¤", 500, 1000, false);
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒt‚»‚è‚á", 101, 495, 145, 200, 110, "Ellipse", invalid, 
+	"“ß^¥<TYPE interval=30>cc" );
+	WaitAction( "*" );
+	
+	wait 300;
+
+	CreateBalloon( "‘q–¤ƒZƒŠƒtÅ‚‚Ì", 101, 540, 210, 250, 140, "Ellipse", 240, 
+	"<TYPE interval=30>cc</TYPE>ğJ¥ğ‰ä<BR>Å‚“Iòµ”ü—¹" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+
+	CreateColor( "”’", -20, 0, 0, 800, 600, "white" );
+	wait 300;
+
+	Opaque("*ƒZƒŠƒt*", 300, 0,true);
+	Opaque("‘q–¤", 800, 0, false);
+	Opaque("“›ˆä", 800, 0, false);	
+	Opaque("”wŒi", 2000, 0, false);	
+	//’Ç‰Á
+	SoundVolume( BGM0, 6000, 0 );
+	wait 2000;
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

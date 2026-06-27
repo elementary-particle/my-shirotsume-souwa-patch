@@ -1,0 +1,301 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// ２０．古痕に入って初めて、家族に会いたいと思う津名川
+	CreateColor( "back", -10, 0, 0, 800, 600, #000000 );
+	SetBaseTextInterval( 65 );
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/gyoen.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_06.ogg", 600, 0, 1000, true );
+	SoundVolume( BGM0, 8000, 950 );
+
+
+	CreateFrame("画像◇津名川①", 100, 0, 150, "I07/7-19-1.bmp");
+	CreateColorEx( "画像◇津名川①/白",100, 0, 0, 800, 300, #ffffff , "Screen");
+	Opaque("画像◇津名川①", 0, 0, false);
+
+	CreateColorEx( "white",100, 0,0, 800, 600, #ffffff , "Screen");
+	Opaque("white", 0, 0, false);
+
+
+	wait 2000;
+
+ 	Opaque("画像◇津名川①", 1500, 1000, false);
+ 	Opaque("画像◇津名川①/白", 0, 0, false);
+	wait 2500;
+
+ 	Opaque("画像◇津名川①/白", 1000, 1000, false);
+	wait 500;
+ 	Opaque("white", 1000, 1000, true);
+
+	Delete("背景");
+	Delete("画像◇津名川①");
+
+	CreateBalloon( "津名川セリフ◇家族か", 101, 265, 280, 217, 100, "PolyRect", invalid, "<TYPE style=Fade interval=90>家族か<TYPE interval=45>･･････" );
+	Request("津名川セリフ◇家族か","Enter");
+	WaitAction("*セ*");
+	
+	wait 500;
+	
+	WaitKey();
+
+	wait 400;
+
+
+ 	Opaque("*セリフ*", 500, 0, true);
+	Opaque("white", 2000, 0, true);
+	Delete("white");
+
+	CreateBalloonEx( "津名川セリフ◇母は", 101, 353, 252, 360, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>母は今　..何をしているのだろう。" ,"None", clear, gray);
+	WaitAction("*セ*");
+
+	wait 500;
+
+	CreateBalloonEx( "津名川セリフ◇父は", 101, 336, 286, 430, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>父は今　..どこで.働いているのだろう。" ,"None", clear, gray);
+	WaitAction("*セ*");
+
+	wait 500;
+
+	CreateBalloonEx( "津名川セリフ◇生きて", 101, 358, 387, 360, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>生きているのだろうか。<BR>..それとも死んでいるのだろうか。" ,"None", clear, gray);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+
+	Opaque("津名川セリフ◇母*", 500, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇父*", 500, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇生きて*", 500, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloonEx( "津名川セリフ◇もはや", 101, 115, 250, 360, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>もはや自分とはまったく...<BR>関係のない人達だが<TYPE interval=60>･･････"  ,"None", clear, gray);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloonEx( "津名川セリフ◇それでも", 101, 285, 375, 360, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>それでもたまに<BR>...気になることがある。"  ,"None", clear, gray);
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 500;
+
+	Opaque("*セリフ◇も*", 500, 0, false);
+	wait 100;
+	Opaque("*セリフ◇そ*", 500, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloonEx( "津名川セリフ◇もう", 101, 160, 117, 360, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>もう<TYPE interval=45>･･････<TYPE interval=90><BR>...顔も思い出せない<TYPE interval=45>･･････"  ,"None", clear, gray);
+	WaitAction("*セ*");
+
+	wait 500;
+
+	CreateBalloonEx( "津名川セリフ◇なのに", 101, 365, 290, 360, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>なのに　..なぜ涙が出るのだろう。"  ,"None", clear, gray);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloonEx( "津名川セリフ◇この冷たい", 101, 356, 372, 360, 140, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>この冷たい涙は<BR>..どこから溢れ出してくるのか。"  ,"None", clear, gray);
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+ 
+	CreateFrameEx("画像◇沙友④", 100, 450, 170, "I07/7-19-4.bmp", "Fade", #ffffff,8);
+	Opaque("画像◇沙友④", 0, 0, false);
+ 
+ 
+	CreateFrameEx("画像◇津名川⑤", 100, -50, 350, "I07/7-19-5.bmp", "Fade", #ffffff,8);
+	Opaque("画像◇津名川⑤", 0, 0, false);
+ 
+
+	CreateColorEx( "white",100, 0,0, 800, 600, #ffffff , "Screen");
+	Opaque("white", 0, 0, false);
+
+	wait 300;
+
+	Opaque("white", 1000, 1000, false);
+	wait 500;
+
+	Opaque("*セリフ◇も*", 500, 0, false);
+	wait 100;
+	Opaque("*セリフ◇な*", 500, 0, false);
+	wait 100;
+	Opaque("*セリフ◇こ*", 500, 0, true);
+	Delete("*セ*");
+	wait 300;
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/gyoen.bmp");
+	Opaque("white", 2000, 0, true);
+
+
+
+	CreateBalloon( "沙友セリフ◇せーんせ", 101, 277, 175, 250, 142, "Potato", 310, "せーんせ<BR>..どーしたの？" );
+	Request("沙友セリフ◇せーんせ","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇沙友④", 300, 1000, false);
+	WaitAction("*セ*");
+	
+	wait 700;
+
+	CreateBalloon( "津名川セリフ◇いや", 101, 247, 418, 247, 130, "PolyRect", 180, "いや　..なんでも<BR>ないよ" );
+	wait 400;
+
+	Opaque("画像◇津名川⑤", 520, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+
+	WaitKey();
+
+
+	CreateFrameEx("画像◇沙友⑦", 100, 140, 0, "I07/7-19-7.bmp", "Fade", #ffffff,8);
+	Opaque("画像◇沙友⑦", 0, 0, false);
+
+	wait 400;
+
+	Opaque("沙友セリフ◇せーんせ", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇いや", 300, 0, true);
+	Opaque("画像◇津名川⑤", 500, 0, false);
+	Opaque("画像◇沙友④", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇津名川⑤");
+	Delete("画像◇沙友④");
+ 	wait 500;
+
+	CreateBalloon( "沙友セリフ◇せんせ", 101, 425, 92, 187, 107, "Dumpling", 250, "せんせ" );
+	Request("沙友セリフ◇せんせ","Enter");
+	wait 300;
+
+	Opaque("画像◇沙友⑦", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 300;
+
+
+	CreateBalloon( "津名川セリフ◇沙友", 101, 25, 323, 217, 107, "Clay", invalid, "沙友<TYPE interval=45>･･････" );
+	Request("津名川セリフ◇沙友","Enter");
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川⑧", 100, 140, 120, "I07/7-19-8.bmp", "Fade", #ffffff,8);
+	Opaque("画像◇津名川⑧", 0, 0, false);
+
+	wait 400;
+
+	Opaque("沙友セリフ◇せんせ", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇*", 300, 0, true);
+	Opaque("画像◇沙友⑦", 800, 0, true);
+	Delete("*セ*");
+	Delete("画像◇沙友⑦");
+	wait 100;
+
+
+
+
+	CreateBalloon( "津名川セリフ◇そうだ", 101, 435, 25, 360, 140, "StrainRect", invalid, 
+	"そうだ　..今の僕にはこの子達がいる" );
+	Request("津名川セリフ◇そうだ","Enter");
+	wait 500;
+
+	Opaque("画像◇津名川⑧", 800, 1000, false);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇血も", 101, 30, 370, 360, 140, "StrainRect", invalid, 
+	"血も繋がっていない<TYPE interval=60>･･･</TYPE><BR>人間でもない彼女達だけど<TYPE interval=60>･･･" );
+	Request("津名川セリフ◇血も","Enter");
+	WaitAction("*セ*");
+
+	wait 300;
+	
+	CreateBalloon( "津名川セリフ◇この子", 101, 300, 445, 360, 140, "StrainRect", invalid, 
+	"この子達が僕の“家族”<BR>,僕は満たされているのだ<TYPE interval=45>･･････" );
+	Request("津名川セリフ◇この子","Enter");
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 400;
+
+	Opaque("津名川セリフ◇そ*", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇血*", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇こ*", 300, 0, true);
+	Opaque("画像◇津名川⑧", 800, 0, true);
+	Delete("*セ*");
+	Delete("画像◇津名川⑧");
+	wait 100;
+
+	Opaque("背景", 1800, 0, true);
+
+	CreateBalloonEx( "津名川セリフ◇でも", 101, 200, 250, 432, 150, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>でも･･････,　この感覚はなんだろう。,..<BR>心臓がすっぽりと抜け落ちてしまった<BR>ような..そんな感覚。","None", clear, gray);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloonEx( "津名川セリフ◇ずっと", 101, 200, 370, 450, 150, "StrainRect", invalid, 
+	"<FONT color=\"#ffffff\"><FONT size=18><TYPE style=Fade interval=90>ずっと前から感じている　..虚ろな感覚。,..<BR>いったい何が問題だというのか<TYPE interval=80>･･････","None", clear, gray );
+	WaitAction("*セ*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 400;
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque("津名川セリフ◇でも", 500, 0, false);
+	wait 150;
+	Opaque("津名川セリフ◇ずっと", 500, 0, true);
+
+	wait 1000;
+
+
+
+	Delete("*");
+}

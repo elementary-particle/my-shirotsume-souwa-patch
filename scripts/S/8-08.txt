@@ -1,0 +1,394 @@
+//8-8. 津名川の到着。エマとの仲直り
+
+#base_path "../"
+
+page Main
+{
+	SetBaseTextInterval( 60 );
+
+// 背景指定
+
+	CreateImage("背景", -1, 0, 0, "B/house2.bmp");
+	CreateColorEx( "幕", 1000, 0, 0, 800, 600, "white", "Sub" );
+
+	// ♪電車の音など
+	wait 1000;
+	Opaque("幕", 2000, 0, false);
+	WaitAction("*");
+	
+//津名川亭。
+//とぼとぼと家に帰るエマ
+//家の扉を空け、中に入っていく
+	
+	CreateWindow("部屋", 0, 0, 110, 800, 270, true);
+	CreateImage("部屋/CG01", 0, 0, 0, "I08/8-8-1.bmp");
+	Opaque("部屋", 0, 0, false);
+	Opaque("部屋", 1000, 1000, false);
+	Move("部屋", 2000, 0, middle, false);
+	Move("部屋/CG01", 2000, 0, -55, false);
+	CreateBalloon("エマセリフ◇だあれも", 101, 70, 110, 260, 130, "Ellipse", invalid, 
+	"，都不在，……<BR>果然");
+	Request("エマセリフ◇だあれも", "Enter");
+	WaitAction("*");
+	
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	Delete("*セリフ*");
+
+//部屋を歩き回り、誰もいないことを確認する。
+//そして自分の部屋で一人ひざを抱え、座り込むエマ
+	
+	CreateImage("CG02", 0, 0, middle, "I08/8-8-2.bmp");
+	Opaque("CG02", 0, 0, false);
+	Opaque("CG02", 1000, 1000, false);
+
+	CreateBalloon("エマセリフ◇宗慈さん", 101, 314, 128, 233, 128, "Rock", invalid, 
+	"宗慈先生<TYPE interval=30>……");
+	Request("エマセリフ◇宗慈さん", "Enter");
+	WaitAction("*");
+	
+	wait 400;
+	
+	CreateBalloon("エマセリフ◇なんで", 101, 90, 324, 370, 153, "Rock", invalid, 
+	"什<TYPE interval=30>……</TYPE>，只有我<TYPE interval=30>……</TYPE>
+	<BR>会成身体<TYPE interval=30>……");
+	Request("エマセリフ◇なんで", "Enter");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	Opaque("エマセリフ◇宗慈さん", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇なんで", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	Delete("部屋");
+
+//一滴の涙を落とすエマ
+//とそのとき、部屋のドアが開く
+//エマはとっさに膝を立て、すぐに動けるように準備する
+//するとそこに入ってきたのはグラハム老だった
+
+	wait 1000;
+
+	CreateBalloon("グラハムセリフ◇エマ", 101, 91, 125, 280, 143, "Ice", invalid, 
+	"<TYPE interval=30>……</TYPE>，艾。");
+	Request("グラハムセリフ◇エマ", "ExpandEnter");
+	WaitAction("*");
+
+	CreateBalloon("エマセリフ◇！", 101, 352, 358, 163, 112, "NoiseEllipse", invalid, 
+	"<FONT size=16><TYPE interval=0>！？");
+	WaitAction("*");
+
+	// 叫ぶエマ
+	CreateFrameEx("CG03", 0, out_right, 0, "I08/8-8-3.bmp", "Fade", #884400A0, 12);
+	MoveEx("CG03", 500, 450, 0, false, "Dec4");
+
+	CreateBalloon("エマセリフ◇だれ", 101, 243, 387, 196, 150, "Strike", invalid, 
+	"<FONT size=24><TYPE interval=0>！？");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+
+	Opaque("グラハムセリフ◇エマ", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇！", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇だれ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+	// ♪グラハムＢＧＭ
+	//変更（↓ＢＧＭ番号、フェード処理）
+	SoundPlayEx( BGM0, "M/BGM_02.ogg", 950, 0, 1000, true );
+	//SoundVolume( BGM0, 3000, 950 );
+
+
+	// どこからともなく忍び込むグラハム(笑)
+	CreateFrameEx("CG04", 0,0,80, "I08/8-8-4.bmp", "Fade", #884400A0, 12);
+	Opaque("CG04",0,0,false);
+	Opaque("CG04",1000,1000,false);
+	MoveEx("CG04", 1000, 0, 143, false, "Dec4");
+	WaitAction("*");
+
+	CreateBalloon("グラハムセリフ◇ひさし", 101, 151, 319, 254, 111, "Ice", invalid, 
+	"好久不了<TYPE interval=30> </TYPE>艾……");
+	WaitAction("*");	
+
+	CreateBalloon("エマセリフ◇グラハム", 101, 263, 424, 256, 139, "Rock", invalid, 
+		"格拉姆……<BR>，先。生。！？");
+	Request("エマセリフ◇グラハム", "Enter");
+	WaitAction("*");
+	
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+
+	// 消去
+	Opaque("グラハムセリフ◇ひさし", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇グラハム", 200, 0, false);
+	wait 100;
+	Opaque("CG02", 200, 0, false);
+	wait 200;
+	Opaque("CG03", 200, 0, false);
+	wait 200;
+	Opaque("CG04", 200, 0, false);
+	wait 200;
+	WaitAction("*");
+	Delete("*セリフ*");
+	Delete("CG*");
+
+/////////////////////////////////// 場面転換　///////////////////////////////////
+
+	Opaque("幕", 1000, 1000, true);
+	Delete("背景");
+	CreateColor("背景", -1,0,0,800,600, black);
+
+	CreateImage("CG05", 0, center, 0, "I08/8-8-5a.bmp");
+	CreateImage("CG05/a", 0, 263, 156, "I08/8-8-5b.bmp");
+	CreateImage("CG05/b", 0, 263, 156, "I08/8-8-5c.bmp");
+	Opaque("CG05/*", 0, 0, false);
+	Opaque("幕", 1000, 0, false);
+	WaitAction("*");
+
+	CreateBalloon("エマセリフ◇なんで", 101, 162, 2, 362, 158, "DropPotato", 290, 
+		"什<TYPE interval=30>……</TYPE><BR>格拉姆先生会在里？");
+	WaitAction("*");
+	wait 400;
+
+	CreateBalloon("グラハムセリフ◇人生に", 101, -6, 268, 260, 130, "Ice", invalid, 
+		"人生嘛，偶然是<BR>免的");
+	WaitAction("*");
+	wait 400;
+
+	CreateBalloon("グラハムセリフ◇もっとも", 101, 24, 346, 362, 152, "Ice", invalid, 
+		"不 ……偶然并不是<BR>由神来的就是了");
+	WaitAction("*");
+	wait 400;
+
+	// あきれるエマ
+	CreateImage("CGex1", 0, in_right, 327, "I08/8-8-ex1.bmp");
+	DrawEffect("CGex1", 1000, "CurtainRight", 1000, 0);
+	CreateBalloon("エマセリフ◇神様", 101, 375, 451, 260, 120, "LackEllipse", invalid, 
+		"神什的，根本不存在嘛");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("エマセリフ◇なんで", 200, 0, false);
+	wait 100;
+	Opaque("グラハムセリフ◇人生に", 200, 0, false);
+	wait 100;
+	Opaque("グラハムセリフ◇もっとも", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇神様", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateBalloon("グラハムセリフ◇神は", 101, 2, 11, 276, 147, "Ice", invalid, 
+	"神一直在……注着艾<BR>哦");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ◇ふーん", 101, 192, 213, 220, 120, "Dumpling", invalid, 
+	"呼 ……神什的<BR>真是");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("グラハムセリフ◇ふふ", 101, 31, 322, 260, 120, "Ice", invalid, 
+	"呵呵 ……也");
+	WaitAction("*");
+
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("グラハムセリフ◇神は", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇ふーん", 200, 0, false);
+	wait 100;
+	Opaque("グラハムセリフ◇ふふ", 200, 0, false);
+	wait 100;
+	WaitAction("*");	
+	Delete("*セリフ*");
+
+//知らず知らずくだけたカンジになっていくエマ
+
+	CreateBalloon("エマセリフ◇ああ", 101, 400, 15, 275, 146, "Clay", invalid, 
+	"神 ……我得<BR>更一点<TYPE interval=300 speed=300 style='Spring'>～");
+	WaitAction("*");
+
+	wait 1500;
+	
+	CreateBalloon("グラハムセリフ◇エマ", 101, -12, 207, 280, 120, "Ice", invalid, 
+	"<TYPE interval=30>……</TYPE>艾什，<BR>想要，？");
+	WaitAction("*");
+
+	wait 400;
+	
+	CreateBalloon("エマセリフ◇透花や", 101, 295, 294, 339, 151, "Ellipse", invalid, 
+	"我才不想透花和沙友<BR>！");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ◇私の", 101, 156, 381, 307, 154, "Ellipse", invalid, 
+	"明明我<TYPE interval=500 speed=500 style='Spring'>～</TYPE><BR>比害得多嘛");
+	WaitAction("*");
+
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("エマセリフ◇ああ", 200, 0, false);
+	wait 100;
+	Opaque("グラハムセリフ◇エマ", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇透花や", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇私の", 200, 0, false);
+	wait 200;
+	Opaque("CGex1", 200, 0, false);
+	wait 200;
+	WaitAction("*");		
+	Delete("*セリフ*");
+
+
+	CreateBalloon("グラハムセリフ◇はははは", 101, 106, 17, 261, 138, "Ice", invalid, 
+	"哈哈哈 ……<BR>真是不服");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ◇むぅ", 101, 300, 120, 127, 89, "Ellipse", invalid, 
+	"<FONT size='24' face='ＭＳ ゴシック'>唔");
+	Request("エマセリフ◇沈黙", "BoundEnter");
+	WaitAction("*");
+
+	wait 400;
+	
+//ムスッとするエマ
+
+	CreateBalloon("グラハムセリフ◇エマは", 101, 15, 234, 254, 127, "Ice", invalid, 
+	"艾，喜津名川<BR>？");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ◇沈黙", 101, 283, 320, 117, 83, "Ellipse", invalid, 
+	"<TYPE interval=30>……");
+	Request("エマセリフ◇沈黙", "Enter");
+	WaitAction("*");
+
+	wait 400;
+
+//一瞬驚き、コクリとうなずくエマ
+
+	// うなずき
+	Opaque("CG05/a", 700, 1000, true);
+	wait 300;
+	Opaque("CG05/a", 400, 0, true);
+	
+	CreateBalloon("グラハムセリフ◇なら", 101, 326, 418, 294, 134, "Ice", invalid, 
+	"那的 ……那一定<BR>就是一切了");
+	WaitAction("*");
+
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("グラハムセリフ◇はははは", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇むぅ", 200, 0, false);
+	wait 100;
+	Opaque("グラハムセリフ◇エマは", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇沈黙", 200, 0, false);
+	wait 100;
+	Opaque("グラハムセリフ◇なら", 200, 0, false);
+	wait 100;
+	WaitAction("*");		
+	Delete("*セリフ*");
+
+//しばしの間
+//エマもとへ駆けつける津名川
+
+	CreateBalloon("津名川セリフ◇エマ！", 101, 455, 92, 220, 120, "PolyRect", invalid, 
+		"<FONT size=24>艾！");
+	WaitAction("*");
+
+	wait 400;
+	
+	// はっとするエマ
+	Opaque("CG05/b", 300, 1000, true);
+
+	CreateBalloon("エマセリフ◇！", 101, 438, 163, 179, 106, "Strike", invalid, 
+		"！？");
+	WaitAction("*");
+
+	CreateBalloon("エマセリフ◇宗慈さん", 101, 106, 308, 268, 146, "Explode", invalid, 
+		"<FONT size=24><TYPE interval=30>宗慈先生！");
+	Request("エマセリフ◇宗慈さん", "ShockEnter");
+	WaitAction("*");
+
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+
+	Delete("*セリフ*");
+
+	CreateFrameEx("CG07", 0, 0, middle, "I08/8-8-7.bmp", "Fade", #553300A0, 12);
+	Opaque("CG07",0,0,false);
+	Opaque("CG07",700,1000,false);
+	MoveEx("CG07", 7000, in_right, middle, false, "AccSig");
+
+	wait 3000;
+
+	CreateBalloon("津名川セリフ◇よかった", 101, 10, 56, 240, 130, "PolyRect", invalid, 
+	"太好了<BR>……没事");
+	WaitAction("津名川セリフ◇よかった");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ◇あ", 101, 496, 230, 220, 120, "Ellipse", invalid, 
+	"，<TYPE style='OffCenter'>，<TYPE interval=30 style='Normal'>……我……</FONT>我……");
+	ShakeMove("エマセリフ◇あ", 500, @16, @0, 4, 0, 0, 4, false); 
+	WaitAction("エマセリフ◇あ");
+
+//ぼろぼろ泣くエマ
+//エマをぎゅっとだきしめる津名川
+
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	
+	// フラッシュ
+	CreateColorEx("光", 1000,0,0,800,600, white, "Add");
+	Opaque("光",0,0,false);
+	Opaque("光",3000,1000,false);
+	WaitAction("*");		
+
+
+	//変更（↓一式、ＢＧＭ引継ぎ）
+	//SoundVolume( BGM0, 2000, 400);
+	wait 2000;
+	//SoundStop( BGM0 );
+
+
+	Delete("*");
+}

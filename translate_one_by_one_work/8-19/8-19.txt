@@ -1,0 +1,390 @@
+//8-19. マーチと品藤
+
+#base_path "../"
+
+page Main
+{
+	SetBaseTextInterval( 50 );
+
+
+	// ♪BGM
+	//変更
+	SoundContinueEx( BGM1, "M/BGM_26.ogg", 950, 0, 1000, true);
+	SoundContinueEx( SE1, "K/地鳴りLP.wav", 1000, 0, 1000, true);
+
+
+	// 背景指定
+	CreateColor( "地盤", -3, 0, 0, 800, 600, "black" );
+	CreateImage("背景", -2, 0, 0, "B/passage.bmp");
+	CreateColor( "黒幕", -1, 0, 0, 800, 600, "black" );
+	
+	// ♪足音
+	//変更
+	SoundPlayEx( SE0, "K/地下道複数走るLP.wav", 950, 0, 1000, true);
+	//SoundVolume( SE0, 3000, 1000);
+	SoundVolume( SE1, 8000, 0 );
+
+
+	// 古痕の建物の中を走っていく品藤と部下
+	CreateFrameEx( "CG廊下", 100, 420, 380, "I08/8-19-1.bmp", "Shadow", #00000070, 8 );
+	Opaque("CG廊下", 0, 0, false);
+	Opaque("CG廊下", 500, 1000, false);
+	MoveEx( "CG廊下", 600, 469, @0, true, "Dec2" );
+	WaitAction("*");
+	wait 300;
+
+	CreateFrameEx( "CG３人", 100, 0, 40, "I08/8-19-2.bmp", "Shadow", #00000070, 8 );
+	Opaque("CG３人", 0, 0, false);
+	Opaque("CG３人", 500, 1000, false);
+	MoveEx( "CG３人", 600, 80, @0, true, "Dec2" );
+	WaitAction("*");
+	wait 300;
+
+	Opaque("黒幕", 2000, 0, false);
+	WaitAction("*");
+	wait 300;
+	Delete("黒幕");
+
+
+	CreateBalloon("部下セリフ◇品藤", 101, 379, 235, 295, 149, "PolyRect", invalid, 
+	"品藤部長　..こっちは<BR>グラハム氏の部屋の方では<BR>無いようですが<TYPE interval=30>……");
+	WaitAction("*");
+	wait 300;
+
+
+	//変更
+	SoundVolume( SE0, 1000, 0);
+
+
+	CreateBalloon("部下セリフ◇ええ", 101, 272, 317, 193, 116, "Ellipse", invalid, 
+	"ええ　,そうよ");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("部下セリフ◇えっ", 101, 379, 416, 164, 101, "PolyRect", invalid, 
+	"えっ<TYPE style=OffCenter>？");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+
+	// そのとき兎が現れ、一瞬で品藤の部下を昏倒させる
+	// ♪ガツッ！
+	// ♪ドサドサッ
+	//変更
+	SoundPlayEx( SE2, "K/８話２人叩きのめす.wav", 950, 0, 1000, false);
+
+
+	CreateColorEx("赤幕", 1000, 0, 0,800,600, #FFAA99, "Multiply");
+	Opaque("赤幕",0, 0, false);
+	Opaque("赤幕",200, 1000, false);
+	ShakeMoveEx("CG３人", 200, @0, @0, 64, 0, 0, 64, false, "AccSig");
+	ShakeMoveEx("CG廊下", 200, @0, @0, 64, 0, 0, 64, false, "AccSig");
+	ShakeMoveEx("背景", 200, @0, @0, 0, 0, 32, 32, false, "AccSig");
+	wait 200;
+
+	Delete("*セリフ*");
+	Delete("CG３人");
+	Delete("CG廊下");
+	Delete("赤幕");
+
+	WaitAction("*");
+
+	CreateColor("黒幕", -1, 0, 0,800,600, black);
+
+	// 倒れこんでいる研究員(絵が無い)
+
+	//変更
+	SoundPlayEx( SE3, "K/８話２人倒れこむ.wav", 950, 0, 1000, false);
+
+
+	// 兎
+	CreateImage("兎", 10, out_left, 0, "I08/8-19-3b.bmp");
+	MoveEx("兎", 100, out_right, 0, true, "AccSig");
+	MoveEx("兎", 100, out_left, 0, true, "AccSig");
+	MoveEx("兎", 100, 480, 0, true, "AccSig");
+	MoveEx("兎", 100, 250, 0, true, "AccSig");
+	MoveEx("兎", 100, 476, 0, true, "AccSig");
+	wait 1000;
+
+	CreateBalloon("兎セリフ◇こんな時", 101, 321, 41, 266, 137, "Ice", invalid, 
+//	"こんな時に古痕の情報部長さんが<BR>こんなところにいていいのかい？");
+	"おさんぽかい？,<BR>部長さん"); // 修正 by Azanashi
+	WaitAction("*");
+	wait 300;
+
+	// 幕を消す
+	Opaque("黒幕",1000, 0, false);
+	WaitAction("*");
+	Delete("黒幕");
+
+	// 品藤
+	CreateFrameEx("品藤", 10, 20, 59, "I08/8-19-3a.bmp", "Shadow", #00000070, 8 );
+	Opaque("品藤",0, 0, false);
+	Opaque("品藤",1000, 1000, false);
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇こんな時", 101, 233, 271, 220, 120, "Ellipse", 123, 
+	"こんな時に冗談は止めて　マーチ");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("兎セリフ◇まあ", 101, 483, 370, 315, 140, "Ice", invalid, 
+	"まあいいさ<BR>,さて.グラハムは何処だい？");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("兎セリフ◇こんな時", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇こんな時", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇まあ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateBalloon("品藤セリフ◇いつもの", 101, 260, 195, 311, 157, "Ellipse", invalid, 
+	"いつもの部屋にいると思う,..<BR>第７層の一番奥の部屋");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇だけど", 101, 70, 283, 408, 180, "Ellipse", invalid, 
+	"だけど勘が鋭い人だから<BR>..私の離反にも気付いているだろうし<BR>..もういないかもしれない");
+	WaitAction("*");
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Delete("*セリフ*");
+
+	// 赤目の目
+	CreateFrameEx("CG赤目の目", 10, in_right, 128, "I08/8-19-4.bmp", "Shadow", #00000070, 8 );
+	Opaque("CG赤目の目", 0, 0, false);
+	Opaque("CG赤目の目", 500, 1000, false);
+	CreateBalloon("兎セリフ◇君が", 101, 363, 236, 300, 140, "PolyRect", invalid, 
+	"君が逃がしたというわけ<BR>ではないだろうね");
+	WaitAction("*");
+	wait 300;
+	Delete("セリフ*");
+
+	CreateBalloon("品藤セリフ◇馬鹿", 101, 277, 312, 220, 120, "NoiseEllipse", invalid, 
+	"馬鹿言わないで");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("兎セリフ◇結構", 101, 365, 458, 210, 110, "Ice", invalid, 
+	"結構");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("兎セリフ◇君が", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇馬鹿", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇結構", 200, 0, false);
+	wait 100;
+	Opaque("CG赤目の目", 500, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	Delete("CG赤目の目");
+	Delete("CG荒れる品藤");
+
+	CreateBalloon("兎セリフ◇さて", 101, 307, 83, 252, 123, "Ice", 297, 
+	"さて　..君はどうする");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇聞く", 101, 153, 280, 220, 120, "Ellipse", invalid, 
+	"聞くまでも無い<BR>ことでしょう");
+	WaitAction("*");
+	wait 300;
+	
+	CreateBalloon("品藤セリフ◇必要な", 101, 232, 347, 280, 130, "Ellipse", invalid, 
+	"必要な荷物をまとめて<BR>..軍に戻るわ");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("兎セリフ◇さて", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇聞く", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇必要な", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	
+	CreateBalloon("兎セリフ◇それなら", 101, 382, 278, 211, 114, "Ice", invalid, 
+	"それならいい");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("兎セリフ◇それに", 101, 125, 338, 415, 171, "Ice", invalid, 
+	"それにしても<BR>あっさりしているね,..エイプリル<BR>,..長年勤めたここを裏切るというのに");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇沈黙", 101, 70, 482, 145, 102, "Ellipse", invalid, 
+	"<TYPE interval=30>･･････");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("兎セリフ◇それなら", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇それに", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇沈黙", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	
+	CreateWindow( "２人", 100, 0, 140, 800, 250, true );
+	CreateImage( "２人/背景", 100, 0, -60, "I08/8-19-6a.bmp");
+	CreateImage( "２人/品藤", 100, 265, 15, "I08/8-19-6b.png");
+	CreateImage( "２人/兎", 100, 429, 0, "I08/8-19-6c.png");
+	MoveEx("２人/背景", 2000, @0, 0, false, "AccSig");
+	MoveEx("２人/品藤", 2000, @0, @20, false, "AccSig");
+	MoveEx("２人/兎", 2000, @0, in_bottom, false, "AccSig");
+	CreateOutlineEx("２人枠", 100, 0, 140, 800, 250, "Fade", #00000070, 8);
+	Opaque("２人", 0, 0, false);
+	Opaque("２人", 500, 1000, false);
+	WaitAction("*");
+
+	CreateColor("後幕", 50,0,0,800,600, black);
+	Opaque("後幕", 0,0,false);
+	Opaque("後幕", 1000,1000,false);
+	WaitAction("*");
+
+	// いらないもの削除
+	Delete("兎");
+	Delete("品藤");
+	Delete("後幕");
+	Delete("背景");
+
+	wait 500;
+
+	CreateBalloon("兎セリフ◇複雑な", 101, 202, 45, 340, 140, "Ice", 310, 
+	"<TYPE interval=30>･･･</TYPE>複雑な気分だろうなぁ<BR>..仮とはいえ自分の“家”が<BR>なくなるのはな");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇そんなん", 101, 24, 201, 239, 120, "Ellipse", invalid, 
+	"そんなんじゃないわ");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("兎セリフ◇そうかい", 101, 148, 390, 200, 116, "Ice", invalid, 
+	"そうかい？");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("兎セリフ◇複雑な", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇そんなん", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇そうかい", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	
+
+	CreateBalloon("兎セリフ◇まぁ", 101, 359, 35, 320, 140, "Ice", invalid, 
+	"まぁいい　..オレはオレの<BR>仕事をするだけだ");
+	WaitAction("*");
+	wait 300;
+	
+	CreateBalloon("品藤セリフ◇忙しい", 101, 117, 364, 220, 120, "Ellipse", invalid, 
+	"忙しいのね");
+	WaitAction("*");
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+	Opaque("兎セリフ◇まぁ", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇忙しい", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+	Delete("２人");
+
+	// 立ち位置変更
+	CreateWindow( "２人", 100, 0, 140, 800, 250, true );
+	CreateImage( "２人/背景", 100, -100, in_bottom, "I08/8-19-7a.bmp");
+	CreateImage( "２人/兎", 100, 362, in_bottom, "I08/8-19-7c.png");
+	CreateImage( "２人/品藤", 100, 205, in_bottom, "I08/8-19-7b.png");
+	MoveEx("２人/背景", 2000, @40, @0, false, "AccSig");
+	MoveEx("２人/品藤", 2000, @-40, @0, false, "AccSig");
+	MoveEx("２人/兎", 2000, @20, @0, false, "AccSig");
+
+	CreateBalloon("兎セリフ◇まだ", 101, 452, 56, 300, 130, "Ice", invalid, 
+	"まだ色々と仕事が<BR>残っているもんでね");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("兎セリフ◇この分", 101, 536, 145, 310, 130, "Ice", 232, 
+	"この分だとしばらく休暇は<BR>もらえそうに無い");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇私たち", 101, 33, 349, 300, 140, "Ellipse", invalid, 
+	"私たちには最初から,..<BR>休暇なんて無いわ");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("兎セリフ◇そうだな", 101, 231, 439, 220, 120, "Ice", invalid, 
+	"そうだな");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("兎セリフ◇まだ", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇この分", 200, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇私たち", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇そうだな", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	
+	CreateBalloon("品藤セリフ◇ま", 101, -37, 40, 336, 151, "Ellipse", invalid, 
+	"ま　..今日くらいは貰うけどね,..");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇それじゃ", 101, 259, 347, 254, 131, "Ellipse", invalid, 
+	"それじゃ　..マーチ<BR>,..　また後で");
+	WaitAction("*");
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇ああ", 101, 429, 405, 218, 123, "Ice", invalid, 
+	"ああ　..またな");
+	WaitAction("*");
+	wait 300;
+	
+	WaitKey(); //----------------------------------------------
+
+
+	//変更（↓ＢＧＭ番号、フェード時間変更）
+	SoundVolume( BGM1, 8000, 0 );
+
+	
+	CreateColor("幕",1000,0,0,800,600,white);
+	Opaque("幕", 0, 0, false);
+	Opaque("幕", 2000, 1000, true);
+	
+	wait 1000;
+
+	//変更（↓なし）
+	SoundStop( BGM1 );
+	SoundStop( SE0 );
+	SoundStop( SE1 );
+
+	Delete("*");
+}

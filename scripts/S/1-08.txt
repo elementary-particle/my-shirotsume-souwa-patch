@@ -1,0 +1,238 @@
+//1-8. 起こされる
+
+#base_path "../"
+
+ page Main
+{
+	// ８．起こされる津名川。
+	
+	//背景：津名川研究室
+	CreateImage("背景", -10, 0, 0, "B/tunaken.bmp");
+	CreateColor( "黒", 0, 0, 0, 800, 600, "black" );
+
+	
+	CreateFrame("画像◇水滝横顔64", 100, 376, 285, "I01/1-8-64.bmp");
+	Opaque("画像◇水滝横顔64", 0, 0, false);
+
+	wait 1000;
+                                        
+	CreateFrameEx("画像◇津名川寝顔63", 100, 45, 25, "I01/1-8-63.bmp", "Fade", "white", 4);
+	Opaque( "画像◇津名川寝顔63/Outline", 0, 0, false );
+	DrawEffectEx( "画像◇津名川寝顔63", 2000, "RectCenter", 1000, 0, "AccSin" );
+	WaitAction("画像◇津名川寝顔63");
+//	WaitEffect( "画像◇津名川寝顔63" );
+	Opaque( "画像◇津名川寝顔63/Outline", 300, 1000, false );
+	Draw();
+	
+	Opaque( "黒", 2000, 0, false );
+	
+	CreateBalloon("津名川セリフ◇･･････", 101,  510, 39, 228, 120, "PolyRect", "invalid", "<TYPE interval=120>……");
+
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_16.ogg", 1000, 0, 1000, true);
+	
+	WaitAction("津名川セリフ◇･･････");
+	
+	wait 300;
+
+	CreateBalloon("水滝セリフ◇つかれ", 101, 292, 410, 280, 140, "Ellipse", 32, 
+		"<TYPE interval=70>……</TYPE><TYPE interval=110>看来是累了");
+	Request("水滝セリフ◇つかれ","Enter");
+	wait 300;
+
+	Opaque("画像◇水滝横顔64", 500, 1000, false);
+	WaitAction("水滝セリフ◇つかれ");
+
+	wait 300;
+
+
+	
+
+	WaitKey();
+
+	
+
+ 
+	CreateFrameEx("画像◇津名川シワ65", 100, 270, 70, "I01/1-8-65.bmp","Shadow", "black",4);
+	Opaque("画像◇津名川シワ65", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川顔66", 100, 86, 140, "I01/1-8-66.bmp", "Fade", "white", 5);
+	Opaque("画像◇津名川顔66", 0, 0, false);
+
+
+	wait 300;
+
+
+	Delete("津名川セリフ◇･･････");
+	Delete("水滝セリフ◇つかれ");
+	Opaque("画像◇津名川寝顔63", 1000, 0, true);
+
+/*
+	Opaque("津名川セリフ◇･･････", 300, 0, true);
+	Opaque("水滝セリフ◇つかれ", 300, 0, true);
+*/
+	CreateBalloon("水滝セリフ◇起きて", 101, 250, 200, 247, 125, "Ellipse", 305, "<TYPE interval=85>醒着");
+	Request( "*起きて", "Erase" );
+	
+	CreateBalloon("水滝セリフ◇津名川さん", 101, 174, 144, 200, 110, "Ellipse", "invalid", "津名川先生");
+	Request("水滝セリフ◇津名川さん","Enter");
+	wait 300;
+
+	MoveEx("画像◇津名川シワ65", 2000, @0, 120, false, "DecSin");
+	Opaque("画像◇津名川シワ65", 500, 1000, false);   
+	WaitAction("水滝セリフ◇津名川さん");
+	
+	wait 300;
+
+	Request( "*起きて", "TapEnter" );
+	WaitAction("水滝セリフ◇起きて");
+
+	wait 300;
+
+
+	
+
+	WaitKey();
+
+	
+
+
+
+
+	wait 300;
+
+	Delete("*セリフ*");
+/*	Opaque("水滝セリフ◇津名川さん", 300, 0, false);
+*/	Opaque("水滝セリフ◇起きて", 300, 0, true);
+//	Opaque("画像◇水滝横顔64", 500, 0, false);
+ 	Opaque("画像◇津名川シワ65", 500, 0, true);
+
+	Delete("画像◇津名川寝顔63");
+
+
+//	Delete("画像◇水滝横顔64");  
+	Delete("画像◇津名川シワ65");
+
+	CreateBalloon("津名川セリフ◇ん", 101, -10, 60, 200, 105, "PolyRect", "invalid", "<FONT size=15><TYPE interval=80>……");
+	wait 300;
+
+	Opaque("画像◇津名川顔66", 1000, 1000, false);
+	WaitEffect("津名川*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇んん", 101, 390, 180, 230, 105, "PolyRect", "invalid", "<FONT size=15>……<TYPE interval=70>……");
+	
+	wait 300;
+
+/*	CreateFrame("画像◇水滝顔67", 100, 312, 402, "I01/1-8-67.bmp");
+	Opaque("画像◇水滝顔67", 0, 0, false);
+	Opaque("画像◇水滝顔67", 1000, 1000, false);
+ */
+
+	WaitAction("津名川セリフ◇んん");
+	
+	wait 500;
+	
+	CreateFrame("画像◇津名川顔68", 100, 100, 100, "I01/1-8-68.bmp");
+	Opaque("画像◇津名川顔68", 0, 0, false);
+	
+	
+	WaitKey();
+	
+	
+	
+//	Opaque( "画像◇津名川顔66", 500, 0, false );
+	Delete( "画像◇津名川顔66");
+	Delete( "*セリフ*");
+//	Opaque( "*ん*", 300, 0, true );
+
+	CreateBalloon("津名川セリフ◇だいじょうぶ", 101, 285, 147, 200, 115, "PolyRect", 175, "<TYPE interval=110>没事");
+	Request( "*だいじょうぶ", "Erase" );
+	
+	Opaque("画像◇津名川顔68", 500, 1000, false);
+	MoveEx("画像◇津名川顔68", 1000, @0, 40, false, "DecSin");
+	
+	wait 200;
+	
+	//CreateBalloon("津名川セリフ◇だいじょうぶ", 101, 285, 147, 200, 115, "PolyRect", 175, "<TYPE interval=110>大丈夫");
+	Request( "*だいじょうぶ", "TapEnter" );
+	WaitEffect( "*だいじょうぶ" );
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇おわったかい", 101, 377, 204, 228, 123, "PolyRect", "invalid", "<TYPE interval=110>束了");
+	WaitAction("津名川セリフ◇おわったかい");
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+
+	Opaque("画像◇津名川顔66", 500, 0, false);
+	Opaque("画像◇水滝顔67", 500, 0, false);
+
+	Opaque("津名川セリフ◇ん", 300, 0, false);
+ 	Opaque("津名川セリフ◇んん", 300, 0, true);
+
+	Opaque("津名川セリフ◇だいじょうぶ", 300, 0, false);
+	wait 100;
+ 	Opaque("津名川セリフ◇おわった*", 300, 0, true);
+ 	
+ 	Delete( "画像*66" );
+ 	Delete( "画像*67" );
+ 	Delete( "*セリフ*" );
+
+	
+	wait 300;
+	
+	Opaque( "画像◇水滝69", 500, 1000, false );
+	
+	wait 400;
+
+	CreateBalloon("水滝セリフ◇今", 101, 390, 43, 295, 147, "Ellipse", "invalid", "<TYPE interval=75>在正等解析数据");
+	WaitAction("水滝セリフ◇今");
+
+	wait 300;
+	
+	CreateBalloon("水滝セリフ◇前半の", 101, 490, 135, 300, 160, "Ellipse", 265, 
+		"<TYPE interval=65>前半部分的已……<BR>快<BR>出来了");
+	wait 300;
+
+	WaitAction("水滝セリフ◇前半の"); 
+
+	wait 500;
+
+	CreateBalloon("水滝セリフ◇エマちゃん", 101, 233, 430, 275, 160, "Ellipse", invalid, 
+		"<TYPE interval=75>小艾……<BR>状很好哦");
+	wait 300;
+
+	Opaque("画像◇水滝69", 500, 1000, false);
+	WaitAction("水滝セリフ◇エマちゃん"); 
+
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+	
+	
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像*", 500, 0, false);
+	
+	wait 800;
+
+	CreateColor("背景黒", -11, 0, 0, 800, 600, "black");
+	DrawEffect( "背景", 1300, "BlindLeft", 0, 1000 );
+	WaitEffect( "背景" );
+	Draw();
+	
+	Delete("*");
+
+
+
+}

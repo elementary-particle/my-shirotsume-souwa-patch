@@ -1,0 +1,235 @@
+//1-15. リミットタイム
+
+#base_path "../"
+
+page Main
+{
+	// １５．リミットタイム
+	// BGM
+	SoundContinueEx(BGM0, "M/BGM_14.ogg", 1000, 0, 1000, true);
+
+	//背景：黒
+	CreateColor("黒", -5, 0, 0, 800, 600, "black");
+
+
+
+	CreateImage( "二人組50", 100, 0, 150, "I01/1-15-50b.bmp" );
+
+	CreateColorEx( "白減算", 101, 0, 150, 800, 300, "white", "Sub" );
+
+	wait 1000;
+
+
+	Opaque( "白減算", 1500, 0, false );
+	Move( "二人組50", 11000, -200, @0, false );
+	
+	//プリクリエイト
+	CreateBalloon("Ｂセリフ◇おーおー", 101, 66, 57, 290, 148, "PolyRect", "invalid", 
+		"<TYPE interval=74><FONT size=15>おーおー...<BR>ずいぶん派手に<BR>やってるな");
+	CreateBalloon("Ｂセリフ◇２３０", 101, 430, 5, 308, 140, "PolyRect", invalid, "<FONT size=15><TYPE interval=65>２・３０人は死んでるな..<BR>こりゃ");
+	CreateBalloon("Ａセリフ◆時間", 101, 60, 315, 255, 140, "FlickerEllipse", 35, "<TYPE interval=60><FONT size=15>時間...<BR>どれくらいですか");
+	CreateBalloon("Ｂセリフ◆なんの", 101, 510, 314, 225, 115, "PolyRect", 110, "<TYPE interval=65><FONT size=15>なんの？....<BR>爆発までか？");
+	CreateBalloon("Ａセリフ◆そう", 101, 215, 425, 295, 155, "FlickerEllipse", "invalid", 
+		"<TYPE interval=65><FONT size=15>そうです..<BR>まさか一時間ってこた<BR>ないでしょう");
+	Request( "*セリフ*", "Erase" );
+	
+	wait 2000;
+
+
+	Request( "*おーおー", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 600;
+
+	Request( "*２３０", "TapEnter" );
+	WaitEffect( "*" );
+
+
+	wait 1000;
+
+
+	Opaque("Ｂセリフ◇おーおー", 300, 0, false);
+	Opaque("Ｂセリフ◇２３０", 300, 0, true);
+	Delete( "*セリフ◇*" );
+
+
+	Request( "*時間", "TapEnter" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	Request( "*なんの", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	Request( "*そう", "TapEnter" );
+	WaitEffect( "*" );
+
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	CreateFrameEx("画像◇51", 100, 30, 390, "I01/1-15-51.bmp","Fade", "red","8");
+	Opaque("画像◇51", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("Ｂセリフ◆なんの", 300, 0, false);
+	Opaque("Ａセリフ◆そう", 300, 0, false);
+	Opaque("Ａセリフ◆時間", 300, 0, true);
+	Delete( "*セリフ*" );
+
+
+	CreateBalloon("Ｂセリフ◇モード", 101, 80, 80, 325, 148, "PolyRect", "invalid", 
+		"<TYPE interval=55><FONT size=15>１０分だ...<BR>モード・レッドだと..<BR>すぐ弾薬も尽きるからな");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("Ａセリフ◇ですか", 101, 470, 220, 180, 110, "FlickerEllipse", "invalid", "ですか");
+	WaitAction("*");
+
+	wait 1000;
+
+
+	CreateBalloon("Ｂセリフ◇お", 101, 160, 270, 150, 100, "PolyRect", "invalid", "お");
+	WaitAction("Ｂセリフ◇お");
+	wait 200;
+
+	CreateBalloon("Ｂセリフ◇おお", 101, 211, 317, 240, 116, "PolyRect", "invalid", "おお<TYPE interval=50>･･････？");
+	wait 300;
+
+
+	Opaque("画像◇51", 500, 1000, false);
+	WaitAction("Ｂセリフ◇おお");
+
+
+	CreateBalloon("Ａセリフ◇どう", 101, 536, 380, 240, 150, "FlickerEllipse", "invalid", "<TYPE interval=55>どうしました？");
+	WaitAction("*");
+
+	wait 300;
+
+	
+
+	WaitKey();
+
+	
+
+	wait 300;
+
+
+	Opaque("Ｂセリフ◇モード", 300, 0, false);
+	Opaque("Ａセリフ◇ですか", 300, 0, true);
+
+	Opaque("Ｂセリフ◇おお", 300, 0, false);
+	Opaque("Ｂセリフ◇お", 300, 0, false);
+	Opaque("Ａセリフ◇どう", 300, 0, true);
+
+	Delete("*セリフ*");
+
+	CreateBalloon("Ｂセリフ◇コレ", 101, 470, 700, 220, 110, "PolyRect", invalid, "<TYPE interval=50>コレを見ろよ");
+	WaitAction("*");
+
+	wait 500;
+
+
+	CreateBalloon("Ａセリフ◇なんですか", 101, 115, 115, 270, 140, "FlickerEllipse", "invalid", 
+		"<TYPE interval=60>･･･</TYPE><TYPE interval=65>なんですか？...<BR>この子供たちは");
+	WaitAction("*");
+
+	wait 500;
+
+	CreateBalloon("Ａセリフ◇まさか", 101, 360, 344, 215, 110, "FlickerEllipse", "invalid", "<TYPE interval=50>･･････</TYPE>まさか");
+	WaitAction("*");
+
+	wait 200;
+	
+	CreateBalloon("Ａセリフ◇コイツ", 101, 433, 412, 275, 140, "FlickerEllipse", "invalid", 
+		"<TYPE interval=55>戦ってるんですか？...<BR>コイツと</TYPE><TYPE interval=60>･･････");
+	WaitAction("*");
+
+
+	
+
+	WaitKey();
+
+	
+
+
+	CreateImage( "星空52", 100, 0, 150, "I01/1-15-52b.bmp" );
+	Opaque( "星空52", 0, 0, false );
+
+	wait 300;
+
+	Opaque( "二人組50", 1000, 0, false );
+	Opaque( "星空52", 1500, 1000, false );
+
+	Opaque("画像◇51", 500, 0, false);
+
+
+	Opaque("Ｂセリフ◇コレ", 300, 0, false);
+	Opaque("Ａセリフ◇なんですか", 300, 0, true);
+	Opaque("Ａセリフ◇まさか", 300, 0, false);
+	Opaque("Ａセリフ◇コイツ", 300, 0, true);
+
+	//SE:
+	SoundPlayEx( SE0, "K/se_tvbreak.wav", 900, 0, 1000, false );
+	wait 500;
+	CreateBalloon("Ａセリフ◇うわ", 101, 90, 20, 180, 150, "Pentagon", "invalid", "<TYPE interval=0><FONT size=17>うわ！");
+	Request("Ａセリフ◇うわ","BoundEnter");
+	WaitAction("Ａセリフ◇うわ");
+
+	wait 400;
+
+	CreateBalloon("Ａセリフ◇今", 101, 258, 147, 250, 130, "FlickerEllipse", "invalid", "<TYPE interval=64>見ましたか...<BR>いまの");
+	WaitAction("*");
+
+
+	wait 500;
+
+	CreateBalloon("Ｂセリフ◇信じ", 101, 140, 345, 243, 115, "PolyRect", "invalid", 
+		"<TYPE interval=60>信じられんな</TYPE><TYPE interval=70>･･････");
+	WaitAction("*");
+
+	wait 300;
+
+
+	CreateBalloon("Ｂセリフ◇機体", 101, 290, 415, 243, 115, "PolyRect", "invalid", "<TYPE interval=55>３ｔの機体だぞ<TYPE interval=60>･･････");
+	WaitAction("*");
+	
+	SoundVolume( BGM0, 23000, 0 );
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+
+	wait 300;
+
+
+	Opaque("白減算", 3500, 1000, false);
+	
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像*", 500, 0, false);
+
+	wait 5000;
+	
+	SoundStop( BGM0 );
+
+
+	Delete("*");
+
+
+
+}
+
+

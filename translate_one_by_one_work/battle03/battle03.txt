@@ -1,0 +1,403 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+//背景指定 
+CreateColor("white",-10,0,0,800,600,"white");
+wait 500;
+
+	// BGM: 
+	//追加
+	//SoundPlayEx( BGM0, "M/BGM_27x.ogg", 950, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_26.ogg", 950, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_27.ogg", 900, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_14.ogg", 950, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_30.ogg", 950, 0, 1000, true);
+
+
+// battle-3-1------------------------------------------------------------------------------------
+	//追加
+	wait 500;
+	SoundPlayEx( SE0, "K/水から飛び出すrev.wav", 900, 0, 1000, false);
+
+
+CreateWindow("win01",0,500,600,240,500,false);
+CreateOutlineEx("win01out",0,500,600,240,500, "Vivide", "gray", 2);
+CreateImage("win01/img01",0,500,140,"I03/3bt3-1.bmp");
+
+// window移動
+	//追加
+	SoundPlayEx( SE1, "K/水滴.wav", 1000, 0, 1000, false);
+
+MoveEx("win01*", 2000, @0, 140, true,"AccSig");
+
+
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+// battle-3-2------------------------------------------------------------------------------------
+CreateWindow("win02",0,0,60,600,320,true);
+CreateOutlineEx("win02out",0,0,60,600,320, "Vivide", "gray", 2);
+CreateImage("win02/img02",0,@-140,0,"I03/3bt3-2.bmp");
+
+// コマ移動
+MoveEx("win02/img02", 1500, -60, @0, true,"AccSig");
+
+// 透花セリフ
+CreateBalloon ("セ透花･･･", 101, -10, 353, 240, 120, "Ellipse", 80, "･･････");
+
+// 沙友セリフ
+CreateBalloon ("セ沙友･･･", 101, 253, 395, 240, 120, "Ellipse", 90, "･･････");
+WaitAction("セ*");
+
+// クリック待ち
+	//追加
+	WaitKey();
+
+//画像準備
+CreateWindow("win03",0,280,0,260,600,true);
+CreateImage("win03/img03",0,0,@-200,"I03/3bt3-4.bmp");
+Opaque("win03*", 0, 0, false);
+wait 300;
+
+// 画像消し
+Opaque("セ*", 300, 0, true);
+Opaque("win01/img01", 500, 0, false);
+Opaque("win*", 500, 0, true);
+
+// メモリクリア
+Delete("セ*");
+Delete("win01/img01");
+Delete("win01");
+Delete("win02");
+Delete("win*out");
+
+// battle-3-3------------------------------------------------------------------------------------
+// コマ移動
+
+
+Opaque("win03*", 500, 1000, true);
+MoveEx("win03/img03", 1200, @0, @200, true,"AccSig");
+
+CreateWindow("win04",0,500,40,280,160,true);
+CreateOutlineEx("win04out",0,500,40,280,160, "Vivide", "gray", 2);
+CreateImage("win04/img04",0,@-30,0,"I03/3bt3-3.bmp");
+
+CreateWindow("win05",0,60,380,240,160,true);
+CreateOutlineEx("win05out",0,60,380,240,160, "Vivide", "gray", 2);
+CreateImage("win05/img05",0,0,@-100,"I03/3bt3-5.bmp");
+
+// 同時に移動
+MoveEx("win04/img04", 500, @0, @-40, false,"Acc4");
+MoveEx("win05/img05", 500, @0, @100, true,"Acc4");
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+// battle-3-4------------------------------------------------------------------------------------
+CreateWindow("win06",0,-460,60,420,220,false);
+CreateOutlineEx("win06out",0,-460,60,420,220, "Vivide", "gray", 2);
+CreateImage("win06/img06",0,0,60,"I03/3bt3-2b.bmp");
+
+// window移動
+MoveEx("win06*", 500, 0, @0, false,"Dec2");
+
+// コマ押されるようにして移動
+MoveEx("win03*", 500, 500, @0, false,"Acc2");
+MoveEx("win04*", 500, @310, @0, false,"Acc2");
+MoveEx("win05*", 500, @220, @0, true, "Acc2");
+wait 200;
+
+// 沙友セリフ「？？」
+CreateBalloon ("セ沙友？", 101, 360, 62, 170, 90, "Ellipse", 245, "<FONT size=16 face=\"MS ゴシック\><TYPE interval=0>？？");
+WaitAction("セ沙友？");
+
+// 透花セリフ「･･･？」
+CreateBalloon ("セ透花･･･", 101, 30, 305, 225, 103, "Ellipse", 100, "<TYPE interval=90>･･････？");
+WaitAction("セ透花･･･");
+wait 300;
+
+// 透花セリフ「みず？」
+CreateBalloon ("セ透花み", 101, 115, 389, 185, 90, "Ellipse", "invalid", "<TYPE interval=60>みず？");
+WaitAction("セ透花み");
+
+// クリック待ち
+	//追加
+	WaitKey();
+
+// 横ぶれ準備
+CreateImage("img05-b",0,280,380,"I03/3bt3-5b.bmp");
+
+// 画面全体のフラッシュ効果準備
+CreateColorEx("whi",100,0,0,800,600,"white","Add");
+Opaque("whi", 0, 0, false );
+wait 300;
+
+// セリフ消し
+Opaque("セ*", 300, 0, true);
+
+// メモリクリア
+Delete("セ*");
+Delete("win05/img05");
+Delete("win04*");
+
+// battle-3-5------------------------------------------------------------------------------------
+// 激しく横ぶれ
+	//追加
+	SoundPlayEx( SE0, "K/水飛ばすx2.wav", 1000, 0, 1000, false);
+
+Opaque("win05out", 100, 0, false);
+DrawEffect( "img05-b", 300, "ShakeHLine", 0, 1000 );
+ShakeMoveEx("img05-b", 300, @0, @0, 5, 3, 80, 20, true, "Acc3");
+
+// 画面全体フラッシュ効果
+Opaque("whi", 200, 1000, true);
+wait 200;
+
+// メモリクリア
+Delete("win05*");
+Delete("img05*");
+Delete("win03*");
+Delete("win06*");
+
+// battle-3-6------------------------------------------------------------------------------------
+	// クリック待ち
+//	WaitKey();
+	//wait 300;
+
+// 効果終了
+
+
+
+Opaque("whi", 200, 0, true);
+// battle-3-7------------------------------------------------------------------------------------
+// 沙友透花セリフ「きゃあ」
+CreateBalloon ("セきゃあ", 101, 150, 250, 430, 180, "FatStar", "invalid", 
+"<TYPE interval=0><FONT size=22 face=\"MS ゴシック\>き<FONT size=18>ゃあ<FONT size=20>あ<FONT size=22>あ<FONT size=24>あ！");
+RotateEx("セきゃあ", 0, -10, true,"Acc4");
+Request( "セきゃあ", "ShockEnter" );
+
+	//追加
+	//変更
+	//SoundPlayEx( SE0, "K/水弾多数３.wav", 1000, 1000, 1000, false);
+	SoundPlayEx( SE1, "K/水弾多数.wav", 1000, 0, 900, false);
+	//SoundPlayEx( SE0, "K/乾いた銃声２.wav", 1000, 1000, 1000, false);
+	//wait 100;
+	//SoundPlayEx( SE1, "K/乾いた銃声２.wav", 1000, -1000, 1000, false);
+
+CreateImage("img07",0,60,40,"I03/3bt3-6.png");
+CreateImage("img08",0,420,340,"I03/3bt3-7.png");
+
+// 横揺れ登場
+	//追加
+	//DrawEffect( "img07", 300, "ShakeHLine", 1000, 0 );
+	//DrawEffect( "img08", 300, "ShakeHLine", 1000, 0 );
+	DrawEffect( "img07", 1500, "ShakeHLine", 1000, 0 );
+	DrawEffect( "img08", 1500, "ShakeHLine", 1000, 0 );
+
+
+// 激しく横揺れ
+ShakeMoveEx("img07", 800, @0, @0, 35, 5, 0, 0, false, "Acc3");
+ShakeMoveEx("img08", 800, @0, @0, 35, 5, 0, 0, true, "Acc3");
+
+	wait 500;
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+// セリフ消し
+Opaque("セ*", 300, 0, false);
+wait 100;
+
+// 画像消し
+DrawEffect( "img*", 200, "ShakeHLine", 0, 500 );
+Opaque("img*", 200, 0, true);
+
+// battle-3-8------------------------------------------------------------------------------------
+CreateWindow("win09",0,0,40,800,220,true);
+CreateOutlineEx("win09out",0,0,40,800,220, "Vivide", "gray", 2);
+CreateImage("win09/img09",0,-200,0,"I03/3bt3-8.bmp");
+
+// コマ移動
+MoveEx("win09/img09", 300, @200, @0, true, "Acc4");
+
+// 津名川セリフ「！？」
+CreateBalloon ("セ津！", 101, 335, 92, 170, 90, "ExactShockEllipse", "invalid", "！？");
+Request("セ津！","BoundEnter");
+WaitAction("セ津！");
+
+// 津名川セリフ「なんて」
+CreateBalloon ("セ津な", 101, 120, 170, 245, 130, "Ice", 20, "<TYPE interval=40>なんて子だ<TYPE interval=30>･･････");
+WaitAction("セ津な");
+
+	wait 300;
+
+CreateBalloon ("セ津ス", 101, 363, 300, 353, 188, "Ice", 75, "<TYPE interval=30>生半可なスピードとパワーで<BR>できる芸当じゃないぞ！？");
+Request("セ津ス","BoundEnter");
+WaitAction("セ津ス");
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+// セリフ消し
+Opaque("セ*", 300, 0, true);
+
+// メモリクリア
+Delete("セ*");
+
+// battle-3-9------------------------------------------------------------------------------------
+CreateWindow("win10",0,0,340,800,200,true);
+CreateOutlineEx("win10out",0,0,340,800,200, "Vivide", "gray", 2);
+CreateImage("win10/img10",0,0,0,"I03/3bt3-9.bmp");
+Opaque("win10*", 0, 0, false);
+
+
+	wait 300;
+
+// エレンセリフ「あら」
+CreateBalloon ("セエあ", 101, 70, 230, 290, 145, "Dumpling", 285, "<TYPE interval=60>あら..　驚くほどの<BR>.ことではないわ");
+	wait 300;
+
+
+Opaque("win10*", 800, 1000, false);
+WaitAction("セエあ");
+
+	wait 300;
+
+// エレンセリフ「エクストラの」
+CreateBalloon ("セエエ", 101, 450, 452, 313, 160, "Dumpling", 143, "<TYPE interval=60>エクストラの能力を<BR>もってすれば...不可能な<BR>ことじゃない");
+WaitAction("セエエ");
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+// セリフ消し
+Opaque("セ*", 300, 0, true);
+Opaque("win09*", 500, 0, true);
+
+// メモリクリア
+Delete("セ*");
+Delete("win09*");
+
+CreateImage("img11",0,500,200,"I03/3bt3-5c.bmp");
+Opaque("img11", 0, 0, false);
+	wait 300;
+
+// battle-3-10------------------------------------------------------------------------------------
+
+// コマ移動
+Opaque("img11", 500, 1000, false);
+MoveEx("img11", 4000, @0, 430, false,"DecSin");
+
+// エレンセリフ「一掬いの」
+CreateBalloon ("セエ一", 101, 66, 125, 380, 162, "Dumpling", "invalid", "<TYPE interval=70>一掬いの水を..散弾銃のような<BR>凶器と化すことすら..容易い――");
+WaitAction("セエ一");
+
+	wait 300;
+
+// エレンセリフ「言った」
+CreateBalloon ("セエ言", 101, 25, 245, 220, 127, "Dumpling", 290, "<TYPE interval=70>言ったでしょ？");
+WaitAction("セエ言");
+
+	wait 300;
+
+// エレンセリフ「あの子」
+CreateBalloon ("セエあ", 101, 400, 290, 282, 140, "Dumpling", 212, "<TYPE interval=77>あの子たちは<BR>...『兵器』なのよ");
+WaitAction("セエあ");
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+CreateFrameEx("img12",0,50,-20,"I03/3bt3-10.bmp", "Vivide", gray, 2);
+Opaque("img12", 0, 0, false);
+
+// セリフ消し
+Opaque("セ*", 300, 0, false);
+Opaque("img11", 300, 0, true);
+
+// メモリクリア
+Delete("セ*");
+Delete("img11");
+
+// battle-3-11------------------------------------------------------------------------------------
+
+// エレンセリフ「あなた」
+CreateBalloon ("セエあ", 101, 340, 152, 342, 177, "Dumpling", 250,"<TYPE interval=70>あなたも科学者なら<BR>..事実は事実として<BR>受け止めなさい");
+WaitAction("セエあ");
+
+	wait 300;
+
+// 津名川セリフ「･･････」
+CreateBalloon ("セエ･･･", 101, 175, 272, 200, 92, "Ice", 127, "･･････");
+Request("セエ･･･","Enter");
+	wait 300;
+MoveEx("img12", 800, @0, @40, false, "Dec2");
+Opaque("img12", 500, 1000, false);
+WaitAction("セ津･･･");
+
+	wait 400;
+
+
+// クリック待ち
+WaitKey();
+
+	CreateFrameEx("img13",101,120,-40,"I03/3bt3-11.bmp", "Vivide", gray, 2);
+	Opaque("img13", 0, 0, false);
+
+	CreateWindow("win14", 100, 0, 360, 800, 160, true);
+	CreateOutlineEx("win14out", 100, 0, 360, 800, 160, "Vivide", gray, 2);
+	CreateImage("win14/14", 100, 0, -180, "I03/3bt3-12.bmp");
+	Opaque("win14*", 0, 0, false);
+
+
+	wait 300;
+
+
+	Opaque("セ*", 300, 0, false);
+	Opaque("win10*", 500, 0, false);
+	Opaque("img12", 500, 0, true);
+	Delete("セ*");
+	Delete("win10*");
+	Delete("img12");
+	wait 100;
+
+MoveEx("img13", 800, @0, 0, false, "Dec2");
+Opaque("img13", 500, 1000, false);
+wait 800;
+
+	//変更
+	SoundPlayEx( SE0, "K/水滴１滴rev2.wav", 1000, 0, 1000, false);
+
+Opaque("win14*", 500, 1000, false);
+MoveEx("win14/14", 3000, @0, @120, true, "Dec2");
+
+wait 300;
+
+
+WaitKey();
+
+CreateColorEx("wo", 505, 0,0,800, 600, "white", "Add");
+Opaque("wo", 0, 0, false);
+
+wait 300;
+
+Opaque("wo", 300, 1000, true);
+wait 200;
+
+
+Delete("*");
+
+}

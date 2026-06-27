@@ -1,0 +1,220 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// BGM
+	SoundContinueEx( BGM0, "M/BGM_26.ogg", 950, 0, 1000, true);
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/black.bmp");
+
+	// ２４．エクストラたちの判断。
+	CreateColor("back", -10, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 60 );
+
+	CreateFrameEx("画像◇透花①", 100, 160, 20, "I03/3-24-1.bmp", "Vivide", #ffffff,2);
+	Opaque("画像◇透花①", 0, 0, false);
+
+	CreateFrameEx("画像◇二人②", 101, -20, 320, "I03/3-24-2.bmp", "Vivide", #ffffff,2);
+	Opaque("画像◇二人②", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川③", 100,320, 200, "I03/3-24-3.bmp", "Vivide", #886644,2);
+	Opaque("画像◇津名川③", 0, 0, false);
+
+	wait 500;
+
+
+	CreateBalloon("透花セリフ◇ご主人", 101, 20, 165, 235, 130, "ExactShockEllipse", 60, "<FONT size=18 face=\"MS ゴシック\><TYPE interval=20>ご主人さま！");
+	Request("透花セリフ◇ご主人","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇透花①", 300, 1000, false);
+	WaitAction("透花セリフ◇*");
+	wait 600;
+
+	Move("画像◇二人②", 800, @0, 350, false);
+	Opaque("画像◇二人②", 500, 1000, true);
+	Move("画像◇津名川③", 1000, 284, @0, false);
+	Opaque("画像◇津名川③", 500, 1000, true);
+	wait 1000;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇エレン④", 100, 60, 0, "I03/3-24-4.bmp", "Vivide", #ffffff,2);
+	Opaque("画像◇エレン④", 0, 0, false);
+
+	CreateWindow("知佳知登⑤窓", 100, 420, 140, 300, 460, true);
+	CreateOutlineEx("知佳知登⑤窓枠", 100, 420, 140, 300, 460, "Vivide", "black", 2);
+	CreateImage("知佳知登⑤窓/知佳知登", 100, 0, @-120, "I03/3-24-5.bmp");
+	Opaque("知佳知登⑤窓*", 0, 0, false);
+
+	wait 500;
+
+
+	Opaque("*セリフ*", 300, 0, false);
+	wait 100;
+	Opaque("画像◇透花①", 300, 0, false);
+	Opaque("画像◇二人②", 300, 0, true);
+	Delete("*セリフ*");
+	Delete("画像◇二人②");
+	Delete("画像◇透花①");
+
+	CreateBalloon("エレンセリフ◇落ち着きな", 101, 275, 26, 350, 156, "Ellipse", 210, "落ち着きなさい,<BR>別に殺すのが..目的じゃないわ,<BR>ただのゲームよ");
+	wait 300;
+
+	MoveEx("画像◇エレン④", 1300, @0, 40, false, "Dec3");
+	Opaque("画像◇エレン④", 500, 1000, false);
+	WaitAction("エレンセリフ◇*");
+
+	wait 500;
+
+	Move("知佳知登⑤窓/知佳知登", 3000, @0, @120, false);
+	Opaque("知佳知登⑤窓*", 500, 1000, false);
+
+
+	CreateBalloon("エレンセリフ◇この子", 101, 180, 290, 263, 118, "Ellipse",117, "この子達を.<BR>倒してみなさい");
+	WaitAction("エレンセリフ◇*");
+	wait 300;
+
+	CreateBalloon("エレンセリフ◇そ", 101, 120, 365, 290, 135, "Ellipse", invalid, "そうすれば..ご主人様は<BR>無事に帰してあげる");
+	WaitAction("エレンセリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川⑥", 100, 125, 315, "I03/3-24-6.bmp", "Vivide", #886644,2);
+	Opaque("画像◇津名川⑥", 0, 0, false);
+
+	wait 300;
+
+	Opaque("エレンセリフ◇落ち着きな", 200, 0, false);
+	wait 50;
+	Opaque("エレンセリフ◇この子", 200, 0, false);
+	wait 50;
+	Opaque("エレンセリフ◇そ", 200, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("津名川セリフ◇まて", 101, 430, 320, 350, 166, "Pentagon", 227, "<TYPE interval=20>まてっ！,<BR><TYPE interval=40>こんな無意味な戦いは.<BR>しなくていい！");
+	Request("津名川セリフ◇まて","BoundEnter");
+	wait 300;
+
+	MoveEx("画像◇津名川⑥", 400, 155, @0, false, "Dec4");
+	Opaque("画像◇津名川⑥", 300, 1000, false);
+	WaitAction("津名川セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇透花⑦",502, 455, 75, "I03/3-24-7.bmp", "Vivide", #886644,2);
+	Opaque("画像◇透花⑦", 0, 0, false);
+
+	CreateFrameEx("画像◇沙友⑧", 100, 50, 280, "I03/3-24-8.bmp", "Vivide", #886644,2);
+	Opaque("画像◇沙友⑧", 0, 0, false);
+
+	CreateFrameEx("画像◇エマ⑨", 100, 353, 430, "I03/3-24-9.bmp", "Vivide", #886644,2);
+	Opaque("画像◇エマ⑨", 0, 0, false);
+
+	CreateColor("black", 500, 0, 0, 800, 600, "black");
+	Opaque("black", 0, 0, false);
+
+	wait 500;
+
+	Opaque("津名川セリフ◇まて", 200, 0, false);
+	Opaque("画像◇エレン④", 300, 0, false);
+	Opaque("知佳知登⑤窓*", 300, 0, false);
+	Opaque("画像◇津名川⑥", 300, 0, false);
+
+	wait 250;
+
+	Opaque("画像◇透花⑦", 300, 1000, false);
+	Opaque("画像◇沙友⑧", 300, 1000, false);
+	Opaque("画像◇エマ⑨", 300, 1000, true);
+
+
+	CreateBalloon("透花セリフ◇どうしよう", 101, 60, 32, 296, 143, "Mist", "invalid", "<FONT size=18><TYPE interval=20>どうしよう");
+//	CreateBalloon("エマセリフ◇どうしよう", 101, 240, 140, 300, 200, "Ellipse", "invalid", "どうしよう");
+//	CreateBalloon("沙友セリフ◇どうしよう", 101, 400, 350, 300, 200, "Ellipse", "invalid", "どうしよう");
+	WaitAction("*");
+
+	WaitKey();
+
+	Delete("画像◇エレン④");
+	Delete("知佳知登⑤窓*");
+	Delete("画像◇津名川⑥");
+
+
+//
+//フラグと選択肢の先が無いので削除
+/*
+// 透花SSP------------------------------------------------------------------------------------------------------------------------------
+
+	wait 500;
+//	Opaque("透花セリフ◇どうしよう", 500, 0, false);
+
+	Opaque("black", 1000, 250, false);
+	wait 1000;
+
+	// ★SSP
+	CreateBalloonBie ( "選択◇①", 505, 160, 130, 275, 142, "RippleEllipse", invalid, 
+				"<FONT color=blue><TYPE interval=0>ご主人様を<BR>助けなきゃ");
+	CreateBalloonBie ( "選択◇②", 505, 360, 290, 280, 140, "RippleEllipse", invalid, 
+				"<FONT color=blue><TYPE interval=0>ご主人様の言うことは<BR>聞かなきゃ");
+	CreateBalloonBie ( "選択◇③", 505, 560, 190, 260, 132, "RippleEllipse", invalid, 
+				"<FONT color=blue><TYPE interval=0>エマと沙友と<BR>相談しなきゃ");
+
+	Request ("選択*", "Show");
+	Request ("選択*", "BoundEnter");
+	WaitAction("選択*");
+	Request ("選択*", "Soft");
+
+	wait 500;
+
+	Request("選択*", "KillFocus");
+	Request("選択◇②", "SetFocus");
+	wait 600;
+
+	Request("選択*", "KillFocus");
+	Request("選択◇①", "SetFocus");
+	wait 300;
+
+	Request("選択*", "KillFocus");
+	Request("選択◇②", "SetFocus");
+	wait 400;
+
+	Request("選択*", "KillFocus");
+	Request("選択◇③", "SetFocus");
+	wait 200;
+
+	Request("選択*", "KillFocus");
+	Request("選択◇②", "SetFocus");
+	wait 300;
+
+	Request("選択*", "KillFocus");
+	Request("選択◇①", "SetFocus");
+	wait 500;
+
+	// 選択
+	WaitKey();
+
+	Request("選択*", "Unselect");
+	Request("選択◇①", "Select");
+	wait 1000;
+// 終了--------------------------------------------------------------------------------------
+*/
+
+	Opaque("*セリフ*", 200, 0, false);
+	Opaque("選択*", 200, 0, false);
+	Opaque("画像*", 500, 0, true);
+
+	wait 500;
+
+
+	Delete("*");
+
+
+}
+
+

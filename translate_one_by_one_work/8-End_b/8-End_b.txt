@@ -1,0 +1,320 @@
+//白詰草話第８話スタッフロール（アクエリアム・パラダイスVer.）
+
+#base_path "../"
+
+class RollSkip
+{
+	method Main
+	{
+		CreateColor( "キャンセル", 200, 0, 0, 800, 600, black );
+		Opaque( "キャンセル", 0, 0, false );
+		WaitKey();
+		SoundVolume( BGM0, 1000, 0 );
+		Opaque( "キャンセル", 500, 1000, true );
+		SoundStop( BGM0 );
+		System( "EnableControl" );
+		scene_return;
+	}
+}
+
+
+page Main
+{
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+	
+	CreateClass( "skip", 1000, 0, 0, "RollSkip" );
+	
+	System( "DisableControl" );
+	//wait 1000;
+	
+	SoundPlayEx( BGM0, "M/BGM_35.ogg", 1000, 0, 1000, false );
+	wait 12433;
+	
+//---------------------------------------------------
+//イメージファイルロード
+	
+	CreateImage( "白詰草話", 105, 302, 267, "Sr/白詰草話.bmp" );
+	Opaque( "白詰草話", 0, 0, false );
+	
+	CreateNode( "roll", 100, 686, 600 );
+	
+	//--------スペースピクセル数
+	//セクション: 24
+	//セクションs: 12
+	//名前: 60
+	//名前s: 16
+	//スペース: 38
+	//ベース速度 1pix / 32msec.
+	
+	//シナリオ
+	CreateNode( "roll/a_node", 100, center, 0 );
+	CreateImage( "roll/a_node/原画シナリオ", 100, center, 0, "Sr/原画シナリオ.png" );	//14
+	CreateImage( "roll/a_node/大槍葦人", 100, center, 26, "Sr/大槍葦人.png" );	//48
+	CreateImage( "roll/a_node/シナリオ", 100, center, 112, "Sr/シナリオ.png" );	//13
+	CreateImage( "roll/a_node/古我望", 100, center, 137, "Sr/古我望.png" );		//51
+	//188pix
+	
+	//プログラム
+	CreateNode( "roll/b_node", 100, center, 226 );
+	CreateImage( "roll/b_node/プログラム", 100, center, 0, "Sr/プログラム.png" );	//14
+	CreateImage( "roll/b_node/アザナシ", 100, center, 26, "Sr/アザナシ.png" );		//43
+	//69pix
+	
+	//コンテ
+	CreateNode( "roll/d_node", 100, center, 333 );
+	CreateImage( "roll/d_node/絵コンテ", 100, center, 0, "Sr/絵コンテ.png" );	//14
+	CreateImage( "roll/d_node/伊藤良太", 100, center, 26, "Sr/伊藤良太.png" );	//53
+	//79pxi
+	
+	//グラフィック
+	CreateNode( "roll/e_node", 100, center, 450 );
+	CreateImage( "roll/e_node/グラフィック", 100, center, 0, "Sr/グラフィック.png" );	//14
+	CreateImage( "roll/e_node/上田夢人", 100, center, 26, "Sr/上田夢人.png" );	//54
+	CreateImage( "roll/e_node/袁藤沖人", 100, center, 96, "Sr/袁藤沖人.png" );	//49
+	CreateImage( "roll/e_node/音人", 100, center, 161, "Sr/音人.png" );		//47
+	CreateImage( "roll/e_node/近衛乙嗣", 100, center, 224, "Sr/近衛乙嗣.png" );		//49
+	CreateImage( "roll/e_node/佐々原憂樹", 100, center, 289, "Sr/佐々原憂樹.png" );		//48
+	CreateImage( "roll/e_node/塩野干支郎次", 100, center, 353, "Sr/塩野干支郎次.png" );	//54
+	CreateImage( "roll/e_node/simo氏", 100, center, 423, "Sr/simo氏.png" );		//45
+	CreateImage( "roll/e_node/ともたま", 100, center, 484, "Sr/ともたま.png" );		//48
+	CreateImage( "roll/e_node/邑澤広士", 100, center, 548, "Sr/邑澤広士.png" );		//51
+	CreateImage( "roll/e_node/八樹隼一郎", 100, center, 615, "Sr/八樹隼一郎.png" );		//51
+	//666pix
+	
+	//メカニックデザイン
+	CreateNode( "roll/g_node", 100, center, 1154 );
+	CreateImage( "roll/g_node/メカニック", 100, center, 0, "Sr/メカニックデザイン.png" );	//14
+	CreateImage( "roll/g_node/CHOCO", 100, center, 26, "Sr/CHOCO.png" );	//45
+	CreateImage( "roll/g_node/SHあRP", 100, center, 83, "Sr/SHあRP.png" );	//48
+	//131pix
+	
+	//背景
+	CreateNode( "roll/h_node", 100, center, 1323 );
+	CreateImage( "roll/h_node/背景", 100, center, 0, "Sr/背景.png" );		//14
+	CreateImage( "roll/h_node/草薙", 100, center, 26, "Sr/草薙.png" );		//90
+	//116pix
+	
+	//音楽
+	CreateNode( "roll/i_node", 100, center, 1477 );
+	CreateImage( "roll/i_node/ミュージック", 100, center, 0,  "Sr/ミュージック.png" );		//13
+	CreateImage( "roll/i_node/yan", 100, center, 25, "Sr/yan.png" );		//42
+	CreateImage( "roll/i_node/ヨーグルト", 100, center, 83, "Sr/ヨーグルト.png" );	//45
+	CreateImage( "roll/i_node/op_ed_theme", 100, center, 166, "Sr/op_ed_theme.png" );	//34
+	CreateImage( "roll/i_node/reset", 100, center, 212, "Sr/reset.png" );		//41
+	//253pix
+	
+	//サウンドエフェクト
+	CreateNode( "roll/j_node", 100, center, 1768 );
+	CreateImage( "roll/j_node/サウンドエフェクト", 100, center, 0, "Sr/サウンドエフェクト.png" );	//13
+	CreateImage( "roll/j_node/桜井一聖", 100, center, 25, "Sr/桜井一聖.png" );		//50
+	//75pix
+	
+	//スクリプト
+	CreateNode( "roll/k_node", 100, center, 1881 );
+	CreateImage( "roll/k_node/スクリプト", 100, center, 0, "Sr/スクリプト.png" );	//14
+	CreateImage( "roll/k_node/アザナシ", 100, center, 26, "Sr/アザナシ.png" );		//43
+	CreateImage( "roll/k_node/九重九十九", 100, center, 85, "Sr/九重九十九.png" );	//49
+	//134pix
+	
+	//広報・営業
+	CreateNode( "roll/l_node", 100, center, 2053 );
+	CreateImage( "roll/l_node/広報営業", 100, center, 0, "Sr/広報営業.png" );	//13
+	CreateImage( "roll/l_node/浅野健司", 100, center, 25, "Sr/浅野健司.png" );	//48
+	CreateImage( "roll/l_node/吉本聖", 100, center, 89, "Sr/吉本聖.png" );	//50
+	//139pix
+	
+	//制作・監督
+	CreateNode( "roll/z_node", 100, center, 2230 );
+	CreateImage( "roll/z_node/製作", 100, center, 0, "Sr/製作.png" );		//14
+	CreateImage( "roll/z_node/littlewitch", 100, center, 26, "Sr/littlewitch.png" );	//23
+	CreateImage( "roll/z_node/監督", 100, center, 92, "Sr/監督.png" );		//14
+	CreateImage( "roll/z_node/大槍葦人", 100, center, 118, "Sr/大槍葦人.png" );		//48
+	//166pix
+	
+	CreateClass( "スライド", 50, 0, 0, "Slide" );
+	
+	CreateNode( "次回予告", 100, center, middle );
+	CreateImage( "次回予告/Image", 100, center, middle, "Sr/水族館.bmp" );
+	Opaque( "次回予告", 0, 0, false );
+	Zoom( "次回予告", 0, 1100, false );
+	
+	Draw();
+	
+//---------------------------------------------------
+//スタッフロールスタート
+	
+	Opaque( "白詰草話", 200, 1000, false );
+	
+	wait 5000;
+	
+	Opaque( "白詰草話", 1000, 0, false );	
+	
+	wait 1464;
+	
+	//スライドショー開始
+	Request( "スライド", "Show" );
+	
+	//スタッフロール開始
+	Move( "roll", 94000, @0, -2396, true);
+	
+	wait 4000;
+	
+	Opaque( "次回予告", 0, 50, false );
+	ZoomEx( "次回予告", 500, 1000, 1000, false, Acc4 );
+	Opaque( "次回予告", 1000, 1000, false );
+	
+	wait 5000;
+	
+	Opaque( "次回予告", 1000, 0, true );
+	
+	wait 300;
+	
+	System( "EnableControl" );
+	
+	SoundStop( BGM0 );
+	Delete( "*" );
+}
+
+
+
+//===================================================
+//スライドショー
+class Slide
+{
+	method Main
+	{
+		CreateColor( "黒", 75, 0, 0, 800, 600, black );
+	}
+	
+	
+	method Show
+	{
+		//左
+		CreateImage( "画像", 50, 0, 0, "Sr/slide_08_01.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @-69, @0, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//上
+		CreateImage( "画像", 50, 110, 230, "Sr/slide_08_02.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @0, @-69, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//右
+		CreateImage( "画像", 50, 50, 140, "Sr/slide_08_03.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @69, @0, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//左
+		CreateImage( "画像", 50, 70, 150, "Sr/slide_08_11.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @-69, @0, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//右
+		CreateImage( "画像", 50, -69, 51, "Sr/slide_08_08.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @69, @0, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//上
+		CreateImage( "画像", 50, 70, 0, "Sr/slide_08_10.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @0, @-69, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//左
+		CreateImage( "画像", 50, 60, 50, "Sr/slide_08_06.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @-69, @0, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//下
+		CreateImage( "画像", 50, 0, 30, "Sr/slide_08_04.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @0, @69, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//右
+		CreateImage( "画像", 50, 190, 0, "Sr/slide_08_09.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @69, @0, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//上
+		CreateImage( "画像", 50, 0, 91, "Sr/slide_08_07.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @0, @-69, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//左
+		CreateImage( "画像", 50, 0, 0, "Sr/slide_08_05.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @-69, @0, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//右
+		CreateImage( "画像", 50, 0, 40, "Sr/slide_08_12.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @69, @0, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+		
+		wait 250;
+		
+		//下
+		CreateImage( "画像", 50, 170, -69, "Sr/slide_08_13.bmp" );
+		Opaque( "黒", 900, 0, false );
+		Move( "画像", 6900, @0, @69, false );
+		wait 6000;
+		Opaque( "黒", 900, 1000, true );
+		Delete( "画像" );
+	}
+}

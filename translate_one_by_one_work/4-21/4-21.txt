@@ -1,0 +1,175 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// ２１．津名川が書店に行き、倉巳と筒井に会う
+
+	SetBaseTextInterval( 60 );
+	CreateColor( "背", -20, 0, 0, 800, 600, "white" );
+
+// 背景指定
+
+	CreateImage("背景", -10, 0, 0, "B/tutui2.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+// １段落準備
+
+	//BGM追加
+	SoundPlayEx( BGM0, "M/BGM_11.ogg", 950, 0, 1000, true );
+
+	wait 1000;
+
+	CreateFrame( "筒井", 100, 300, 0, "I04/4-21-1.bmp" );
+	Opaque("筒井", 0, 0, false);
+	Opaque("筒井", 500, 1000, false);
+	
+	wait 500;
+
+	CreateFrame( "倉巳", 100, 560, 280, "I04/4-21-2.bmp" );
+	Opaque("倉巳", 0, 0, false);
+	Opaque("倉巳", 500, 1000, false);
+	
+	CreateBalloon( "筒井セリフ◇ああ", 101, 480, 10, 200, 150, "FlickerEllipse", 220, 
+	"ああ　..こちら..<BR>倉巳君" );
+	WaitAction("*");
+
+	wait 500;
+
+	CreateFrame( "津名川", 100, 80, 320, "I04/4-21-3.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+
+	CreateBalloon( "筒井セリフ◇こっち", 101, 125, 75, 200, 150, "FlickerEllipse", invalid, 
+	"こっちは<BR>津名川君" );
+	WaitAction("*");
+
+	wait 700;
+
+	CreateBalloon( "倉巳セリフ◇あ", 101, 310, 290, 250, 110, "Ellipse", 340, 
+	"あ　..これはどうも" );
+	WaitAction("*");
+
+	wait 700;
+
+	CreateBalloon( "津名川セリフ◇あ", 101, 300, 400, 200, 110, "PolyRect", 200, 
+	"あ　,どうも" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*ああ", 300, 0, false );
+	wait 50;
+	Opaque( "*こっち", 300, 0, false );
+	wait 50;
+	Opaque( "倉巳セリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "津名川セリフ*", 300, 0, true );
+
+	Delete( "*セリフ*" );
+
+	MoveEx( "筒井", 2500, 60, 0, false ,"Dec2" );
+
+
+
+	wait 500;
+
+	CreateBalloon( "筒井セリフ◇倉巳君", 101, 250, 10, 300, 150, "FlickerEllipse", invalid, 
+	"倉巳君はここ数日..<BR>ここに通って来てるんだ" );
+	WaitAction( "*" );
+
+	wait 900;
+
+	CreateBalloon( "筒井セリフ◇すっかり", 101, 330, 115, 260, 110, "FlickerEllipse", invalid, 
+	"すっかりお得意様だよ" );
+	WaitAction( "*" );
+	
+	wait 1400;
+
+	Opaque("*倉巳君", 300, 0, false);
+	wait 50;
+	Opaque("*すっかり", 300, 0, true);
+
+	Move( "筒井", 2000, @0, @-300, false );
+
+	Move( "津名川", 2000, @0, 60, false );
+	Move( "倉巳", 2000, @0, 60, false );
+
+	WaitAction( "*" );
+	wait 500;
+
+	CreateBalloon( "倉巳セリフ◇はは", 101, 300, 10, 250, 140, "Ellipse", 340, 
+	"はは　..津名川さんは<BR>このご近所で？" );
+	WaitAction("*");
+
+	wait 400;
+
+
+	CreateBalloon( "津名川セリフ◇んー", 101, 245, 215, 250, 120, "PolyRect", 140, 
+	"いいえ　..近所では<BR>ないんですが" );
+	WaitAction("*");
+
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇新宿", 101, 315, 293, 320, 140, "PolyRect", invalid, 
+	"まあ　..実際歩いてみれば<BR>新宿なんてそれほど大きい<BR>町ではありませんから" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "倉巳セリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "*んー", 300, 0, false );
+	wait 50;
+	Opaque("*新宿", 300, 0, true);
+
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "倉巳セリフ◇なるほど", 101, 280, 30, 300, 160, "Ellipse", 330, 
+	"なるほど,..<BR>僕も近々この辺りに<BR>引っ越そうかと思って" );
+	WaitAction("*");
+
+	wait 900;
+
+
+	//カット
+	//CreateFrame( "握手", 100, 200, 340, "I04/4-21-192d.bmp" );
+	//Opaque("握手", 0, 0, false);
+	//Opaque("握手", 500, 1000, false);
+
+	CreateBalloon( "倉巳セリフ◇会った", 101, 382, 225, 300, 140, "Ellipse", invalid, 
+	"また　.会った時には.<BR>よろしくお願いします" );
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇こちらこそ", 101, 185, 318, 220, 130, "PolyRect", 110, 
+	"こちらこそよろしく" );
+	WaitAction("*");
+
+	wait 500;
+	
+	CreateColor( "黒", -20, 0, 0, 800, 600, "black" );
+	WaitKey();
+
+	wait 200;
+
+	Opaque("*セリフ◇*", 300, 0, false);
+	Opaque("倉巳", 300, 0, false);
+	Opaque("津名川", 300, 0, true);
+	Opaque("背景", 2000, 0, false);
+	
+	
+	SoundVolume( BGM0, 2000, 400);
+	wait 2000;
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

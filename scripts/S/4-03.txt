@@ -1,0 +1,282 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "色", -10, 0, 0, 800, 600, black );
+
+	// ３．グラハムと品藤。
+
+// 背景指定
+
+	CreateImage("背景", 10, 0, 0, "B/head.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+// １段落準備
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_24.ogg", 950, 0, 1000, true );
+
+	wait 2500;
+	
+	CreateWindow( "パン窓", 100, 540, 0, 240, 600, false );
+	CreateImage( "パン窓/品藤", 100, 520, -123, "I04/4-3-1.bmp" );
+	CreateOutline( "パン枠", 100, 540, 0, 240, 600 );
+	
+	Opaque( "パン窓/*", 0, 0, false);
+	Opaque( "パン窓/*", 1000, 1000, false);
+	
+	wait 100;
+	Move( "パン窓/品藤", 8000, @0, 0, false );
+	
+	wait 500;
+	
+	CreateFrame( "グラハム", 90, 0, 40, "I04/cmp_2-3-1.bmp" );
+	Opaque( "グラハム", 0, 0, false );
+	Opaque( "グラハム", 1000, 1000, true );
+	
+	CreateBalloon( "品藤セリフ◇弱り", 101, 396, 245, 245, 115, "Ellipse", invalid, "真人疼" );
+	wait 2000;
+
+	CreateBalloon("グラハムセリフ◇エレン", 101, 50, 266, 259, 135, "PolyRect", 50, "艾家……<BR>真敢干" );
+
+	wait 2500;
+
+/*
+	//CreateNode( "パン窓", 100, 300, 160 );
+	//CreateOutline( "パン窓/枠", 0, 0, 0, 480, 240 );
+	//CreateWindow( "パン窓/窓", 0, 0, 0, 480, 240, false );
+	//CreateImage( "パン窓/窓/グラハムと品藤", 0, -210, 0, "I04/4-03-21d.bmp" );
+	//Opaque("パン窓/窓/グラハムと品藤", 0, 0, false);
+	//Opaque("パン窓/窓/グラハムと品藤", 500, 1000, false);
+*/
+	//CreateWindow( "窓", 100, 300, 160, 480, 240, false );
+	//CreateImage( "窓/グラハムと品藤", 0, 100, 160, "I04/4-03-21d.bmp" );
+	//CreateOutline( "枠", 100, 300, 160, 480, 240 );
+	//Opaque("窓/グラハムと品藤", 0, 0, false);
+	//Opaque("窓/グラハムと品藤", 500, 1000, false);
+
+	CreateBalloon("品藤セリフ◇･･････", 101, 460, 342, 200, 100, "Ellipse", invalid, "<TYPE interval=30>……");
+	WaitAction("*");
+
+//Move( "パン窓", 3000, @-200, @0, false );
+	Move( "窓", 3000, @-200, @0, false );
+	Move( "枠", 3000, @-200, @0, false );
+	
+	wait 500;
+
+//WaitMove( "パン窓" );
+	WaitMove( "窓" );
+
+	wait 500;
+
+	CreateBalloon("グラハムセリフ◇津名川", 101, 162, 380, 250, 100, "PolyRect", invalid, "津名川那？");
+	WaitAction("*");
+	
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*弱り", 300, 0, false );
+	wait 150;
+	Opaque( "*エレン", 300, 0, false );
+	wait 150;
+	Opaque( "*･･････", 300, 0, false );
+	wait 150;
+	Opaque( "*津名川", 300, 0, true );
+	Opaque( "グラハム", 300, 0, true );
+	
+	Delete("グラハム");
+	Delete("*セリフ*");
+
+	wait 800;
+
+	CreateBalloon("品藤セリフ◇特に", 101, 80, 30, 320, 150, "Ellipse", invalid, 
+	"那没提出什特的要求，<BR>看来没什大");
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon("品藤セリフ２◇定期", 101, 270, 115, 250, 140, "Ellipse", invalid, 
+	"定期也<BR>和往常一");
+	WaitAction("*");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	
+	Opaque("*特に", 300, 0, false);
+	wait 150;
+	Opaque("*定期", 300, 0, true);
+	
+	Delete("*セリフ*");
+	
+	CreateFrame( "グラハム", 90, 60, 280, "I04/4-3-2.bmp" );
+	Opaque( "グラハム", 0, 0, false );
+	Opaque( "グラハム", 1000, 1000, true );
+	
+	CreateBalloon("グラハムセリフ◇独断", 101, 35, 20, 300, 120, "PolyRect", invalid, 
+	"是……回来，<BR>也太独断行了" );
+	WaitAction("*");
+	
+	wait 700;
+	
+	CreateBalloon( "グラハムセリフ２◇もう少し", 101, 155, 85, 300, 140, "PolyRect", invalid, 
+	"我本以<BR>是个更明点的女人");
+	WaitAction("*");
+
+	wait 1600;
+
+	CreateBalloon( "グラハムセリフ◇前の", 101, 5, 170, 340, 150, "PolyRect", invalid, 
+	"前一次事件的善后工作<BR>都没理完，<BR>那股往上爬的野心直病" );
+	WaitAction("*");
+	
+	wait 1000;
+		
+	CreateBalloon("品藤セリフ◇ジャッジが", 101, 340, 240, 300, 130, "Ellipse", 60, "很定");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*独断", 300, 0, false );
+	wait 150;
+	Opaque( "*もう少し", 300, 0, false );
+	wait 150;
+	Opaque("*前の", 300, 0, false);
+	wait 150;
+	Opaque("*ジャッジが", 300, 0, true);
+	
+	Delete( "*セリフ*" );
+	
+//	Delete( "パン窓" );
+
+
+	CreateBalloon("品藤セリフ◇彼女は", 101, 280, 10, 300, 150, "Ellipse", 310, 
+	"竟在古痕之中<BR>也是特殊人物");
+	WaitAction("*");
+
+	wait 1000;
+
+	CreateBalloon("グラハムセリフ◇そうだ", 101, 25, 100, 300, 160, "PolyRect", 280, 
+	"没，得。<BR>怎？如果是的会怎做……<BR>里美");
+	WaitAction("*");
+
+	wait 1000;
+	
+	CreateBalloon( "品藤セリフ◇知らない", 101, 295, 170, 300, 150, "Ellipse", invalid, 
+	"<TYPE interval=30>……</TYPE>就装作<BR>不知道" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*そうだ", 300, 0, false );
+	wait 150;
+	Opaque( "*どうする", 300, 0, false );
+	wait 150;
+	Opaque( "*彼女は", 300, 0, false );
+	wait 150;
+	Opaque("*知らない", 300, 0, true);
+		
+	Delete( "*セリフ*" );
+	
+	wait 700;
+
+	CreateBalloon( "グラハムセリフ◇ふふ", 101, 40, 100, 300, 150, "PolyRect", invalid, 
+	"呵呵……品藤……<BR>真是很日本式的<BR>思方式" );
+	WaitAction("*");
+
+	wait 1000;
+
+	CreateBalloon( "品藤セリフ◇そうですか", 101, 355, 200, 220, 110, "Ellipse", invalid, "是？" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque("*ふふ", 300, 0, false);
+	wait 150;
+	Opaque("*そうですか", 300, 0, true);
+	
+	Opaque( "パン*", 300, 0, false );
+	Opaque( "パン窓/品藤", 300, 0, false );
+	Opaque( "*品藤*", 300, 0, false );
+	Opaque( "グラハム", 300, 0, true );
+	
+	Delete("パン*");
+	Delete( "品藤" );
+	Delete( "グラハム" );
+
+
+	CreateFrame( "グラハム", 101, 80, 0, "I04/4-3-3.bmp" );
+	Opaque("グラハム", 0, 0, false);
+	Opaque("グラハム", 500, 1000, false);
+	
+	wait 500;
+
+	CreateBalloon("グラハムセリフ◇いや", 101, 330, 5, 220, 120, "PolyRect", invalid, 
+	"不……不……<BR>也是<TYPE interval=30>……");
+	WaitAction("*");
+
+	wait 1300;
+
+	CreateBalloon("グラハムセリフ◇悪く", 101, 270, 90, 280, 120, "PolyRect", invalid, 
+	"或<BR>也不是个坏主意");
+	WaitAction("*");
+
+	wait 700;
+
+	CreateFrame( "品藤", 101, 380, 320, "I04/cmp_2-3-6.bmp" );
+	Opaque("品藤", 0, 0, false);
+	Opaque("品藤", 500, 1000, false);
+	
+	CreateBalloon("品藤セリフ◇貸しに", 101, 510, 145, 330, 120, "Ellipse", invalid, 
+	"就当个人情" );
+
+	wait 2200;
+
+	CreateBalloon( "品藤セリフ２◇いずれ", 101, 340, 195, 300, 160, "Ellipse", invalid, 
+	"反正……<BR>也不是靠武力<BR>就能制得住的？");
+	WaitAction("*");
+
+	WaitMove( "グラハム" );
+	wait 1200;
+
+	CreateBalloon("グラハムセリフ◇まったく", 101, 5, 380, 230, 110, "PolyRect", invalid, "得也是，<BR>不……");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 400;
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("品藤", 500, 0, false);
+	Opaque("グラハム", 500, 0,true);
+
+	SoundVolume( BGM0, 2000, 400);
+	wait 500;
+	SoundStop( BGM0 );
+	
+	CreateColor( "背景黒", 200, 0, 0, 800, 600, black );
+	DrawEffect( "背景黒", 2000, "CurtainUp", 1000, 0 );
+	
+	WaitEffect( "背景黒" );
+	Draw();
+	
+	wait 500;
+
+	Delete( "*" );
+}

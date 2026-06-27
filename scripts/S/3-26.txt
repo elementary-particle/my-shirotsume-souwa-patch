@@ -1,0 +1,306 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+
+	// 26.あくる日
+	CreateColor("back", -10, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 65 );
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/living1.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 1000, 1000, false);
+
+	CreateFrameEx("画像◇背景①", 100, 0, 20, "I03/3-26-1.bmp", "Shadow", #000000, 6);
+	Opaque("画像◇背景①", 0, 0, false);
+
+	CreateFrameEx("画像◇沙友②", 100, 400, 130, "I03/3-26-2.bmp", "Fade", #886644, 6);
+	Opaque("画像◇沙友②", 0, 0, false);
+
+
+	CreateFrameEx("画像◇津名川③", 100, 0, 380, "I03/3-26-3.bmp", "Fade", #886644, 6);
+	Opaque("画像◇津名川③", 0, 0, false);
+
+	wait 1000;
+
+	Opaque("画像◇背景①", 500, 1000, false);
+	MoveEx("画像◇背景①", 2500, @80, @0, true, "Dec2");
+	Opaque("画像◇背景①", 500, 0, false);
+
+	CreateBalloon("セリフ◇せ", 101, 190, 200, 330, 215, "Cloud", 20, "<TYPE interval=80><FONT size='18' face='ＭＳ ゴシック'>老～～！<BR>我写了日～<BR>哦！");
+	Request("セリフ◇せ","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇沙友②", 300, 1000, false);
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇ん", 101, 375, 420, 270, 133, "PolyRect", 180, "？…… <BR>是昨天那件事？");
+	wait 300;
+
+	Opaque("画像◇津名川③", 500, 1000, false);
+	WaitAction("セ*");
+	wait 400;
+
+	WaitKey();
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_17.ogg", 600, 0, 1000, true);
+	SoundVolume( BGM0, 6000, 950 );
+
+
+	CreateColor("黒", 110, 0, 0, 800, 600, "black");
+	Opaque("黒", 0, 0, false);
+
+	CreateFrameEx("画像◇背景④", 110, 50, 50, "I03/3-26-4.bmp", "Vivide", #ffffff, 4);
+	Opaque("画像◇背景④", 0, 0, false);
+
+	wait 400;
+
+
+	Opaque("セリフ◇せ", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇ん", 200, 0, true);
+	Opaque("画像◇津名川③", 500, 0, false);
+	Opaque("画像◇沙友②", 500, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	Opaque("黒", 1500, 500, false);
+	DrawEffect("黒", 1500, "CurtainUp", 1000, 0);
+	wait 1800;
+
+	Opaque("画像◇背景④", 1000, 1000, true);
+	wait 1000;
+
+	CreateBalloon("セリフ◇おお", 111, 235, 0, 295, 143, "RoundRect", "invalid", "<FONT face='ＭＳ ゴシック'>去了大房子的<BR>……泳池");
+	Request("セリフ◇おお","ExpandEnter");
+	WaitAction("セ*");
+	wait 500;
+
+	CreateBalloon("セリフ◇ああ", 111, 465, 80, 295, 143, "RoundRect", "invalid", "<FONT face='ＭＳ ゴシック'>玩了好多<BR>……游了泳");
+	Request("セリフ◇ああ","ExpandEnter");
+	WaitAction("セ*");
+	wait 600;
+
+	CreateBalloon("セリフ◇せん", 111, 157, 377, 325, 165, "RoundRect", "invalid", "<FONT face='ＭＳ ゴシック'>因老被抓住了<BR>……所以努力救了他");
+	Request("セリフ◇せん","ExpandEnter");
+	WaitAction("セ*");
+	wait 600;
+
+	CreateBalloon("セリフ◇おも", 111, 393, 470, 223, 130, "RoundRect", "invalid", "<FONT face='ＭＳ ゴシック'>可有趣了");
+	Request("セリフ◇おも","ExpandEnter");
+	WaitAction("セ*");
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川⑤", 100, 400, 40, "I03/3-26-5.bmp", "Fade", #ffffff, 6);
+	Opaque("画像◇津名川⑤", 0, 0, false);
+
+	wait 400;
+
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像◇背景④", 300, 0, true);
+	wait 200;
+	DrawEffect("黒", 1500, "CurtainDown", 0, 1000);
+	Opaque("黒", 1500, 0, true);
+	Delete("*セ*");
+	Delete("黒");
+	Delete("画像◇背景④");
+	wait 100;
+
+
+	CreateBalloon("セリフ◇あんな", 101, 255, 243, 295, 143, "FlickerRect", invalid, "那程度只是着玩<TYPE interval=45>……");
+	wait 300;
+
+	MoveEx("画像◇津名川⑤", 800, @0, @40, false, "Dec2");
+	Opaque("画像◇津名川⑤", 300, 1000, false);                
+	WaitAction("セ*");
+
+	WaitKey();
+
+
+	CreateFrameEx("画像◇三人⑥" ,100, 0, 200, "I03/3-26-6.bmp", "Fade", #886644, 8);
+	Opaque("画像◇三人⑥", 0, 0, false);
+
+	wait 400;
+
+	Opaque("セリフ◇あんな", 300, 0, false);
+	MoveEx("画像◇津名川⑤", 1000, @0, @20, false, "Dec2");
+	Opaque("画像◇津名川⑤", 500, 0, true);
+	Delete("セ*");
+	Delete("画像◇津名川⑤");
+
+	wait 500;
+
+	Opaque("画像◇三人⑥", 500, 1000, false);
+
+
+	CreateBalloon("セリフ◇沙友", 101, 135, 22, 295, 143, "PolyRect", "invalid", "<TYPE interval=45>……</TYPE>沙友<BR>画画真害");
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇え", 101, 380, 115, 240, 125, "Dumpling", 240, "");
+	WaitAction("セ*");
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇沙友", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇え", 300, 0, true);
+	Delete("セ*");
+	wait 200;
+
+
+	CreateBalloon("セリフ◇傷", 101, 30, 100, 275, 130, "Ellipse", 270, "没有留下……<BR>真是太好了");
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇昨日", 101, 20, 370, 295, 135, "Dumpling", "invalid", "昨天的那些孩子<BR>……没事？");
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇け", 101, 150, 455, 280, 130, "Dumpling", "invalid", "昨天可能<BR>下手挺重的");
+	WaitAction("セ*");
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇傷", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇昨日", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇け", 300, 0, true);
+	Delete("セ*");
+	wait 200;	
+
+	CreateBalloon("セリフ◇私", 101, 540, 213, 285, 140, "Dumpling", 260, "我可是完全<BR>没有手下留情哦～");
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇あの", 101, 240, 385, 295, 135, "Ellipse", 0, "那些孩子<BR>不定<BR>手下留情了");
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇でも", 101, 343, 475, 295, 132, "Dumpling", "invalid", "不<BR>比起斗<BR>更像是打架");
+	WaitAction("セ*");
+	wait 400;
+
+ 	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇私", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇あの", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇でも", 300, 0, true);
+	Delete("セ*");
+	wait 200;	
+
+	CreateBalloon("セリフ◇お前", 101, 280,30, 290, 140, "PolyRect", "invalid", "<TYPE interval=45>……</TYPE>居然<BR>有余力？");
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇余裕は", 101, 10, 85, 325, 135, "Dumpling", 270, "余力什的……<BR>完全没有<TYPE interval=45>……</TYPE>");
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇なんか", 101, 160, 353, 297, 140, "Dumpling", 110, "得<BR>和机器人……<BR>感完全不一");
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇殺す", 101, 40, 440, 310, 143, "Dumpling", "invalid", "好像并不是真的<BR>想主人……");
+	WaitAction("セ*");
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇お前", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇余裕は", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇なんか", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇殺す", 300, 0, true);
+	Delete("セ*");
+	wait 200;	
+
+
+	CreateBalloon("セリフ◇面白", 101, 550, 166, 255, 163, "Ellipse", 270, "有点……<BR>挺有趣的");
+	WaitAction("セ*");
+	wait 300;
+
+
+	CreateBalloon("セリフ◇おもしろ", 101, 135, 22, 295, 143, "Cloud", 275, "<TYPE interval=80><FONT size='18' face='ＭＳ ゴシック'>好～玩");
+	WaitAction("セ*");
+	wait 400;
+
+	CreateBalloon("セリフ◇そんな", 101, 370, 470, 252, 137, "PolyRect", "invalid", "原来是回事<BR>真害");
+	WaitAction("セ*");
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇面白", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇おもしろ", 300, 0, false);
+	wait 50;
+	Opaque("セリフ◇そんな", 300, 0, true);
+	Delete("セ*");
+	wait 200;	
+
+
+	CreateBalloon("セリフ◇ま", 101, 440, 22, 320, 143, "PolyRect", "invalid", "嘛……<BR>大概只是我自己子太死板了<TYPE interval=45>……</TYPE>");
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇ぷ", 101, 195, 70, 315, 170, "Cloud", 275, "<FONT size='16' face='ＭＳ ゴシック'>～想去游泳池！");
+	WaitAction("セ*");
+	wait 400;
+
+
+	CreateBalloon("セリフ◇また", 101, 535, 163, 260, 132, "PolyRect", "invalid", "<TYPE interval=45>……<TYPE interval=60>下次");
+	WaitAction("セ*");
+
+
+	wait 300;
+
+	WaitKey();
+
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("*", 1000, 0, false);
+
+	wait 2000;
+
+
+	Delete("*");
+
+
+}
+
+

@@ -1,0 +1,82 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// １３．サナトリウム、シロツメクサ墓地。（３人と来る）
+	CreateColor( "back", -20, 0, 0, 800, 600, "white" );
+ 	SetBaseTextInterval( 60 );
+
+
+	// 背景
+//	CreateImage("背景", -10, 0, 0, "B/cemetery.bmp");
+//	Opaque("背景", 0, 0, false);
+//	Opaque("背景", 1000, 1000, false);
+
+	CreateWindow("背景①窓", 100, 80, 140, 340,200, true);
+	CreateOutlineEx("背景①窓枠", 100, 80, 140, 340, 200, "Fade", gray, 10);
+	CreateImage("背景①窓/背景", 100, 0, 0, "I07/7-13-1.bmp");
+	Opaque("背景①窓*", 0, 0, false);
+
+	wait 1000;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/門扉開ける.wav", 1000, 0, 600, false );
+
+
+	Opaque("背景①窓*", 1000, 1000, true);
+
+
+	CreateBalloon( "透花セリフ◇いい", 101, 315, 325, 240, 110, "Dumpling", invalid, "いいんですか？" );
+	WaitAction("*セ*");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇エマ④", 100, -10, 310, "I07/7-13-4.bmp", "Fade", gray,8);
+	Opaque("画像◇エマ④", 0, 0, false);
+
+	CreateFrameEx("画像◇沙友⑤", 100, 512, 380, "I07/7-13-5.bmp", "Fade", gray,8);
+	Opaque("画像◇沙友⑤", 0, 0, false);
+
+	wait 400;
+
+	Opaque("透花セリフ◇いい", 500, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon( "津名川セリフ◇いいんだ", 101, 350, 93, 230, 115, "PolyRect", invalid, "いいんだ" );
+	WaitAction("津名川セリフ◇いいんだ");
+
+	wait 600;
+
+	CreateBalloon( "エマセリフ◇なんだか", 101, 160, 230, 310, 142, "Dumpling", 250, 
+	"なんだか..悪いことしてる<BR>みたいでドキドキするね" );
+	wait 300;
+
+	Opaque("画像◇エマ④", 300, 1000, false);
+	WaitAction("エマセリフ◇なんだか");
+
+	wait 300;
+
+	CreateBalloon( "沙友セリフ◇ぁは～", 101, 380, 367, 175, 110, "Dumpling", 310, "ぁは～" );
+	wait 300;
+
+	Opaque("画像◇沙友⑤", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("*窓*", 500, 0, false);
+	Opaque("画像◇*", 500, 0, true);
+
+	wait 1000;
+
+	Delete("*");
+}

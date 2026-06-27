@@ -1,0 +1,682 @@
+// 2-3. 津名川のエクストラについてグラハムと品藤
+
+#base_path "../"
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：グラハムの部屋
+	CreateImage( "背景", -10, 0, 0, "B/head.bmp" );
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 1000, 1000, false);
+	
+	
+//センター、所長室、机の上のエクストラの写真。
+//グラハムはユーザーに見えない一枚の写真を見ている。中身が抜き取られた写真立て(ステラ)。
+//ＢＡＢＥＬの計画書が机の上に載っている。研究所の再建計画。
+	
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_18.ogg", 1000, 0, 1000, true );
+	
+//---------------------------------------------------
+//コンテ1-1,2
+	
+	wait 1000;
+	
+	CreateFrame( "グラハム", 100, 30, 50, "I02/2-03-1.bmp" );
+	Opaque( "グラハム", 0, 0, true );
+	
+	CreateWindow( "パン窓", 100, 540, 320, 180, 240, true );
+	CreateImage( "パン窓/写真立て", 100, -180, 0, "I02/2-03-2.bmp" );
+	CreateOutline( "パン枠", 100, 540, 320, 180, 240 );
+	Opaque( "パン*", 0, 0, true );
+	
+	Opaque( "グラハム", 500, 1000, true );
+	Opaque( "パン*", 800, 1000, true );
+	
+	wait 200;
+	
+	Move( "パン窓/写真立て", 4000, @180, @-30, false );
+	
+	wait 2000;
+	
+	//SE: 机をトントン
+	SoundPlayEx( SE0, "K/tonton.wav", 1000, 300, 1000, false );
+	
+	WaitMove( "*" );
+	
+	wait 1500;
+	
+	Opaque( "パン*", 1000, 0, false );
+	Opaque( "パン窓/写真立て", 1000, 0, false );
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	CreateBalloon( "グラハムセリフ◇そうだな", 101, 50, 280, 280, 170, "PolyRect", 80, 
+		"<TYPE interval=30>･･････</TYPE>そうだな...<BR>特に問題はない,.<BR>このまま進めてくれ" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "グラハムセリフ◇この事件", 101, 180, 400, 320, 170, "PolyRect", invalid, 
+		"この事件<TYPE interval=40>･･････</TYPE>,<BR>図らずも実戦テストに<BR>なってしまったが<TYPE interval=40>･･････");
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	
+	CreateBalloon( "グラハムセリフ◇どう思う", 101, 450, 280, 260, 160, "PolyRect", invalid, 
+		"どう思う？,.<BR>もとより.性能の<BR>問題ではないが" );
+	WaitEffect( "*" );
+
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	Opaque( "*そうだな", 300, 0, false );
+	wait 50;
+	Opaque( "*この事件", 300, 0, false );
+	wait 50;
+	Opaque( "*どう思う", 300, 0, true );
+	
+	Delete( "グラハムセリフ*" );
+	Delete( "パン*" );
+	
+	CreateWindow( "パン窓", 100, 520, 0, 240, 600, true );
+	CreateImage( "パン窓/品藤", 100, 0, -188, "I02/2-03-3.bmp" );
+	CreateOutlineEx( "パン窓枠", 100, 520, 0, 240, 600, "Fade", black, 16 );
+	Opaque( "パン窓*", 0, 0, true );
+	
+	
+	CreateBalloon( "品藤セリフ◇素晴らしい", 101, 530, 30, 250, 150, "Ellipse", invalid, 
+		"素晴らしい成果<BR>だと思います" );
+	WaitEffect( "*" );
+	
+	wait 900;
+	
+	Opaque( "パン窓*", 1200, 1000, false );
+	Move( "パン窓/品藤", 17000, @0, 0, false );
+	
+	wait 1000;
+	
+	Opaque( "*素晴らしい", 500, 0, true );
+	
+	wait 1200;
+	
+	CreateBalloon( "品藤セリフ◇しかし", 101, 300, 330, 300, 150, "Ellipse", invalid, 
+		"もう少し地味ですと<BR>なおよかったのですが" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "品藤セリフ◇私には", 101, 370, 430, 350, 150, "Ellipse", invalid, 
+		"情報部としては<BR>やっかいな仕事が増えました" );
+	WaitEffect( "*" );
+	
+	wait 1300;
+	
+	CreateBalloon( "グラハムセリフ◇そうだな", 101, 30, 250, 250, 145, "PolyRect", 70, "そうだな,<BR>少々目立ちすぎた" );
+	
+	wait 400;
+	
+	Opaque( "*しかし", 400, 0, true );
+	Opaque( "*私には", 400, 0, false );
+	
+	WaitEffect( "*" );
+	
+	wait 500;
+	Delete( "品藤セリフ*" );
+	
+	CreateBalloon( "グラハムセリフ◇軍の", 101, 220, 280, 300, 150, "PolyRect", invalid, 
+		"<TYPE interval=30>･･････</TYPE>軍の連中は何とか<BR>はぐらかせたが" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	
+	CreateBalloon( "グラハムセリフ◇一番", 101, 80, 410, 320, 135, "PolyRect", invalid, "一番反応しているのは<BR>エレンだ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハムセリフ◇早く", 101, 220, 470, 320, 140, "PolyRect", invalid, 
+		"早く実戦テストをさせろと<BR>せっついてきてる" );
+	WaitEffect( "*" );
+
+	wait 1000;
+	
+	Opaque( "*そうだな", 300, 0, false );
+	Opaque( "*軍の", 300, 0, false );
+	wait 100;
+	Opaque( "*一番", 300, 0, false );
+	Opaque( "*早く", 300, 0, true );
+	
+	Delete( "グラハムセリフ*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤セリフ◇させる", 101, 330, 430, 250, 130, "Ellipse", 55, "させるんですか？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-2
+	
+	Opaque( "*させる", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	
+	CreateFrame( "グラハム２", 100, 80, 310, "I02/2-03-4.bmp" );
+	Opaque( "グラハム２", 0, 0, true );
+	
+	
+	MoveEx( "グラハム", 1000, @0, 170, false, "AccSin" );
+	Opaque( "グラハム", 900, 0, false );
+	wait 600;
+	Opaque( "グラハム２", 900, 1000, false );
+	wait 150;
+	Move( "グラハム２", 400, @0, @30, false );
+	
+	wait 200;
+	
+	CreateBalloon( "グラハムセリフ◇相手が", 101, 30, 60, 250, 110, "PolyRect", invalid, "相手がいないよ" );
+	WaitEffect( "*相手が" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハムセリフ◇まさか", 101, 60, 130, 300, 150, "PolyRect", 280, "まさか軍の連中に<BR>頼んだりできないしな" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "グラハムセリフ◇それこそ", 101, 350, 190, 200, 110, "PolyRect", invalid, "<TYPE interval=90>それこそ問題だ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*相手が", 300, 0, false );
+	wait 50;
+	Opaque( "*まさか", 300, 0, false );
+	wait 50;
+	Opaque( "*それこそ", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハムセリフ◇津名川の", 101, 80, 30, 300, 170, "PolyRect", invalid, 
+		"ツナのエクストラと<BR>やらせるというのも<BR>ないではないが<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハムセリフ◇それでは", 101, 160, 150, 250, 150, "PolyRect", invalid, "それではあまりに<BR>ハンデがある" );
+	WaitEffect( "*" );
+
+	wait 700;
+
+	CreateBalloon( "品藤セリフ◇そうですね", 101, 370, 410, 250, 120, "Ellipse", 60, 
+		"そう<TYPE interval=70>･･････</TYPE>...ですね" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*津名川の", 300, 0, false );
+	wait 50;
+	Opaque( "*それでは", 300, 0, false );
+	wait 50;
+	Opaque( "*そうですね", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "グラハムセリフ◇ＥＵとの", 101, 320, 210, 250, 150, "PolyRect", 240, 
+		"<TYPE interval=30>･･････</TYPE>ＥＵとの<BR>交渉も暗礁だ" );
+	WaitEffect( "*" );
+
+	wait 500;
+	
+	CreateBalloon( "グラハムセリフ◇そのうち", 101, 380, 420, 350, 170, "PolyRect", invalid, 
+		"そのうち.<BR>イギリス支部とスイス支部を<BR>回らねばならん" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*ＥＵとの", 300, 0, false );
+	wait 50;
+	Opaque( "*そのうち", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハムセリフ◇日本でいう", 101, 60, 80, 280, 165, "PolyRect", invalid, 
+		"日本でいう..<BR>フリダシニモドル<BR>...ってアレだな" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "グラハムセリフ◇実際", 101, 195, 200, 260, 140, "PolyRect", invalid, "実際..　彼らではない<BR>ようなんだが" );
+	WaitEffect( "*" );
+	
+	wait 600;
+
+	CreateBalloon( "品藤セリフ◇そう", 101, 420, 390, 270, 150, "Ellipse", 75, 
+		"そう仰られるなら...<BR>そうでしょう");
+	WaitEffect( "*" );
+	
+	wait 300;
+
+
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-3
+	
+	Opaque( "*日本でいう", 300, 0, false );
+	wait 50;
+	Opaque( "*実際", 300, 0, false );
+	wait 50;
+	Opaque( "*そう", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	/*
+	CreateWindow( "切窓", 100, 300, 40, 180, 240, true );
+	CreateImage( "切窓/手", 100, 0, 0, "I02/2-03-2.bmp" );
+	CreateOutline( "切窓枠", 100, 300, 40, 180, 240 );
+	Opaque( "切窓*", 0, 0, false );
+	Opaque( "切窓*", 500, 1000, false );
+	*/
+	CreateFrame( "手", 100, 300, 40, "I02/2-03-5.bmp" );
+	Opaque( "手", 0, 0, false );
+	
+	Opaque( "手", 500, 1000, false );
+	//SE: 机をトントン
+	SoundPlayEx( SE0, "K/tonton02.wav", 1000, 300, 1000, false );
+	
+	wait 2200;
+	
+	CreateBalloon( "グラハムセリフ◇ふむ", 101, 70, 130, 250, 150, "PolyRect", 280, 
+		"ふむ...<TYPE interval=30>･･････</TYPE>そうだ,<BR>それで<TYPE interval=60>･･････" );
+	WaitEffect( "*" );
+
+	wait 500;
+	
+	CreateBalloon( "品藤セリフ◇はい", 101, 440, 370, 200, 110, "Ellipse", 65, "はい" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-1
+	
+	Opaque( "*ふむ", 300, 0, false );
+	wait 50;
+	Opaque( "*はい", 300, 0, false );
+	wait 50;
+	Opaque( "パン窓*", 300, 0, false );
+	Opaque( "グラハム２", 500, 0, false );
+	wait 50;
+	Opaque( "手", 400, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "パン窓*" );
+	Delete( "手" );
+	
+	//不可視の内に移動
+	Move( "グラハム", 0, @-30, 80, false );
+	
+	wait 300;
+	
+	Move( "グラハム", 2000, @30, @0, false );
+	Opaque( "グラハム", 1400, 1000, false );
+	
+	wait 1100;
+	
+	CreateBalloon( "グラハムセリフ◇ツナ", 101, 360, 20, 300, 150, "PolyRect", 210, "ツナの方のエクストラは<BR>どうなってる" );
+	WaitEffect( "*ツナ" );
+	
+	wait 500;
+	
+	CreateFrameEx( "品藤", 100, 330, 280, "I02/2-03-6.bmp", "Vivide", gray, 2 );
+	Opaque( "品藤", 0, 0, true );
+	
+	Opaque( "品藤", 800, 1000, false );
+	Move( "品藤", 1600, @-30, @0, false );
+	
+	wait 600;
+	
+	CreateBalloon( "品藤セリフ◇事件", 101, 245, 275, 300, 150, "Ellipse", 350, 
+		"事件以来..　新宿の方で<BR>待機させています" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤セリフ◇それ", 101, 340, 380, 250, 150, "Ellipse", invalid, 
+		"それ以外にしようが<BR>ありません" );
+	WaitEffect( "*" );
+
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*ツナ", 300, 0, false );
+	wait 100;
+	Opaque( "*事件", 300, 0, false );
+	wait 50;
+	Opaque( "*それ", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "品藤セリフ◇幸い", 101, 310, 170, 320, 150, "Ellipse", invalid, 
+		"幸い..彼女達は自然に<BR>成長しているようですから" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤セリフ◇プロ", 101, 230, 300, 290, 145, "Ellipse", invalid, 
+		"プロジェクトに大きな<BR>支障はないかと" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*幸い", 300, 0, false );
+	wait 50;
+	Opaque( "*プロ", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤セリフ◇データ", 101, 340, 90, 360, 160, "Ellipse", invalid, 
+		"データの方は提出済みですが...<BR>ずっと順調に伸びています" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤セリフ◇このまま", 101, 200, 190, 380, 180, "Ellipse", invalid, 
+		"このままいけば..<BR>おおよそ一年後には高宮研の<BR>エクストラに並びそうです" );
+	WaitEffect( "*" );
+
+	wait 800;
+	
+	CreateBalloon( "品藤セリフ◇もっとも", 101, 220, 420, 350, 180, "Ellipse", 45, 
+		"もっとも..　高宮研とは<BR>アプローチが異なるようで...<BR>一概には比較できませんが" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-2
+	
+	Opaque( "*データ", 300, 0, false );
+	wait 50;
+	Opaque( "*このまま", 300, 0, false );
+	wait 50;
+	Opaque( "*もっとも", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "グラハムセリフ◇そうか", 101, 460, 30, 200, 110, "PolyRect", invalid, "そうか" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "グラハムセリフ◇日本に", 101, 320, 100, 320, 180, "PolyRect", 175, 
+		"<TYPE interval=80>日本にいるうちに一度</TYPE><TYPE interval=40>･･････</TYPE>....<BR><TYPE interval=80>会ってみたいと思うのだが...<BR>いいかな");
+	WaitEffect( "*" );
+	
+	wait 900;
+	
+	CreateBalloon( "品藤セリフ◇あの子達", 101, 300, 360, 250, 150, "Ellipse", 30, 
+		"<TYPE interval=30>･･････</TYPE>あの子達に<BR>ですか？");
+	WaitEffect( "*" );
+
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-3
+	
+	Opaque( "*そうか", 300, 0, false );
+	wait 50;
+	Opaque( "グラハム", 300, 0, false );
+	wait 50;
+	Opaque( "*日本に", 300, 0, false );
+	wait 100;
+	Opaque( "品藤", 300, 0, false );
+	wait 50;
+	Opaque( "*あの子達", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "グラハム" );
+	Delete( "品藤" );
+	
+	CreateFrameEx( "品藤", 100, 520, 0, "I02/2-03-3.bmp", "Fade", black, 16 );
+	Opaque( "品藤", 0, 0, true );
+	
+	Opaque( "グラハム２", 700, 1000, false );
+	Opaque( "品藤", 700, 1000, true );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハムセリフ◇わがまま", 101, 10, 140, 250, 150, "PolyRect", 290, "そう,<BR>わがままかね？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤セリフ◇いえ", 101, 270, 0, 300, 150, "Ellipse", 320, 
+		"いえ<TYPE interval=30>･･････</TYPE>,<BR>問題ありませんが" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤セリフ◇いつ頃", 101, 370, 340, 250, 150, "Ellipse", invalid, "いつ頃に<BR>なさいますか？" );
+	WaitEffect( "*" );
+
+	wait 800;
+	
+	Opaque( "*わがまま", 400, 0, false );
+	
+	CreateBalloon( "グラハムセリフ◇いつもどおり", 101, 160, 210, 250, 150, "PolyRect", invalid, "いつもどおり<BR>任せるよ" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇はい", 101, 440, 440, 210, 140, "Ellipse", invalid, "では.<BR>手配します");
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-1
+	
+	Opaque( "*いえ", 300, 0, false );
+	wait 50;
+	Opaque( "*いつもどおり", 300, 0, false );
+	wait 50;
+	Opaque( "*いつ頃", 300, 0, false );
+	wait 50;
+	Opaque( "*はい", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "グラハムセリフ◇品藤", 101, 80, 130, 180, 110, "PolyRect", invalid, "品藤" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤セリフ◇はい", 101, 400, 90, 150, 110, "Ellipse", invalid, "はい" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*セリフ*品藤", 300, 0, true );
+	Opaque( "*はい", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	wait 1200;
+	
+	CreateBalloon( "グラハムセリフ◇今度", 101, 160, 40, 300, 150, "PolyRect", 260, 
+		"<TYPE interval=30>･･････</TYPE>今度の一件,<BR>一体誰が得をするのかな？" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+
+	CreateBalloon( "品藤セリフ◇大抵", 101, 320, 240, 350, 150, "Ellipse", 60, 
+		"大抵　どんなことがあっても...<BR>得をする人は得をします" );
+	WaitAction("*");
+	
+	wait 500;
+	
+	CreateBalloon( "品藤セリフ◇構造の", 101, 460, 360, 250, 120, "Ellipse", invalid, "構造の問題でしょう" );
+	WaitAction( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "品藤セリフ◇目先の", 101, 370, 440, 290, 160, "Ellipse", invalid, 
+		"目先の理屈を並べても<BR>意味のないことだと<BR>思いますが" );
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*今度", 300, 0, false );
+	wait 50;
+	Opaque( "*大抵", 300, 0, false );
+	wait 50;
+	Opaque( "*構造の", 300, 0, false );
+	wait 50;
+	Opaque( "*目先の", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤セリフ◇世の中", 101, 210, 50, 300, 150, "Ellipse", invalid, "世の中は推理小説より<BR>複雑ですから" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "品藤セリフ◇一番", 101, 270, 150, 300, 150, "Ellipse", invalid, "一番得をするのが犯人<BR>とは限りませんよ" );
+	WaitEffect( "*" );
+
+	wait 1800;
+	
+	Opaque( "*世の中", 300, 0, false );
+	wait 50;
+	Opaque( "*一番", 300, 0, false );
+	
+	wait 1000;
+	
+	CreateBalloon( "グラハムセリフ◇君は", 101, 295, 465, 200, 140, "PolyRect", invalid, "<TYPE interval=100>君は頭がいい" );
+	WaitEffect( "*" );
+
+	wait 1200;
+
+	CreateBalloon( "品藤セリフ◇ですから", 101, 460, 320, 220, 120, "Ellipse", invalid, "<TYPE interval=90>ですからここに" );
+	WaitEffect( "*" );
+
+	wait 300;
+
+
+	//---
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 7000, 400 );
+	
+	Opaque( "*ですから", 300, 0, false );
+	wait 50;
+	Opaque( "*君は", 300, 0, false );
+	wait 50;
+//	Opaque( "品藤", 300, 0, false );
+//	wait 50;
+//	Opaque( "グラハム２", 300, 0, true );
+//	Delete( "品藤*" );
+//	Delete( "グラハム*" );
+	
+	CreateColor( "背景黒", 200, 0, 0, 800, 600, black );
+	Opaque( "背景黒", 0, 0, false );
+	Opaque( "背景黒", 2000, 1000, true );
+	Draw();
+	
+	wait 1500;
+	
+	SoundStop( BGM0 );
+
+
+	Delete("*");
+
+
+}
+
+

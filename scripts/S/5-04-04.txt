@@ -1,0 +1,328 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+
+	//追加（仮）
+	//SoundPlayEx( BGM0, "M/BGM_18.ogg", 600, 0, 1000, true );
+	//SoundVolume( BGM1, 4000, 950);
+	SoundContinueEx( BGM0, "M/BGM_15.ogg", 950, 0, 1000, true );
+
+	// 高宮研からのデータ
+	CreateColor("黒", -15, 0, 0, 800, 600,"black");
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/ope2.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainDown", 1000, 0);
+
+	CreateFrameEx("画像◇背景26", 99, 460, 0, "I05/5-4-x.bmp","Shadow", gray, 6);
+	Opaque("画像◇背景26", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川25", 99, 100, 100, "I05/5-4-2.bmp","Fade", white, 5);
+	Opaque("画像◇津名川25", 0, 0, false);
+
+
+	wait 2500;
+
+	MoveEx("画像◇背景26", 800, @0, @20, false, "Dec2");
+	Opaque("画像◇背景26", 500, 1000, true);
+	wait 500;
+
+	CreateBalloon("研究員セリフ◇高宮研", 110, 490, 100, 300, 143, "Ellipse", 230, 
+	"<TYPE interval=67>是高研究所来的数据……<BR>送到的");
+	wait 300;
+
+	Opaque("画像◇津名川25", 500, 1000, false);
+	WaitEffect("研究員セリフ◇*");	
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇凄い", 110, 10, 300, 285, 132, "PolyRect", 65, 
+	"<TYPE interval=68>格真高<BR><TYPE interval=40>……");
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+	
+
+	CreateBalloon("津名川セリフ◇プ", 110, 137, 389, 285, 132, "PolyRect", invalid, 
+	"<TYPE interval=68>使用了新程序<BR><TYPE interval=40>……</TYPE>");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇どういう", 110, 400, 473, 224, 120, "PolyRect", invalid, "<TYPE interval=65>具体是什西……<BR>能看明白？");
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, true);
+	Opaque("画像◇背景26", 500, 0, true);
+	Delete("*セリフ*");
+	Delete("画像◇背景26");
+	wait 200;
+
+	CreateBalloon("研究員セリフ◇現在", 110, 145, 325, 377, 165, "Ellipse", 60, 
+	"<TYPE interval=55><FONT size=15>在在分析中……<BR>而且我也没仔料……<BR>所以不好<TYPE interval=60>……");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 300;
+	
+	CreateBalloon("研究員セリフ◇単純に", 110, 332, 430, 330, 152, "Ellipse", invalid, 
+	"<TYPE interval=67><FONT size=15>来……<BR>似乎是大信息理系<BR>行了最化……");
+	WaitEffect("研究員セリフ◇*");
+
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("*セリフ*", 200, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("研究員セリフ◇フォーサイト", 110, 515, 200, 313, 140, "Ellipse", invalid, 
+	"<TYPE interval=70>“Foresight”……<BR>真是个好名字");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 400;
+
+	CreateBalloon("研究員セリフ◇情報処理", 110, 350, 337, 356, 155, "Ellipse", 110, 
+	"<TYPE interval=60>信息理能力的提升<BR>所来的好……<BR>可是非常巨大的");
+	WaitEffect("研究員セリフ◇*");
+	wait 500;
+
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, false);
+	wait 50;
+	Opaque("背景*窓*", 500, 0, true);
+	Delete("背景*窓*");
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("研究員セリフ◇この結果", 110, 188, 337, 330, 142, "Ellipse", 55, 
+	"<TYPE interval=67>从个果<BR>……推出的理能力");
+	WaitEffect("研究員セリフ◇この結果");
+	wait 200;
+
+	CreateBalloon("研究員セリフ◇相手", 110, 380, 425, 295, 140, "Ellipse", invalid, 
+	"<TYPE interval=67>方行的<BR>……也能做到");
+	WaitEffect("研究員セリフ◇相手");
+	wait 500;
+
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川27", 101, 440, 0, "I05/5-4-16.bmp","Fade", gray, 6);
+	Opaque("画像◇津名川27", 0, 0, false);
+
+	wait 300;
+
+	Opaque("研究員セリフ◇この*", 200, 0, false);
+	Opaque("研究員セリフ◇相手", 200, 0, true);
+	Delete("研究員セリフ◇この*");
+	Delete("研究員セリフ◇相手");
+	
+	//区切
+	
+	CreateBalloon("津名川セリフ◇プログラム", 110, 300,270, 292, 137, "PolyRect", 73, 
+	"<TYPE interval=67>程序的者是<BR><TYPE interval=60>……</TYPE>KAtsuko？");
+        wait 300;
+	
+	Opaque("画像◇津名川27", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇誰", 110, 483, 400, 260, 132, "PolyRect", invalid, 
+	"<TYPE interval=67>有知道个人<BR>？");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇プログラム", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇誰", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+	
+	CreateBalloon("研究員セリフ◇高宮研の", 110, 50, 27, 342, 155, "Ellipse", invalid, 
+	"<TYPE interval=65>是高研的得意生哦……<BR>听IQ在200以上<BR>……");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("研究員セリフ◇知能指数", 110, -10, 140, 365, 160, "Ellipse", invalid, 
+	"<TYPE interval=56>也有……<BR>是智力特化的<BR>第一体Extra……");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 200;
+
+	CreateBalloon("研究員セリフ◇まだ", 110, 160, 297, 320, 147, "Ellipse", invalid, 
+	"<TYPE interval=67>好像是个<BR>十几的女孩子");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇１０代か", 110, 460, 377, 260, 125, "PolyRect", invalid, 
+	"<TYPE interval=67>十几，<BR>那可真了不起<TYPE interval=60>……");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("研究員セリフ◇高宮研の", 200, 0, false);
+	wait 50;
+	Opaque("研究員セリフ◇知能指数", 200, 0, false);
+	wait 50;
+	Opaque("研究員セリフ◇まだ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇１０代か", 200, 0, true);
+	Opaque("画像◇津名川27", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇津名川27");
+	wait 100;
+
+	CreateBalloon("研究員セリフ◇でも", 110, 455, 300,295,130, "Ellipse", 120, "<TYPE interval=86>不得<BR>……有点可怕");
+	WaitEffect("研究員セリフ◇でも");
+
+	wait 400;
+	
+	CreateBalloon("研究員セリフ◇これって", 110,270, 404, 350, 150, "Ellipse", invalid, 
+	"<TYPE interval=77>白了……<BR>就跟改造差不多……<BR>然并不是直接的");
+	WaitEffect("研究員セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("津名川セリフ◇そうだな", 110, 35, 270,310, 150, "PolyRect", 75, 
+	"是<TYPE interval=60>……</TYPE><BR>从大功能上来<BR>反而像是在使其退化");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("研究員セリフ◇……よく", 110, 445, 340, 320, 150, "Ellipse", 140, 
+	"<TYPE interval=60>……</TYPE>高研也<BR>……真是果断的");
+	WaitEffect("研究員セリフ◇……よく");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川30", 101, 60, 0, "I05/5-4-30.bmp","Fade", gray, 6);
+	Opaque("画像◇津名川30", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇そうだな", 200, 0, false);
+	Opaque("研究員セリフ◇……よく", 200, 0, true);
+	Opaque("画像◇*25", 500, 0, true);
+
+	Delete("画像◇*25");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇感情の", 110, 293, 95, 257, 123, "PolyRect", 180, "<TYPE interval=75>只是待的度不同了");
+	wait 300;
+
+	Opaque("画像◇津名川30", 500, 1000, false);
+	WaitEffect("津名川セリフ◇感情の");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇彼女は", 110, 210, 233, 343, 155, "PolyRect", invalid, 
+	"<TYPE interval=75>完全是把Extra<BR>当作目的的手段<BR>当作武器来待的");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇こ", 110, 385, 330, 250, 130, "PolyRect", invalid, 
+	"<TYPE interval=75>而我<BR>并不想");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇ただそれ", 110, 295, 450, 260, 123, "PolyRect", invalid, "此而已");
+	WaitEffect("津名川◇*");
+
+	//区切
+
+	wait 500;
+
+	WaitKey();
+
+	wait 600;
+
+	Opaque("津名川セリフ◇感情の", 200, 0, false);
+	Opaque("津名川セリフ◇彼女は", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇こ", 200, 0, false);
+	Opaque("津名川セリフ◇ただそれ", 200, 0, true);
+	Opaque("画像◇津名川30", 500, 0, true);
+	wait 100;
+
+	Opaque("背景", 1500, 0, true);
+
+	CreateBalloon("研究員セリフ◇でも今", 110, 70, 140, 320, 160, "Ellipse", invalid, 
+	"<TYPE interval=65>但在……<BR>要是真得行的<BR>可就了");
+	WaitEffect("研究員セリフ◇*");
+	wait 400;
+
+	CreateBalloon("研究員セリフ◇これだけ", 110, 175, 260, 270, 123, "Ellipse", invalid, 
+	"<TYPE interval=67>差距都大了<TYPE interval=60>……");
+	WaitEffect("研究員セリフ◇*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇そうなった", 110, 400, 370, 280, 140, "PolyRect", invalid, "<TYPE interval=77>真到了那一再");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+
+
+	//追加（仮）
+	//SoundVolume( BGM1, 8000, 0);
+	SoundVolume( BGM0, 8000, 0);
+
+	WaitKey();
+
+	CreateColor("white", -1, 0, 0, 800, 600,"white");
+	Opaque("white", 0, 0, true);
+
+
+	wait 300;
+
+	Opaque("*セリフ*", 500, 0, true);
+	Delete("*セ*");
+	Opaque("white", 2500, 1000, true);
+	wait 500;
+
+
+	Delete("*");
+	
+}
+

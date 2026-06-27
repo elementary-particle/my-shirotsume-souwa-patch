@@ -1,0 +1,1039 @@
+// 2-9. リビング
+#base_path "../"
+
+//===================================================
+class Toka2_9a
+{
+	method Main
+	{
+		CreateWindow( "パン窓", 100, 370, 320, 420, 240, true );
+		CreateImage( "パン窓/Image", 100, 0, -170, "I02/2-09-13.bmp" );
+		CreateOutline( "パン枠", 100, 370, 320, 420, 240 );
+		Opaque( "パン*", 0, 0, false );
+
+		Opaque( "パン*", 800, 1000, false );
+		
+		Move( "パン*", 4000, 320, @0, false );
+		Move( "パン窓/Image", 4000, @0, 0, false );
+		
+	}
+	
+	method Vanish
+	{
+		Opaque( "パン枠", 300, 0, false );
+		Opaque( "パン窓/Image", 300, 0, true );
+		Delete( "パン*" );
+	}
+}
+
+
+
+//===================================================
+class Toka2_9b
+{
+	method Main
+	{
+		CreateWindow( "透花窓", 100, 460, 40, 300, 160, true );
+		CreateImage( "透花窓/Image", 100, 0, 0, "I02/2-09_3-2.bmp" );
+		CreateOutline( "透花窓枠", 100, 460, 40, 300, 160 );
+		
+		Opaque( "透花窓*", 0, 0, false );
+		Opaque( "透花窓*", 500, 1000, false );
+		
+		MoveEx( "透花窓*", 1500, 360, @0, false, "Dec2" );
+		
+		wait 1000;
+		
+		Move( "透花窓/Image", 1900, @-60, @0, false );
+	}
+	
+	method Vanish
+	{
+		Opaque( "透花窓/Image", 500, 0, false );
+		Opaque( "透花窓枠", 300, 0, true );
+		Delete( "透花窓*" );
+	}
+}
+
+
+
+//===================================================
+class Ema2_9
+{
+	method Main
+	{
+		CreateWindow( "エマ窓", 100, 50, 240, 350, 280, true );
+		CreateImage( "エマ窓/Image", 100, 0, 0, "I02/2-09_3-3.bmp" );
+		CreateOutline( "エマ窓枠", 100, 50, 240, 350, 280 );
+		Opaque( "エマ窓*", 0, 0, false );
+		
+		Opaque( "エマ窓*", 500, 1000, false );
+		MoveEx( "エマ窓*", 1500, 420, @0, false, "Dec4" );
+		
+		//WaitMove( "エマ窓*" );
+		wait 1300;
+				
+		MoveEx( "エマ窓/Image", 1200, @-90, @0, true, Acc2 );
+	}
+	
+	method Vanish
+	{
+		Opaque( "エマ窓/Image", 300, 0, false );
+		Opaque( "エマ窓枠", 300, 0, true );
+		Delete( "エマ窓*" );
+	}
+}
+
+
+
+//===================================================
+page Main
+{
+	// ９．リビング
+	
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "背景黒", -9, 0, 0, 800, 600, "black" );
+	
+//冷蔵庫、パタンと閉めるＳＥを挿入。キッチンの側の螺旋階段からの横パン。
+//大きな本棚のある開放感のあるリビング。
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateColorEx( "白減算", 101, 260, 240, 220, 320, white, "Sub" );
+	
+	CreateImage( "冷蔵庫", 100, 260, 240, "I02/2-09-1.bmp" );
+	Opaque( "白減算", 1000, 0, true );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "冷蔵庫/Outline", 300, 0, false );
+	DrawEffectEx( "冷蔵庫", 700, "LinearLeft", 0, 1000, Acc4 );
+	
+	wait 500;
+	
+	//ＳＥ：冷蔵庫をパタンと閉める音
+	SoundPlayEx( SE0, "K/冷蔵庫しめるcut.wav", 950, -500, 750, false );
+	
+	wait 1500;
+	
+	//背景：リビング
+	CreateImage( "背景", -10, 0, 0, "B/living2.bmp" );
+	
+	DrawEffect( "背景黒", 1500, "CurtainUp", 0, 1000 );
+	
+	WaitEffect( "背景黒" );
+	Draw();
+	
+	Delete( "背景黒" );
+	Delete( "冷蔵庫" );
+	Delete( "白減算" );
+	
+	SoundPlayEx( BGM0, "M/BGM_16.ogg", 1000, 0, 1000, true );
+	
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	CreateWindow( "パン窓", 100, 340, 260, 460, 300, true );
+	CreateImage( "パン窓/三人娘", 100, 0, -80, "I02/2-09-2.bmp" );
+	CreateOutline( "パン枠", 100, 340, 260, 460, 300 );
+	
+	Opaque( "パン*", 0, 0, false );
+	Opaque( "パン*", 500, 1000, false );
+	
+	Move( "パン窓/三人娘", 6000, @0, 0, false );
+	
+	wait 500;
+	
+	CreateBalloon( "透花セリフ◇ご主人様", 101, 385, 130, 200, 110, "Ellipse", 250, "ご主人様" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateFrame( "津名川", 100, 60, 0, "I02/2-09-3.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	CreateBalloon("津名川セリフ◇ん", 101, 295, 15, 150, 100, "PolyRect", invalid, "ん" );
+	wait 200;
+	
+	Opaque( "津名川", 500, 1000, false );
+	WaitEffect( "*ん" );
+	
+	wait 500;
+	
+	CreateBalloon("津名川セリフ◇貰った", 101, 190, 70, 230, 140, "PolyRect", invalid, "貰った本..<BR>読んでたのかい" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	Opaque("透花セリフ*", 500, 0, false );
+
+	CreateBalloon( "沙友セリフ◇はい～", 101, 465, 420, 200, 110, "Ellipse", 335, "はい～！" );
+	WaitEffect( "*" );
+
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*ん", 300, 0, false );
+	wait 50;
+	Opaque( "*貰った", 300, 0, false );
+	wait 50;
+	Opaque( "*はい～", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川セリフ◇綺麗な", 101, 150, 230, 250, 150, "PolyRect", 120, "お..　綺麗な絵が<BR>いっぱい載ってるね" );
+	WaitEffect( "*" );
+
+	wait 500;
+	
+	Opaque( "沙友セリフ*", 300, 0, false );
+	
+	CreateBalloon( "エマセリフ◇わたしのも", 101, 410, 150, 220, 150, "Ellipse", 300, "わたしのも<BR>素敵だよ！" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	Opaque( "*綺麗な", 300, 0, false );
+	wait 50;
+	Opaque( "*わたしのも", 300, 0, false );
+	wait 50;
+	Opaque( "津名川", 300, 0, true );
+	Delete( "*セリフ*" );
+	Delete( "津名川" );
+	
+	CreateFrame( "津名川", 100, 0, 580, "I02/2-09-4.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	Opaque( "津名川", 500, 1000, false );
+	MoveEx( "津名川", 1000, @0, @-240, false, "AccSig" );
+	MoveEx( "パン*", 1000, @0, @-240, false, "AccSig" );
+	
+	WaitMove( "*" );
+	
+	wait 200;
+	
+	CreateBalloon( "津名川セリフ◇良い本", 101, 470, 340, 250, 150, "PolyRect", 175, "良い本を貰えて<BR>よかったな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-2
+	
+	Opaque( "*良い本", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	wait 500;
+	
+	CreateFrameEx( "透花", 100, 490, 240, "I02/2-09-5.bmp", "Shadow", #905000, 16 );
+	Opaque( "透花", 0, 0, false );
+	Opaque( "透花", 500, 1000, false );
+	
+	CreateBalloon( "透花セリフ◇わたし", 101, 320, 460, 300, 150, "Ellipse", 65, 
+		"わたし..　なにか<BR>ご飯つくりましょうか？" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "津名川セリフ◇いや", 101, 40, 50, 220, 150, "PolyRect", invalid, 
+		"いや...<BR>そうだな<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "津名川セリフ◇じゃ", 101, 100, 160, 220, 140, "PolyRect", 280, "じゃ..　なにか<BR>軽いものを" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-3
+	
+	Opaque( "*いや", 300, 0, false );
+	wait 50;
+	Opaque( "*じゃ", 300, 0, false );
+	wait 50;
+	Opaque( "*わたし", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	wait 200;
+	
+	CreateBalloon( "透花セリフ◇軽い", 101, 250, 200, 220, 120, "Ellipse", invalid, "軽いもの<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "透花セリフ◇うん～", 101, 290, 275, 200, 140, "Ellipse", 330, "うん～～...<BR>わかりました" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-1
+	
+	Opaque( "*軽い", 300, 0, false );
+	wait 50;
+	Opaque( "パン*", 300, 0, false );
+	wait 50;
+	Opaque( "*うん～", 300, 0, false );
+	wait 50;
+	Opaque( "透花", 300, 0, true );
+	
+	Delete( "透花*" );
+	Delete( "パン*" );
+	Delete( "*セリフ*" );
+	
+	wait 700;
+	
+	CreateBalloon( "津名川セリフ◇まめな", 101, 300, 190, 200, 120, "FlickerRect", invalid, "<TYPE interval=80>まめな子だなぁ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-2
+	
+	//ホワイトアウトで少し間をおく
+	CreateColor( "白", 200, 0, 0, 800, 600, "white" );
+	Opaque( "白", 0, 0, false );
+	Opaque( "白", 1800, 1000, true );
+	
+	Delete( "津名川*" );
+	wait 1500;
+	
+	Opaque( "白", 2000, 0, true );
+	
+	wait 1000;
+	
+	CreateFrame( "沙友", 100, 580, 200, "I02/2-09-7.bmp" );
+	Opaque( "沙友", 0, 0, false );
+	
+	CreateBalloon( "沙友セリフ◇せんせい", 101, 280, 0, 180, 110, "Ellipse", invalid, "せんせい" );
+	wait 300;
+	
+	Opaque( "沙友", 500, 1000, false );
+	MoveEx( "沙友", 800, @0, 140, false, Dec4 );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "沙友セリフ◇こいびとは", 101, 340, 50, 300, 150, "Ellipse", 320, "せんせいは.　こいびとは<BR>いますか！？" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateFrame( "津名川", 100, 80, 140, "I02/2-09-6.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	CreateBalloon( "津名川セリフ◇どうしたんだ", 101, 310, 310, 220, 150, "PolyRect", 150, "どうしたんだ...<BR>いきなり" );
+	wait 100;
+	
+	Opaque( "津名川", 500, 1000, false );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*せんせい", 300, 0, false );
+	wait 50;
+	Opaque( "*こいびとは", 300, 0, false );
+	wait 50;
+	Opaque( "*どうしたんだ", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "沙友セリフ◇ごほんに", 101, 390, 150, 200, 150, "Ellipse", invalid, "ごほんに<BR>かいてあたの" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	Opaque( "津名川セリフ*", 300, 0, false );
+	
+	CreateBalloon( "津名川セリフ◇恋人か", 101, 300, 380, 170, 115, "PolyRect", invalid, "恋人か" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "津名川セリフ◇う～～ん", 101, 320, 450, 250, 160, "PolyRect", invalid, 
+		"う～～ん...<BR>いない<TYPE interval=40>･･････</TYPE>....<BR><TYPE interval=90>んじゃないかな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*ごほんに", 300, 0, false );
+	wait 50;
+	Opaque( "*恋人か", 300, 0, false );
+	wait 50;
+	Opaque( "*う～～ん", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "沙友セリフ◇そぅか～", 101, 340, 110, 200, 120, "Ellipse", invalid, "そぅか～" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "沙友セリフ◇せんせいに", 101, 370, 0, 340, 160, "Ellipse", 300, 
+		"せんせいにいないから...<BR>さゆにはすごくむずかしい？" );
+	WaitEffect( "*" );
+	
+	wait 1200;
+	
+	
+//---------------------------------------------------
+//コンテ3-3
+	
+	CreateBalloon( "津名川セリフ◇う～ん", 101, 315, 390, 250, 150, "FlickerRect", invalid, 
+		"う～ん<TYPE interval=40>･･････</TYPE>...<BR>どう言ったものかな" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	Opaque( "*せんせいに", 300, 0, false );
+	wait 50;
+	Opaque( "*そぅか～", 300, 0, false );
+	
+	CreateColor( "黒", 200, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 1000, 250, true );
+	
+	Delete( "沙友セリフ*" );
+	
+	//選択肢
+	CreateBalloonBie ( "選択肢◇沙友は", 501, 10, 60, 350, 150, "PolyRect", invalid, 
+		"<FONT color=red><TYPE interval=0>沙友はかわいいから<BR>大きくなったら自然にできるよ" );
+	CreateBalloonBie ( "選択肢◇がんばれば", 501, 260, 250, 350, 150, "PolyRect", invalid, 
+		"<FONT color=red><TYPE interval=0>がんばれば出来るという<BR>ものでもないんだよ" );
+	CreateBalloonBie ( "選択肢◇誰にだって", 501, 460, 60, 350, 150, "PolyRect", invalid, 
+		"<FONT color=red><TYPE interval=0>誰にだって難しいものだよ" );
+
+	Request( "選択肢*", "Show");
+	Request( "選択肢*", "Soft");
+	Opaque( "選択肢*", 0, 0, false );
+	Opaque( "選択肢*", 800, 1000, true );
+	
+	select
+	{
+		case "選択肢◇沙友は":
+		{
+			//沙友+1
+			Operate( @112 += 1 );
+			call 自然に出来る;
+		}
+		case "選択肢◇がんばれば":
+		{
+			//沙友+0
+			call がんばっても;
+		}
+		case "選択肢◇誰にだって":
+		{
+			//沙友+0
+			call 誰にでも;
+		}
+	}
+	
+	
+//---------------------------------------------------
+//コンテ4-2
+	
+	//プリクリエイト
+	CreateBalloon( "沙友セリフ◇さゆも", 101, 330, 110, 250, 140, "Ellipse", 185, "さゆもなる～！" );
+	CreateBalloon( "透花セリフ◇あ", 101, 100, 350, 250, 150, "Ellipse", 350, 
+		"あ...　わ<TYPE interval=40>･･････</TYPE>...<BR>わたし<TYPE interval=40>･････</TYPE>･も" );//</TYPE>位置わざと
+	Request( "*セリフ*", "Erase" );
+	
+	CreateFrame( "沙友", 100, 50, 140, "I02/2-09-12.bmp" );
+	Opaque( "沙友", 0, 0, false );
+	
+	Opaque( "沙友", 500, 1000, false );
+	MoveEx( "沙友", 800, @0, 40, false, Dec4 );
+	
+	wait 500;
+	
+	Request( "*さゆも", "TapEnter" );
+	WaitEffect( "*" );
+	
+	//右から出てきて「わたし･･･も」
+	CreateClass( "透花", 100, 0, 0, "Toka2_9a" );
+	
+	wait 1400;
+	
+	Request( "*あ", "TapEnter" );
+	
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-3
+	Opaque( "沙友セリフ*", 300, 0, false );
+	wait 50;
+	Request( "透花", "Vanish" );
+	wait 50;
+	Opaque( "*あ", 300, 0, false );
+	wait 50;
+	Opaque( "沙友", 300, 0, true );
+	Delete( "沙友*" );
+	Delete( "透花" );
+	
+	CreateFrame( "津名川", 100, 160, 180, "I02/2-09-14.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	Opaque( "津名川", 800, 1000, false );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川セリフ◇唖然", 101, 260, 420, 200, 110, "PolyRect", invalid, "<TYPE interval=50>････････････" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "津名川セリフ◇ありがとう", 101, 320, 490, 230, 120, "PolyRect", invalid, "ありがとう" );
+	WaitEffect( "*" );
+
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*唖然", 300, 0, false );
+	wait 100;
+	Opaque( "*ありがとう", 300, 0, false );
+	
+	SoundVolume( BGM0, 7000, 400 );
+	Delete( "白" );
+	CreateColor( "白１", 200, 0, 600, 100, 600, white );
+	CreateColor( "白２", 200, 100, 600, 100, 600, white );
+	CreateColor( "白３", 200, 200, 600, 100, 600, white );
+	CreateColor( "白４", 200, 300, 600, 100, 600, white );
+	CreateColor( "白５", 200, 400, 600, 100, 600, white );
+	CreateColor( "白６", 200, 500, 600, 100, 600, white );
+	CreateColor( "白７", 200, 600, 600, 100, 600, white );
+	CreateColor( "白８", 200, 700, 600, 100, 600, white );
+	Opaque( "白*", 0, 100, false );
+	
+	Opaque( "白*", 3000, 1000, false );
+	MoveEx( "白１", 1500, @0, 0, false, Acc3 );
+	wait 350;
+	MoveEx( "白２", 1400, @0, 0, false, Acc3 );
+	wait 340;
+	MoveEx( "白３", 1300, @0, 0, false, Acc3 );
+	wait 330;
+	MoveEx( "白４", 1200, @0, 0, false, Acc3 );
+	wait 320;
+	MoveEx( "白５", 1100, @0, 0, false, Acc3 );
+	wait 310;
+	MoveEx( "白６", 1000, @0, 0, false, Acc3 );
+	wait 300;
+	MoveEx( "白７", 900, @0, 0, false, Acc3 );
+	wait 300;
+	MoveEx( "白８", 800, @0, 0, false, Acc3 );
+	
+	WaitAction( "*" );
+	Draw();
+	
+	Delete( "黒" );
+	CreateColor( "黒", 300, 0, 0, 800, 600, black );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 1600, 1000, false );
+	DrawEffectEx( "黒", 1300, "LinearLeft", 1000, 0, Acc3 );
+	
+	/*
+	Opaque( "黒", 0, 1000, false );
+	Opaque( "白１", 1000, 0, false );
+	wait 100;
+	Opaque( "白２", 950, 0, false );
+	wait 95;
+	Opaque( "白２", 900, 0, false );
+	wait 90;
+	Opaque( "白３", 850, 0, false );
+	wait 85;
+	Opaque( "白４", 800, 0, false );
+	wait 80;
+	Opaque( "白５", 750, 0, false );
+	wait 75;
+	Opaque( "白６", 700, 0, false );
+	wait 70;
+	Opaque( "白７", 650, 0, false );
+	wait 65;
+	Opaque( "白８", 600, 0, false );
+	*/
+	
+	WaitAction( "*" );
+	Draw();
+	
+	SoundStop( BGM0 );
+	
+	wait 1000;
+	
+	
+	Delete( "*" );
+
+
+}
+
+
+//===================================================
+//選択Ａ
+page 自然に出来る
+{
+	//「沙友はかわいいから…」を選んだ場合
+	
+	wait 1000;
+	Opaque( "黒", 500, 0, false );
+	
+	Opaque( "津名川", 300, 0, false );
+	wait 50;
+	Opaque( "*う～ん", 300, 0, false );
+	wait 50;
+	Opaque( "沙友", 300, 0, true );
+	
+	Delete( "沙友*" );
+	Delete( "津名川*" );
+	Delete( "*セリフ*" );
+	
+//---------------------------------------------------
+//コンテ4-1
+	/*
+	CreateFrame( "沙友", 100, 420, 60, "I02/2-09-8.bmp" );
+	Opaque( "沙友", 0, 0, false );
+	*/
+	CreateWindow( "沙友窓", 100, 420, 60, 340, 240, true );
+	CreateImage( "沙友窓/Image", 100, 0, 0, "I02/2-09-8.bmp" );
+	CreateOutline( "沙友窓枠", 100, 420, 60, 340, 240 );
+	Opaque( "沙友窓*", 0, 0, false );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川セリフ◇沙友は", 101, 20, 30, 330, 150, "PolyRect", invalid, "沙友はかわいいから..<BR>大きくなったら自然にできるよ" );
+	
+	wait 300;
+	
+	Opaque( "沙友窓*", 700, 1000, false );
+	Move( "沙友窓/Image", 2000, @-50, @0, false );
+	WaitEffect( "*沙友は" );
+	
+	WaitMove( "*" );
+	wait 500;
+	
+	CreateBalloon( "沙友セリフ◇そか", 101, 400, 290, 220, 120, "Pool", 60, "<TYPE style=Fade>そかぁ<TYPE interval=50>･･････" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*沙友は", 300, 0, false );
+	wait 50;
+	Opaque( "*そか", 300, 0, true );
+	Delete( "*セリフ*" );	
+	
+	CreateFrame( "エマ", 100, -150, 380, "I02/2-09-9.bmp" );
+	Opaque( "エマ", 0, 0, false );
+	
+	Opaque( "エマ", 500, 1000, false );
+	MoveEx( "エマ", 1000, 80, @0, false, Dec4 );
+	
+	wait 700;
+	
+	CreateBalloon( "エマセリフ◇わたし", 101, 410, 390, 300, 150, "Ellipse", 190, "わたし..　宗慈さんの<BR>恋人になる！" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateFrame( "津名川", 100, 320, 270, "I02/2-09-10a.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	Opaque( "津名川", 500, 1000, false );
+	
+	CreateBalloon( "津名川セリフ◇うーん", 101, 130, 220, 220, 150, "PolyRect", 340, 
+		"うーん<TYPE interval=40>･･････</TYPE>...<BR>まいったな" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "沙友窓*", 300, 0, false );
+	wait 50;
+	Opaque( "*うーん", 300, 0, false );
+	wait 50;
+	Opaque( "津名川", 300, 0, false );
+	wait 50;
+	Opaque( "*わたし", 300, 0, false );
+	wait 50;
+	Opaque( "エマ", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "沙友窓*" );
+	Delete( "エマ" );
+	Delete( "津名川" );
+}
+
+
+//===================================================
+//選択Ｂ
+page がんばっても
+{
+	//「がんばれば出来るものでも…」を選んだ場合
+	
+	wait 1000;
+	Opaque( "黒", 500, 0, true );
+	
+	Opaque( "*セリフ*", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川セリフ◇がんばれば", 101, 280, 330, 300, 150, "PolyRect", 140, "がんばれば出来るという<BR>ものでもないんだよ" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "津名川セリフ◇それに", 101, 350, 430, 300, 160, "PolyRect", invalid, 
+		"それに..　ふとした事で<BR>突然の出会いってのも..<BR>あるかもしれないからね" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateWindow( "エマ窓", 100, 220, -50, 440, 140, true );
+	CreateImage( "エマ窓/Image", 100, -20, 0, "I02/2-09_2-1.bmp" );
+	CreateOutline( "エマ窓枠", 100, 220, -50, 440, 140 );
+	Opaque( "エマ窓*", 0, 0, false );
+	
+	Opaque( "エマ窓*", 500, 1000, false );
+	MoveEx( "エマ窓*", 1000, @0, 60, false, "Dec4" );
+	
+	wait 150;
+	
+	MoveEx( "津名川", 900, @0, 220, false, "Dec3" );
+	MoveEx( "沙友", 900, @0, 220, false, "Dec3" );
+	
+	Opaque( "*がんばれば", 300, 0, false );
+	wait 200;
+	Opaque( "*それに", 300, 0, false );
+	
+	wait 650;
+	
+	Move( "エマ窓/Image", 2500, @-80, @0, false );
+	CreateBalloon( "エマセリフ◇はぁ", 101, 180, 140, 300, 150, "Ellipse", 35, 
+		"はぁ<TYPE interval=40>･･･</TYPE>..　そーじさん..<BR>ほんと.奥手なんだから" );
+	WaitEffect( "*はぁ" );
+	
+	wait 500;
+	
+	
+	CreateBalloon( "沙友セリフ◇おくて", 101, 350, 245, 220, 120, "Ellipse", 340, "おくてー？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "エマ窓*", 500, 0, false );
+	wait 100;
+	Opaque( "*はぁ", 300, 0, false );
+	wait 150;
+	Opaque( "津名川", 500, 0, false );
+	wait 100;
+	Opaque( "*おくて", 300, 0, false );
+	wait 100;
+	Opaque( "沙友", 500, 0, true );
+	
+	Delete( "エマ窓*" );
+	Delete( "津名川" );
+	Delete( "沙友" );
+	Delete( "*セリフ*" );
+	
+	/*
+	CreateWindow( "エマ窓", 100, 160, 80, 440, 180, false );
+	CreateImage( "エマ窓/Image", 100, 160, 80, "I02/2-09_2-2.bmp" );
+	CreateOutline( "エマ窓枠左右", 100, 160, 80, 440, 180 );
+	CreateOutline( "エマ窓枠上下", 100, 160, 80, 440, 180 );
+	*/
+	
+	CreateWindow( "エマ窓", 100, 160, 160, 440, 180, false );
+	CreateImage( "エマ窓/Image", 100, 160, 160, "I02/2-09_2-2.bmp" );
+	CreateOutline( "エマ窓枠左右", 100, 160, 160, 440, 180 );
+	CreateOutline( "エマ窓枠上下", 100, 160, 160, 440, 180 );
+	
+	
+	Opaque( "エマ窓/Image", 0, 0, false );
+	Opaque( "エマ窓枠*", 0, 0, false );
+	
+	Opaque( "エマ窓/Image", 500, 1000, false );
+	Opaque( "エマ窓枠左右", 500, 1000, false );
+	Opaque( "エマ窓枠左右/Up", 0, 0, false );
+	Opaque( "エマ窓枠左右/Bottom", 0, 0, false );
+	Opaque( "エマ窓枠上下", 500, 1000, false );
+	Opaque( "エマ窓枠上下/Left", 0, 0, false );
+	Opaque( "エマ窓枠上下/Right", 0, 0, false );
+	
+	
+	CreateBalloon( "エマセリフ◇いいわ", 101, 500, 100, 200, 120, "Ellipse", invalid, "<TYPE interval=40>いいわ" );
+	WaitEffect( "*" );
+	
+	/*
+	ZoomEx( "エマ窓", 700, 1000, 1450, false, Acc4 );
+	MoveEx( "エマ窓枠上下/Bottom", 700, @0, @80, false, Acc4 );
+	ZoomEx( "エマ窓枠左右", 700, 1000, 1450, false, Acc4 );
+	*/
+	
+	ZoomEx( "エマ窓", 700, 1000, 1450, false, Acc4 );
+	MoveEx( "エマ窓", 700, @0, @-80, false, Acc4 );
+	MoveEx( "エマ窓枠上下/Up", 700, @0, @-80, false, Acc4 );
+	ZoomEx( "エマ窓枠左右", 700, 1000, 1450, false, Acc4 );
+	MoveEx( "エマ窓枠左右", 700, @0, @-80, false, Acc4 );
+	MoveEx( "エマ窓/Image", 700, @0, @-80, false, Acc4 );
+	
+	wait 200;
+	
+	CreateBalloon( "エマセリフ◇わたし", 101, 550, 170, 250, 170, "Ellipse", invalid, "わたし<BR>そーじさんの<BR>恋人になる！" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateFrame( "津名川", 100, 520, 360, "I02/2-09-10a.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	Opaque( "津名川", 500, 1000, false );
+	
+	CreateBalloon( "津名川セリフ◇うーん", 101, 300, 410, 210, 150, "PolyRect", 10, "うーん<TYPE interval=40>･･････</TYPE>...<BR>まいったな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*いいわ", 300, 0, false );
+	wait 150;
+	Opaque( "エマ窓/Image", 500, 0, false );
+	Opaque( "エマ窓枠*", 500, 0, false );
+	wait 50;
+	Opaque( "*わたし", 300, 0, false );
+	wait 150;
+	Opaque( "津名川", 500, 0, false );
+	wait 200;
+	Opaque( "*うーん", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "津名川" );
+	Delete( "エマ窓*" );
+	
+}
+
+
+//===================================================
+//選択Ｃ
+page 誰にでも
+{
+	//「誰にだって難しいものだよ」を選んだ場合
+	
+	wait 1000;
+	Opaque( "黒", 500, 0, true );
+	
+	Opaque( "*セリフ*", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	wait 300;
+	
+//---------------------------------------------------
+//追加コンテ⑦-1
+	
+	CreateBalloon( "津名川セリフ◇誰にだって", 101, 260, 320, 250, 140, "PolyRect", 140, "誰にだって..<BR>難しいものだよ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川セリフ◇でも", 101, 340, 410, 300, 150, "PolyRect", invalid, "でも..自然となんとか<BR>なるものじゃないのかな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*誰にだって", 300, 0, false );
+	wait 50;
+	Opaque( "*でも", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	
+	CreateWindow( "エマ窓", 100, 560, 140, 220, 360, true );
+	CreateImage( "エマ窓/Image", 100, 0, -80, "I02/2-09_3-1.bmp" );
+	CreateOutline( "エマ窓枠", 100, 560, 140, 220, 360 );
+	Opaque( "エマ窓*", 0, 0, false );
+	
+	Opaque( "沙友", 300, 0, false );
+	Opaque( "エマ窓*", 500, 1000, false );
+	Move( "エマ窓/Image", 3000, @0, 0, false );
+	
+	wait 300;
+	
+	CreateBalloon( "エマセリフ◇そーじ", 101, 280, 200, 280, 170, "Ellipse", 350, "そーじさん...　それ..<BR>“破れ鍋に綴じ蓋”<BR>　ってやつね" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "津名川セリフ◇そういう", 101, 270, 370, 250, 120, "PolyRect", 140, "そういうことかな<TYPE interval=40>･･･" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ⑦-2
+	
+	//プリクリ
+	CreateBalloon( "透花セリフ◇エマ", 101, 260, 10, 200, 150, "Ellipse", 350, "エマ..<BR>ものしりね" );
+	Request( "*エマ", "Erase" );
+	
+	CreateClass( "透花", 100, 0, 0, "Toka2_9b" );
+	Opaque( "*そーじ", 300, 0, false );
+	wait 50;
+	Opaque( "*そういう", 300, 0, false );
+	
+	wait 2000;
+	
+	Request( "*◇エマ", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//追加コンテ⑦-3
+	
+	Opaque( "*セリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "エマ窓枠", 300, 0, false );
+	Opaque( "エマ窓/Image", 300, 0, true );
+	Delete( "*セリフ*" );
+	Delete( "エマ窓*" );
+	Delete( "沙友" );
+	
+	CreateFrame( "津名川２", 100, 80, 140, "I02/2-09_3-4.bmp" );
+	Opaque( "津名川２", 0, 0, false );
+	
+	CreateClass( "エマ", 100, 0, 0, "Ema2_9" );
+	
+	wait 1000;
+	
+	CreateBalloon( "エマセリフ◇いいわ", 101, 270, 200, 170, 120, "Ellipse", invalid, "<TYPE interval=40>いいわ" );
+	WaitEffect( "*いいわ" );
+	
+	wait 200;
+	
+	CreateBalloon( "エマセリフ◇わたし", 101, 260, 270, 240, 170, "Ellipse", invalid, "<TYPE interval=50>わたし.<BR>そーじさんの<BR>恋人になる！" );
+	
+	wait 1300;
+	
+	Opaque( "津名川/Outline", 500, 0, false );
+	Opaque( "津名川２", 500, 1000, false );
+	Move( "津名川", 500, @-20, @0, false );
+	Move( "津名川２", 500, @-20, @0, false );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川セリフ◇うーん", 101, 210, 440, 220, 150, "PolyRect", 120, "うーん<TYPE interval=40>･･････</TYPE>...<BR>まいったな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Request( "透花", "Vanish" );
+	wait 100;
+	Opaque( "*いいわ", 300, 0, false );
+	wait 50;
+	Request( "エマ", "Vanish" );
+	wait 50;
+	Opaque( "*わたし", 300, 0, false );
+	wait 50;
+	Opaque( "津名川", 0, 0, false );
+	Opaque( "津名川２", 300, 0, false );
+	wait 50;
+	Opaque( "*うーん", 300, 0, true );
+	
+	Delete( "透花*" );
+	Delete( "エマ*" );
+	Delete( "津名川*" );
+}
+

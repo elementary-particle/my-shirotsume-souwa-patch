@@ -1,0 +1,203 @@
+ #base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+class Move003
+{
+method Main
+{
+	CreateWindow("①窓", 100, 0, 60, 560, 350,"true");
+	CreateImage("①窓/①", 102, -20, -20, "I10/10-20-1.bmp");
+	Opaque("①窓*", 0, 0, false);
+
+
+}
+                                                          
+method Move
+
+{
+
+	Opaque("①窓*", 1000, 1000, false);
+
+while(1)
+
+{
+	ShakeMove("①窓/①*", 10000, @0, @0, 2, 1, 2, 1, true);
+}
+}
+}
+
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//２０．　ヘリポートへ
+	SetBaseTextInterval( 40 );
+	CreateColor( "back", -10, 0, 0, 800, 600, black );
+
+	CreateClass("揺れ", 10, 0, 0, "Move003");
+
+	CreateFrameEx( "画像◇②", 100, 290, 365, "I10/10-20-2.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇②", 0, 0, false);
+
+	CreateFrameEx( "画像◇③", 100, 0, 100, "I10/10-20-3.bmp" , "Fade", #000000,8);
+	Opaque("画像◇③", 0, 0, false);
+
+	CreateFrameEx( "画像◇④", 100, 480, 25, "I10/10-20-4.bmp" , "Fade", #000000,8 );
+	Opaque("画像◇④", 0, 0, false);
+	
+
+	//変更
+	SoundPlayEx( SE0, "K/地鳴りLP.wav", 600, 0, 1000, true);
+	SoundPlayEx( SE1, "K/１０話崩壊LP.wav", 600, 0, 800, true);
+	SoundVolume( SE0, 4000, 900 );
+	SoundVolume( SE1, 4000, 900 );
+
+
+	wait 500;
+
+
+	Request("揺れ","Move");
+	wait 1000;
+
+	Opaque("画像◇②", 800, 1000, true);
+
+
+	CreateBalloon("セリフ◇この", 101, 242, 162, 295, 143, "Ice", "invalid", "この建物も<BR>..もうやばいな<TYPE interval=45>･･････</TYPE>");
+	wait 300;
+
+	Opaque("画像◇③", 300, 1000, true);
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇揺れ", 101, 113, 305, 310, 143, "Ice", "invalid", 
+	"揺れが結構<BR>..酷くなってきた<TYPE interval=45>･･････<TYPE>");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇この", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇揺れ", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+
+	CreateBalloon("セリフ◇逃げる", 101, 250, 160, 300, 143, "Dumpling", 10, 
+	"それにしても..何処から<BR>逃げるんです？");
+	wait 300;
+
+	Opaque("画像◇④", 300, 1000, true);
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇来た", 101, 370, 255, 290, 135, "Dumpling", "invalid", 
+	"来た道を戻るわけにも<BR>いかないでしょう？");
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇うん", 101, 52, 293, 350, 155, "Ice", 120, 
+	"うん　..それに出来れば足も<BR>用意したいところだね<TYPE interval=45>･･････</TYPE>");
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇ヘリ", 101, -5, 405, 293, 130, "Ice", "invalid", 
+	"ヘリか何かあれば<BR>いいんだが<TYPE interval=45>･･････</TYPE>");
+	WaitAction("セ*");
+
+	wait 300;
+
+	WaitKey();
+
+
+	wait 300;
+
+	Opaque("セリフ◇逃げる", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇来た", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇うん", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇ヘリ", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇津名川", 101, 215, 25, 330, 150, "Dumpling", 340, 
+	"津名川さん<BR>..ヘリ操縦できるんですか？");
+	WaitAction("セ*");
+
+	wait 200;
+
+	CreateBalloon("セリフ◇出来る", 101, 200, 195, 295, 143, "Ice", "invalid", 
+	"出来るとはお世辞にも..<BR>言えんね");
+	WaitAction("セ*");
+
+	wait 200;
+
+	// ７月４日: 吹き出しの大きさを修正
+	CreateBalloon("セリフ◇誰か", 101, 47, 300, 330, 143, "Ice", "invalid", 
+	"誰か出来る人間を<BR>捕まえるほうがいいだろう");
+	WaitAction("セ*");
+
+	wait 200;
+	
+	CreateBalloon("セリフ◇それじゃ", 101, 500, 250, 320, 153, "Dumpling", "invalid", 
+	"それじゃ..<BR>ヘリポートですか？<BR>,目的地は");
+	WaitAction("セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇津名川", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇出来る", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇誰か", 200, 0, false);
+	wait 50;
+	Opaque("セリフ◇それじゃ", 200, 0, true);
+	Delete("セ*");
+	wait 50;
+
+	CreateBalloon("セリフ◇そうだね", 101, 95, -5, 342, 150, "Ice", 250, 
+	"そうだね――<BR>,.どうやらこっちのようだ――");
+	WaitAction("セ*");
+	
+	wait 200;
+
+	CreateBalloon("セリフ◇それじゃ", 101, 200, 160, 295, 143, "Ice", "invalid", 
+	"行こうか...<BR>手を貸してくれ..<BR>倉巳君");
+	WaitAction("セ*");
+
+	wait 300;
+
+	CreateBalloon("セリフ◇はい", 101, 513, 245, 195, 105, "Dumpling", "invalid", 
+	"はい");
+	WaitAction("セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+	wait 300;
+
+	Opaque("セリフ◇*", 200, 0, false);
+	Opaque("揺れ*", 500, 0, false);
+	Opaque("画像◇*", 500, 0, true);
+	Delete("セ*");
+	wait 2000;	
+	Delete("*");
+
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+}

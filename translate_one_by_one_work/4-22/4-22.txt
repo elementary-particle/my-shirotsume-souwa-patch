@@ -1,0 +1,1256 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// 22. お酒を飲むシーン
+	SetBaseTextInterval( 60 );
+
+	//ＢＧ黒ベタ
+	CreateColor( "背景", -20, 0, 0, 800, 600, "black" );
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_17.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 6000, 950 );
+
+	CreateImage( "バー店内", 0, 325, 0, "I04/4-22-1.png" );
+	Opaque( "バー店内", 0, 0, false );
+
+	wait 1000;
+
+	Opaque( "バー店内", 2000, 1000, false );
+	Move( "バー店内", 2000, 402, @0, true );
+
+	wait 400;
+
+	CreateFrame( "筒井", 100, 40, 40, "I04/4-22-2.bmp" );
+	Opaque("筒井", 0, 0, false);
+	Opaque("筒井", 500, 1000, false);
+	
+	CreateFrame( "津名川", 100, 80, 300, "I04/4-22-3.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+	
+	wait 400;
+
+	CreateBalloon( "筒井セリフ◇倉巳君が", 101, 260, 55, 300, 140, "FlickerEllipse", invalid, 
+	"倉巳君が君と<BR>酒を飲みたがってたよ" );
+	WaitEffect( "*" );
+
+	wait 600;
+
+	CreateBalloon( "筒井セリフ◇約束", 101, 380, 155, 250, 130, "FlickerEllipse", invalid, 
+	"約束してないからと<BR>断ったんだが" );
+	WaitEffect( "*" );
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque( "*倉巳君が", 300, 0, false );
+	wait 50;
+	Opaque( "*約束", 300, 0, true );
+	
+	Delete( "筒井セリフ*" );
+
+	CreateBalloon( "筒井セリフ◇知らない", 101, 250, 75, 300, 140, "FlickerEllipse", invalid, 
+	"知らない人と飲むと<BR>気を遣って疲れるしね" );
+	WaitEffect( "*" );
+
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇とくに", 101, 375, 180, 250, 140, "FlickerEllipse", invalid, 
+	"とくに君みたいな<BR>タイプは" );
+	WaitEffect( "*" );
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇まいった", 101, 270, 360, 250, 125, "PolyRect", invalid, "まいったな" );
+	WaitEffect( "*" );
+
+	wait 400;
+	
+	WaitKey();
+
+	wait 300;
+	
+
+	Opaque( "*知らない", 300, 0, false );
+	wait 50;
+	Opaque( "*とくに", 300, 0, false );
+	wait 50;
+	Opaque( "津名川セリフ*", 300, 0, true );
+
+	Delete( "*セリフ*" );
+
+
+	CreateBalloon( "筒井セリフ◇いい", 101, 300, 60, 250, 110, "FlickerEllipse", invalid, 
+	"いいのかい　..体は" );
+	WaitAction( "*" );
+
+	wait 300;
+
+	CreateBalloon( "津名川セリフ◇まだ", 101, 275, 310, 250, 140, "PolyRect", invalid, 
+	"まだ少しだるい<BR>ですが<TYPE interval=30>･･････" );
+	WaitEffect( "*" );
+
+	wait 400;
+	
+	CreateBalloon( "津名川セリフ◇もう", 101, 395, 400, 270, 140, "PolyRect", invalid, 
+	"もう一番キツい<BR>ところは通しました" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	WaitKey();
+
+	Opaque( "*いい", 300, 0, false );
+	wait 50;
+	Opaque( "*まだ", 300, 0, false );
+	wait 50;
+	Opaque( "*もう", 300, 0, true );
+
+	Delete( "筒井セリフ*" );
+
+	CreateBalloon( "筒井セリフ◇それは", 101, 270, 40, 200, 100, "FlickerEllipse", invalid, 
+	"それは良かった" );
+	WaitEffect( "*" );
+
+	wait 400;
+
+	CreateBalloon( "筒井セリフ◇あの子達", 101, 300, 100, 290, 140, "FlickerEllipse", invalid, 
+	"あの子達<BR>ずいぶん心配してたから" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "筒井セリフ◇もしか", 101, 435, 185, 270, 140, "FlickerEllipse", invalid, 
+	"もしかしたら本当に<BR>危ないのかと思ったよ" );
+	WaitEffect( "*" );
+
+	wait 400;
+	WaitKey();
+	Opaque( "*それは", 300, 0, false );
+	wait 50;
+	Opaque( "*あの子達", 300, 0, false );
+	wait 50;
+	Opaque( "*もしか", 300, 0, true );
+	Delete( "津名川セリフ*" );
+
+	CreateBalloon( "津名川セリフ◇わからない", 101, 260, 300, 300, 130, "PolyRect", invalid, 
+	"わからないんでしょうね" );
+	WaitEffect( "*" );
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇なんせ", 101, 365, 390, 350, 150, "PolyRect", invalid, 
+	"なんせ　.あの子達は..風邪って<BR>いうのがどういう病気かも<BR>知りませんから<TYPE interval=30>･･････" );
+	WaitEffect( "*" );
+
+	wait 400;
+	
+	WaitKey();
+	
+	Opaque( "*わからない", 300, 0, false );
+	wait 50;
+	Opaque( "*なんせ", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	wait 200;
+
+	CreateBalloon( "筒井セリフ◇意外だ", 101, 270, 70, 300, 140, "FlickerEllipse", invalid, 
+	"意外だね　<WAIT time=300>君はあまり<BR>酒を飲まないのかと" );
+	WaitEffect( "*" );
+
+	wait 300;
+
+	CreateBalloon( "津名川セリフ◇普段は", 101, 270, 300, 260, 120, "PolyRect", invalid, 
+	"普段はそれほど<TYPE interval=30>･･････" );
+	WaitEffect( "*" );
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇でも", 101, 365, 395, 250, 130, "PolyRect", invalid, 
+	"でも飲みたい気分な<BR>時もあります" );
+	WaitEffect( "*" );
+
+	wait 400;
+	WaitKey();
+	Opaque( "*意外だ", 300, 0, false );
+	wait 50;
+	Opaque( "*普段は", 300, 0, false );
+	wait 50;
+	Opaque( "*でも", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "筒井セリフ◇そうかい", 101, 320, 60, 200, 100, "FlickerEllipse", invalid, "そうかい" );
+	WaitEffect( "*" );
+
+	//追加
+	SoundVolume( BGM0, 12000, 0 );
+
+	wait 400;
+
+	CreateFrameEx( "グラス", 100, 360, 220, "I04/4-22-4.bmp", "Fade",#000000, 6 );
+	Opaque("グラス", 0, 0, false);
+	Opaque("グラス", 500, 1000, false);
+
+	//ＳＥ カラン
+	//追加
+	SoundPlayEx( SE0, "K/グラスの氷cut.wav", 950, 0, 1000, false );
+	SoundPlayEx( BGM1, "M/BGM_02.ogg", 0, 0, 1000, true );
+	SoundVolume( BGM1, 10000, 950 );
+
+	wait 1000;
+	
+	CreateBalloon( "津名川セリフ◇無言", 101, 250, 360, 200, 110, "PolyRect", invalid, 
+	"<TYPE interval=30>･･････" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	WaitKey();
+	Opaque( "*そうかい", 300, 0, false );
+	wait 50;
+	Opaque( "津名川セリフ*", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+CreateBalloon( "筒井セリフ◇そうだな", 101, 270, 40, 300, 140, "FlickerEllipse", invalid, 
+	"<TYPE interval=30>･･････</TYPE>そうだな<WAIT time=400><BR>昔話をしようか" );
+	WaitEffect( "*" );
+	
+	wait 1500;
+	WaitKey();
+	
+	
+	Opaque( "筒井セリフ*", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇彼女に", 101, 260, 55, 350, 170, "FlickerEllipse", invalid, 
+	"<TYPE interval=30>･･････</TYPE>彼女に会ったのは<BR>社会人になって１年目<BR>くらいの頃だったかな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇もう", 101, 450, 170, 300, 110, "FlickerEllipse", invalid, 
+	"もう何十年も前の話だ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	
+	
+	Opaque( "*彼女に", 300, 0, false );
+	wait 50;
+	Opaque( "*もう", 300, 0, true );
+	
+	
+	Opaque( "筒井*", 300, 0, false );
+	Opaque( "津名川*", 300, 0, true );
+	Opaque( "グラス", 300, 0, false );
+	Opaque( "バー店内", 300, 0, true );
+	
+	Delete( "筒井*" );
+	Delete( "津名川*" );
+	Delete( "グラス" );
+	Delete( "バー店内" );
+
+	CreateImage( "語りモード", 100, 0, 40, "I04/4-22-5.bmp" );
+	Opaque( "語りモード", 0, 0, false );
+	
+	wait 400;
+
+	Opaque( "語りモード", 1000, 1000, true );
+
+	CreateBalloon( "筒井セリフ◇当時", 101, 480, 210, 300, 150, "FlickerEllipse", 120, 
+	"当時　..僕はいわゆる<BR>証券マンというヤツでね" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇あの", 101, 300, 290, 320, 170, "FlickerEllipse", invalid, 
+	"あの仕事は<BR>取引が終わってしまえば<BR>案外暇な仕事なんで" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "筒井セリフ◇よく", 101, 445, 410, 250, 110, "FlickerEllipse", invalid, 
+	"よく飲み歩いてた" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇景気", 101, 300, 475, 250, 110, "FlickerEllipse", invalid, 
+	"景気も良かったしね" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	
+	
+	Opaque( "*当時", 300, 0, false );
+	wait 50;
+	Opaque( "*あの", 300, 0, false );
+	wait 50;
+	Opaque( "*よく", 300, 0, false );
+	wait 50;
+	Opaque( "*景気", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇うん", 101, 330, 330, 200, 140, "FlickerEllipse", 60, 
+	"うん<TYPE interval=30>･･････</TYPE><BR>そう" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "筒井セリフ◇こんな", 101, 460, 380, 250, 140, "FlickerEllipse", invalid, 
+	"こんな雨の<BR>降ってる日だった" );
+	WaitEffect( "*" );
+	
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	
+	Opaque( "*うん", 300, 0, false );
+	wait 50;
+	Opaque( "*こんな", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇傘を", 101, 80, 315, 280, 140, "FlickerEllipse", invalid, 
+	"傘を差すのもめんどう<BR>だっていうんで" );
+	WaitEffect( "*" );
+	
+	wait 300;
+
+	CreateBalloon( "筒井セリフ◇雨が", 101, 240, 385, 280, 180, "FlickerEllipse", invalid, 
+	"雨がやむまでって<BR>いつもより遅くまで<BR>飲んでたんだよ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇こんな", 101, 515, 355, 280, 120, "Ellipse", 120, "こんな風なバーでね" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	wait 300;
+	
+	
+	Opaque( "*傘を", 300, 0, false );
+	wait 50;
+	Opaque( "*雨が", 300, 0, false );
+	wait 50;
+	Opaque( "*こんな", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇さすがに", 101, 50, 258, 300, 150, "FlickerEllipse", invalid, 
+	"さすがに雨の日な上に.<BR>平日なんで.ぜんぜん客が<BR>居なくてね" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇カウンター", 101, 307, 355, 300, 150, "FlickerEllipse", invalid, 
+	"カウンターでマスターと<WAIT time=400><BR>次の客が男か女かで" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "筒井セリフ◇賭け", 101, 495, 437, 250, 150, "FlickerEllipse", invalid, 
+	"賭けをしたりして<BR>遊んでた" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+
+	wait 300;
+	
+	
+	Opaque( "*さすがに", 300, 0, false );
+	wait 50;
+	Opaque( "*カウンター", 300, 0, false );
+	wait 50;
+	Opaque( "*賭け", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇まあ", 101, 360, 250, 320, 160, "FlickerEllipse", invalid, 
+	"まあ<BR>良くは覚えてないんだが,<BR>そんなこんなで深夜も深夜" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇さすがに", 101, 245, 400, 300, 130, "FlickerEllipse", invalid, 
+	"さすがに帰ろうかって<BR>時間になって" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇客が", 101, 405, 465, 300, 110, "FlickerEllipse", invalid, 
+	"客が一人　..入ってきてね" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+
+	wait 300;
+	
+	
+	Opaque( "*まあ", 300, 0, false );
+	wait 50;
+	Opaque( "*さすがに", 300, 0, false );
+	wait 50;
+	Opaque( "*客が", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "津名川セリフ◇それが", 101,90, 225, 250, 110, "PolyRect", 70, 
+	"それが奥さん？" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇そう", 101, 295, 300, 300, 150, "FlickerEllipse", 70, 
+	"そういきなり話を<BR>進めないでくれないか" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇つま", 101, 485, 375, 250, 140, "FlickerEllipse", invalid, 
+	"つまらない話かも<BR>しれないが" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "筒井セリフ◇私には", 101, 360, 450, 250, 150, "FlickerEllipse", invalid, 
+	"私には素晴らしい<BR>思い出なんだ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	WaitKey();
+	wait 300;
+
+	Opaque( "*それが", 300, 0, false );
+	wait 50;
+	Opaque( "*そう", 300, 0, false );
+	wait 50;
+	Opaque( "*つま", 300, 0, false );
+	wait 50;
+	Opaque( "*私には", 300, 0, false );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇ん", 101, 35, 250, 200, 140, "FlickerEllipse", invalid, 
+	"<TYPE interval=30>･･････</TYPE>ん..<BR>えーと" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇そうそう", 101, 155, 315, 200, 140, "FlickerEllipse", invalid, 
+	"そうそう..<BR><TYPE interval=30>･･････</TYPE>雨だ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇傘も", 101, 345, 365, 250, 140, "FlickerEllipse", invalid, 
+	"傘も差さないで<BR>きたらしくて" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "筒井セリフ◇ずいぶん", 101, 440, 455, 280, 120, "FlickerEllipse", invalid, 
+	"ずいぶん濡れていてね" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	WaitKey();
+	wait 300;
+	
+	Opaque( "*ん", 300, 0, false );
+	wait 50;
+	Opaque( "*そうそう", 300, 0, false );
+	wait 50;
+	Opaque( "*傘も", 300, 0, false );
+	wait 50;
+	Opaque( "*ずいぶん", 300, 0, false );
+	wait 50;
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇そして", 101, 480, 360, 300, 140, "FlickerEllipse", 130, 
+	"そしてこれが<BR>素晴らしい美人なんだよ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇水も", 101, 590, 450, 200, 150, "FlickerEllipse", invalid, 
+	"水もしたたる..<BR>というアレだ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	WaitKey();
+	Opaque( "*そして", 300, 0, false );
+	wait 50;
+	Opaque( "*水も", 300, 0, true );
+
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "筒井セリフ◇真っ白", 101, 385, 270, 250, 110, "FlickerEllipse", invalid, 
+	"真っ白な肌に<BR>黒髪の<TYPE interval=30>･･････" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇すこし", 101, 480, 335, 300, 140, "FlickerEllipse", invalid, 
+	"すこし機嫌は悪そう<BR>だったけどね" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川セリフ◇はは", 101, 80, 408, 200, 130, "PolyRect", 60, "はは" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	
+	wait 300;	
+	
+	Opaque( "*はは", 300, 0, false );
+	wait 50;
+	Opaque( "*真っ白", 300, 0, false );
+	wait 50;
+	Opaque( "*すこし", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇思わず", 101, 531, 232, 200, 150, "FlickerEllipse", 120, 
+	"思わず雨に<BR>感謝したよ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇大丈夫", 102, 137, 307, 230, 110, "Rock", invalid, 
+	"“大丈夫ですか”" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "筒井セリフ◇声を", 101, 311, 358, 230, 110, "FlickerEllipse", invalid, 
+	"って声をかけたら" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇あなた", 102, 217, 438, 250, 110, "Rock", invalid, 
+	"“あなた何者？”" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "筒井セリフ◇言われた", 101, 415, 483, 200, 110, "FlickerEllipse", invalid, 
+	"って言われた" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	WaitKey();
+	wait 300;
+	
+	
+	Opaque( "*思わず", 300, 0, false );
+	wait 50;
+	Opaque( "*大丈夫", 300, 0, false );
+	wait 50;
+	Opaque( "*声を", 300, 0, false );
+	wait 50;
+	Opaque( "*あなた", 300, 0, false );
+	wait 50;
+	Opaque( "*言われた", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇僕は", 101, 465, 238, 250, 110, "FlickerEllipse", invalid, 
+	"僕はこう答えた" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇こんな", 101, 120, 360, 350, 180, "Rock", invalid, 
+		"“こんな雨の平日の深夜に<BR>こんな客のいないバーに<BR>いる男ですよ”" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇その点", 101, 340, 450, 350, 150, "Rock", invalid, 
+	"その点ではあなたと僕は<BR>仲間だ　<WAIT time=400>そうでしょ？" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	
+	
+	Opaque( "*僕は", 300, 0, false );
+	wait 50;
+	Opaque( "*こんな", 300, 0, false );
+	wait 50;
+	Opaque( "*その点", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "津名川セリフ◇ドラマ", 101, 68, 255, 250, 120, "PolyRect", 60, 
+	"ドラマみたいですね" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇全く", 101, 525, 265, 150, 100, "FlickerEllipse", 120, 
+	"全くだ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇我", 101, 560, 330, 210, 140, "FlickerEllipse", invalid, 
+	"我ながら<BR>底の浅い男さ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川セリフ◇そういう", 101, 200, 433, 250, 120, "PolyRect", invalid, 
+	"そういう意味では" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	
+	
+	Opaque( "*ドラマ", 300, 0, false);
+	wait 50;
+	Opaque( "*そういう", 300, 0, false );
+	wait 50;
+	Opaque( "*全く", 300, 0, false );
+	wait 50;
+	Opaque( "*我", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "筒井セリフ◇いいさ", 101, 360, 310, 150, 110, "FlickerEllipse", 60, 
+	"いいさ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇いずれ", 101, 395, 370, 250, 120, "FlickerEllipse", invalid, 
+	"いずれにせよ　..まあ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇そんな", 101, 240, 440, 300, 150, "FlickerEllipse", invalid, 
+	"そんな風に始まって<BR>僕らは話をしたんだ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	
+	
+	Opaque( "*いいさ", 300, 0, false );
+	wait 50;
+	Opaque( "*いずれ", 300, 0, false );
+	wait 50;
+	Opaque( "*そんな", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇彼女は", 101, 435, 285, 250, 110, "FlickerEllipse", invalid, 
+	"彼女は病気だった" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇それも", 101, 215, 350, 300, 140, "FlickerEllipse", invalid, 
+	"それも<BR>不治の病ってやつでね" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇あの雨", 101, 375, 425, 320, 170, "FlickerEllipse", invalid, 
+		"あの雨の日は<BR>病院で宣告された<BR>その日だったってわけだ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	
+	
+	
+	Opaque( "*彼女は", 300, 0, false );
+	wait 50;
+	Opaque( "*それも", 300, 0, false );
+	wait 50;
+	Opaque( "*あの雨", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇でも", 101, 200, 370, 300, 170, "FlickerEllipse", invalid, 
+	"でも　..そんなことを<BR>聞かされても<BR>彼女の魅力はちっとも<BR>ゆるがなかった" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇むしろ", 101, 400, 450, 240, 110, "FlickerEllipse", invalid, 
+	"むしろ感心したよ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	WaitKey();
+	wait 300;
+	
+	Opaque( "*でも", 300, 0, false );
+	wait 50;
+	Opaque( "*むしろ", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇病気", 101, 50, 335, 250, 130, "FlickerEllipse", invalid, 
+	"病気を宣告され<WAIT time=300><BR>雨に降られて" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇自暴", 101, 135, 410, 300, 150, "FlickerEllipse", invalid, 
+	"自暴自棄になりそうな<BR>ところをすんでで止めた" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "筒井セリフ◇人として", 101, 400, 440, 350, 160, "FlickerEllipse", invalid, 
+	"人としての誇りというものを<BR>強く持ってる人だった" );
+	WaitEffect( "*" );
+
+	wait 400;
+	
+	WaitKey();
+	wait 300;
+	
+	
+	
+	Opaque( "*でも", 300, 0, false );
+	wait 50;
+	Opaque( "*むしろ", 300, 0, false );
+	wait 50;
+	Opaque( "*病気", 300, 0, false );
+	wait 50;
+	Opaque( "*自暴", 300, 0, false );
+	wait 50;
+	Opaque( "*人として", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇こんな", 101, 450, 360, 250, 140, "FlickerEllipse", 120, 
+	"こんな人はもう<BR>いないと思ったよ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇２回目", 101, 490, 440, 300, 150, "FlickerEllipse", invalid, 
+	"２回目に会ったときには<BR>プロポーズしてた" );
+	WaitEffect( "*" );
+	
+
+	wait 300;
+
+	WaitKey();
+	Opaque( "*こんな", 300, 0, false );
+	wait 50;
+	Opaque( "*２回目", 300, 0, true );
+	Delete( "筒井セリフ*" );
+
+	CreateBalloon( "津名川セリフ◇あなたも", 101, 90, 370, 300, 150, "PolyRect", 70, 
+	"あなたも不治の病に<BR>かかってしまった<BR>わけですか" );
+	WaitEffect( "*" );
+	
+	wait 400;
+
+	CreateBalloon( "筒井セリフ◇そう", 101, 480, 400, 200, 110, "FlickerEllipse", 110, 
+	"そういうことだ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	WaitKey();
+	Opaque( "*あなたも", 300, 0, false );
+	wait 50;
+	Opaque( "*そう", 300, 0, true );
+
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇それから", 101, 50, 325, 300, 150, "FlickerEllipse", invalid, 
+	"それからたった２年,<BR>ちょっとの間だったが" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇彼女", 101, 215, 410, 300, 150, "FlickerEllipse", invalid, 
+	"彼女との生活は.私の<BR>幸せそのものだった" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇後悔", 101, 460, 450, 250, 140, "FlickerEllipse", invalid, 
+	"後悔したことは<BR>一度も無い" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	WaitKey();
+	wait 300;
+	
+	Opaque( "*それから", 300, 0, false );
+	wait 50;
+	Opaque( "*彼女", 300, 0, false );
+	wait 50;
+	Opaque( "*後悔", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇その後", 101, 50, 285, 300, 150, "FlickerEllipse", invalid, 
+	"<TYPE interval=30>･･････</TYPE>その後<BR>何十年も生きているが" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇未だに", 101, 175, 380, 300, 140, "FlickerEllipse", invalid, 
+	"未だに私にとって<BR>最高の女性" );
+	WaitEffect( "*" );
+
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇いや", 101, 445, 415, 150, 110, "FlickerEllipse", invalid, 
+	"いや" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇最高の", 101, 505, 450, 250, 150, "FlickerEllipse", invalid, 
+	"最高の人は<BR>一人だけだよ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+
+	wait 300;
+	
+	Opaque( "*その後", 300, 0, false );
+	wait 50;
+	Opaque( "*未だに", 300, 0, false );
+	wait 50;
+	Opaque( "*いや", 300, 0, false );
+	wait 50;
+	Opaque( "*最高の", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇しょせん", 101, 285, 240, 300, 140, "FlickerEllipse", invalid, 
+	"しょせん　..人生とか<BR>この世のすべては<BR>儚いものさ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇どんな", 101, 410, 320, 300, 170, "FlickerEllipse", invalid, 
+	"どんな風に生きるのも<BR>その人の勝手かも<BR>しれないが<TYPE interval=30>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇誇りを", 101, 300, 430, 300, 170, "FlickerEllipse", invalid, 
+	"誇りを持って美しく<BR>生きるということを<BR>彼女は教えてくれた" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	wait 300;
+	
+	
+	Opaque( "*しょせん", 300, 0, false );
+	wait 50;
+	Opaque( "*どんな", 300, 0, false );
+	wait 50;
+	Opaque( "*誇りを", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇何か", 101, 35, 285, 250, 130, "FlickerEllipse", invalid, 
+	"何かを求めて<BR>激しく生きても" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇手に", 101, 95, 365, 300, 140, "FlickerEllipse", invalid, 
+	"手に入れれば次の物が<BR>ほしくなり　..ずっと<BR>満たされることが無い" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "筒井セリフ◇それより", 101, 390, 350, 280, 140, "FlickerEllipse", invalid, 
+	"それよりも<BR>今あるモノを愛して" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "筒井セリフ◇喜び", 101, 485, 435, 300, 140, "FlickerEllipse", invalid, 
+	"喜びを得る方法が<BR>あるってことをね" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	wait 300;
+	
+	
+	Opaque( "*何か", 300, 0, false );
+	wait 50;
+	Opaque( "*手に", 300, 0, false );
+	wait 50;
+	Opaque( "*それより", 300, 0, false );
+	wait 50;
+	Opaque( "*喜び", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇求め", 101, 35, 285, 200, 140, "FlickerEllipse", invalid, 
+	"求めなくて<BR>いいんだよ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井セリフ◇足りない", 101, 145, 355, 200, 140, "FlickerEllipse", invalid, 
+	"足りないもの<BR>なんてない" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "筒井セリフ◇大事な", 101, 340, 335, 300, 140, "FlickerEllipse", invalid, 
+	"大事なものなんてのは<BR>本当に少なくて" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇しかも", 101, 435, 425, 350, 150, "FlickerEllipse", invalid, 
+	"しかも生まれたときから<BR>全部自分の中に持ってたのさ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	WaitKey();
+	wait 300;
+	
+	Opaque( "*求め", 300, 0, false );
+	wait 50;
+	Opaque( "*足りない", 300, 0, false );
+	wait 50;
+	Opaque( "*大事な", 300, 0, false );
+	wait 50;
+	Opaque( "*しかも", 300, 0, true );
+	
+	Delete( "*セリフ*");
+	
+	CreateBalloon( "筒井セリフ◇まあ", 101, 200, 360, 250, 130, "FlickerEllipse", invalid, 
+	"まあ　..僕自身は<BR>こんなことを" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "筒井セリフ◇人に", 101, 290, 440, 300, 140, "FlickerEllipse", invalid, 
+	"人に説教できるほど偉い<BR>人間じゃないけどね" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+
+	wait 300;
+	
+	
+	Opaque( "*まあ", 300, 0, false );
+	wait 50;
+	Opaque( "*人に", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "津名川セリフ◇僕も", 101, 13, 270, 220, 130, "PolyRect",40, 
+	"僕もそうなん<BR>でしょうか" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "津名川セリフ◇今まで", 101, 85, 353, 320, 150, "PolyRect", invalid, 
+	"今までずっと<BR>大事なものを欲しがってた<BR>だけのような気がする" );
+	WaitEffect( "*" );
+	
+	wait 200;
+	
+	CreateBalloon( "津名川セリフ◇でも", 101, 383, 372, 250, 120, "PolyRect", invalid, 
+	"でも大事なものが<BR>できてしまえば" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "津名川セリフ◇今度は", 101, 458, 447, 300, 140, "PolyRect", invalid, 
+	"今度は　..本当にこれで<BR>よかったのかって<TYPE interval=30>･･･" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	WaitKey();
+	wait 300;
+	
+	Opaque( "*僕も", 300, 0, false );
+	wait 50;
+	Opaque( "*今まで", 300, 0, false );
+	wait 50;
+	Opaque( "*でも", 300, 0, false );
+	wait 50;
+	Opaque( "*今度は", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "津名川セリフ◇時々", 101, 260, 390, 300, 150, "PolyRect", invalid, 
+	"時々　..すべてを捨てて<BR>どこかへ逃げたくなる" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	wait 400;
+	
+	
+	Opaque( "*セリフ*", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇君は", 101, 295, 315, 250, 130, "FlickerEllipse", 60, 
+	"君はなかなか<BR>良い青年だよ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇もっと", 101, 260, 410, 200, 130, "FlickerEllipse", invalid, 
+	"もっと<BR>考えればいい" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇そうして", 101, 425, 440, 300, 140, "FlickerEllipse", invalid, 
+	"そうして自分で自分の<BR>答えを見つけるんだよ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	WaitKey();
+	wait 300;
+	
+	Opaque( "*君は", 300, 0, false );
+	wait 50;
+	Opaque( "*もっと", 300, 0, false );
+	wait 50;
+	Opaque( "*そうして", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇人から", 101, 212, 325, 300, 170, "FlickerEllipse", invalid, 
+	"人から貰った服が<BR>自分にぴったり合うこと<BR>なんて稀なことだ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇自分", 101, 390, 423, 300, 150, "FlickerEllipse", invalid, 
+	"自分自身で　..自分自身の<BR>服を作らなきゃな" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	wait 300;
+	
+	
+	Opaque( "*人から", 300, 0, false );
+	wait 50;
+	Opaque( "*自分", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇この", 101, 485, 345, 250, 130, "FlickerEllipse", 120, 
+	"この私でさえ<BR>出来たことだ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇君なら", 101, 300, 430, 300, 160, "FlickerEllipse", invalid, 
+	"君ならちゃんと.<BR>君が欲しい.その答えを<BR>手に入れられるよ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	wait 300;
+	
+	
+	Opaque( "*この", 300, 0, false );
+	wait 50;
+	Opaque( "*君なら", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "語りモード" );
+
+	CreateImage( "バー店内", 0, 405, 0, "I04/4-22-1.png" );
+	Opaque( "バー店内", 0, 0, false );
+
+	wait 500;
+
+	Opaque( "バー店内", 500, 1000, false );
+
+	CreateFrame( "津名川", 100, 80, 40, "I04/4-22-3.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+	
+	wait 400;
+	
+	CreateBalloon( "津名川セリフ◇無言で笑う", 101, 300, 100, 200, 110, "PolyRect", invalid, 
+	"<TYPE interval=30>･･････" );
+	
+	wait 800;
+
+	CreateFrameEx( "グラス", 100, 360, 220, "I04/4-22-4.bmp", "Fade", #886644, 6 );
+	Opaque("グラス", 0, 0, false);
+	Opaque("グラス", 500, 1000, false);
+
+	//ＳＥ カラン
+	//追加
+	SoundPlayEx( SE0, "K/グラスの氷cut2.wav", 950, 0, 1000, false );
+
+	wait 2000;
+	
+	Opaque( "津名川セリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "津名川", 300, 0, false );
+	Opaque( "グラス", 300, 0, true );
+	
+	Delete( "津名川*" );
+	Delete( "グラス" );
+
+//	CreateFrame( "津名川", 100, 100, 40, "I04/4-22-7.bmp" );
+//	Opaque("津名川", 0, 0, false);
+//	Opaque("津名川", 500, 1000, false);
+	
+	wait 1500;
+	
+	CreateFrame( "筒井", 100, 40, 280, "I04/4-22-2.bmp" );
+	Opaque("筒井", 0, 0, false);
+	Opaque("筒井", 500, 1000, false);
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇沈黙", 101, 230, 270, 200, 110, "FlickerEllipse", invalid, 
+	"<TYPE interval=30>････････････" );
+	WaitEffect( "*" );
+
+	wait 400;
+
+	CreateBalloon( "筒井セリフ◇最善", 101, 305, 325, 300, 150, "FlickerEllipse", invalid, 
+	"最善の道というのは<BR>ありそうで無いものだ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	
+	
+	Opaque( "*沈黙", 300, 0, false );
+	wait 50;
+	Opaque( "*最善", 300, 0, true );
+
+	Delete( "筒井セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇この世は", 101, 235, 300, 350, 140, "FlickerEllipse", invalid, 
+	"この世はどっちにいったって<BR>負けるように出来てる" );
+	WaitEffect( "*" );
+	
+	CreateColor( "フェード", 100, 0, 0, 800, 600, "black" );
+	Opaque( "フェード", 0, 0, false );
+	Opaque( "フェード", 12000, 1000, false );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇どんな善意", 101, 85, 60, 350, 170, "FlickerEllipse", invalid, 
+	"どんな善意も<BR>裏に自己満足という影が<BR>あるんじゃないのかと思える" );
+	WaitAction( "筒井セリフ*" );
+	
+	wait 600;
+	
+	CreateBalloon( "筒井セリフ◇どんな正義", 101, 500, 150, 280, 160, "FlickerEllipse", invalid, 
+	"どんな正義も<BR>立場の問題でしか<BR>なかったりする" );
+	WaitAction( "筒井セリフ*" );
+	
+	wait 600;
+	
+	CreateBalloon( "筒井セリフ◇どんな愛", 101, 120, 430, 260, 160, "FlickerEllipse", invalid, 
+	"どんな愛も<BR>自己愛の匂いが<BR>付きまとう" );
+	WaitAction( "筒井セリフ*" );
+	
+	wait 400;
+	WaitKey();
+	wait 300;
+	
+	Opaque( "*この世は", 300, 0, false );
+	wait 50;
+	Opaque( "*どんな善意", 300, 0, false );
+	wait 50;
+	Opaque( "*どんな正義", 300, 0, false );
+	wait 50;
+	Opaque( "*どんな愛", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇だが", 101, 180, 205, 250, 110, "FlickerEllipse", invalid, 
+	"だが　..それでいい" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇負けの", 101, 290, 260, 330, 140, "FlickerEllipse", invalid, 
+	"負けの中からしか学べない<BR>大切な事があるものさ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	wait 300;
+	
+	
+	Opaque( "*だが", 300, 0, false );
+	wait 50;
+	Opaque( "*負けの", 300, 0, true );
+	Delete( "筒井セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇君は", 101, 200, 220, 380, 150, "FlickerEllipse", invalid, 
+	"君は何か失敗や後悔をしている<BR>のかもしれないが<TYPE interval=30>･･････" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "筒井セリフ◇それは", 101, 325, 330, 320, 110, "FlickerEllipse", invalid, 
+	"それは　..悪いことじゃない" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	WaitKey();
+
+	Opaque( "*君は", 300, 0, false );
+	wait 50;
+	Opaque( "*それは", 300, 0, true );
+	
+	Delete( "筒井セリフ*" );
+	
+	CreateBalloon( "筒井セリフ◇みんな", 101, 250, 240, 300, 140, "FlickerEllipse", invalid, 
+	"みんなそうやって<BR>優しくなっていくんだ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	WaitKey();
+	SoundVolume( BGM1, 4000, 400);
+	
+	Opaque( "*みんな", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 2000;
+	
+	SoundStop( BGM1 );
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

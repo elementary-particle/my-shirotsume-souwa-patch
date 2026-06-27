@@ -1,0 +1,93 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+class Kurami
+{
+	//下にスクロールした後、右下にスクロールする
+	method Main
+	{
+		CreateFrameEx( "Image", 100, 60, -270, "I04/4-25-3.bmp", "Fade", white, 16 );
+		Move( "Image", 2000, @0, 40, true );
+		Move( "Image", 6000, 260, 260, false );
+	}
+}
+
+page Main
+{
+	//25. 倉巳の私室
+	
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "黒", -10, 0, 0, 800, 600, "black" );
+
+	//仮ＢＧＭ
+	SoundPlayEx( BGM0, "M/BGM_17.ogg", 950, 0, 1000, true );
+	SoundVolume( BGM0, 6000, 950 );
+
+	wait 1000;
+
+	CreateFrameEx( "机", 100, 810, 100, "I04/4-25-1.bmp", "Vivide", white, 2 );
+	Opaque("机", 0, 0, false);
+	Opaque("机", 500, 1000, false);
+	Move( "机", 8000, -580, @0, false );
+	
+	CreateFrameEx( "部屋", 100, -210, 300, "I04/4-25-2.bmp", "Vivide", white, 2 );
+	Opaque("部屋", 0, 0, false);
+	Opaque("部屋", 500, 1000, false);
+	Move( "部屋", 8000, 810, @0, false );
+	
+	CreateClass( "倉巳", 100, 0, 0, "Kurami" );
+	
+	wait 6000;
+	
+	CreateBalloon( "倉巳セリフ◇沈黙", 101, 540, 200, 200, 120, "Ellipse", invalid, 
+	"<TYPE interval=30>……" );
+	
+	WaitAction( "*" );
+	wait 500;
+	
+	CreateBalloon( "倉巳セリフ◇透花", 101, 35, 270, 300, 120, "Ellipse", invalid, 
+	"透花 ……艾 ……沙友" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*沈黙", 300, 0, false );
+	wait 100;
+	Opaque( "*透花", 300, 0, true );
+	
+	Opaque( "倉巳", 300, 0, false );
+	Opaque( "机", 300, 0, true );
+	
+	Delete( "倉巳*" );
+	Delete("机");
+	Delete("部屋");
+	
+	CreateFrameEx( "水着写真", 100, 40, 40, "I04/4-25-4.bmp", "Round", white, 2 );
+	Opaque("水着写真", 0, 0, false);
+	Opaque("水着写真", 500, 1000, false);
+	
+	wait 700;
+	
+	CreateBalloon( "倉巳セリフ◇いい", 101, 365, 295, 200, 120, "Ellipse", invalid, "真好" );
+	
+	wait 500;
+	
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("水着写真", 800, 0, true);
+	
+	
+	//追加
+	SoundVolume( BGM0, 4000, 0);
+	wait 2000;
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

@@ -1,0 +1,200 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// 23. 鎌倉の坊さんを紹介される
+	CreateColor( "back", -10, 0, 0, 800, 600, "black" );
+	SetBaseTextInterval( 70 );
+	
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/tutui2.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainUp", 1000, 0);
+	wait 2500;
+
+
+	//カラン……
+	//追加
+	SoundPlayEx( SE0, "K/ドア開ける４.wav", 950, 300, 1000, false );
+	wait 200;
+	SoundPlayEx( SE1, "K/ドアベル.wav", 850, 300, 1000, false );
+
+
+	CreateFrameEx("画像◇筒井①", 100, 0, 80, "I07/7-23-1.bmp", "Fade", gray, 8);
+	Opaque("画像◇筒井①", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川②", 100, 435, 350, "I07/7-23-2.bmp", "Fade",gray,8);
+	Opaque("画像◇津名川②", 0, 0, false);
+
+	wait 1000;
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_11.ogg", 950, 0, 1000, true );
+	//SoundVolume( BGM0, 4000, 950 );
+
+
+	CreateBalloon( "筒井セリフ◇ん", 101, 367, 90, 295, 145, "FlickerEllipse", 180, 
+	"……<BR>，是怎了？……<BR>弄得破破的。" );
+	wait 300;
+
+	Opaque("画像◇筒井①", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇すみません", 101, 300, 250, 300, 140, "PolyRect", 280, 
+	"抱歉……除了里<BR>，我在无可去了<TYPE interval=60>……" );
+	wait 300;
+
+	Opaque("画像◇津名川②", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 300;
+
+	CreateBalloon( "筒井セリフ◇家に", 101, 22, 283, 300, 140, "FlickerEllipse", 75, 
+	"是有什<BR>回不了家的苦衷？" );
+	WaitAction("*セ*");
+
+	wait 500;
+
+
+	CreateBalloon( "津名川セリフ◇それが", 101, 363, 475, 200, 95, "Clay", invalid, 
+	"个嘛<TYPE interval=45>……" );
+	Request("津名川セリフ◇それが","Enter");
+	WaitAction("*セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇筒井③", 100, 0, 80, "I07/7-23-3.bmp", "Fade", gray, 8);
+	Opaque("画像◇筒井③", 0, 0, false);
+
+	wait 400;
+
+	
+	Opaque("筒井セリフ◇ん", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇すみま*", 200, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇家に", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇それが", 200, 0, true);
+	Opaque("画像◇筒井①", 500, 0, true);
+	Delete("画像◇筒井①");
+	Delete("*セリフ◇*");
+	wait 50;
+
+
+	CreateBalloon( "筒井セリフ◇事情は", 101, 295, 160, 300, 133, "FlickerEllipse", 180, 
+	"具体内情我<BR>……不太清楚<TYPE interval=45>……" );
+	Request("筒井セリフ◇事情は","Enter");
+	wait 300;
+
+	Opaque("画像◇筒井③", 300, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+
+//	WaitKey();
+
+
+
+	wait 400;
+
+	Opaque("筒井セリフ◇事情は", 200, 0, true);
+	Opaque("画像◇筒井*", 500, 0, false);
+	Opaque("画像◇津名川*", 500, 0, true);
+	Delete("画像◇筒井*");
+	Delete("画像◇津名川*");
+	Delete("*セリフ◇*");
+
+	CreateFrameEx("画像◇筒井④", 100, -100, 80, "I07/7-23-4.bmp", "Fade", #886644, 8);
+	Opaque("画像◇筒井④", 0, 0, false);
+
+	wait 50;
+
+	CreateBalloon( "筒井セリフ◇鎌倉", 101, 170, 10, 300, 140, "FlickerEllipse",250, 
+	"那<BR>，我一个和尚。" );
+	wait 300;
+
+	MoveEx("画像◇筒井④", 4000, @100, @0, false, "Dec2");
+	Opaque("画像◇筒井④", 800, 1000, false);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloon( "筒井セリフ◇こいつが", 101, 227, 295, 305, 132, "FlickerEllipse", invalid, 
+	"家<BR>是个脾气挺怪的和尚。" ) ;
+	WaitAction("*セ*");
+
+	wait 200;
+
+	CreateBalloon( "筒井セリフ◇坊主", 101, 145, 383, 350, 160, "FlickerEllipse", invalid, 
+	"明明是个和尚<BR>，却《》痴迷得很，<BR>挺奇怪。" );
+	WaitAction("*セ*");
+
+	wait 300;
+	
+	WaitKey();
+	
+	CreateFrameEx("画像◇津名川⑤", 100, 520, 175, "I07/7-23-5.bmp", "Fade", #886644, 8);
+	Opaque("画像◇津名川⑤", 0, 0, false);
+
+
+
+
+	wait 300;
+
+	
+	Opaque("筒井セリフ◇鎌倉", 200, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇こいつが", 200, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇坊主", 200, 0, true);
+	Delete("*セリフ◇*");
+	wait 50;
+
+
+	CreateBalloon( "筒井セリフ◇筒井の", 101, 110, 295, 300, 140, "FlickerEllipse", 120, 
+	"就是筒井介的<BR>，去拜他看看。" );
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇…", 101, 375, 385, 200, 95, "Clay", invalid, "<TYPE interval=45>……" );
+	Request("津名川セリフ◇…","Enter");
+	wait 300;
+
+	Opaque("画像◇津名川⑤", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 300;
+
+	CreateBalloon( "津名川セリフ◇ありがとう", 101, 407, 440, 300, 133, "PolyRect", invalid, 
+	"真是太感了<BR>，筒井先生。" );
+	Request("津名川セリフ◇ありがとう","Enter");
+	WaitAction("*セ*");
+
+	wait 300;
+	
+	WaitKey();
+
+	wait 300;
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+ 	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像◇*", 800, 0, true);
+	Opaque("背景", 2000, 0, true);
+	wait 1000;
+
+	Delete( "*" );
+}

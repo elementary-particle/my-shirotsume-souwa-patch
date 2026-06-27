@@ -1,0 +1,258 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	
+	//17..実戦テスト後、グラハムと品藤の会話
+	CreateColor("black", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 70 );	
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/head.bmp");
+	Opaque("背景", 0, 0, false);
+
+
+	//追加
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_13.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 4000, 950 );
+
+
+	CreateFrame("画像◇グラ①", 100, 40, 40, "I05/5-17-1.bmp");
+	Opaque("画像◇グラ①", 0, 0, false);
+
+/*
+	CreateWindow("背景②窓", 99, 420, 300, 320, 180, true);
+	CreateOutlineEx("背景②窓枠", 99, 420, 300, 320, 180, "Fade", "white", 8);
+	CreateImage("背景②窓/背景", 100, 0, 0, "I05/5-17-2.bmp");
+	Opaque("背景②窓*", 0, 0, false);
+*/
+
+	wait 1000;
+
+
+	//知登と知佳がＸＲを壊すシーンを見ていたグラハムが口を開く
+	Opaque("画像◇グラ①", 500, 1000, true);
+	Opaque("背景②窓*", 500, 1000, true);
+	
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	CreateBalloon("グラハムセリフ◇成功", 110, 35, 250, 272, 132, "Rock", 85, "<TYPE interval=67>成功<TYPE interval=45>……<BR>……不，是失<TYPE interval=45>……");
+	WaitEffect("グラハムセリフ◇成功");
+	wait 500;
+	
+	CreateBalloon("グラハムセリフ◇これであの", 110, 75, 352, 427, 175, "Rock", invalid, 
+	"<TYPE interval=77>一来，不是那位少佐……<BR>方其他人也到Extra的力了……<BR>算是暴露了<TYPE interval=45>……");
+	WaitEffect("グラハムセリフ◇*");
+	wait 300;
+	Opaque("背景②窓*", 1000, 0, false);
+	
+	CreateBalloon("品藤セリフ◇突然の", 110, 420, 256, 320, 160, "Dumpling", 140, 
+	"事突然，<BR>没能及做出……<BR>非常抱歉");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("グラハムセリフ◇成功", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇これであの", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇突然の", 200, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("グラハムセリフ◇いや", 110, 117, 263, 272, 130, "Rock", 110, "不……<BR>不是的任");
+	WaitEffect("グラハムセリフ◇*");
+	wait 500;
+
+	CreateBalloon("グラハムセリフ◇だが…", 110, 320, 340, 305, 140, "Rock", invalid, 
+	"不<TYPE interval=45>……<TYPE interval=65>高那<BR>也真人疼<TYPE interval=45>……");
+	WaitEffect("グラハムセリフ◇*");
+	wait 300;
+
+	Opaque("背景",2000, 1000, false);
+	wait 1000;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇品藤③", 100,460, 0, "I05/5-17-3.bmp", "Fade", gray,6);
+	Opaque("画像◇品藤③", 0, 0, false);
+
+	CreateFrameEx("画像◇グラ④", 100, 100, 110, "I05/5-17-4.bmp", "Fade", gray,6);
+	Opaque("画像◇グラ④", 0, 0, false);
+
+
+	Opaque("グラハムセリフ◇いや", 200, 0, false);
+	Opaque("グラハムセリフ◇だが…", 200, 0, true);
+	Opaque("画像◇グラ①", 300, 0, true);
+	Delete("画像◇グラ①");
+	Delete("*セ*");
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇査問委員会", 110, 320, 245, 260, 145, "Dumpling", 70, "要召<BR>委会？");
+	wait 300;
+
+	Opaque("画像◇品藤③", 300, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("グラハムセリフ◇いや…", 110, -8, 347, 317, 145, "Rock", 75, 
+	"不<TYPE interval=45>……<BR><TYPE interval=67>高的……<BR>也有道理");
+	wait 300;
+
+	Opaque("画像◇グラ④", 500, 1000, false);
+	WaitEffect("グラハムセリフ◇*");
+	wait 200;
+	
+	CreateBalloon("グラハムセリフ◇もめると", 110, 155, 443, 330, 143, "Rock", invalid, 
+	"然肯定会引起争……<BR>但最后估是会不了了之");
+	WaitEffect("グラハムセリフ◇*");
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇では", 110, 450, 410, 250, 120, "Ellipse", invalid, "那……打算怎？");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+	
+
+	WaitKey();
+
+	CreateFrameEx("画像◇グラ⑤", 100, 0, 110, "I05/5-17-5.bmp", "Fade", gray,6);
+	Opaque("画像◇グラ⑤", 0, 0, false);
+
+	CreateFrameEx("画像◇品藤③b", 100,490, 180, "I05/5-17-3.bmp", "Fade", gray,6);
+	Opaque("画像◇品藤③b", 0, 0, false);
+
+	wait 300;
+
+	Opaque("品藤セリフ◇査問委員会", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇いや…", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇もめ*", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇では", 200, 0, true);
+	Opaque("画像◇品藤③", 500, 0, false);
+	Opaque("画像◇グラ④", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇品藤③");
+	Delete("画像◇グラ④");
+	wait 300;
+
+
+	CreateBalloon("グラハムセリフ◇……ふむ", 110, 337, 256, 280, 120, "Rock", invalid, "<TYPE interval=45>……<TYPE interval=77><TYPE interval=45>……");
+	Request("グラハムセリフ◇……ふむ","Enter");
+	wait 300;
+
+	Opaque("画像◇グラ⑤", 500, 1000, true);
+	WaitEffect("グラハムセリフ◇*");
+	wait 1000;
+
+	Opaque("グラハムセリフ◇……ふむ", 500, 0, true);
+	
+	//しばらく無言で窓の外を見、考えているようなかんじに。
+	
+	CreateBalloon("グラハムセリフ◇軍との",110, 22, 277, 352, 147, "Rock",75, 
+	"和方的配合行得太利，<BR>倒我有些在意");
+	WaitEffect("グラハムセリフ◇軍との");
+	wait 600;
+
+	CreateBalloon("品藤セリフ◇内通者", 110, 317, 375, 235, 123, "Ellipse", 55, "内鬼<TYPE interval=45>……<BR><TYPE interval=67>？");
+	wait 300;
+
+	Opaque("画像◇品藤③b", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 200;
+	
+	CreateBalloon("グラハムセリフ◇ちょうど", 110, 113, 453, 280, 135, "Rock", invalid, "正好我也收到了<BR>相的告……");
+	WaitEffect("グラハムセリフ◇*");
+	wait 400;
+	
+
+	WaitKey();
+
+	wait 300;	
+
+	Opaque("グラハムセリフ◇軍との", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇内通者", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇ちょうど", 200, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("グラハムセリフ◇火のない", 110, 0, 235, 305, 127, "Rock", invalid, 
+	"无火不生烟……<BR>事出必有因");
+	WaitEffect("グラハムセリフ◇*");
+	wait 100;
+
+	CreateBalloon("グラハムセリフ◇そ", 110, 30, 310, 425, 170, "Rock", invalid, 
+	"去股“烟”。<BR>……不管有没有“火”……<BR>
+	先高安分一段");
+	WaitEffect("グラハムセリフ◇*");
+	wait 500;
+	
+	CreateBalloon("品藤セリフ◇わかり", 110, 365, 460, 272, 132, "Dumpling", 62, "明白了，<BR>我就着条去");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+	
+	WaitKey();
+
+	CreateFrameEx("画像◇グラ①b", 100, 0, 40, "I05/5-17-1.bmp", "Fade", gray,6);
+	Opaque("画像◇グラ①b", 0, 0, false);
+
+	wait 300;	
+
+	Opaque("グラハムセリフ◇火*", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇そ", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇わかり", 200, 0, true);
+	Opaque("画像◇グラ⑤", 500, 0, false);
+	Opaque("画像◇品藤③b", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇品藤③b");
+	Delete("画像◇グラ⑤*");
+	wait 300;
+
+	CreateBalloon("グラハムセリフ◇すまない", 110, 15, 257, 260, 125, "Rock", invalid, "辛苦了，<BR>品藤");
+	wait 300;
+
+	Opaque("画像◇グラ①b", 500, 1000, false);
+	WaitEffect("グラハムセリフ◇*");
+	wait 400;
+	
+	CreateBalloon("品藤セリフ◇いえ", 110, 305, 290, 290, 130, "Ellipse", invalid, "不……也是<BR>我的工作");
+	WaitEffect("品藤セリフ◇*");
+	wait 300;
+
+
+	WaitKey();
+
+	CreateColorEx("white", 100, 0, 0, 800, 600, "white", "Add");
+	Opaque("white", 0, 0, false);
+
+	wait 300;	
+
+	Opaque("グラハムセリフ◇すまない", 300, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇いえ", 300, 0, false);
+	Opaque("画像◇*", 500, 0, true);
+	Opaque("white", 2500, 1000, true);
+
+
+	//追加
+	SoundVolume( BGM0, 8000, 0 );
+	wait 1000;
+
+
+	Delete("*");
+}

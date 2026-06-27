@@ -1,0 +1,73 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	SoundPlayEx( BGM0, "M/BGM_17.ogg", 950, 0, 1000, true);
+
+	// 25-4.d–‚ª‚¤‚Ü‚­‚¢‚Á‚Ä‚é’Ã–¼ìB
+	CreateColor("back", -10, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 70 );
+
+
+	// ”wŒiw’è
+	CreateImage("”wŒi", -10, 0, 0, "B/room1.bmp");
+	Opaque("”wŒi", 0, 0, false);
+	Opaque("”wŒi", 2000, 1000, false);
+
+	wait 1000;
+
+	CreateFrameEx("‰æ‘œ”wŒi‡@", 100, 100, 40, "I03/3-26-1a.bmp", "Vivide", gray, 2);
+	Opaque("‰æ‘œ”wŒi‡@", 0, 0, false);
+
+	CreateWindow("’Ã–¼ì‡A‘‹", 100, 0, 200, 500, 280, true);
+	CreateOutlineEx("’Ã–¼ì‡A‘‹˜g", 100, 0, 200, 800, 280, "Fade", #886644, 4);
+	CreateImage("’Ã–¼ì‡A‘‹/’Ã–¼ì", 100, -100, 0, "I03/3-26-2b.bmp");
+	Opaque("’Ã–¼ì‡A‘‹*", 0, 0, false);
+
+	wait 1000;
+
+	Opaque("‰æ‘œ”wŒi‡@",500, 1000, false);
+	MoveEx("‰æ‘œ”wŒi‡@", 4500, 340, @0, true, "Dec2");
+
+	MoveEx("‰æ‘œ”wŒi‡@", 2000, @0, @20, false, "Dec2");
+	Opaque("‰æ‘œ”wŒi‡@", 500, 0, true);
+
+	CreateBalloon("’Ã–¼ìƒZƒŠƒt”ç“÷", 101,32, 85, 350, 157, "FlickerRect", invalid, "”ç“÷‚È–‚¾‚ª@...ƒv[ƒ‹‚Å‚Ìí“¬‚Í..<BR>ÀÛ‚Æ‚Ä‚à–ğ‚É—§‚Âƒf[ƒ^‚Æ‚È‚Á‚½");
+	Request("’Ã–¼ìƒZƒŠƒt”ç“÷","Enter");
+	WaitAction("’Ã–¼ìƒZƒŠƒt”ç“÷");
+
+	wait 300;
+
+	Opaque("’Ã–¼ì‡A‘‹*", 1000, 1000, false);
+	MoveEx("’Ã–¼ì‡A‘‹/’Ã–¼ì", 2500, @40, @0, false, "Dec2");
+	wait 500;
+
+	CreateBalloon("’Ã–¼ìƒZƒŠƒt‰œ•½", 101, 350, 430, 345, 155, "FlickerRect", invalid, "‰œ•½‚³‚ñ‚Ì–ò‚à‚ ‚Á‚Ä<BR>....Œ¤‹†‚ÍV‚µ‚¢“WŠJ‚ğŒ©‚»‚¤‚¾");
+	Request("’Ã–¼ìƒZƒŠƒt‰œ•½","Enter");
+	WaitAction("’Ã–¼ìƒZƒŠƒt‰œ•½");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateColorEx("whtie", -10, 0, 0, 800, 600, "white","Sub");
+	Opaque("whtie", 0, 0, false);
+	wait 500;
+
+	Opaque("*ƒZƒŠƒt*", 500, 0, false);
+	Opaque("’Ã–¼ì‡A‘‹*", 1000, 0, true);
+
+
+	//•ÏX
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque("whtie", 2000, 1000, true);
+	wait 1000;
+
+	Delete("*");
+
+
+}
+
+

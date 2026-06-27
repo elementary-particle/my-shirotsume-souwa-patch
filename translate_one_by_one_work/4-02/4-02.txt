@@ -1,0 +1,437 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// ２．早朝、リビング
+
+	SetBaseTextInterval( 60 );
+
+	CreateColor( "背", -20, 0, 0, 800, 600, #000000 );
+
+	// 背景指定
+
+	CreateImage("背景", -10, 0, 0, "B/living1.bmp" );
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 1000, 1000, false);
+
+	//追加
+	SoundPlayEx( SE1, "K/ドア開ける３enh.wav", 950, 500, 1000, false );
+	wait 800;
+
+	//まだ薄暗いリビング
+	//追加
+	SoundVolume( SE0, 6000, 0);
+
+	wait 1000;
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_09.ogg", 950, 0, 1000, true );
+	
+	CreateImage( "タイトル", 100, 440, 400, "I04/雨歌.png" );
+	Opaque( "タイトル", 0, 0, false );
+
+	Opaque("津名川", 1000, 1000, false);
+	Opaque("エマ", 1000, 1000, false);
+	WaitAction( "*" );
+
+	CreateFrame( "津名川", 100, 340, 40, "I04/4-2-1.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+	
+	CreateBalloon("津名川セリフ◇エマ", 101, 110, 00, 220, 120, "PolyRect", 320, "エマ");
+	WaitAction("*");
+
+	wait 200;
+	
+	Opaque( "タイトル", 1500, 1000, false );
+	DrawEffect( "タイトル", 1000, "ShaveCircle", 1000, 0 );
+
+	Opaque("津名川", 500, 1000, true);
+
+	CreateWindow( "パン窓", 100, 40, 160, 240, 600, true );
+	CreateImage( "パン窓/エマ", 100, 0, -160, "I04/4-2-2.bmp" );
+	CreateOutline( "パン枠", 100, 40, 160, 240, 600 );
+	Opaque("パン窓*", 0, 0, true);
+	Opaque("パン窓*", 500, 1000, false);
+
+	wait 100;
+	Move( "パン窓/エマ", 4000, @0, @120, false );
+	
+	wait 500;
+
+	CreateBalloon("エマセリフ◇そーじ", 101, 200, 245, 250, 140, "Ellipse", invalid, 
+	"そーじさん,<BR>おはよ<TYPE interval=30>･･････");
+	WaitEffect("*");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇早起き", 101, 160, 100, 240, 120, "PolyRect", invalid, "早起きだな" );
+	WaitEffect("*");
+	
+	wait 500;
+	
+	CreateBalloon( "津名川セリフ２◇そのかっこ", 101, 495, 257, 280, 140, "PolyRect", invalid, 
+	"そのかっこ..<BR>寒くないのかい？" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+	
+	Opaque( "タイトル", 500, 0, false );
+	Opaque("*エマ" , 300, 0, false);
+	wait 50;
+	Opaque("*早起き", 300, 0, false );
+	wait 50;
+	Opaque("*そーじ", 300, 0, false);
+	wait 50;
+	Opaque("*そのかっこ", 300, 0, true );
+
+	Opaque( "*津名川", 300, 0, false );
+	Opaque("パン窓/エマ", 300, 0, false);
+	Opaque( "パン*", 300, 0, true );
+
+	Delete("パン*");
+	Delete( "津名川*" );
+	Delete( "エマ*" );
+	Delete( "タイトル" );
+
+	CreateFrame( "津名川とエマ", 101, 320, 0, "I04/4-2-3.bmp" );
+	Opaque("津名川とエマ", 0, 0, false);
+	Opaque("津名川とエマ", 500, 1000, false);
+	
+	CreateBalloon("エマセリフ◇にゃぁん", 101, 145, 345, 250, 130, "Ellipse", invalid, "にゃぁん,<BR>平気～");
+	WaitAction("*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇ヨシヨシ", 101, 600, 90, 180, 120, "PolyRect", invalid, "ヨシヨシ");
+	WaitAction("*");
+	
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("*にゃぁん", 300, 0, false);
+	wait 50;
+	Opaque("*ヨシヨシ", 300, 0, true);
+
+	Delete("*セリフ*");
+
+	wait 500;
+
+	CreateBalloon("エマセリフ◇雨", 101, 80, 420, 280, 150, "Ellipse", invalid, 
+	"にへ,　雨の音って<BR>好き,　落ち着く");
+	WaitAction("*");
+
+	wait 500;
+
+//選択肢
+
+	CreateColor( "黒", 200, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 1000, 250, false );
+
+	CreateBalloonBie( "選択肢◇野良猫", 201, 30, 10, 300, 150, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>野良猫じゃなくて<BR>よかったな</FONT>" );
+	CreateBalloonBie( "選択肢◇エマは", 201, 100, 145, 300, 150, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>エマは暖かいなぁ</FONT>" );
+	
+	Request( "選択肢*", "Show");
+	Request( "選択肢*", "Soft");
+	Opaque( "選択肢*", 0, 0, false );
+	Opaque( "選択肢*", 800, 1000, true );
+	
+	select
+	{
+		case "選択肢◇野良猫":
+		{
+			call 野良猫;
+		}
+		case "選択肢◇エマは":
+		{
+			call エマは;
+		}
+	}
+}
+
+//=======================================
+page 野良猫
+{
+	wait 500;
+	Opaque("黒", 1000, 0, true);
+	
+	Opaque("エマセリフ◇*", 150, 0, true);
+
+	CreateBalloon("津名川セリフ◇野良猫", 101, 340, 270, 250, 150, "PolyRect", invalid, 
+	"野良猫じゃなくて<BR>よかったな");
+	WaitAction("*");
+	wait 800;
+	
+	CreateBalloon("エマセリフ２◇飼い猫", 101, 50, 150, 300, 150, "Ellipse", invalid, 
+	"そーじさんの<BR>飼い猫さんなので～す,<BR>ゴロゴロ");
+	WaitAction("*");
+
+	Opaque( "津名川セリフ*", 300, 0, true );
+	wait 500;
+
+	CreateBalloon("エマセリフ３◇にゃ～ん", 101, 110, 280, 300, 150, "Ellipse", invalid, 
+	"にゃ～ん,<BR>もっと頭なでてもイイよ");
+	WaitAction("*");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇･･････うーむ", 101, 590, 25, 220, 120, "PolyRect", invalid, 
+	"<TYPE interval=30>･･････</TYPE>うーむ");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque("*野良猫", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ*", 300, 0, false);
+	wait 50;
+	Opaque("*飼い猫", 300, 0, false);
+	wait 50;
+	Opaque("*にゃ～ん", 300, 0, true);
+
+	shift 選択後;	
+}
+
+//=======================================
+page エマは
+{
+	wait 500;
+	Opaque("黒", 1000, 0, true);
+	Opaque("エマセリフ◇*", 150, 0, true);
+
+	CreateBalloon("津名川セリフ◇エマは", 101, 140, 85, 250, 150, "PolyRect", 20, "エマは暖かいなぁ");
+	WaitAction("*");
+
+	wait 300;
+	
+	CreateBalloon("エマセリフ２◇猫さん", 101, 63, 230, 305, 150, "Ellipse", invalid, 
+	"猫さんは<BR>あったかいので～す,<BR>ゴロゴロ");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ３◇にゃ～ん", 101, 150, 337, 300, 150, "Ellipse", invalid, 
+	"にゃ～ん,<BR>もっとだっこぉ～");
+	WaitAction("*");
+
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇ねこさん", 101, 555, 338, 247, 120, "PolyRect", invalid, 
+	"ねこさんは<BR>甘えんぼだなぁ");
+	WaitAction("*");
+	
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque("*エマは", 300, 0, false);
+	wait 50;
+	Opaque("*ねこさん", 300, 0, true);
+	wait 50;
+	Opaque("*猫さん", 300, 0, false);
+	wait 50;
+	Opaque("*にゃ～ん", 300, 0, true);
+
+	shift 選択後;
+}
+
+//=======================================
+page 選択後
+{
+	
+	Opaque("津名川とエマ", 500, 0, true);
+	
+	Delete("*セリフ*");
+	Delete("津名川とエマ");
+	wait 800;
+	
+	CreateFrame( "津名川とエマ", 101, 0, 0, "I04/4-2-4.bmp" );
+	Opaque("津名川とエマ", 0, 0, false);
+	Opaque("津名川とエマ", 500, 1000, false);
+
+	CreateBalloon("エマセリフ◇にゃふ", 101, 445, 35, 200, 100, "Ellipse", invalid, "にゃふ　..にゃふ" );
+	WaitAction("*");
+	
+	wait 400;
+	
+	CreateBalloon( "エマセリフ２◇そーじさん", 101, 390, 100, 250, 150, "Ellipse", invalid, 
+	"そーじさん<BR>大っきいなぁ<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 300;
+
+	CreateBalloon( "津名川セリフ◇そうかい", 101, 5, 350, 180, 120, "PolyRect", invalid, 
+	"そうかい？" );
+	WaitAction("*");
+	
+	wait 500;
+
+	CreateBalloon( "津名川セリフ２◇まあネコさん", 101, 100, 400, 260, 140, "PolyRect", invalid, 
+	"まあ　..ネコさんから<BR>見たら大きいかもね" );
+	WaitAction("*");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ◇うん！", 101, 445, 200, 200, 100, "Ellipse", invalid, "<FONT size=18>うん！");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*にゃふ", 300, 0, false );
+	wait 50;
+	Opaque("*そーじさん", 300, 0, false);
+	wait 50;	
+	Opaque( "*そうかい", 300, 0, false );
+	wait 50;
+	Opaque( "*まあネコさん", 300, 0, false );
+	wait 50;
+	Opaque( "*うん！", 300, 0, true );
+	
+	Delete("*セリフ*");
+
+// ひざの上にアタマを乗せて来る
+
+	CreateBalloon("エマセリフ◇ん", 101, 440, 40, 250, 120, "Ellipse", invalid, "ん　..こうやってると" );
+	WaitAction("*");
+	
+	wait 200;
+	
+	CreateBalloon( "エマセリフ２◇心臓が", 101, 410, 120, 320, 150, "Ellipse", invalid, 
+	"心臓が<BR>ゆっくりになるにゃ<TYPE interval=30>･･････" );
+	wait 1000;
+	
+	// さー･･････
+	SoundPlayEx( SE0, "K/小雨.wav", 950, 0, 1000, true );
+	
+	CreateWindow( "窓", 100, 800, 320, 800, 600, true );
+	CreateImage( "窓/Image", 101, 0, 0, "I04/4-1-1.bmp" );
+	CreateEffect("窓/雨", 101, 0, 0, 300, 200, "Rain"); 
+	CreateOutlineEx("窓枠", 100, 800, 320, 300, 200, "Vivide", white, 2);
+	
+	Opaque("窓", 0, 0, false);
+	Opaque("窓", 1200, 1000, false);
+
+	Move( "窓*", 6000, 0, 320, false );
+	wait 5000;
+	Opaque( "窓*", 1000, 0, true );
+	
+	Delete("窓*");
+	
+	wait 300;
+	
+	WaitKey();
+	
+
+	Delete( "雨" );
+
+	Opaque("*ん", 300, 0, false);
+	wait 50;
+	Opaque("*心臓が", 300, 0, true);
+	
+	CreateFrame( "津名川", 101, 400, 20, "I04/4-2-5.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+	
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇ちょっと", 101, 215, 10, 280, 150, "PolyRect", invalid, 
+	"<TYPE interval=30>････････････</TYPE>ちょっと<BR>寒いかな？");
+	WaitAction("*");
+
+	wait 500;
+
+	Opaque( "エマ", 500, 1000, false );
+
+	wait 500;
+
+	CreateBalloon("エマセリフ◇暖房", 101, 410, 280, 260, 150, "Ellipse", invalid, 
+	"そうかにゃー,<BR>暖房効いてるよ");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque("津名川セリフ*" , 300, 0, false);
+	wait 50;
+	Opaque("エマセリフ*", 300, 0, true);
+	
+	Opaque("津名川とエマ", 500, 0, false);
+	Opaque("津名川", 500, 0, true);
+
+	Delete( "津名川とエマ" );
+	Delete("津名川");
+
+	wait 500;
+
+	CreateFrame( "津名川", 101, 400, 40, "I04/4-2-6.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇風邪", 101, 110, 0, 260, 140, "PolyRect", 340, 
+	"うーん...<BR>風邪引いたかもなぁ");
+	WaitAction("*");
+
+	wait 500;
+
+	CreateFrame( "エマ", 101, 60, 240, "I04/4-2-7.bmp" );
+	Opaque("エマ", 0, 0, false);
+	Opaque("エマ", 500, 1000, false);
+
+	wait 500;
+
+	CreateBalloon("エマセリフ◇お熱", 101, 270, 330, 180, 130, "Ellipse", invalid, "お熱<BR>測ったら？" );
+	WaitAction("*");
+
+	wait 200;
+
+	CreateBalloon( "エマセリフ２◇体温計", 101, 315, 410, 250, 150, "Ellipse", invalid, 
+	"体温計..<BR><FONT size=17>持ってきてあげる！");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("津名川*", 500, 0, false);	
+	Opaque("エマ*", 500, 0, true);	
+
+	//追加
+	SoundVolume( BGM0, 4000, 400);
+	SoundVolume( SE0, 4000, 400 );
+	wait 1000;
+	
+	
+	CreateColor( "背景黒", 200, 0, 0, 800, 600, black );
+	DrawEffect( "背景黒", 2000, "TileLeftTop", 1000, 0 );
+	
+	WaitEffect( "背景黒" );
+	Draw();
+	
+	wait 1500;
+	
+	SoundStop( SE0 );
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+
+}

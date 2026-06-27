@@ -1,0 +1,269 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// ６．謎の手紙を読む
+	CreateColor( "back", -15, 0, 0, 800, 600, #000000 );
+	SetBaseTextInterval( 65 );
+
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/living1.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainUp", 1000, 0);
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_15.ogg", 600, 0, 1000, true );
+	SoundVolume( BGM0, 6000, 950 );
+
+
+	CreateFrameEx("画像◇背景①", 100, 80, -40, "I07/7-6-1.bmp", "Shadow", #886644,8);
+	Opaque("画像◇背景①", 0, 0, false);
+
+	CreateImage("画像◇沙友②", 100, 340, 300, "I07/7-6-2.png");
+	Opaque("画像◇沙友②", 0, 0, false);
+
+	CreateBalloon("津名川セリフ◇これは", 101, 315, 60, 245, 127, "Clay", invalid, 
+	"これは<TYPE interval=45>･･････");
+	Request("津名川セリフ◇これは","Erase");
+
+	wait 2500;
+
+	MoveEx("画像◇背景①", 4000, @0, @40, false, "Dec2");
+	Opaque("画像◇背景①", 500, 1000, false);
+	wait 1000;
+
+
+
+	Request("津名川セリフ◇これは","Enter");
+	WaitAction("*セ*");
+	wait 500;
+
+
+	CreateBalloon("沙友セリフ◇わー", 101, 465, 172, 285, 182, "DropDumpling", 250, "<FONT size=18 face=\"MS ゴシック\>わー　.へんな<BR>..もじだぁ");
+	wait 300;
+
+	Opaque("画像◇沙友②", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateWindow("津名川③窓", 100, 0, 60, 800, 220, true);
+	CreateOutlineEx("津名川③窓枠", 100, 0, 60, 800, 220, "Fade", #000000, 8);
+	CreateImage("津名川③窓/津名川", 100, -100, 0, "I07/7-6-3.bmp");
+	Opaque("津名川③窓*", 0, 0, false);
+
+	CreateImage("画像◇エマ④", 100, 480, 280, "I07/7-6-4.png");
+	Opaque("画像◇エマ④", 0, 0, false);
+
+	wait 400;
+
+
+	Opaque("津名川セリフ◇これは", 200, 0, false);
+	wait 50;
+	Opaque("沙友セリフ◇わー", 200, 0, true);
+	Opaque("画像◇背景①", 500, 0, false);
+	Opaque("画像◇沙友②", 500, 0, true);
+	Delete("画像◇背景①");
+	Delete("画像◇沙友②");
+	Delete("*セ*");
+
+	CreateBalloon("津名川セリフ◇その知識", 101, 142, 15, 340, 150, "StrainRect", invalid, 
+	"<TYPE interval=45>･･････</TYPE><TYPE interval=90>その知識は１０番目の<BR>逆転する神より授かる");
+
+	CreateBalloon("津名川セリフ◇光より", 101, 225, 230, 360, 145, "StrainRect", invalid, 
+	"<TYPE interval=90>光より輝く光を見るものは<BR>古い命を失い　..新しい命を得る");
+
+	CreateBalloon("津名川セリフ◇波が", 101, 20, 385, 420, 150, "StrainRect", invalid, 
+	"<TYPE interval=90>波が留まるとき　..全てを見　..全てを知り..<BR>全てを統べる王達が生まれる
+	<TYPE interval=45>･･････</TYPE><BR>,.この神の門に");
+
+	Request("*セ*","Erase");
+
+	wait 100;
+
+	Opaque("津名川③窓*", 1000, 1000, false);
+	MoveEx("津名川③窓/津名川", 5000, @100, @0, false, "Dec2");
+	wait 1000;
+
+
+	Request("津名川セリフ◇その知識","Enter");
+	WaitAction("*セ*");
+
+	wait 500;
+
+
+	Request("津名川セリフ◇光より","Enter");
+
+	WaitAction("*セ*");
+	wait 400;
+
+
+	Request("津名川セリフ◇波が","Enter");
+	WaitAction("*セ*");
+
+	wait 500;
+
+	WaitKey();
+
+
+	CreateImage("画像◇沙友⑤", 100, 285, -10, "I07/7-6-5.png");
+	Opaque("画像◇沙友⑤", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑥", 100, 0, 0, "I07/7-6-6.bmp", "Fade", #886644,6);
+	Opaque("画像◇津名川⑥", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇その知識", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇光より", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇波が", 300, 0, true);
+	Opaque("津名川③窓*", 500, 0, true);
+	Delete("津名川③窓*");
+	wait 500;
+
+
+	CreateBalloon("エマセリフ◇読めるの？", 101, 290, 300, 263, 130, "DropDumpling", 320, "<TYPE interval=30>読めるの？,<BR>すごーい");
+	Request("エマセリフ◇読めるの？","BoundEnter");
+	wait 300;
+
+	MoveEx("画像◇エマ④", 500, @0, @-40, false, "Dec4");
+	Opaque("画像◇エマ④", 300, 1000, false);
+	WaitAction("*セ*");
+
+
+	wait 400;
+
+	CreateBalloon("沙友セリフ◇すごー", 101, 100, 173, 310, 173, "Cloud", 45, 
+	"<TYPE interval=20><FONT size=16 face=\"MS ゴシック\>すごーいー！....<BR><TYPE interval=45>でもぜんぜん<BR>わからなかた");
+	Request("沙友セリフ◇すごー","BoundEnter");
+	wait 300;
+
+	MoveEx("画像◇沙友⑤", 500, @0, @20, false, "Dec2");
+	Opaque("画像◇沙友⑤", 300, 1000, false);
+	WaitAction("*セ*");
+	wait 600;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇透花⑦", 100, 390, 65, "I07/7-6-7.bmp", "Fade", #886644,6);
+	Opaque("画像◇透花⑦", 0, 0, false);
+
+	wait 300;
+
+	Opaque("沙友セリフ◇すごー", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇読めるの？", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+
+
+	CreateBalloon("津名川セリフ◇え", 101, 165, 260, 285, 133, "PolyRect", 180, 
+	"え　..あ,..　そういえば<BR>そうだね");
+	wait 300;
+
+	Opaque("画像◇津名川⑥", 800, 1000, false);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇普通", 101, 210, 390, 340, 150, "PolyRect", invalid, 
+	"普通に意味がわかっちゃうんだ,..<BR>どうして読めるんだろう");
+	WaitAction("*セ*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("津名川セリフ◇え", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇普通", 200, 0, true);
+	Opaque("画像◇沙友⑤", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇沙友⑤");
+	wait 250;
+
+
+	CreateBalloon("透花セリフ◇楔形文字", 101, 170, 240, 273, 130, "DropDumpling", 35, "楔形文字ですね");
+	wait 300;
+
+	MoveEx("画像◇透花⑦", 800, @-20, @0, false, "Dec2");
+	Opaque("画像◇透花⑦", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ◇宗慈さん", 101, 260, 410, 300, 142, "DropDumpling", 30, 
+	"宗慈さんって　..<BR>謎な人だね<TYPE interval=45>･･････");
+	WaitAction("*セ*");
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇気持ち", 101, 20, 437, 300, 137, "PolyRect", 110, 
+	"気持ち悪いな,.<BR>誰がこんな手紙を<TYPE interval=45>･･････");
+	WaitAction("*セ*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("透花セリフ◇楔形文字", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇宗慈さん", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇気持ち", 200, 0, true);
+	Opaque("画像◇エマ④", 500, 0, false);
+	Opaque("画像◇津名川⑥", 500, 0, false);
+	Opaque("画像◇透花⑦", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇エマ④");
+	Delete("画像◇津名川⑥");
+	Delete("画像◇透花⑦");
+	wait 450;
+
+
+	CreateBalloon("津名川セリフ◇そういえば", 101, 135, 230, 343, 152, "FlickerRect", invalid, 
+	"<TYPE interval=90>そういえば　....自分の事..<BR>全然知らないんだな　..僕は");
+	Request("津名川セリフ◇そういえば","Enter");
+	wait 300;
+	WaitAction("*セ*");
+
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇どこかに", 101, 317, 392, 380, 150, "FlickerRect", invalid, 
+	"<TYPE interval=85>どこかに自分より<BR>..自分のことを知っている人が...<BR>いるのかもしれない");
+	Request("津名川セリフ◇どこかに","Enter");
+	WaitAction("*セ*");
+
+
+	wait 500;
+
+	WaitKey();
+
+	CreateColorEx( "white", -5, 0, 0, 800, 600, #ffffff , "Screen");
+	Opaque("white", 0, 0, false);
+	wait 500;
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("*窓*", 500, 0, true);
+
+	Opaque("white", 2000, 1000, false);
+	//追加
+	SoundVolume( BGM0, 6000, 0 );
+	
+	wait 3000;
+	
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

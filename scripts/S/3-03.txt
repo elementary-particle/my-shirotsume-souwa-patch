@@ -1,0 +1,193 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+	CreateColor("白", -10, 0, 0, 800, 600, "white");
+
+
+	// BGM: 
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_12.ogg", 950, 0, 1000, true);
+
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/living1.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainDown", 1000, 0);
+
+	CreateFrameEx("画像◇風景①", 100, 80, -60, "I03/3-3-1.bmp", "Vivide", #ffffff, 2);
+	Opaque("画像◇風景①", 0, 0, false);
+
+	CreateWindow("二人窓②", 100, 410, 190, 400, 340, true);
+	CreateOutlineEx("二人窓枠②", 100, 410, 190, 400, 340, "Fade", #886644, 8);
+	CreateImage("二人窓②/二人②", 100, @-10, 0, "I03/3-3-2.bmp");
+	Opaque("二人窓*", 0, 0, false);
+
+	wait 2000;
+	Opaque("画像◇風景①", 500,1000, false);
+	Move("画像◇風景①", 2000, @0, 0, true);
+
+	OpaqueEx("画像◇風景①", 500,1000, false, "Dec2");
+	MoveEx("二人窓*", 500, @0, 200, false, "Dec2");
+	Opaque("二人窓*", 500, 1000, false);
+//	DrawEffect("二人窓②/二人②", 1500, "CircleCenter", 700, 0);
+	wait 1500;
+
+//	WaitKey();
+
+	CreateWindow("透花窓③", 100, 20, 0, 340, 600, true);
+//	CreateOutlineEx("透花窓枠③", 100, 20, 0, 220, 600, "Fade", "white", 12);
+	CreateImage("透花窓③/透花③", 100, @40, 0, "I03/3-3-3.png");
+	Opaque("透花窓*", 0, 0, false);
+
+	wait 300;
+
+	Move("画像◇風景①", 800, @0, @20, false);
+	Opaque("画像◇風景①", 500, 0, true);
+	Delete("画像◇風景①");
+	wait 100;
+
+	CreateBalloon("透花セリフ◇あれ", 101, 265, 20, 165, 90, "Ellipse", 210, "<TYPE interval=30>？");
+	WaitAction("透花セリフ◇あれ");
+
+	wait 100;
+
+	Opaque("透花窓*", 500, 1000, false);
+	MoveEx("透花窓③/透花③", 1800, @-40, @0, false, "Dec2");
+
+	CreateBalloon("透花セリフ◇ご主人さま", 101, 300, 85, 208, 100, "Ellipse",invalid , "<TYPE interval=40>主人？");
+	WaitAction("透花セリフ◇ご主人さま");
+
+	wait 800;
+
+	CreateBalloon("エマセリフ◇部屋で", 101, 532, 125, 193, 95, "Dumpling", "invalid", "<TYPE interval=90>在房里～");
+	WaitAction("エマセリフ◇部屋で");
+
+	CreateBalloon("エマセリフ◇仕事", 101, 588, 180, 200, 100, "DropDumpling", 235, "<TYPE interval=90>在工作～");
+	WaitAction("エマセリフ◇仕事");
+
+	wait 300;
+
+
+	CreateBalloon("沙友セリフ◇だよ～ん", 101, 289, 355, 228, 105, "DropPotato", 55, "<TYPE interval=80><FONT size='18' face='ＭＳ ゴシック'>是哦<TYPE interval=500 speed=500 style=Spring>～</TYPE>");
+	WaitAction("沙友セリフ◇だよ～ん");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 500;
+
+	Opaque("透花セリフ*", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ*", 200, 0, false);
+	wait 50;
+	Opaque("沙友セリフ*", 200, 0, true);
+
+	Delete("エマセリフ*");
+	Delete("沙友セリフ*");
+	Delete("透花セリフ◇あれ*");
+	Delete("透花セリフ◇ご主人*");
+
+	CreateBalloon("透花セリフ◇あ", 101, 258, 55, 207, 112, "Ellipse", 180, "<TYPE interval=70>……");
+	WaitAction("透花セリフ◇あ");
+
+	wait 500;
+	Move("透花窓③/透花③", 4500, @-100, @0, false);
+	wait 500;
+
+	CreateBalloon("透花セリフ◇コーヒー", 101, 307, 135, 255, 130, "Ellipse", "invalid", "<TYPE interval=40>……<TYPE interval=80>，<BR>送去");
+	wait 1300;
+	Opaque("透花窓枠③", 800, 0, false);
+	DrawEffect("透花窓③/透花③", 3000, "CurtainLeft", 0, 1000);
+	wait 2000;
+	Opaque("透花セリフ◇あ", 300, 0, false);
+	wait 150;
+	Opaque("透花セリフ◇コーヒー", 300, 0, false);
+
+	Opaque("透花窓*", 500, 0, true);
+
+	wait 500;
+
+//	WaitKey();
+
+	Opaque("透花窓*", 500, 0, false);
+	Delete("透花セリフ◇あ");
+	Delete("透花セリフ◇コーヒー");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ◇あの", 101, 515, 75, 280, 167, "DropEllipse", 257, "<TYPE interval=70>看那子，今天……<BR>是出不了了");
+	WaitAction("*");
+
+	wait 500;
+
+
+	CreateBalloon("沙友セリフ◇そだーねー", 101, 232, 365, 240, 156, "DropDumpling", 42, "<TYPE interval=60><FONT size='18' face='ＭＳ ゴシック'>呀<TYPE interval=400 speed=400 style=Spring>～</TYPE>");
+	WaitAction("*");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇エマ④", 100, 40, 20, "I03/3-3-4.bmp", "Vivide", "white", 2);
+	Opaque("画像◇エマ④", 0, 0, false);
+
+	CreateFrame("画像◇沙友⑤", 100, 340, 310, "I03/3-3-5.bmp");
+	Opaque("画像◇沙友⑤", 0, 0, false);
+
+	wait 500;
+
+	Opaque("エマセリフ◇あの", 300, 0, false);
+	wait 50;
+	Opaque("*セリフ*そ*", 300, 0, true);
+	Opaque("二人窓*", 500, 0, true);
+	Delete("*セ*");
+ 	Delete("二人窓*");
+	wait 200;
+
+
+	CreateBalloon("エマセリフ◇つまんない", 101, 440, 57, 223, 175, "Ellipse", 180, "<TYPE interval=60>好无聊");
+	wait 300;
+
+	MoveEx("画像◇エマ④", 800, @20, @0, false, "Dec2");
+	Opaque("画像◇エマ④", 500, 1000, false);
+	WaitAction("*");
+
+	wait 300;
+	CreateBalloon("沙友セリフ◇なあ！", 101, 150, 360, 270, 185, "Cloud", 0, "<FONT size='26' face='ＭＳ ゴシック'><TYPE style=Jump interval=300 speed=300></TYPE>！");
+	Request("沙友セリフ◇なあ！","BoundEnter");
+	wait 200;
+
+	MoveEx("画像◇沙友⑤", 500, @0, @30, false, "Dec4");
+	Opaque("画像◇沙友⑤", 200, 1000, false);
+	WaitAction("*");
+
+
+	wait 500;
+
+	WaitKey();
+
+	CreateColor("white", 110, 0, 0, 800, 600, "white");
+	Opaque("white", 0, 0, false);
+
+
+	wait 500;
+
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像*", 1000, 0, false);
+	Opaque("*窓*", 1000, 0, true);
+
+	// BGM消え
+	SoundVolume( BGM0, 6000, 0);
+
+	Opaque("white", 2000, 1000, false);
+	wait 2000;
+
+	SoundStop( BGM0 );
+
+	Delete("*");
+
+}

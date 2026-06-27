@@ -1,0 +1,698 @@
+//8-3. 散歩：津名川の悩みを聞く坊主
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：真っ黒
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+	
+	CreateImage( "石段", 100, 100, -340, "I08/8-03-1.bmp" );
+	Opaque( "石段", 0, 0, false );
+	
+	//SE: セミの声・ヒグラシとか夕方っぽいの
+	//変更
+	SoundContinueEx( SE0, "K/ひぐらし２.wav", 950, 0, 1000, false);
+
+	SoundLoad( BGM0, "M/BGM_13.ogg" );
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ1-1,2
+	
+	//プリクリ
+	CreateBalloon( "坊主◇これから", 101, 220, 10, 270, 150, "WormEllipse", invalid, "どうするのかね？<BR>これから･･･" );
+	CreateBalloon( "津名川◇沈黙", 101, 450, 120, 220, 120, "PolyRect", invalid, "<TYPE interval=40>･･････" );
+	CreateBalloon( "坊主◇ここには", 101, 110, 200, 260, 160, "WormEllipse", invalid, 
+		"ここには別に.<BR>どれだけいても<BR>構わないが" );
+	CreateBalloon( "坊主◇いつまで", 101, 200, 300, 300, 150, "WormEllipse", invalid, 
+		"いつまでもここにいる<BR>わけにもいくまい" );
+	CreateBalloon( "津名川◇ええ", 101, 400, 440, 220, 120, "PolyRect", invalid, 
+		"<TYPE interval=30>･･････</TYPE>ええ" );
+	Request( "*◇*", "Erase" );
+	Draw();
+	
+	Opaque( "石段", 4000, 1000, true );
+	
+	Move( "石段", 9000, @0, 0, false );
+	
+	wait 500;
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_13.ogg", 600, 0, 1000, true);
+	SoundVolume( BGM0, 3000, 950 );
+
+
+	Request( "*これから", "TapEnter" );
+	WaitEffect( "*これから" );
+	
+	wait 800;
+	
+	Request( "*沈黙", "TapEnter" );
+	WaitEffect( "*沈黙" );
+	
+	wait 800;
+	
+	Request( "*ここには", "TapEnter" );
+	WaitEffect( "*ここには" );
+	
+	wait 200;
+	
+	Request( "*いつまで", "TapEnter" );
+	WaitEffect( "*いつまで" );
+	
+	wait 600;
+	
+	Request( "*ええ", "TapEnter" );
+	WaitEffect( "*ええ" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "*これから", 300, 0, false );
+	wait 50;
+	Opaque( "*沈黙", 300, 0, false );
+	wait 50;
+	Opaque( "*ここには", 300, 0, false );
+	wait 50;
+	Opaque( "*いつまで", 300, 0, false );
+	wait 50;
+	Opaque( "*ええ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 1500;
+	
+	CreateBalloon( "坊主◇何か", 101, 140, 430, 250, 120, "WormEllipse", invalid, "何か悩みでも？" );
+	WaitEffect( "*何か" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	Opaque( "*何か", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateColor( "黒", 99, 0, 0, 800, 600, black );
+	CreateImage( "背景竹林", -9, 0, 0, "B/bamboo.bmp" );
+	CreateColorEx( "夕方色", -8, 0, 0, 800, 600, #FF8020, "Overlay" );
+	CreateImage( "二人", 98, 0, 160, "I08/8-03-2.bmp" );
+	
+	Opaque( "石段", 800, 0, false );
+	wait 300;
+	Opaque( "黒", 800, 0, true );
+	
+	wait 100;
+	
+	CreateBalloon( "津名川◇悩み", 101, 190, 10, 230, 110, "PolyRect", invalid, "悩みだらけです" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇自分", 101, 240, 70, 240, 140, "PolyRect", 310, "自分が埋もれて<BR>しまうくらいに" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*悩み", 300, 0, false );
+	wait 50;
+	Opaque( "*自分", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "石段" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇よかったら", 101, 0, 10, 240, 150, "WormEllipse", invalid, 
+		"そうか･･･,<BR>話すのは嫌かね？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇関係", 101, 160, 80, 280, 150, "WormEllipse", invalid, 
+		"無関係な坊主の助言が<BR>役に立つこともある" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "津名川◇そうです", 101, 390, 400, 240, 130, "PolyRect", invalid, 
+		"そうですね<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-2
+	
+	Opaque( "*よかったら", 300, 0, false );
+	wait 50;
+	Opaque( "*関係", 300, 0, false );
+	wait 50;
+	Opaque( "*そうです", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇単純", 101, 200, 5, 380, 160, "PolyRect", invalid, 
+		"単純に言えば･･････..<BR>自分がこれまでやってきたことは<BR>何だったのだろうかということです" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇何の為", 101, 350, 400, 300, 150, "PolyRect", invalid, 
+		"何の為に行動し..<BR>何の為に欲しがったのか" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-3
+	
+	Opaque( "*単純", 300, 0, false );
+	wait 50;
+	Opaque( "*何の為", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateColor( "白", 200, 0, 0, 800, 600, white );
+	Opaque( "白", 0, 0, false );
+	
+	Opaque( "白", 1000, 1000, true );
+	Delete( "背景竹林" );
+	Delete( "夕方色" );
+	Delete( "二人" );
+	
+	CreateImage( "品藤", 100, 100, 0, "I08/8-03-3.bmp" );
+	CreateEffect( "ノイズ効果", 101, 100, 0, 240, 600, "LightNoise" );
+	Draw();
+	wait 200;
+	Opaque( "白", 800, 0, true );
+	
+	Move( "品藤", 5000, @0, -100, false );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇昔", 101, 360, 120, 300, 160, "PolyRect", invalid, 
+		"信用していた人が<BR>自分のことを<BR>裏切っていた――" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇いや", 101, 430, 270, 300, 150, "PolyRect", invalid, 
+		"いや..　かもしれない,<BR>というだけの事ですが" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*昔", 300, 0, false );
+	wait 50;
+	Opaque( "*いや", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 200;
+	
+	CreateBalloon( "津名川◇それを", 101, 360, 140, 280, 160, "PolyRect", invalid, 
+		"全てを知り･･････,, <BR>自分の行動原理を<BR>見失ってしまった" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "津名川◇わから", 101, 430, 320, 300, 150, "PolyRect", invalid, 
+		"わからなくて<TYPE interval=40>･･････</TYPE>....<BR>そして動けないのです" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-1
+	
+	Opaque( "*それを", 300, 0, false );
+	wait 50;
+	Opaque( "*わから", 300, 0, true );
+	Delete( "*◇*" );
+	
+	Opaque( "白", 800, 1000, true );
+	Delete( "品藤" );
+	Delete( "ノイズ効果" );
+	
+	CreateImage( "背景竹林", -9, 0, 0, "B/bamboo.bmp" );
+	CreateColorEx( "夕方色", -8, 0, 0, 800, 600, #FF8020, "Overlay" );
+	CreateImage( "二人", 98, 0, 160, "I08/8-03-2.bmp" );
+	
+	Draw();
+	wait 200;
+	
+	Opaque( "白", 800, 0, true );
+	
+	wait 300;
+	
+	CreateBalloon( "坊主◇人が", 101, 40, 30, 270, 150, "WormEllipse", invalid, "人が人を裏切る<BR>ということは" );
+	WaitEffect( "*" );
+	
+	wait 50;
+	
+	CreateBalloon( "坊主◇それほど", 101, 190, 100, 280, 160, "WormEllipse", invalid, "それほど<BR>簡単でもなければ.<BR>難しくも無い" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇嫌い", 101, 266, 339, 280, 150, "WormEllipse", invalid, 
+		"誰も全てを平等には<BR>愛せないものだ" );
+		//"嫌いになる...　ということには.<BR>好きになるということと<BR>同じだけ意志が必要だ" );
+	WaitEffect( "*" );
+
+	wait 200;
+
+	CreateBalloon( "坊主◇嫌いｂ", 101, 402, 420, 397, 153, "WormEllipse", invalid, 
+		"守るものがある人間は<BR>その為に他の愛を,捨てることもある" );
+
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*人が", 300, 0, false );
+	wait 50;
+	Opaque( "*それほど", 300, 0, false );
+	wait 50;
+	Opaque( "*嫌い", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 100;
+	
+	CreateBalloon( "坊主◇だから", 101, 50, 20, 300, 150, "WormEllipse", invalid, 
+		"その人が..君のことを<BR>裏切ったというならば" );
+	WaitEffect( "*" );
+	
+	wait 150;
+	
+	CreateBalloon( "坊主◇それだけ", 101, 210, 100, 280, 150, "WormEllipse", invalid, "..それだけの理由が<BR>あったのだろう" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇それに", 101, 250, 430, 280, 140, "WormEllipse", invalid, 
+		"なにか心当たりは<BR>あるかね？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*だから", 300, 0, false );
+	wait 50;
+	Opaque( "*それだけ", 300, 0, false );
+	wait 50;
+	Opaque( "*それに", 300, 0, true );
+	Delete( "*◇*" );
+	
+
+	CreateBalloon( "津名川◇ある", 101, 120, 0, 370, 150, "PolyRect", invalid, 
+		"あるような気もしますし<TYPE interval=40>･･････</TYPE>....<BR>全く関係ないのかもしれません" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "津名川◇僕は", 101, 432, 51, 320, 150, "PolyRect", invalid, 
+		"今は<TYPE interval=30>･･･</TYPE>..自分自身の言葉さえ<BR>上の空のように聞こえます" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇素直に", 101, 360, 390, 280, 150, "PolyRect", invalid, 
+		"どんな言葉にも<BR>真実など無い気がする" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*ある", 300, 0, false );
+	wait 50;
+	Opaque( "*僕は", 300, 0, false );
+	wait 50;
+	Opaque( "*素直に", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateWindow( "竹林", 100, 90, 0, 260, 600, true );
+	CreateImage( "竹林/Image", 100, -50, 0, "I08/8-03-5.bmp" );
+	Opaque( "竹林", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "坊主◇君は", 101, 360, 60, 330, 150, "WormEllipse", invalid, 
+		"君は今.“わかったつもり”で<BR>いるのかもしれない" );
+	CreateBalloon( "坊主◇禅", 101, 460, 260, 270, 140, "WormEllipse", invalid, 
+		"禅の世界には<BR>公案というものがある" );
+	CreateBalloon( "坊主◇公案", 101, 380, 360, 300, 160, "WormEllipse", invalid, 
+		"公案は修行中の僧が<BR>師家から与えられる<BR>問題のようなものだ" );
+	Request( "*◇*", "Erase" );
+	
+	Draw();
+	
+	Opaque( "黒", 800, 1000, false );
+	wait 300;
+	Opaque( "竹林", 800, 1000, false );
+	
+	wait 200;
+	
+	Move( "竹林/Image", 3000, 0, @0, false );
+	
+	wait 500;
+	Delete( "背景竹林" );
+	Delete( "夕方色" );
+	Delete( "二人" );
+	Delete( "黒" );
+	
+	Request( "*君は", "TapEnter" );
+	WaitEffect( "*君は" );
+	
+	wait 1000;
+	
+	Request( "*禅", "TapEnter" );
+	WaitEffect( "*禅" );
+	
+	wait 500;
+	
+	Request( "*公案", "TapEnter" );
+	WaitEffect( "*公案" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*君は", 300, 0, false );
+	wait 50;
+	Opaque( "*禅", 300, 0, false );
+	wait 50;
+	Opaque( "*公案", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "坊主◇その問題", 101, 350, 60, 300, 140, "WormEllipse", invalid, 
+		"その問題というのが..<BR>なかなかに曲者でな" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇解く", 101, 480, 150, 250, 150, "WormEllipse", invalid, "解くまでにえらく<BR>時間がかかる" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "坊主◇正確", 101, 370, 330, 350, 140, "WormEllipse", invalid, 
+		"正確には..公案に.答えなど<BR>無いのだがね" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*その問題", 300, 0, false );
+	wait 50;
+	Opaque( "*解く", 300, 0, false );
+	wait 50;
+	Opaque( "*正確", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateBalloon( "坊主◇まあ", 101, 270, 40, 330, 170, "WormEllipse", invalid, 
+		"まあそうして生活の全てを<BR>その公案についやし...<BR>考えに考え抜いたとき――" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇ようやく", 101, 420, 150, 310, 160, "WormEllipse", invalid, 
+		"ようやく<BR>自分なりの答えが得られる,,.<BR>そういうものだ" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "坊主◇ゆっくり", 101, 310, 340, 290, 150, "WormEllipse", invalid, 
+		"ゆっくり考えなくては<BR>..良い答えは出んよ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "坊主◇それは", 101, 390, 440, 300, 140, "WormEllipse", invalid, 
+		"それは.. 君の悩みにも<BR>通じるはずだ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*まあ", 300, 0, false );
+	wait 50;
+	Opaque( "*ようやく", 300, 0, false );
+	wait 50;
+	Opaque( "*ゆっくり", 300, 0, false );
+	wait 50;
+	Opaque( "*それは", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇その過程", 101, 70, 150, 320, 150, "PolyRect", invalid, 
+		"その過程...　その思索の深さが<BR>大事――というわけですか" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "坊主◇それが", 101, 340, 250, 310, 150, "WormEllipse", invalid, 
+		"それが“わかったつもり”<BR>というわけだよ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇公案は", 101, 470, 340, 300, 160, "WormEllipse", invalid, 
+		"公案はそういった,<BR>言葉に置換えられるもの<BR>ではないのだ" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "津名川◇はあ", 101, 260, 440, 220, 120, "PolyRect", invalid, "はあ<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*その過程", 300, 0, false );
+	wait 50;
+	Opaque( "*それが", 300, 0, false );
+	wait 50;
+	Opaque( "*公案は", 300, 0, false );
+	wait 50;
+	Opaque( "*はあ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "寺", 100, 0, 100, "I08/8-03-6.bmp" );
+	Opaque( "寺", 0, 0, false );
+	
+	CreateImage( "坊主", 100, 420, 0, "I08/8-03-7.bmp" );
+	Opaque( "坊主", 0, 0, false );
+	
+	Draw();
+	
+	Opaque( "竹林", 800, 0, false );
+	wait 300;
+	Opaque( "寺", 800, 1000, true );
+	Delete( "竹林" );
+	
+	wait 400;
+	
+	Opaque( "坊主", 800, 1000, false );
+	wait 500;
+	
+	CreateBalloon( "坊主◇こんな", 101, 0, 0, 250, 110, "WormEllipse", invalid, "こんな言葉がある" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇野の", 101, 80, 90, 340, 190, "AngleRect", invalid, 
+		"野の花を見よ,<BR>働きも紡ぎもしないのに..<BR>神はソロモンの栄華にまさる<BR>装いを花にさせている" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "坊主◇空の", 101, 10, 240, 340, 220, "AngleRect", invalid, 
+		"空の鳥を見よ,<BR>蒔かず.刈らず.蓄えもしないのに..<BR>神はそれを養い給う,..
+		<BR>お前はなぜ..　何を食べ..<BR>何を着ようと思い煩うのか" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "津名川◇何の", 101, 280, 450, 240, 120, "PolyRect", invalid, "何の言葉ですか？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-3
+	
+	Opaque( "*こんな", 300, 0, false );
+	wait 50;
+	Opaque( "*野の", 300, 0, false );
+	wait 50;
+	Opaque( "*空の", 300, 0, false );
+	wait 50;
+	Opaque( "*何の", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "坊主２", 100, 420, 0, "I08/8-03-8.bmp" );
+	Opaque( "坊主２", 0, 0, false );
+	
+	Draw();
+	
+	wait 100;
+	
+	Opaque( "坊主２", 600, 1000, false );
+	
+	CreateBalloon( "坊主◇聖書", 101, 130, 80, 260, 140, "WormEllipse", 330, "聖書だよ" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "坊主◇ゆっくり", 101, 110, 280, 250, 140, "WormEllipse", invalid, "ここでゆっくりと<BR>考えるといい" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "坊主◇ただし", 101, 190, 390, 280, 160, "WormEllipse", invalid, "くれぐれも<BR>性急に知ろうとは<BR>しないことだ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*聖書", 300, 0, false );
+	wait 50;
+	Opaque( "*ゆっくり", 300, 0, false );
+	wait 50;
+	Opaque( "*ただし", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "坊主" );
+	
+	wait 100;
+	
+	CreateBalloon( "坊主◇知ろう", 101, 160, 70, 250, 150, "WormEllipse", invalid, 
+		"知ろうとすれば..<BR>必ず後に後悔を得る" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "坊主◇焦らず", 101, 240, 210, 250, 120, "WormEllipse", invalid, "焦らず..ゆっくりとな" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "津名川◇心得", 101, 100, 380, 250, 130, "PolyRect", invalid, 
+		"<TYPE interval=30>･･･</TYPE>心得ました" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇ありが", 101, 210, 460, 280, 140, "PolyRect", invalid, "ありがとうございます..<BR>住職" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque( "*知ろう", 300, 0, false );
+	wait 50;
+	Opaque( "*焦らず", 300, 0, false );
+	wait 50;
+	Opaque( "*心得", 300, 0, false );
+	wait 50;
+	Opaque( "*ありが", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateColorEx( "白減算", 200, 0, 0, 800, 600, white, "Sub" );
+	Opaque( "白減算", 0, 0, false );
+	
+	Opaque( "白減算", 2000, 1000, true );
+	
+	wait 1000;
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

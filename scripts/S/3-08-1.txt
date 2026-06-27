@@ -1,0 +1,417 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+	// ８．奥平との電話
+	CreateColor("back", -10, 0, 0, 800, 600, "black");
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/room2.bmp");
+//	Opaque("背景", 0, 0, false);
+//	Opaque("背景", 2000, 1000, false);
+
+
+	CreateWindow("津名川①窓",100,40,0,320,600,true);
+	CreateOutlineEx("津名川①窓枠", 100, 40, 0, 320, 600, "Fade", #886644, 6);
+	CreateImage("津名川①窓/津名川", 100, 0, 0, "I03/3-7b-6.bmp");
+//	Opaque("津名川①窓*", 0, 0, false);
+
+
+	wait 1000;
+// 	Opaque("津名川)①窓*", 500,1000, false);
+
+	//追加
+	SoundPlayEx( SE0, "K/電話呼び出し音cut.wav", 950, 0, 1000, false);
+	WaitPlay(SE0);
+	SoundPlayEx( SE0, "K/受話器上げるcut.wav", 950, 0, 1000, false);
+	wait 500;
+
+
+	// BGM: 
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_17.ogg", 950, 0, 1000, true);
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇やあ", 101, 520, 110, 225, 115, "NoiseEllipse", "invalid", "……津名川。");
+	WaitAction("奥平セリフ◇やあ");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇･･････あ", 101, 365, 272, 263, 140, "PolyRect", 125, "<TYPE interval=45>……<TYPE interval=60>……<BR><TYPE interval=60>是奥平先生……<BR>？");
+	WaitAction("津名川セリフ◇･･････あ");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇ご無沙汰", 101, 443, 412, 242, 130, "PolyRect", "invalid", "<TYPE interval=80>好久不。");
+	WaitAction("津名川セリフ◇ご無沙汰");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("奥平セリフ◇やあ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇･･････あ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ご無沙汰", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+//	Move("津名川①窓*", 9500, 450, @0, false);
+//	wait 800;
+
+	CreateBalloon("奥平セリフ◇津名", 101, 452, 52, 305, 137, "NoiseEllipse", "invalid", "<TYPE interval=75>是津名……我在想<BR>差不多……<BR>有消息了。");
+	WaitAction("奥平セリフ◇津名");
+
+	wait 300;
+
+	CreateBalloon("奥平セリフ◇あいかわらず", 101, 395, 150, 350, 166, "NoiseEllipse", "invalid", "<TYPE interval=55>是老子……<BR>生活得<BR>是一糊的嘛。");
+	WaitAction("奥平セリフ◇あいかわらず");
+
+	wait 800;
+
+	CreateBalloon("奥平セリフ◇事件", 101, 363, 368, 260, 130, "NoiseEllipse", "invalid", "<TYPE interval=65>是事件的后症？");
+	WaitAction("奥平セリフ◇事件");
+
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇けが", 102, 485, 445, 250, 125, "NoiseEllipse", "invalid", "<TYPE interval=70>没受什的……<BR>？");
+	WaitAction("奥平セリフ◇けが");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("奥平セリフ◇津名", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇あいかわらず", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇事件", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇けが", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇ハハ", 101, 310, 150, 340, 160, "PolyRect", 165, "<TYPE interval=60>哈哈……我没事……<BR>抱歉……好像是我家的孩子<BR>接了。");
+	WaitAction("津名川セリフ◇ハハ");
+
+	wait 300;
+
+	CreateBalloon("奥平セリフ◇しっかり", 101, 440, 260, 342, 153, "NoiseEllipse", "invalid", "<TYPE interval=65>真是个事的孩子……<BR>我可是很担心的。");
+	WaitAction("奥平セリフ◇しっかり");
+
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇それはそうと", 101, 305, 420, 347, 175, "NoiseEllipse", "invalid", "<TYPE interval=65>回来……<BR>到来的那个工作……<BR>听很急？");
+	WaitAction("奥平セリフ◇それはそうと");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇ハハ", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇しっかり", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇それはそうと", 200, 0, false);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇ええ", 101, 290, 165, 222, 120, "PolyRect", 125, "<TYPE interval=80>是的，有点。");
+	WaitAction("津名川セリフ◇ええ");
+
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇実は今", 101, 465, 228, 250, 130, "NoiseEllipse", "invalid", "<TYPE interval=70>其我在……<BR>来京了。");
+	WaitAction("奥平セリフ◇実は今");
+
+	wait 300;
+
+	CreateBalloon("奥平セリフ◇十分", 101, 335, 317, 323, 163, "NoiseEllipse", "invalid", "<TYPE interval=60>然算不上充足……<BR>但需要的分量，<BR>我是来了。");
+	WaitAction("奥平セリフ◇十分");
+
+	CreateBalloon("津名川セリフ◇！", 101, 215, 390, 180, 95, "Ice", 105, "<FONT size='20' face='ＭＳ ゴシック'>！");
+	Request("津名川セリフ◇！","BoundEnter");
+	WaitAction("津名川セリフ◇！");
+
+
+	wait 300;
+
+	WaitKey();
+
+	CreateWindow("津名川④窓",100,400,80, 400,200,true);
+	CreateOutlineEx("津名川④窓枠", 100, 400,80, 400,200, "Fade", #886644, 6);
+	CreateImage("津名川④窓/津名川", 100, 0, 0, "I03/3-8-4.bmp");
+	Opaque("津名川④窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇ええ", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇実は今", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇十分", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇！", 200, 0, true);
+	Delete("*セ*");
+	Opaque("津名川①窓*", 500, 0, false);
+	wait 250;
+
+	Opaque("津名川④窓*", 500, 1000, false);
+	Move("津名川④窓/津名川", 2000, @-40, @0, false);
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇わざわざ", 101, 230, 245, 280, 135, "PolyRect", 45, "<TYPE interval=70>特意一，真不好意思。");
+	WaitAction("津名川セリフ◇わざわざ");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇でも", 101, 275, 382, 335, 150, "PolyRect",invalid , "<TYPE interval=70>不……真害……<BR>学部的那人……<BR>了些挺的<TYPE interval=45>……");
+	WaitAction("津名川セリフ◇でも");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇奥平⑤", 100, -10, 340, "I03/3-8-5.bmp", "Fade",#000000, 6);
+	Opaque("画像◇奥平⑤", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇わざわざ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇でも", 200, 0, true);
+	Delete("*セ*");
+	Delete("津名川①窓*");
+	wait 200;
+
+	CreateBalloon("奥平セリフ◇なに", 101, 200, 245, 287, 140, "NoiseEllipse", 260, "<TYPE interval=80>没什……<BR>不一提。");
+	wait 300;
+
+	MoveEx("画像◇奥平⑤", 800, @0, @20, false, "Dec2");
+	Opaque("画像◇奥平⑤", 500, 1000, false);
+	WaitAction("奥平セリフ◇なに");
+
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇コレ", 101, 370, 320, 250, 130, "NoiseEllipse", "invalid", "<TYPE interval=60>……<BR>竟是我的嘛。");
+	WaitAction("奥平セリフ◇コレ");
+
+	wait 300;
+
+	CreateBalloon("奥平セリフ◇ただ", 101, 305, 455, 327, 145, "NoiseEllipse", "invalid", "<TYPE interval=60>只是稍微……<BR>有点工夫才能合成出来。");
+	WaitAction("奥平セリフ◇ただ");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("奥平セリフ◇なに", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇コレ", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇ただ", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+
+	CreateBalloon("奥平セリフ◇一滴", 101, -20, 135, 320, 160, "NoiseEllipse", "invalid", "<TYPE interval=60>竟干等着它<BR>一滴一滴地落下来……<BR>也不是法。");
+	WaitAction("奥平セリフ◇一滴");
+
+	wait 300;
+
+	CreateBalloon("奥平セリフ◇小瓶", 101, 160, 223, 292, 140, "NoiseEllipse", "invalid", "<TYPE interval=55>然只有一小瓶……<BR>但我先送来了。");
+	WaitAction("奥平セリフ◇小瓶");
+
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇今プラント", 101, 320, 410, 357, 165, "NoiseEllipse", 180, "<TYPE interval=60>在正工厂那<BR>加生，<BR>大概一个星期左右，<BR>就能足的量了。");
+	WaitAction("奥平セリフ◇今プラント");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateImage("津名川④窓/津名川⑥", 99, @-40, 0, "I03/3-8-6.bmp");
+
+	wait 300;
+
+	Opaque("奥平セリフ◇一滴", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇小瓶", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇今プラント", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇ありがたいです", 101, 157, 130, 290, 147, "PolyRect", 0, "<TYPE interval=70>太感了，<BR>怎好意思……<BR>在上<TYPE interval=55>……");
+	wait 300;
+
+	Opaque("津名川④窓/津名川", 500, 0, false);
+	WaitAction("津名川セリフ◇ありがたいです");
+
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇おいおい", 101, 340, 385, 345, 173, "NoiseEllipse", 180, "<TYPE interval=60>……<BR>或是醒……<BR>但在外面可是深夜。");
+	WaitAction("奥平セリフ◇おいおい");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇ありがたいです", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇おいおい", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+ 	CreateBalloon("奥平セリフ◇明日", 101, 115, 130, 260, 130, "NoiseEllipse", "invalid", "<TYPE interval=80>明天下午……<BR>怎？");
+	WaitAction("奥平セリフ◇明日");
+
+ 	CreateBalloon("奥平セリフ◇ホテル", 101, 10, 215, 295, 140, "NoiseEllipse", 290, "<TYPE interval=60>去有町的<BR>帝国酒店，可以？");
+	WaitAction("奥平セリフ◇ホテル");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇あええ", 101, 300, 255, 265, 137, "PolyRect", 60, "<TYPE interval=80>……好的，<BR>我完全没。");
+	WaitAction("津名川セリフ◇あええ");
+	
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇よし", 101, 320, 382, 320, 160, "NoiseEllipse", 180, "<TYPE interval=55>好……<BR>吃午……<BR>稍微聊聊，<BR>那就……明天。");
+	WaitAction("奥平セリフ◇よし");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇わかりました", 101, 500, 483, 220, 110, "PolyRect", "invalid", "<TYPE interval=80>好的。");
+	WaitAction("津名川セリフ◇わかりました");
+
+	wait 300;
+
+	WaitKey();
+
+//	CreateWindow("背景⑧窓",100,80,80, 300,200,true);
+//	CreateOutlineEx("背景⑧窓枠", 100,80,80, 300,200, "Fade", #000000, 6);
+//	CreateImage("背景⑧窓/電話", 100, 0, @-50, "I03/3-8-8.bmp");
+//	Opaque("背景⑧窓*", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑨", 100, 300, 250, "I03/3-8-9.bmp", "Fade", #886644, 4);
+	Opaque("画像◇津名川⑨", 0, 0, false);
+
+	wait 300;
+
+	Opaque("奥平セリフ◇明日", 200, 0, false);
+	Opaque("奥平セリフ◇ホテル", 200, 0, false);
+	Opaque("津名川セリフ◇あええ", 200, 0, false);
+	Opaque("奥平セリフ◇よし", 200, 0, false);
+	Opaque("津名川セリフ◇わかりました", 200, 0, true);
+	Opaque("津名川④窓*", 500, 0, false);
+	Opaque("画像◇奥平⑤", 500, 0, true);
+	Delete("*セ*");
+	Delete("津名川④窓*");
+	Delete("画像◇奥平⑤");
+
+
+	//変更（？）
+	//追加
+	SoundPlayEx( SE0, "K/CDケースとじる.wav", 950, 0, 1000, false);
+	//SoundPlayEx( SE0, "K/携帯操作音.wav", 950, 0, 800, false);
+
+
+	CreateBalloon("津名川セリフ◇できたのか", 101, 395, 92, 242, 125, "PolyRect", "invalid", "<TYPE interval=90>做好了<TYPE interval=45>……");
+	Request("津名川セリフ◇できたのか","Enter");
+	wait 300;
+
+//	Opaque("背景⑧窓*", 500, 1000, false);
+//	Move("背景⑧窓/電話", 2000, @0, @40, false);
+	WaitAction("津名川セリフ◇できたのか");
+
+	wait 500;
+
+	//追加
+	SoundPlayEx( SE0, "K/バフッ.wav", 950, 0, 1000, false);
+
+	CreateBalloon("津名川セリフ◇それなら", 101, 160, 445, 295, 145, "PolyRect", 65, "<TYPE interval=70>那的……<BR>情况可就大不一了");
+	wait 300;
+
+	Move("画像◇津名川⑨", 600, @0, @10, false);
+	Opaque("画像◇津名川⑨", 300, 1000, false);
+	WaitAction("津名川セリフ◇それなら");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateWindow("背景⑩窓",100,360,0, 280,460,true);
+	CreateOutlineEx("背景⑩窓枠", 100,360,0,280,460, "Fade", #886644, 6);
+	CreateImage("背景⑩窓/津名川", 100, 0, @-60, "I03/3-8-10.bmp");
+	Opaque("背景⑩窓*", 0, 0, false);
+
+	wait 300;
+ 
+
+	Opaque("津名川セリフ◇できたのか", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇それなら", 200, 0, false);
+	wait 50;
+	Opaque("背景⑧窓*", 500, 0, false);
+	Opaque("画像◇津名川⑨", 500, 0, false);
+	Delete("*セ*");
+	wait 250;
+
+	CreateBalloon("津名川セリフ◇準備", 101, 195, 50, 225, 120, "Ice", "invalid", "准");
+	Request("津名川セリフ◇準備","BoundEnter");
+
+	MoveEx("背景⑩窓/津名川", 1500, @0, @50, false, "Dec2");
+	Opaque("背景⑩窓*", 500, 1000, false);
+	WaitAction("背景⑩窓/津名川");
+
+	CreateBalloon("津名川セリフ◇しとく", 101, 540, 300, 240, 120, "Ice", "invalid", "<TYPE interval=65>那就准一下");
+	Request("津名川セリフ◇しとく","BoundEnter");
+	WaitAction("津名川セリフ◇しとく");
+	
+	wait 300;
+
+	Delete("背景⑧窓*");
+	Delete("画像◇津名川⑨");
+
+	WaitKey();
+
+	CreateColor("white", -15, 0, 0, 800, 600, "white");
+
+
+	// BGM消え
+	//追加
+	SoundVolume( BGM0, 6000, 0);
+
+	wait 300;
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("画像*", 500, 0, false);
+	Opaque("*窓*", 500, 0, true);
+	Opaque("背景", 1000, 0, true);
+	wait 500;
+
+	DrawEffect("back", 2500, "CurtainUp", 0, 1000);
+	Opaque("back", 2000, 0, false);
+	wait 3000;
+
+
+	Delete("*");
+
+
+}
+
+

@@ -1,0 +1,706 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+	// １８－５.昼の古本屋。コーヒータイム。
+	CreateColor("白", -10, 0, 0, 800, 600, "white");
+	SetBaseTextInterval( 70 );
+
+	// 背景指定
+	CreateImage("背景①", -5, 0, 0, "B/tutui.bmp");
+	Opaque("背景①", 0, 0, false);
+	Opaque("背景①", 2000, 1000, false);
+
+
+	// BGM: 
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_16.ogg", 950, 0, 1000, true);
+
+
+//	CreateFrame("画像◇背景①", 100, 60, out_top, "I03/3-18-5-1.bmp");
+//	Opaque("画像◇背景①", 0, 0, false);
+
+	Delete("white");
+	wait 2000;
+
+//	Opaque("画像◇背景①", 1000, 1000, true);
+//	Move("画像◇背景①", 4000, @0, 60, true);
+
+
+	wait 300;
+
+	WaitKey();
+
+	// 背景『筒井書店内装』
+	CreateImage("背景②", -10, 0, 0, "B/tutui2.bmp");
+
+	CreateFrameEx("画像◇筒井③", 100, -40, 120, "I03/3-18-5-3.bmp", "Fade", white, 5);
+	Opaque("画像◇筒井③", 0, 0, false);
+
+	wait 300;
+
+	Opaque("背景①", 2000, 0, true);
+
+	wait 500;
+
+	Opaque("画像◇店内②", 500, 1000, false);
+	CreateBalloon("津名川セリフ◇こ", 101, 505, 43, 235, 127, "Ice", "invalid", "<TYPE interval=70>好");
+	WaitAction("津名川セリフ◇こ");
+
+	wait 300;
+
+	MoveEx("画像◇筒井③", 1500, 0, @0, false, "Dec3");
+	Opaque("画像◇筒井③", 500, 1000, false);
+	CreateBalloon("筒井セリフ◇お", 101, 40, 265, 252, 134, "FlickerEllipse", 55, "哦，<BR><TYPE interval=60>来了");
+	WaitAction("筒井セリフ◇お");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇こ", 300, 0, false);
+	wait 100;
+	Opaque("筒井セリフ◇お", 300, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇美味しい", 101, 460, 255, 317, 147, "PolyRect", "invalid", "<TYPE interval=66>突然想所……<BR>好喝的了");
+	WaitAction("津名川セリフ◇美味しい");
+	wait 500;
+
+
+	CreateBalloon("筒井セリフ◇はっは", 101, 3, 265, 295, 140, "FlickerEllipse", 45, "<TYPE interval=0>哈哈哈……<BR><TYPE interval=70>坐那");
+	WaitAction("筒井セリフ◇はっは");
+
+	wait 600;
+
+	CreateBalloon("筒井セリフ◇お嬢", 101, 103, 365, 262, 120, "FlickerEllipse", "invalid", "<TYPE interval=89>小姑娘……<BR>也喝点");
+	WaitAction("筒井セリフ◇お嬢");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateImage("画像◇エマ④", 101, 485, 205, "I03/3-18-5-4.png");
+	Opaque("画像◇エマ④", 0, 0, false);
+
+	CreateFrameEx("画像◇透花⑤", 100, 220, 410, "I03/3-18-5-5.bmp", "Fade", #886644, 6);
+	Opaque("画像◇透花⑤", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑥", 100, 442, 300, "I03/3-18-5-6.bmp", "Vivide", #ffffff,2);
+	Opaque("画像◇津名川⑥", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇美味しい", 300, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇はっは", 300, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇お嬢", 300, 0, false);
+	Opaque("画像◇店内②", 500, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("エマセリフ◇いいの", 101, 457, 110, 200, 157, "Ellipse", 285, "<TYPE interval=0><FONT size=20>可以！？");
+	Request("エマセリフ◇いいの","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇エマ④", 300, 1000, false);
+	WaitAction("エマセリフ◇いいの");
+
+	wait 500;
+
+	CreateBalloon("透花セリフ◇駄目だよ", 101, 390, 407, 205, 100, "Ellipse", 225, "<FONT size=14>不行哦……");
+	wait 300;
+
+	Opaque("画像◇透花⑤", 500, 1000, false);
+	WaitAction("透花セリフ◇駄目だよ");
+
+	wait 500;
+
+	CreateBalloon("透花セリフ◇遠慮", 101, 444, 470, 207, 100, "Ellipse", "invalid", "<FONT size=14>得客气点");
+	WaitAction("透花セリフ◇遠慮");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("エマセリフ◇いいの", 200, 0, false);
+	Opaque("透花セリフ◇駄目だよ", 200, 0, false);
+	Opaque("透花セリフ◇遠慮", 200, 0, true);
+	Opaque("画像◇エマ④", 300, 0, false);
+	Opaque("画像◇透花⑤", 300, 0, true);
+
+	Delete("*セ*");
+	Delete("画像◇エマ④");
+	Delete("画像◇透花⑤");
+	wait 50;
+
+	CreateBalloon("津名川セリフ◇コーヒーは", 101,250, 390, 247, 130, "PolyRect", 15, "<TYPE interval=80>的<TYPE interval=45>……<BR><TYPE interval=80>~");
+	wait 300;
+
+	Opaque("画像◇津名川⑥", 500, 1000, false);
+	WaitAction("津名川セリフ◇コーヒーは");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇じゃあ", 101, 350, 477, 260, 132, "PolyRect", "invalid", "那 ……<TYPE interval=70>麻我泡淡一点<BR>");
+	WaitAction("津名川セリフ◇じゃあ");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇コーヒーは", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇じゃあ", 300, 0, true);
+	Delete("*セ*");
+
+	Delete("画像◇エマ④");
+	Delete("画像◇透花⑤");
+	Delete("エマセリフ◇いいの");
+	Delete("透花セリフ◇駄目だよ");
+	Delete("透花セリフ◇遠慮");
+	Delete("津名川セリフ◇コーヒーは");
+	Delete("津名川セリフ◇じゃあ");
+
+	wait 50;
+
+
+	CreateBalloon("筒井セリフ◇それじゃ", 101, 350, 15, 320, 140, "FlickerEllipse", 250, "<TYPE interval=60>那就<BR>……把欧蕾泡淡～一点");
+	WaitAction("筒井セリフ◇それじゃ");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇ミルク", 101, 500, 152, 320, 155, "PolyRect", 267, "<TYPE interval=50>不…… 不加牛……<BR>我加点糖");
+	WaitAction("津名川セリフ◇ミルク");
+
+	wait 400;
+
+	CreateBalloon("筒井セリフ◇は", 101, 65, 257, 153, 80, "FlickerEllipse", 35, "<TYPE interval=0>哈？");
+	WaitAction("筒井セリフ◇は");
+
+	wait 200;
+
+	CreateBalloon("筒井セリフ◇そうかい", 101, 85, 293, 263, 117, "FlickerEllipse", "invalid", "<TYPE interval=50>是？<TYPE interval=70><BR>算了……");
+	WaitAction("筒井セリフ◇そうかい");
+
+	wait 600;
+
+	CreateBalloon("筒井セリフ◇キミ", 101, 160, 437, 265, 117, "FlickerEllipse", "invalid", "<TYPE interval=65>？");
+	WaitAction("筒井セリフ◇キミ");
+
+	wait 600;                                     
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("筒井セリフ◇それじゃ", 300, 0, false);
+	Opaque("津名川セリフ◇ミルク", 300, 0, false);
+	Opaque("筒井セリフ◇は", 300, 0, false);
+	Opaque("筒井セリフ◇そうかい", 300, 0, false);
+	Opaque("筒井セリフ◇キミ", 300, 0, true);
+
+	Delete("筒井セリフ◇それじゃ");
+	Delete("津名川セリフ◇ミルク");
+	Delete("筒井セリフ◇は");
+	Delete("筒井セリフ◇そうかい");
+	Delete("筒井セリフ◇キミ");
+	wait 50;
+
+	CreateBalloon("津名川セリフ◇いえ", 101, 250, 296, 263, 130, "PolyRect", 0, "<TYPE interval=70>只加牛……<BR>几滴");
+	WaitAction("津名川セリフ◇いえ");
+
+	wait 600;
+
+	CreateBalloon("筒井セリフ◇･･････わかった", 101, 50, 363, 292, 142, "FlickerEllipse", "invalid", "<TYPE interval=45>……<TYPE interval=78>明白了……<BR>稍等我一下");
+	WaitAction("筒井セリフ◇･･････わかった");
+
+	wait 300;
+
+	WaitKey();
+
+
+	CreateFrameEx("画像◇背景⑦", 100, 340, 50, "I03/3-18-5-7.bmp", "Vivide", #aaaaaa,2);
+	Opaque("画像◇背景⑦", 0, 0, false);
+
+
+	wait 300;
+
+	Opaque("津名川セリフ◇いえ", 300, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇･･････わかった", 300, 0, true);
+	Opaque("画像◇筒井③", 500, 0, false);
+	Opaque("画像◇津名川⑥", 500, 0, true);
+
+
+	Delete("津名川セリフ◇いえ");
+	Delete("筒井セリフ◇･･････わかった");
+	Delete("画像◇筒井③");
+	Delete("画像◇津名川⑥");
+
+	wait 1500;
+	//追加
+	SoundPlayEx( SE0, "K/コーヒーカップ.wav", 950, 0, 1000, false);
+
+	Opaque("画像◇背景⑦", 500, 1000, false);
+	MoveEx("画像◇背景⑦", 4500, @0, @200, true, "DecSin");
+
+	CreateBalloon("筒井セリフ◇さ", 101, 185, 313, 213, 115, "FlickerEllipse", "invalid", "那……<TYPE interval=69>用");
+	WaitAction("筒井セリフ◇さ");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇筒井⑧", 100, -30, 82, "I03/3-18-5-8.bmp", "Fade", gray, 5);
+	Opaque("画像◇筒井⑧", 0, 0, false);
+
+	wait 300;
+	Opaque("筒井セリフ◇さ", 300, 0, true);
+
+	CreateBalloon("筒井セリフ◇この", 101, 373, 70, 323, 167, "FlickerEllipse", 200, "<TYPE interval=55>前几天早上……<BR>遇到的候……<BR>到了的香味");
+	wait 300;
+
+	Opaque("画像◇筒井⑧", 500, 1000, false);
+	WaitAction("筒井セリフ◇この");
+
+	wait 600;
+
+	CreateBalloon("筒井セリフ◇なん", 101, 85, 344, 257, 122, "FlickerEllipse", "invalid", "<TYPE interval=70>不知怎的<BR>突然光一");
+	WaitAction("筒井セリフ◇なん");
+
+	wait 400;
+
+	CreateBalloon("筒井セリフ◇それ", 101, 110, 425, 355, 165, "FlickerEllipse", "invalid", "<TYPE interval=57>所以我就探性地提了一句……<BR>如果有什究的……<BR>表情会有化");
+	WaitAction("筒井セリフ◇それ");
+
+	Opaque("背景窓*", 1000, 0, true);
+	wait 300;
+
+	WaitKey();
+
+
+	Delete("背景窓*");
+	Delete("筒井セリフ◇さ");
+
+//	CreateFrame("画像◇津名川⑨", 100, 300, 340, "dummy/dummy_sr1.bmp");
+//	Opaque("画像◇津名川⑨", 0, 0, false);
+
+	wait 300;
+
+	Opaque("筒井セリフ◇この", 300, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇なん", 300, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇それ", 300, 0, true);
+
+
+	Delete("筒井セリフ◇この");
+	Delete("筒井セリフ◇なん");
+	Delete("筒井セリフ◇それ");
+	wait 50;
+
+
+	Opaque("画像◇津名川⑨", 500, 1000, false);
+	CreateBalloon("津名川セリフ◇･･････なるほど", 101, 520, 185, 280, 135, "PolyRect", "invalid", "……原来如此<TYPE interval=45>……<BR><TYPE interval=45>……");
+	WaitAction("津名川セリフ◇･･････なるほど");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇確かに", 101, 227, 385, 320, 145, "PolyRect", "invalid", "<TYPE interval=70>果然不愧是自称好喝的<BR>");
+	WaitAction("津名川セリフ◇確かに");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇手間の", 101, 390, 473, 275, 137, "PolyRect", "invalid", "<TYPE interval=70>真是下足了功夫的味道，<BR>水……豆子……有焙……");
+	WaitAction("津名川セリフ◇手間の");
+
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇･･････なるほど", 300, 0, false);
+	Opaque("津名川セリフ◇確かに", 300, 0, false);
+	Opaque("津名川セリフ◇手間の", 300, 0, true);
+	Opaque("画像◇津名川⑨", 500, 0, false);
+
+	Delete("津名川セリフ◇･･････なるほど");
+	Delete("津名川セリフ◇確かに");
+	Delete("津名川セリフ◇手間の");
+	wait 50;
+
+	CreateBalloon("筒井セリフ◇フフ", 101, 120, 330, 300, 150, "FlickerEllipse", 110, "<TYPE interval=50>呵呵，<TYPE interval=65><BR>只要得好喝");
+	WaitAction("筒井セリフ◇フフ");	
+
+	wait 500;
+
+	CreateBalloon("筒井セリフ◇そ", 101, 95, 440, 237, 123, "FlickerEllipse", "invalid", "那就足了");
+	WaitAction("筒井セリフ◇そ");	
+
+	wait 400;
+
+
+	WaitKey();
+
+	CreateFrameEx("画像◇沙友⑩", 100, 430, -20, "I03/3-18-5-10.bmp", "Vivide", #ffffff, 2);
+	Opaque("画像◇沙友⑩", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("筒井セリフ◇フフ", 300, 0, false);
+	Opaque("筒井セリフ◇そ", 300, 0, false);
+	Opaque("画像◇背景⑦", 500, 0, false);
+	Opaque("画像◇筒井⑧", 500, 0, false);
+
+	Delete("*セリフ*");
+	Delete("画像◇筒井⑧");
+	Delete("画像◇背景⑦");
+
+	wait 200;
+
+	Opaque("画像◇沙友⑩", 500, 1000, false);
+	MoveEx("画像◇沙友⑩", 800, @0, 50, true, "Acc2");
+
+	CreateBalloon("沙友セリフ◇あ", 101, 220, 50, 270, 173, "Cloud", 330, "<FONT size='20' face='ＭＳ ゴシック'>……<TYPE interval=30>哇！！");
+	Request("沙友セリフ◇あ","BoundEnter");
+	WaitAction("沙友セリフ◇あ");
+
+	wait 200;
+
+	CreateBalloon("沙友セリフ◇びくー", 101, 35, 195, 307, 193, "Cloud", "invalid", "<FONT size='18' face='ＭＳ ゴシック'><TYPE interval=30>我一跳～");
+	Request("沙友セリフ◇びくー","BoundEnter");
+	WaitAction("沙友セリフ◇びくー");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇透花⑪", 100, 60, 60, "I03/3-18-5-11.bmp", "Fade", #ffffff, 6);
+	Opaque("画像◇透花⑪", 0, 0, false);
+
+	CreateFrameEx("画像◇エマ⑫", 100, 450, 360, "I03/3-18-5-12.bmp", "Fade", #ffffff, 6);
+	Opaque("画像◇エマ⑫", 0, 0, false);
+
+	wait 300;
+	Opaque("沙友セリフ◇あ", 300, 0, false);
+	Opaque("沙友セリフ◇びくー", 300, 0, false);
+	Opaque("画像◇沙友⑩", 500, 0, true);
+
+	Delete("画像◇沙友⑩");
+	Delete("画像◇筒井⑧");
+	Delete("画像◇背景⑦");
+	Delete("沙友セリフ◇あ");
+	Delete("沙友セリフ◇びくー");
+	wait 50;
+
+	CreateBalloon("透花セリフ◇驚き", 101, 285, 112, 165, 78, "Ellipse", "invalid", "<FONT size=14>……");
+	Request("透花セリフ◇驚き","Enter");
+	wait 300;
+
+	Opaque("画像◇透花⑪", 500, 1000, false);
+	WaitAction("透花セリフ◇驚き");
+
+	wait 500;
+
+	CreateBalloon("透花セリフ◇コーヒーって", 101, 195, 193, 305, 142, "Ellipse", 120, "<TYPE interval=69><FONT size=15>……<BR>原来是味道");
+	WaitAction("透花セリフ◇コーヒーって");
+
+	wait 500;
+
+	CreateBalloon("エマセリフ◇あんまり", 101, 288, 417, 255, 175, "Ellipse", 17, "<FONT size=15>我好像不太……<BR>喜……");
+	wait 300;
+
+	Opaque("画像◇エマ⑫", 500, 1000, false);
+	WaitAction("エマセリフ◇あんまり");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrame("画像◇津名川⑭", 100, 440, 50, "I03/3-18-5-14.bmp");
+	Opaque("画像◇津名川⑭", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("透花セリフ◇驚き", 300, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇コーヒーって", 300, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇あんまり", 300, 0, false);
+	Opaque("画像◇透花⑪", 500, 0, false);
+	Opaque("画像◇エマ⑫", 500, 0, true);
+
+	Delete("画像◇透花⑪");
+	Delete("画像◇エマ⑫");
+	Delete("透花セリフ◇驚き");
+	Delete("透花セリフ◇コーヒーって");
+	Delete("エマセリフ◇あんまり");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇飲みなれて", 101, 187, 95, 308, 143, "PolyRect", 0, "<TYPE interval=60>哈哈…… 喝不的……<BR>可能只得苦");
+	wait 300;
+
+	Opaque("画像◇津名川⑭", 500, 1000, false);
+	WaitAction("津名川セリフ◇飲みなれて");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇しかし", 101, 105, 225, 320, 148, "PolyRect", invalid, "<TYPE interval=55>不…… 重度好者来……<BR>味道可是无比的");
+	WaitAction("津名川セリフ◇しかし");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇好き", 101, 450, 285, 330, 170, "PolyRect", 75, "<TYPE interval=56>越是喜……<BR>越是迷其中<BR>就越能察出……<BR>微妙的差并之在意");
+	WaitAction("津名川セリフ◇好き");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇はたから", 101, 362, 437, 302, 150, "PolyRect", "invalid", "<TYPE interval=60>即便在旁人看来<BR>只是些无要的……<BR>微差也");
+	WaitAction("津名川セリフ◇はたから");
+
+	wait 300;
+
+	WaitKey();
+
+//	CreateFrame("画像◇透花⑮", 100, 580, 20, "dummy/dummy_sr1.bmp");
+//	Opaque("画像◇透花⑮", 0, 0, false);
+
+//	CreateFrame("画像◇エマ⑯", 100, 400, 140, "dummy/dummy_sr1.bmp");
+//	Opaque("画像◇エマ⑯", 0, 0, false);
+
+//	CreateFrame("画像◇沙友⑰", 100, 560, 200, "dummy/dummy_sr1.bmp");
+//	Opaque("画像◇沙友⑰", 0, 0, false);
+
+	CreateFrameEx("画像◇エマ⑱", 100, 60, -60, "I03/3-18-5-18.bmp", "Fade", #886644, 6);
+	Opaque("画像◇エマ⑱", 0, 0, false);
+
+	CreateFrame("画像◇筒井⑬", 99, 450, 180, "I03/3-18-5-13.bmp");
+	Opaque("画像◇筒井⑬", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇飲みなれて", 300, 0, false);
+	Opaque("津名川セリフ◇しかし", 300, 0, false);
+	Opaque("津名川セリフ◇好き", 300, 0, false);
+	Opaque("津名川セリフ◇はたから", 300, 0, false);
+	Opaque("画像◇津名川⑭", 500, 0, true);
+
+	Delete("画像◇津名川⑭");
+	Delete("津名川セリフ◇飲みなれて");
+	Delete("津名川セリフ◇しかし");
+	Delete("津名川セリフ◇好き");
+	Delete("津名川セリフ◇はたから");
+
+//	Opaque("画像◇透花⑮", 500, 1000, false);
+//	Opaque("画像◇エマ⑯", 500, 1000, false);
+//	Opaque("画像◇沙友⑰", 500, 1000, true);
+
+//	wait 300;
+
+	
+
+//	WaitKey();
+
+	wait 300;
+
+//	Opaque("画像◇透花⑮", 500, 0, false);
+//	Opaque("画像◇エマ⑯", 500, 0, false);
+//	Opaque("画像◇沙友⑰", 500, 0, true);
+
+	CreateBalloon("筒井セリフ◇そのネコミミ", 101, 487, 72, 300, 152, "FlickerEllipse", 265, "<TYPE interval=70>那猫耳，<BR>是人的？");
+	wait 300;
+
+	Opaque("画像◇筒井⑬", 500, 1000, false);
+	WaitAction("筒井セリフ◇そのネコミミ");
+
+
+	CreateBalloon("エマセリフ◇あっ", 101, 300, 150, 165, 113, "Ellipse", 160, "<TYPE interval=70>…… 个");
+	wait 300;
+
+	MoveEx("画像◇エマ⑱", 4000, @0, -20, false, "Dec2");
+	Opaque("画像◇エマ⑱", 500, 1000, false);
+	WaitAction("エマセリフ◇あっ");
+
+	wait 300;
+
+	CreateBalloon("エマセリフ◇もら", 101, 270, 280, 205, 123, "Ellipse", "invalid", "<TYPE interval=40><FONT size=18>是人送的！");
+	WaitAction("エマセリフ◇もら");
+
+	wait 300;
+
+	CreateBalloon("エマセリフ◇かわ", 101, 300, 365, 250, 157, "Dumpling", "invalid", "很可～……<BR>");
+	WaitAction("エマセリフ◇かわ");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateImage("画像◇沙友⑲", 100, 500, 45, "I03/3-18-5-19.png");
+	Opaque("画像◇沙友⑲", 0, 0, false);
+
+	CreateFrameEx("画像◇透花21", 100, 415, 360, "I03/3-18-5-21.bmp", "Vivide", #ffffff,2);
+	Opaque("画像◇透花21", 0, 0, false);
+
+	wait 300;
+
+	Opaque("筒井セリフ◇そのネコミミ", 300, 0, false);
+	Opaque("エマセリフ◇あっ", 300, 0, false);
+	Opaque("エマセリフ◇もら", 300, 0, false);
+	Opaque("エマセリフ◇かわ", 300, 0, false);
+	Opaque("エマセリフ◇にゃ", 300, 0, true);
+	Opaque("画像◇筒井⑬", 500, 0, false);
+	Opaque("画像◇エマ⑱", 500, 0, false);
+	Delete("*セ*");
+	wait 250;
+
+
+	CreateBalloon("沙友セリフ◇さゆも", 101, 300, 30, 295, 183, "Cloud", 325, "<TYPE interval=45>沙友也是～！<BR><TYPE interval=70>有…… 泳衣也是<BR>人的");
+	wait 300;
+
+	Opaque("画像◇沙友⑲", 500, 1000, false);
+	WaitAction("沙友セリフ◇さゆも");
+
+	wait 400;
+
+	CreateBalloon("筒井セリフ◇へぇ", 101, 80, 160, 300, 160, "FlickerEllipse", invalid, "<TYPE interval=70>哦……<BR>打算去里<BR>游泳？");
+	WaitAction("筒井セリフ◇へぇ");
+
+	wait 300;
+
+	CreateBalloon("沙友セリフ◇プール", 101, 325, 210, 285, 173, "Cloud", "invalid", "<FONT size='18' face='ＭＳ ゴシック'><TYPE interval=40>去泳池！");
+	WaitAction("沙友セリフ◇プール");
+
+	wait 300;
+
+	CreateBalloon("透花セリフ◇楽しみ", 101, 215, 415, 250, 123, "Ellipse", 2, "真人期待<BR>……泳衣也好泳池也好");
+	wait 300;
+
+	Opaque("画像◇透花21", 500, 1000, false);
+	WaitAction("透花セリフ◇楽しみ");
+
+	wait 300;
+
+	Delete("画像◇筒井⑬");
+	Delete("画像◇エマ⑱");
+
+	WaitKey();
+
+	CreateFrame("画像◇筒井⑬", 99, 500, 180, "I03/3-18-5-13.bmp");
+	Opaque("画像◇筒井⑬", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑥", 100, 40, 40, "I03/3-18-5-6b.bmp", "Fade", #ffffff,6);
+	Opaque("画像◇津名川⑥", 0, 0, false);
+
+	wait 300;
+
+	Opaque("沙友セリフ◇さゆも", 300, 0, false);
+	Opaque("筒井セリフ◇へぇ", 300, 0, false);
+	Opaque("沙友セリフ◇プール", 300, 0, false);
+	Opaque("透花セリフ◇楽しみ", 300, 0, true);
+	Opaque("画像◇沙友⑲", 500, 0, false);
+	Opaque("画像◇透花21", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇沙友⑱");
+	Delete("画像◇エマ21");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇僕も", 101, 420, 80, 340, 162, "PolyRect", 180, "我也好久没活身体了<BR>想着偶也去一次");
+	wait 300;
+
+	Opaque("画像◇津名川⑥", 500, 1000, false);
+	WaitAction("津名川セリフ◇僕も");
+
+	wait 500;
+
+	CreateBalloon("筒井セリフ◇どこの", 101, 330, 255, 250, 142, "FlickerEllipse", "invalid", "去个泳池<BR>");
+	wait 300;
+
+	Opaque("画像◇筒井⑬", 500, 1000, false);
+	WaitAction("筒井セリフ◇どこの");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇ああ", 101, 155, 350, 340, 155, "PolyRect", "invalid", "…… 西口那的酒店<BR>有几个室内泳池<BR>打算去那<TYPE interval=45>……");
+	WaitAction("津名川セリフ◇ああ");
+
+	wait 300;
+
+	WaitKey();
+
+	Delete("透花セリフ◇楽しみ");
+	Delete("画像◇沙友⑲");
+	Delete("画像◇背景⑳");
+	Delete("画像◇透花21");
+
+	wait 300;
+
+	Opaque("津名川セリフ◇僕も", 300, 0, false);
+	Opaque("筒井セリフ◇どこの", 300, 0, false);
+	Opaque("津名川セリフ◇ああ", 300, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+
+	CreateBalloon("筒井セリフ◇なるほど", 101, 320, 200, 230, 125, "FlickerEllipse", "invalid", "哈哈<BR>……原来如此");
+	WaitAction("筒井セリフ◇なるほど");
+
+	wait 300;
+
+	CreateBalloon("筒井セリフ◇確かに", 101, 190, 290, 335, 155, "FlickerEllipse", "invalid", "<BR>……那地方……<BR>比人放心");
+	WaitAction("筒井セリフ◇確かに");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇ええ", 101, 65, 400, 195, 103, "PolyRect", "invalid", "");
+	WaitAction("津名川セリフ◇ええ");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateColor("white", -20, 0, 0, 800, 600, "white");
+
+	wait 300;
+
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("画像*", 1000, 0, true);
+
+	// BGM消え
+	//追加
+	SoundVolume( BGM0, 6000, 0);
+
+
+	DrawEffect("背景②", 2000, "CurtainDown", 0, 1000);
+	Opaque("背景②", 2000, 0, true);
+	Delete("白");
+	Delete("背景②");
+
+}
+
+/*
+
+微妙な差を見分ける。
+
+「匂い･･････嗅覚は脳の感覚と記憶の分野につながっているんだよ」
+
+「どうしておんなじコーヒーなのにおいしかったりおいしくなかったりするの？」
+
+微妙な差異を見分ける能力。お湯の温度や、いろいろ。
+
+「普通のものに対してそうでないものを見分ける能力」
+「つまりおいしいものはたべすきちゃいけないってことだ」
+
+*/
+
+

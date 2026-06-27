@@ -1,0 +1,138 @@
+//8-21. スパッドマーチ。品藤の行動を見ている
+
+#base_path "../"
+
+page Main
+{
+	SetBaseTextInterval( 60 );
+	CreateColor( "背", 0, 0, 0, 800, 600, "black" );
+
+	//仮背景
+	CreateImage("背景", 10, 0, 0, "B/gaikan2.bmp");
+	Opaque("背景", 0, 0, false);
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true);
+
+
+	Opaque("背景", 3000, 1000, false);
+	WaitAction( "*" );
+
+// １段落準備
+	
+	//品藤の行動を衛星と盗聴マイクを使って観察しているスパッドと兎
+	CreateFrameEx( "CG1", 100, 0, 177, "I08/8-21-1.bmp", "Fade", #000000A0, 16 );
+	Opaque("CG1", 0, 0, false);
+	Opaque("CG1", 500, 1000, false);
+	Move("CG1", 3000, in_right, @0, true);
+	wait 1000;
+
+	CreateBalloon( "スパッドセリフ◇最後の", 101, 0,81, 330, 172, "PolyRect", invalid, 
+	"休假 ……最后的大任<TYPE interval=30>……</TYPE><BR>是在刺我？" );
+	WaitEffect( "*" );
+	wait 1000;
+
+	CreateBalloon( "兎セリフ◇いえ", 101, 301, 437, 280, 130, "Ice", 30, 
+	"如果是的 ……也<BR>会。" );
+	WaitEffect( "*" );
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("スパッドセリフ◇最後の", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇いえ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+	CreateBalloon( "スパッドセリフ◇それに", 101, 431, 85, 273, 147, "PolyRect", invalid, 
+	"回来，真可惜<TYPE interval=30>……" );
+	WaitAction( "*" );
+
+	wait 300;
+
+	CreateBalloon( "兎セリフ◇それは", 101, 80, 420, 426, 165, "Ice", invalid, 
+	"那是。作特工<BR>，是……<BR>作女人？" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("スパッドセリフ◇それに", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇それは", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	
+	CreateBalloon( "スパッドセリフ◇愚問", 101, 150, 185, 200, 130, "PolyRect", invalid, 
+	"真是蠢……<BR>者都是。" );
+	WaitAction( "*" );
+
+	wait 300;
+	
+	CreateBalloon( "兎セリフ◇ハハハ", 101, 348, 388, 150, 104, "Ice", invalid, "哈哈哈" );
+	WaitAction( "*" );
+
+	wait 800;
+
+	CreateBalloon( "兎セリフ◇それでは", 101, 407, 441, 260, 130, "Ice", invalid, 
+	"那 ……我<BR>要始工作了。" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	Opaque("スパッドセリフ◇愚問", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇ハハハ", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇それでは", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateBalloon( "スパッドセリフ◇期待", 101, 426, 144, 280, 120, "PolyRect", invalid, 
+	"可以期待…… 奇" );
+	WaitAction( "*" );
+
+	wait 300;
+
+	CreateBalloon( "兎セリフ◇それこそ", 101, 84, 411, 260, 150, "Ice", invalid, 
+	"那更是无需多<BR>了。" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+	Opaque("スパッドセリフ◇期待", 200, 0, false);
+	wait 100;
+	Opaque("兎セリフ◇それこそ", 200, 0, false);
+	wait 100;
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+
+
+	// 消去
+	Opaque("背景", 1000, 0, false);
+	WaitAction( "*" );
+	Opaque("CG1", 1000, 0, false);
+	WaitAction( "*" );
+
+	//変更（なし）
+	//SoundVolume( BGM0, 2000, 400);
+	wait 2000;
+
+	//変更（なし）
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

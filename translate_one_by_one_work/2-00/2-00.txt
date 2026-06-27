@@ -1,0 +1,276 @@
+// 2-0. 現場検証
+
+#base_path "../"
+
+//===================================================
+class LongShot
+{
+	//火事現場の遠景が縦→横にスクロールする
+	method Main
+	{
+		CreateWindow( "窓", 100, 0, 100, 800, 200, true );
+		CreateImageEx( "窓/Image", 98, 0, 0, "I02/2-00-1.bmp", "Add" );
+		CreateEffect("窓/雨", 101, 0, 0, 800, 200, "Rain"); 
+		Opaque( "窓*", 0, 0, false );
+	}
+	
+	method Show
+	{
+		Opaque( "窓*", 2200, 1000, false );
+		
+		Move( "窓/Image", 6000, @0, @-200, true );
+		wait 800;
+		Move( "窓/Image", 11000, @-256, @0, false );
+	}
+	
+	method CrossFade
+	{
+		CreateImage( "窓/スパッド", 99, 0, -80, "I02/2-00-3.bmp" );
+		Opaque( "窓/スパッド", 0, 0, false );
+		Move( "窓/スパッド", 6000, @0, @80, false );
+		Opaque( "窓/スパッド", 3000, 1000, true );
+		Delete( "窓/Image" );
+	}
+	
+	method Vanish
+	{
+		Opaque( "窓", 2500, 0, true );
+		Delete( "窓" );
+	}
+}
+
+
+//===================================================
+page Main
+{
+//---------------------------------------------------
+//コンテ1-1,2
+	
+	SetBaseTextInterval( 60 );
+	
+	//背景：黒
+	CreateColor( "黒", -10, 0, 0, 800, 600, "black" );
+	
+	//ＳＥ：雨の音
+	SoundPlayEx( SE0, "K/rain02.wav", 600, 0, 1000, true );
+	
+	SoundVolume( SE0, 2000, 1000 );
+	
+	CreateClass( "現場検証", 100, 0, 0, "LongShot" );
+	
+	wait 2500;
+	
+	Request( "現場検証", "Show" );
+	
+	wait 6000;	
+	
+	CreateBalloon( "スパッドセリフ◇どうだ", 101, 460, 340, 200, 100, "PolyRect", invalid, "どうだ" );
+	WaitEffect( "*" );
+	
+	wait 3000;
+	
+	Opaque( "*セリフ*", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+  	wait 800;
+//---------------------------------------------------
+//コンテ1-3	
+	
+	CreateBalloon( "部下セリフ◇問題", 101, 40, 340, 320, 150, "FlickerEllipse", invalid, 
+		"問題ありません,<BR>このまま落ち着くでしょう" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "スパッドセリフ◇よし", 101, 380, 320, 200, 100, "PolyRect", invalid, 
+		"よし<TYPE interval=30>･･････" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッドセリフ◇いい仕事", 101, 444, 383, 270, 140, "PolyRect", invalid, 
+		"いい仕事だったな,<BR>やっとココまで来た" );
+	WaitEffect( "*" );
+	
+	WaitMove( "*" );
+	wait 300;
+	
+	
+	//------
+	WaitKey();
+	
+	
+	SoundVolume( SE0, 2500, 880 );
+	
+	Opaque( "*セリフ*問題", 300, 0, false );
+	wait 50;
+	Opaque( "*セリフ*よし", 300, 0, false );
+	wait 50;
+	Opaque( "*セリフ*いい仕事", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	Request( "現場検証", "CrossFade" );
+	
+	wait 200;
+	
+	CreateBalloon( "スパッドセリフ◇それから", 101, 380, 270, 290, 140, "PolyRect", invalid, 
+		"<TYPE interval=30>･･････</TYPE>それから例のビデオ....<BR>解析を急がせろ" );
+	WaitEffect( "スパッドセリフ◇それから" );
+	
+	wait 800;
+	
+	CreateBalloon( "スパッドセリフ◇おそらく", 101, 460, 360, 280, 140, "PolyRect", invalid, 
+		"おそらくEX云々とかいう<BR>計画の産物だ" );
+	WaitEffect( "スパッドセリフ◇おそらく" );
+	
+	WaitAction( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*それから", 300, 0, false );
+	wait 50;
+	Opaque( "*おそらく", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	wait 300;
+	
+	
+	CreateBalloon( "スパッドセリフ◇あの力", 101, 515, 350, 230, 130, "PolyRect", invalid, "あの力...<BR>使えるなら面白い" );
+	WaitEffect( "スパッドセリフ◇あの力" );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッドセリフ◇使えぬ", 101, 410, 435, 244, 130, "PolyRect", invalid, 
+		"<TYPE interval=30>･･････</TYPE><TYPE interval=80>使えぬなら<BR>折らねばならん" );
+	WaitEffect( "スパッドセリフ◇使えぬ" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*あの力", 300, 0, false );
+	wait 50;
+	Opaque( "*使えぬ", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッドセリフ◇エイプリル", 101, 440, 300, 240, 140, "PolyRect", invalid, 
+		"エイプリルにも<BR>連絡しておけ" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "スパッドセリフ◇48時間", 101, 520, 390, 240, 140, "PolyRect", invalid, "48時間以内に<BR>報告しろ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "部下セリフ◇は", 101, 190, 370, 170, 110, "FlickerEllipse", invalid, "<TYPE interval=30>はっ" );
+	WaitEffect( "部下セリフ◇は" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Request( "現場検証", "Vanish" );
+	Opaque( "*エイプリル", 300, 0, false );
+	wait 50;
+	Opaque( "*48時間", 300, 0, false );
+	wait 50;
+	Opaque( "*は", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	WaitAction( "*" );
+	Delete( "現場検証" );
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	wait 500;
+	
+	CreateColorEx( "白減算", 105, 0, 100, 800, 200, "white", "Sub" );
+	CreateImage( "スパッド顔アップ", 99, 0, 100, "I02/2-00-4.bmp" );
+	CreateEffect( "雨", 104, 0, 100, 800, 200, "Rain" ); 
+	
+	CreateImageEx( "稲光", 100, 0, 100, "I02/2-00-4o.bmp", "Overlay" );
+	Opaque( "稲光", 0, 0, false );
+	CreateImageEx( "逆光", 102, 0, 100, "I02/2-00-4c.bmp", "Sub" );
+	Opaque( "逆光", 0, 0, false );
+	
+	Opaque( "白減算", 1000, 0, false );
+	SoundVolume( SE0, 3000, 1000 );
+	
+	
+	Move( "スパッド顔アップ", 8500, -100, @0, false );
+	Move( "稲光", 8500, -100, @0, false );
+	Move( "逆光", 8500, -100, @0, false );
+	
+	wait 1100;
+	
+	Opaque( "稲光", 0, 1000, false );
+	Opaque( "逆光", 0, 100, false );
+	Draw();
+	Opaque( "稲光", 180, 0, false );
+	Opaque( "逆光", 200, 0, false );
+	
+	wait 200;
+	
+	SoundPlay( SE1, "K/雷鳴が響く.wav" );
+	
+	wait 200;
+	
+	CreateBalloon( "スパッドセリフ◇グラハム", 102, 200, 300, 300, 150, "PolyRect", invalid, 
+		"グラハムめ,　とぼけた<BR>フリもここまでだな" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッドセリフ◇叩けば", 102, 300, 400, 300, 150, "PolyRect", invalid, 
+		"<TYPE interval=30>･･････</TYPE>叩けば<BR>面白いものが出るものだ" );
+	WaitEffect( "*" );
+	WaitMove( "*" );
+	wait 300;
+		
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-2
+
+	Opaque( "*◇グラハム", 300, 0, false );
+	wait 50;
+	Opaque( "*叩けば", 300, 0, true );
+	
+	Opaque( "白減算", 2500, 1000, false );
+	
+	
+	//しばらく雨の音で間をおく
+	
+	wait 2000;
+	
+	SoundVolume( SE0, 9000, 400 );
+	
+	wait 6000;
+	
+	SoundStop( SE0 );
+	SoundStop( SE1 );
+	
+//７月８日修正: DisableControlをカット。（小林）
+//	System( "DisableControl" );
+	Delete( "*" );
+}
+

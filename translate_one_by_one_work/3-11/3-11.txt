@@ -1,0 +1,823 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+	// １１．奥平と津名川と美矢。帝国ホテルの食事。
+	CreateColor("白", -10, 0, 0, 800, 600, "white");
+	SetBaseTextInterval( 65 );
+
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_16.ogg", 600, 0, 1000, true);
+	SoundVolume( BGM0, 4000, 950 );
+
+
+/*
+	CreateWindow("背景窓①", 100, 60, 60, 340, 200, true);
+	CreateOutlineEx("背景窓枠①", 100, 60, 60, 340, 200, "Fade", "white", 12);
+	CreateImage("背景窓①/背景①", 100, -100, 0, "dummy/dummy_nr5.bmp");
+	Opaque("背景窓*", 0, 0, false);
+*/
+
+	CreateWindow("津名川窓②", 100, 220, 300, 600, 220, true);
+	CreateOutlineEx("津名川窓枠②", 100, 220, 300, 600, 220, "Fade", #886644, 8);
+	CreateImage("津名川窓②/津名川②", 100, 0, @-220, "I03/3-11-2.bmp");
+	Opaque("津名川窓*", 0, 0, false);
+
+	wait 1000;
+
+//	Opaque("背景窓*", 500, 1000, true);
+//	Move("背景窓①/背景①", 2000, @100, @0, true);
+
+	Move("津名川窓*", 800, 200, @0, false);
+	Opaque("津名川窓*", 500, 1000, true);
+	wait 500;
+	Move("津名川窓②/津名川②", 2000, @0, @80, true);
+
+	wait 400;
+
+
+
+//	WaitKey();
+
+
+
+	wait 400;
+
+	CreateBalloon("沙友セリフ◇すごーい", 101, 443, 150, 320, 212, "Cloud", 300, "<FONT size=18 face=\"MS ゴシック\><TYPE interval=70>すごーい　....ひろい.<BR>おうち～だぁ<TYPE interval=600 speed=650 style=Spring>～</TYPE>･･･");
+	Request("沙友セリフ◇すごーい","BoundEnter");
+	WaitAction("沙友セリフ◇すごーい");
+
+	wait 500;
+
+	CreateBalloon("透花セリフ◇あんまり", 101, 342, 455, 310, 145, "Dumpling", 60, "<FONT size=15><TYPE interval=50>あんまり大きな声出しちゃ...<BR>駄目だよ");
+	WaitAction("透花セリフ◇あんまり");
+
+//	Opaque("背景窓*", 500, 0, false);
+
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇沙友③", 100, 420, 100, "I03/3-11-3.bmp", "Fade", #886644, 5);
+	Opaque("画像◇沙友③", 0, 0, false);
+
+	wait 400;
+
+
+	Opaque("沙友セリフ◇すごーい", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇あんまり", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("沙友セリフ◇うぅ", 101, 273, 40, 220, 182, "Cloud", 342, "<FONT size=20 face=\"MS ゴシック\>う<FONT size=16>ぅう･･･");
+	wait 300;
+
+	MoveEx("画像◇沙友③", 300, 420, 40, false, "Dec4");
+	Opaque("画像◇沙友③", 200, 1000, false);
+	WaitAction("沙友セリフ◇うぅ");
+
+	wait 500;
+
+	CreateBalloon("エマセリフ◇お嬢様", 101, 142, 210, 355, 167, "Ellipse", 342, "<TYPE interval=66>お嬢様ぶってないと..<BR>次から連れてきてもらえなく..<BR>なっちゃうよ");
+	WaitAction("エマセリフ◇お嬢様");
+
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+
+	Opaque("沙友セリフ◇うぅ", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇お嬢様", 200, 0, false);
+	Opaque("画像◇沙友③", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇沙友③");
+	wait 200;
+
+	Move("津名川窓②/津名川②", 3000, @0, -30, false);
+	wait 1500;
+
+	CreateBalloon("津名川セリフ◇そうです", 101, 550, 120, 230, 115, "PolyRect", "invalid", "<TYPE interval=55>･･････<TYPE interval=80>そうです");
+	WaitAction("津名川セリフ◇そうです");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇って人", 101, 354, 187, 318, 153, "PolyRect", 303, "奥平って人が泊まってると<BR>思うんですが...<BR>調べてもらえませんか");
+	WaitAction("津名川セリフ◇って人");
+
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇ここにいる", 101, 0, 300, 240, 157, "FlickerEllipse", 220, "ここにいるよ");
+	WaitAction("奥平セリフ◇ここにいる");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateWindow("奥平窓④", 100, 80, -40, 240, 480, true);
+	CreateOutlineEx("奥平窓枠④", 100, 80, -40, 240, 480, "Fade", #886644, 8);
+	CreateImage("奥平窓④/奥平④", 100, -160, 0, "I03/3-11-4.bmp");
+	Opaque("奥平窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("津名川セリフ◇そうです", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇って人", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇ここにいる", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloon("津名川セリフ◇奥平さん", 101, 280, 125, 240, 115, "Ice", "invalid", "<TYPE interval=60>･････<TYPE interval=80>奥平さん");
+	WaitAction("津名川セリフ◇奥平さん");
+
+	Opaque("津名川窓*", 800, 0, false);
+	wait 500;
+
+	Opaque("奥平窓*", 500, 1000, false);
+	Move("奥平窓*", 1500, @0, @40, false);
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇久しぶり", 101, 113, 260, 347, 155, "FlickerEllipse", 110, "久しぶりだ,<BR>それに･･････..　君たちには<BR>はじめまして.　だな");
+	WaitAction("*");
+
+	wait 400;
+
+	WaitKey();
+
+	Delete("津名川窓*");
+
+	CreateFrameEx("画像◇エマ⑤", 100, 570, 100, "I03/3-11-5.bmp", "Fade", #886644,4);
+	Opaque("画像◇エマ⑤", 0, 0, false);
+
+	CreateFrameEx("画像◇透花⑥", 100, 430, 240, "I03/3-11-6.bmp", "Fade", #886644, 4);
+	Opaque("画像◇透花⑥", 0, 0, false);
+
+	CreateFrameEx("画像◇沙友⑦", 100, 550, 390, "I03/3-11-7.bmp", "Fade", #886644, 4);
+	Opaque("画像◇沙友⑦", 0, 0, false);
+
+	wait 400;
+
+	Opaque("津名川セリフ◇奥平さん", 300, 0, false);
+	wait 100;
+	Opaque("奥平セリフ◇久しぶり", 300, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloon("エマセリフ◇はじめ", 101, 418, 22, 205, 175, "Ellipse", 317, "<TYPE interval=50>はじめまして");
+	wait 300;
+
+	Opaque("画像◇エマ⑤", 300, 1000, false);
+	WaitAction("エマセリフ◇はじめ");
+
+	wait 100;
+
+	CreateBalloon("透花セリフ◇はじめ", 101, 310, 163, 206, 117, "Ellipse", 300, "<TYPE interval=80>はじめまして");
+	wait 300;
+
+	Opaque("画像◇透花⑥", 500, 1000, false);
+	WaitAction("透花セリフ◇はじめ");
+
+	wait 200;
+
+	CreateBalloon("沙友セリフ◇はじめ", 101, 380, 457, 245, 165, "Cloud", 22, "<TYPE interval=40>はじめまして！");
+	wait 200;
+
+	Opaque("画像◇沙友⑦", 300, 1000, false);
+	WaitAction("沙友セリフ◇はじめ");
+
+	wait 400;
+
+
+
+	WaitKey();
+
+
+
+	Delete("津名川セリフ◇奥平さん");
+	Delete("奥平セリフ◇久しぶり");
+
+	wait 400;
+
+
+	Opaque("エマセリフ◇はじめ", 200, 0, false);
+	Opaque("透花セリフ◇はじめ", 200, 0, false);
+	Opaque("沙友セリフ◇はじめ", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("奥平セリフ◇美少女", 101, 231, 30, 250, 125, "FlickerEllipse", 230, "美少女揃いだね<BR>羨ましい事だ");
+	WaitAction("奥平セリフ◇美少女");
+
+	wait 400;
+
+	Opaque("画像◇エマ⑤", 500, 0, false);
+	Opaque("画像◇透花⑥", 500, 0, false);
+	Opaque("画像◇沙友⑦", 500, 0, true);
+
+	wait 400;
+
+//	WaitKey();
+
+	Delete("画像◇エマ⑤");
+	Delete("画像◇透花⑥");
+	Delete("画像◇沙友⑦");
+
+	CreateFrameEx("画像◇津名川⑨", 100, 490, 180, "I03/3-11-9.bmp", "Fade", #886644, 6);
+	Opaque("画像◇津名川⑨", 0, 0, false);
+
+	wait 400;
+
+
+	Opaque("奥平セリフ◇美少女", 300, 0, true);
+
+	CreateBalloon("奥平セリフ◇こっち", 101, 280, 90, 240, 127, "FlickerEllipse", "invalid", "こっちは美矢,<BR>初めてだよな？");
+	WaitAction("奥平セリフ◇こっち");
+
+	Move("奥平窓④/奥平④", 1500, @100, @0, true);
+	Move("奥平窓④/奥平④", 1500, @0, @-60, true);
+
+	CreateBalloon("美矢セリフ◇お", 101, 125, 283, 345, 140, "Dumpling", 120, "お..　奥平美矢です<BR>,<TYPE interval=45>･･････<TYPE interval=80>よろしくお願いします");
+	WaitAction("美矢セリフ◇お");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇あ", 101, 320, 370, 290, 130,"PolyRect", 60, "<TYPE interval=45>･･････<TYPE interval=60>あ...<BR>よろしくお願いします");
+	wait 300;
+
+	Opaque("画像◇津名川⑨", 500, 1000, false);
+	WaitAction("津名川セリフ◇あ");
+
+
+	CreateBalloon("津名川セリフ◇妹", 101, 525, 460, 240, 123, "FlickerRect", "invalid", "妹さんかな..<BR>似てないけど");
+	WaitAction("津名川セリフ◇妹");
+
+	wait 400;
+
+	WaitKey();
+
+	Delete("奥平セリフ◇美少女");
+
+	CreateWindow("津名川窓⑩", 100, 0, 80, 800, 360, true);
+	CreateOutlineEx("津名川窓枠⑩", 100, 0, 80, 800, 360, "Fade", #886644, 6);
+	CreateImage("津名川窓⑩/津名川⑩", 100, 0, 0, "I03/3-11-10.bmp");
+	Opaque("津名川窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("奥平セリフ◇こっち", 300, 0, false); 
+	wait 50;
+	Opaque("美矢セリフ◇お", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇あ", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇妹", 300, 0, true);
+
+	Opaque("奥平窓*", 500, 0, false);
+	Opaque("画像◇津名川⑨", 500, 0, true);
+	Delete("*セ*");
+	Delete("奥平窓④*");
+	Delete("画像◇津名川⑨");
+	wait 800;
+
+	Opaque("津名川窓*", 500, 1000, false);
+	Move("津名川窓⑩/津名川⑩", 1500, @-60, @0, true);
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+
+	CreateBalloon("津名川セリフ◇奥平さん", 101, 87, 10, 335, 143, "PolyRect", 335, "<TYPE interval=55>･･････<TYPE interval=70>奥平さんは今...<BR>何か研究持ってるんですか？");
+	WaitAction("津名川セリフ◇奥平さん");
+	
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇ああ", 101, 356, 320, 275, 172, "FlickerEllipse", 45, "ああ..　ちょっと<BR>面白いことをやってる");
+	WaitAction("奥平セリフ◇ああ");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇へえ", 101, 270, 135, 187, 102, "PolyRect", "invalid", "へえ<TYPE interval=55>･･････");
+	WaitAction("津名川セリフ◇へえ");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateWindow("奥平⑪窓", 100, 340, 280, 440, 250, true);
+	CreateOutlineEx("奥平⑪窓枠", 100, 340, 280, 440, 250, "Fade", #886644, 8);
+	CreateImage("奥平⑪窓/奥平", 100, 0, 0, "I03/3-11-11.bmp");
+	Opaque("奥平⑪窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("津名川セリフ◇奥平さん", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇ああ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇へえ", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+
+	Opaque("奥平⑪窓*", 500, 1000, false);
+	MoveEx("奥平⑪窓/奥平", 1000, @-20, @0, true, "Dec2");
+
+	CreateBalloon("奥平セリフ◇･･････", 101, 272, 123, 222, 110, "FlickerEllipse", "invalid", "･･･そうだな･･･");
+	Request("奥平セリフ◇･･････","Enter");
+	WaitAction("奥平セリフ◇･･････");
+
+	wait 300;
+
+	CreateBalloon("奥平セリフ◇ある意味", 101, 115, 190, 330, 153, "FlickerEllipse", 320, "ある意味では..生物の<BR>究極の目標かもしれないな");
+	WaitAction("奥平セリフ◇ある意味");
+
+	wait 300;
+
+	CreateBalloon("奥平セリフ◇道徳", 101, 168, 377, 278, 130, "FlickerEllipse", 8, "道徳的には<BR>どうかは知らんが");
+	WaitAction("奥平セリフ◇道徳");
+
+	wait 400;
+
+	CreateBalloon("奥平セリフ◇古今", 101, 85, 457, 330, 135, "FlickerEllipse", "invalid", "古今東西..あらゆる権力者が<BR>求めたものだよ");
+	WaitAction("奥平セリフ◇古今");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("奥平セリフ◇･･････", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇ある意味", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇道徳", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇古今", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇ああ", 101, 165, 15, 260, 125, "PolyRect", 345, "ああ..<BR>なるほど<TYPE interval=45>･･････");
+	WaitAction("津名川セリフ◇ああ");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇でき", 101, 90, 110, 270, 130, "PolyRect", "invalid", "できるんですか？,<BR>そういうのは");
+	WaitAction("津名川セリフ◇でき");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+
+	Opaque("津名川セリフ◇ああ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇でき", 200, 0, true);
+	Delete("*セ*");
+	wait 250;
+
+	CreateBalloon("奥平セリフ◇さあね", 101, 230, 180, 287, 135, "FlickerEllipse", 300, "さあね,<BR>だが..　理屈は理屈だろ");
+	WaitAction("奥平セリフ◇さあね");
+
+	wait 500;
+
+	CreateBalloon("奥平セリフ◇曲げる", 101, 112, 260, 305, 142, "FlickerEllipse", "invalid", "曲げる理屈もあるなら<BR>伸ばす理屈もあるさ");
+	WaitAction("奥平セリフ◇曲げる");
+
+	wait 600;
+
+	CreateBalloon("奥平セリフ◇君の", 101, 155, 457, 350, 140, "FlickerEllipse", 35, "君がやっているのも<BR>..そういうことじゃないのか？");
+	WaitAction("奥平セリフ◇君の");
+
+	wait 400;
+
+	WaitKey();
+
+	Delete("津名川セリフ◇ああ");
+	Delete("津名川セリフ◇でき");
+
+	CreateFrameEx("画像◇背景⑬", 100, 420, 280, "I03/3-11-13.bmp", "Fade", #ffffff, 4);
+	Opaque("画像◇背景⑬", 0, 0, false);
+
+	wait 400;
+
+	Opaque("奥平セリフ◇さあね", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇曲げる", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇君の", 200, 0, true);
+	Opaque("奥平⑪窓*", 500, 0, true);
+	Delete("奥平⑪窓*");
+	Delete("*セ*");
+ 	wait 200;
+
+
+	CreateBalloon("津名川セリフ◇いえ", 101, 103, 247, 252, 122, "PolyRect", "invalid", "いえ...<BR>僕のは<TYPE interval=45>･･････");
+	wait 300;
+
+	MoveEx("画像◇背景⑬", 800, @0, @20, false, "Dec2");
+	Opaque("画像◇背景⑬", 500, 1000, false);
+	WaitAction("津名川セリフ◇いえ");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇簡単", 101, 195, 342, 260, 140, "PolyRect", invalid, "もっと..<BR>簡単な事なんです");
+	WaitAction("津名川セリフ◇簡単");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇奥平⑭", 100, 380, -20, "I03/3-11-14.bmp", "Shadow", #886644, 4);
+	Opaque("画像◇奥平⑭", 0, 0, false);
+
+	wait 400;
+
+
+	Opaque("津名川セリフ◇いえ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇簡単", 200, 0, false);
+	wait 50;
+	Opaque("画像◇奥平⑫", 300, 0, false);
+	Opaque("画像◇背景⑬", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇奥平⑫");
+	Delete("画像◇背景⑬");
+	wait 200;
+
+
+	CreateBalloon("奥平セリフ◇そうか", 101, 257, 45, 200, 100, "FlickerEllipse", "invalid", "そうか");
+	wait 300;
+
+	MoveEx("画像◇奥平⑭", 800, @0, 0, false, "Dec2");
+	Opaque("画像◇奥平⑭", 500, 1000, false);
+	WaitAction("奥平セリフ◇そうか");
+
+	wait 600;
+
+	CreateBalloon("奥平セリフ◇この話", 101, 130, 267, 300, 145, "FlickerEllipse", 30, "この話は..<BR>コレくらいにしておこう");
+	WaitAction("奥平セリフ◇この話");
+
+	wait 400;
+
+	CreateBalloon("奥平セリフ◇せっかく", 101, 155, 375, 345, 155, "FlickerEllipse", "invalid", "せっかくの食事だしな....<BR>ここの和食は美味しいんだ,<BR>いい気分で食べよう");
+	WaitAction("奥平セリフ◇せっかく");
+
+	wait 400;
+
+	WaitKey();
+
+	Delete("画像◇奥平⑫");
+	Delete("画像◇津名川⑬");
+	Delete("津名川セリフ◇いえ");
+	Delete("津名川セリフ◇簡単");
+
+	CreateWindow("美矢⑯窓", 100, 30, 50, 480, 280, true);
+	CreateOutlineEx("美矢⑯窓枠", 100, 30, 50, 480, 280, "Fade", #886644, 4);
+	CreateImage("美矢⑯窓/美矢", 100, @-20, 0, "I03/3-11-16.bmp");
+	Opaque("美矢⑯窓*", 0, 0, false);
+
+	CreateFrameEx("画像◇沙友⑰", 100, 450, 300, "I03/3-11-17.bmp", "Fade", #886644, 4);
+	Opaque("画像◇沙友⑰", 0, 0, false);
+
+	wait 400;
+
+	Opaque("奥平セリフ◇そうか", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇この話", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇せっかく", 200, 0, false);
+	MoveEx("画像◇奥平⑭", 800, @0, @10, false, "Dec2");
+	Opaque("画像◇奥平⑭", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇奥平⑭");
+	wait 200;
+
+
+	CreateBalloon("美矢セリフ◇楽しみ", 101, 317, 57, 272, 140, "Dumpling", 225, "<TYPE interval=80>楽しみだな～");
+	wait 300;
+
+	MoveEx("美矢⑯窓/美矢", 800, @20, @0, false, "Dec2");
+	Opaque("美矢⑯窓*", 500, 1000, false);
+	WaitAction("美矢セリフ◇楽しみ");
+
+	wait 400;
+
+	CreateBalloon("沙友セリフ◇たのー", 101, 290, 212, 275, 183, "Cloud", 310,"<FONT size=20 face=\"MS ゴシック\><TYPE interval=90>たのー.しみ～♪");
+	wait 300;
+
+	MoveEx("画像◇沙友⑰", 1200, @0, 280, false, "DecSin");
+	Opaque("画像◇沙友⑰", 500, 1000, false);
+	WaitAction("沙友セリフ◇たのー");
+
+	wait 400;
+
+	CreateBalloon("美矢セリフ◇あはは", 101, 135, 290, 255, 130, "Dumpling", 100, "あはは,<BR>かわいい子～っ");
+	WaitAction("美矢セリフ◇あはは");
+
+
+	wait 400;
+
+	WaitKey();
+
+	Delete("画像◇奥平⑭");
+	Delete("画像◇津名川⑮");
+	Delete("奥平セリフ◇そうか");
+	Delete("奥平セリフ◇この話");
+	Delete("奥平セリフ◇せっかく");
+
+	CreateFrameEx("画像◇エマ⑱", 100, 145, 230, "I03/3-11-18.bmp", "Fade", #886644, 4);
+	Opaque("画像◇エマ⑱", 0, 0, false);
+
+	CreateFrameEx("画像◇透花⑲", 100, 500, 340, "I03/3-11-19.bmp", "Fade", #886644, 4);
+	Opaque("画像◇透花⑲", 0, 0, false);
+
+	wait 400;
+
+	Opaque("美矢セリフ◇楽しみ", 200, 0, false);
+	wait 50;
+	Opaque("沙友セリフ◇たのー", 200, 0, false);
+	wait 50;
+	Opaque("美矢セリフ◇あはは", 200, 0, true);
+	Opaque("美矢⑯窓*", 300, 0, false);
+	Opaque("画像◇沙友⑰", 300, 0, true);
+	Delete("*セ*");
+	Delete("美矢⑯窓*");
+	Delete("画像◇沙友⑰");
+	wait 200;
+    
+
+	CreateBalloon("エマセリフ◇食べられる", 101, -10, 140, 270, 225, "Ellipse", 305, "<TYPE interval=45>･･････<TYPE interval=65>食べられる<BR>のかな？");
+	wait 300;
+
+	MoveEx("画像◇エマ⑱", 500, @20, @0, false, "Dec4");
+	Opaque("画像◇エマ⑱", 300, 1000, false);
+	WaitAction("エマセリフ◇食べられる");
+
+	wait 200;
+
+	CreateBalloon("透花セリフ◇駄目だよ", 101, 320, 435, 212, 102, "Ellipse", 15, "<FONT size=15>･･･駄目だよ～");
+	wait 300;
+
+	MoveEx("画像◇透花⑲", 800, @-10, @0, false, "Dec2");
+	Opaque("画像◇透花⑲", 500, 1000, false);
+	WaitAction("透花セリフ◇駄目だよ");
+
+	wait 400;
+
+	CreateBalloon("エマセリフ◇そうだよね", 101, 160, 470, 175, 130, "Ellipse", 77, "<FONT size=15>そうだよね");
+	WaitAction("エマセリフ◇そうだよね");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川⑳", 100, -120, 120, "I03/3-11-20.bmp", "Fade", #886644, 6);
+	Opaque("画像◇津名川⑳", 0, 0, false);
+
+	wait 400;
+
+	Opaque("エマセリフ◇食べられる", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇駄目だよ", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇そうだよね", 200, 0, false);
+	wait 50;
+	Opaque("画像◇エマ⑱", 500, 0, false);
+	Opaque("画像◇透花⑲", 500, 0, true);
+	Opaque("津名川窓*", 800, 0, false);
+	Delete("*セ*");
+	Delete("画像◇エマ⑱");
+	Delete("画像◇透花⑲");
+	wait 500;
+
+	Opaque("画像◇津名川⑳", 500, 1000, false);
+	Move("画像◇津名川⑳", 3500, -40, @0, false);
+	wait 1000;
+
+	CreateBalloon("津名川セリフ◇もう慣れてる", 101, 400, 30, 330, 172, "FlickerRect", "invalid", "もう慣れてるだろうが..<BR>こんなところに来てまで..<BR>かわいそうだな");
+	Request("津名川セリフ◇もう慣れてる","Enter");
+	WaitAction("津名川セリフ◇もう慣れてる");
+
+	wait 1000;
+
+	CreateBalloon("津名川セリフ◇いずれ", 101, 143, 370, 330, 163, "FlickerRect", "invalid", "いずれ...<BR>ちゃんと食べられるように<BR>してあげないとな<TYPE interval=55>･･････");
+	Request("津名川セリフ◇いずれ","Enter");
+	WaitAction("津名川セリフ◇いずれ");
+
+	wait 400;
+
+	WaitKey();
+
+	Delete("津名川窓*");
+
+	CreateFrame("画像◇背景21", 100, 540, -40, "I03/3-11-21.bmp");
+	Opaque("画像◇背景21", 0, 0, false);
+
+	CreateWindow("背景窓22", 100, 0, 260, 420, 240, true);
+	CreateOutlineEx("背景窓枠22", 100, 0, 260, 420, 240, "Fade", gray, 6);
+	CreateImage("背景窓22/背景22", 100, 0, @-100, "I03/3-11-22.bmp");
+	Opaque("背景窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("津名川セリフ◇もう慣れてる", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇いずれ", 300, 0, true);
+	Delete("*セ*");
+	Opaque("画像◇津名川⑳", 800, 0, false);
+	wait 500;
+
+
+	Opaque("画像◇背景21", 500, 1000, false);
+	DrawEffect("画像◇背景21", 1500, "CurtainUp", 1000, 0);
+	Move("画像◇背景21", 1500, @0, @40, false);
+	wait 1000;
+
+	//追加
+	SoundPlayEx( SE0, "K/水道２sm.wav", 950, 0, 1000, false);
+
+
+	CreateBalloon("奥平セリフ◇例の", 101, 180, 60, 260, 125, "FlickerEllipse", invalid, "これ...<BR>例の薬だよ");
+	WaitAction("奥平セリフ◇例の");
+
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇助かり", 101, 340, 130, 245, 110, "PolyRect", "invalid", "<TYPE interval=45>･･････<TYPE interval=65>助かります");
+	Request("津名川セリフ◇助かり","Erase");
+
+	CreateBalloon("奥平セリフ◇なに", 101, 390, 275, 355, 160, "FlickerEllipse", "invalid", "なに..<BR>手応えのない仕事ばかりで..<BR>飽きていたところさ");
+	Request("奥平セリフ◇なに","Erase");
+
+	CreateBalloon("奥平セリフ◇しかし", 101, 300, 390, 366, 175, "FlickerEllipse","invalid", "しかし..　こんなものを<BR>使っても平気なのか？<BR>,.人間に投与すれば<BR>１、２回で<TYPE interval=45>･･････");
+	Request("奥平セリフ◇しかし","Erase");
+
+	Opaque("背景窓*", 500, 1000, false);
+	Move("背景窓22/背景22",4500, @0, @100, false);
+	wait 400;
+
+	Request("津名川セリフ◇助かり","TapEnter");
+	WaitAction("津名川セリフ◇助かり");
+
+	wait 500;
+
+
+	Request("奥平セリフ◇なに","TapEnter");
+	WaitAction("奥平セリフ◇なに");
+
+	wait 400;
+
+	Request("奥平セリフ◇しかし","TapEnter");
+	WaitAction("奥平セリフ◇しかし");
+
+	wait 400;
+
+	WaitKey();
+
+	Delete("画像◇津名川⑳");
+
+
+	CreateFrameEx("画像◇奥平23", 100, 0, 60, "I03/3-11-23.bmp", "Fade", #886644, 6);
+	Opaque("画像◇奥平23", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川24", 100, 400, 340, "I03/3-11-24.bmp", "Fade", #886644, 6);
+	Opaque("画像◇津名川24", 0, 0, false);
+
+	wait 400;
+
+	Opaque("奥平セリフ◇例の", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇助かり", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇なに", 200, 0, false);
+	wait 50;
+	Opaque("奥平セリフ◇しかし", 200, 0, false);
+	Opaque("画像◇背景21", 500, 0, false);
+	Opaque("背景窓*", 500, 0, false);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("奥平セリフ◇いや", 101, 307, 107, 330, 167, "FlickerEllipse", 180, "いや...<BR>お前の知識を信じてない<BR>わけじゃないんだが");
+	wait 300;
+
+	Opaque("画像◇奥平23", 500, 1000, false);
+	WaitAction("奥平セリフ◇いや");
+
+	wait 200;
+
+	CreateBalloon("奥平セリフ◇お前", 101, 255, 230, 292, 150, "FlickerEllipse", invalid, "今まで調合った中でも<BR>コイツは特別ヤバいんだ");
+	WaitAction("奥平セリフ◇お前");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇でも", 101, 190, 420, 267, 133, "PolyRect", 1, "でも..<BR>人間じゃないですから");
+	wait 300;
+
+	Opaque("画像◇津名川24", 500, 1000, false);
+	WaitAction("津名川セリフ◇でも");
+
+
+	wait 400;
+
+	Delete("画像◇背景21");
+	Delete("背景窓*");
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("奥平セリフ◇いや", 200, 0, false);
+	Opaque("奥平セリフ◇お前", 200, 0, false);
+	Opaque("津名川セリフ◇でも", 200, 0, false);
+	Opaque("画像◇奥平23", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇奥平23");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇特殊", 101, 45, 60, 370, 175, "PolyRect", "invalid", "特殊な免疫システムが<BR>出来てしまって..<BR>普通の薬品はもうほとんど<BR>受け付けないんです");
+	WaitAction("津名川セリフ◇特殊");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇強い", 101, 280, 170, 323, 145, "PolyRect", "invalid", "強いのを<BR>バランスを見ながら<BR>使うしかない状態で<TYPE interval=45>･･････");
+	WaitAction("津名川セリフ◇強い");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇ほと", 101, 160, 380, 287, 140, "PolyRect", 0, "ほとんど<BR>パズルみたいなものですよ");
+	WaitAction("津名川セリフ◇ほと");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateWindow("背景窓25", 100, 240, 200, 360, 220, true);
+	CreateOutlineEx("背景窓枠25", 100, 240, 200, 360, 220,"Fade" ,#886644, 6);
+	CreateImage("背景窓25/背景25", 100, 0, 0, "I03/3-11-25.bmp");
+	Opaque("背景窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("画像◇津名川24", 500, 0, false);
+	Opaque("津名川セリフ◇特殊", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇強い", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ほと", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	Opaque("背景窓*", 500, 1000, false);
+	Move("背景窓25/背景25", 3000, @0, @-60, false);
+
+	CreateBalloon("奥平セリフ◇わかる", 101, 372, 37, 182, 100, "FlickerEllipse", "invalid", "わかる");
+	Request("奥平セリフ◇わかる","BoundEnter");
+	WaitAction("奥平セリフ◇わかる");
+
+	wait 300;
+
+	CreateBalloon("奥平セリフ◇どんな", 101, 412, 100, 355, 166, "FlickerEllipse", "invalid", "どんな分野でも..<BR>あるラインを超えると<BR>パズルみたいになるんだ");
+	WaitAction("奥平セリフ◇どんな");
+
+	wait 600;
+
+	CreateBalloon("奥平セリフ◇最後の", 101, 50, 365, 363, 200, "FlickerEllipse", "invalid", "<TYPE interval=45>･･････<TYPE interval=60>最後の１ピースを<BR>クリアする快感が欲しくて..<BR>こんな研究（ゲーム）ばかり<BR>やってるのかもしれないな");
+	WaitAction("奥平セリフ◇最後の");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+	// BGM消え
+	SoundVolume( BGM0, 6000, 0);
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("*窓*", 1000, 0, false);
+	Opaque("画像*", 1000, 0, false);
+
+	wait 3000;
+
+	Delete("*");
+
+
+}
+
+

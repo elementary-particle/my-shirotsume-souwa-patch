@@ -1,0 +1,813 @@
+//6-13. スパッドとエレンの会話
+
+#base_path "../"
+
+//===================================================
+class CrossFlare_6_13
+{
+	method Main
+	{
+		CreateWindow( "窓", 98, 260, 0, 380, 600, true );
+		CreateImageEx( "窓/フレア", 98, -10, -210, "I06/6-13-1b.png", "Screen" );
+		CreateImageEx( "窓/フレア２", 98, -10, -210, "I06/6-13-1b.png", "Add" );
+		CreateImage( "窓/スパッド", 99, 190, -270, "I06/6-13-1c.png" );
+		Opaque( "窓/フレア２", 0, 200, false );
+	}
+	
+	
+	method MoveA
+	{
+		Move( "窓/フレア*", 10000, @0, @134, false );
+		Move( "窓/スパッド", 10000, @0, 0, false );
+		
+		wait 2500;
+		
+		Opaque( "窓/フレア", 1000, 800, false );
+		Opaque( "窓/フレア２", 1000, 0, true );
+		wait 3500;
+		
+		Opaque( "窓/フレア", 2000, 1000, false );
+		Opaque( "窓/フレア２", 2000, 500, true );
+	}
+	
+	
+	method MoveB
+	{
+		Move( "窓/フレア*", 4000, @-30, @0, false );
+		Move( "窓/スパッド", 4000, 100, @0, false );
+		
+		wait 1000;
+		
+		/*
+		Operate( @6 = 0 );
+		while( @6 < 5 )
+		{
+			Opaque( "窓/フレア", 0, 750, false );
+			wait 67;
+			Opaque( "窓/フレア", 0, 1000, false );
+			wait 67;
+			
+			Operate( @6++ );
+		}
+		*/
+		Opaque( "窓/フレア", 2500, 800, false );
+		Opaque( "窓/フレア２", 2500, 0, false );
+	}
+}
+
+
+//===================================================
+class Lovers_6_13
+{
+	method Main
+	{
+		CreateImage( "a背景", 94, -10, 20, "I06/6-13-9a.bmp" );
+		CreateImage( "aエレン", 95, 507, 20, "I06/6-13-9c.bmp" );
+		CreateImageEx( "b光1", 96, 0, 20, "I06/6-13-9e1.bmp", "Add" );
+		CreateImage( "aスパッド", 97, -10, 20, "I06/6-13-9b.png" );
+		CreateImage( "aエレン服", 98, 460, 300, "I06/6-13-9d.png" );
+		CreateImageEx( "b光2", 99, 0, 20, "I06/6-13-9e2.bmp", "Add" );
+		Opaque( "b光1", 0, 550, false );
+	}
+	
+	
+	method Shine
+	{
+		while( 1 ){
+			Opaque( "b光1", 1000, 700, true );
+			wait 700;
+			Opaque( "b光2", 1000, 600, true );
+			wait 700;
+			Opaque( "b光1", 1000, 550, true );
+			Opaque( "b光2", 1000, 1000, true );
+			wait 700;
+		}
+	}
+	
+	
+	method Move
+	{
+		Opaque( "b光*", 1000, 1000, false );
+		Move( "a*", 2000, @10, @0, false );
+		Move( "b*", 2000, @-10, @0, false );
+		Move( "aスパッド", 2000, @34, @0, false );
+	}
+}
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：真っ黒
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+	
+	wait 1000;
+
+	//変更（↓音量下げ）
+	SoundPlayEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true );
+	//SoundVolume( BGM0, 6000, 950 );
+
+	wait 500;
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateBalloon( "スパッド◇上手く", 101, 270, 130, 290, 150, "PolyRect", invalid, "利定了……<BR>那些老子的表情" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	Opaque( "*上手く", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "スパッド◇君には", 101, 560, 170, 240, 110, "PolyRect", invalid, "我很感" );
+	CreateBalloon( "エレン◇心にも", 101, 50, 200, 230, 110, "FlickerEllipse", invalid, "言不由衷也没系" );
+	CreateBalloon( "エレン◇いいけど", 101, 70, 310, 290, 155, "FlickerEllipse", invalid, "随怎……我也只是在<BR>利用了" );
+	CreateBalloon( "エレン◇お互い", 101, 50, 410, 250, 150, "FlickerEllipse", invalid, "竟大家都是心知肚明<BR>才做的" );
+	CreateBalloon( "スパッド◇話が", 101, 480, 320, 260, 150, "PolyRect", invalid, "真直白，<BR>真不愧是科学家" );
+	Request( "*◇*", "Erase" );
+	
+	CreateColor( "黒", 100, 260, 0, 380, 600, black );
+	CreateWindow( "エレン窓", 97, 260, 0, 380, 600, true );
+	CreateImage( "エレン窓/Image", 97, 0, -170, "I06/6-13-1a.bmp" );
+	CreateClass( "窓プラス", 98, 0, 0, "CrossFlare_6_13" );
+	
+	wait 300;
+	
+	
+	Opaque( "黒", 500, 0, false );
+	Move( "エレン窓/Image", 10000, @0, 0, false );
+	Request( "窓プラス", "MoveA" );
+	
+	wait 500;
+	
+	Request( "*君には", "TapEnter" );
+	WaitEffect( "*君には" );
+	
+	wait 500;
+	
+	Request( "*心にも", "TapEnter" );
+	WaitEffect( "*心にも" );
+	
+	wait 700;
+	
+	Request( "*いいけど", "TapEnter" );
+	WaitEffect( "*いいけど" );
+	
+	wait 300;
+	
+	Request( "*お互い", "TapEnter" );
+	WaitEffect( "*お互い" );
+	
+	wait 500;
+	
+	Request( "*話が", "TapEnter" );
+	WaitEffect( "*話が" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*君には", 300, 0, false );
+	wait 50;
+	Opaque( "*心にも", 300, 0, false );
+	wait 50;
+	Opaque( "*いいけど", 300, 0, false );
+	Opaque( "*お互い", 300, 0, false );
+	wait 50;
+	Opaque( "*話が", 300, 0, false );
+	Opaque( "*さすが", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "エレン◇バカに", 101, 60, 80, 220, 110, "FlickerEllipse", invalid, "在小看我？" );
+	CreateBalloon( "エレン◇あなたの", 101, 90, 230, 240, 150, "FlickerEllipse", invalid, "真正的<BR>目的是什？" );
+	CreateBalloon( "スパッド◇君こそ", 101, 490, 270, 220, 110, "PolyRect", invalid, "才是" );
+	CreateBalloon( "スパッド◇彼女達", 101, 530, 330, 250, 150, "PolyRect", invalid, "造出<BR>想干什？" );
+	Request( "*◇*", "Erase" );
+	
+	wait 200;
+	
+	Move( "エレン窓/Image", 4000, @-40, @0, false );
+	Request( "窓プラス", "MoveB" );
+	
+	wait 800;
+	
+	Request( "*バカに", "TapEnter" );
+	WaitEffect( "*バカに" );
+	
+	wait 500;
+	
+	Request( "*あなたの", "TapEnter" );
+	WaitEffect( "*あなたの" );
+	
+	WaitMove( "*" );
+	
+	wait 500;
+	
+	Request( "*君こそ", "TapEnter" );
+	WaitEffect( "*君こそ" );
+	
+	wait 500;
+	
+	Request( "*彼女達", "TapEnter" );
+	WaitEffect( "*彼女達" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "*バカに", 300, 0, false );
+	wait 50;
+	Opaque( "*あなたの", 300, 0, false );
+	wait 50;
+	Opaque( "*君こそ", 300, 0, false );
+	wait 50;
+	Opaque( "*彼女達", 300, 0, true );
+	Opaque( "黒", 500, 1000, true );
+	Delete( "*◇*" );
+	Delete( "エレン窓" );
+	Delete( "窓プラス" );
+	Delete( "黒" );
+	
+	//プリクリ
+	CreateBalloon( "エレン◇あの子", 102, 430, 100, 240, 110, "FlickerEllipse", invalid, "那些孩子只是一形了" );
+	CreateBalloon( "エレン◇目に", 102, 470, 170, 240, 140, "FlickerEllipse", invalid, "肉眼可的……<BR>明了的形" );
+	CreateBalloon( "エレン◇私は", 102, 430, 400, 320, 170, "FlickerEllipse", invalid, 
+		"只要能我切感受到<BR>自己是有价的……<BR>那就足了" );
+	Request( "*◇*", "Erase" );
+	
+	CreateImage( "エレン", 100, 140, 0, "I06/6-13-2a.bmp" );
+	CreateImageEx( "フレア", 101, 140, -100, "I06/6-13-2b.png", "Screen" );
+	Opaque( "エレン", 0, 0, false );
+	Opaque( "フレア", 0, 0, false );
+	
+	Opaque( "エレン", 500, 1000, false );
+	Opaque( "フレア", 500, 1000, false );
+	Move( "エレン", 6000, @0, -150, false );
+	Move( "フレア", 6000, @0, @-120, false );
+	
+	wait 300;
+	
+	Request( "*あの子", "TapEnter" );
+	WaitEffect( "*あの子" );
+	
+	wait 300;
+	
+	Request( "*目に", "TapEnter" );
+	WaitEffect( "*目に" );
+	
+	wait 500;
+	
+	Request( "*私は", "TapEnter" );
+	WaitEffect( "*私は" );
+	
+	wait 300;
+	
+	
+	//----
+	WaitKey();
+	
+	
+	Opaque( "*あの子", 300, 0, false );
+	wait 50;
+	Opaque( "*目に", 300, 0, false );
+	wait 50;
+	Opaque( "*私は", 300, 0, true );
+	
+	wait 200;
+	
+	CreateBalloon( "エレン◇誰にも", 101, 450, 80, 230, 110, "FlickerEllipse", invalid, "不被任何人支配" );
+	WaitEffect( "*誰にも" );
+	
+	wait 300;
+	
+	CreateBalloon( "エレン◇誰も", 101, 390, 200, 210, 110, "FlickerEllipse", invalid, "也不去支配任何人" );
+	WaitEffect( "*誰も" );
+	
+	wait 300;
+	
+	CreateBalloon( "エレン◇自立", 101, 490, 340, 240, 120, "FlickerEllipse", invalid, "我只想保持独立" );
+	WaitEffect( "*自立" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	Opaque( "*誰にも", 300, 0, false );
+	wait 50;
+	Opaque( "エレン", 500, 0, false );
+	Opaque( "フレア", 500, 0, false );
+	wait 50;
+	Opaque( "*誰も", 300, 0, false );
+	wait 50;
+	Opaque( "*自立", 300, 0, true );
+	wait 100;
+	Delete( "エレン*" );
+	Delete( "フレア" );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッド◇なるほど", 101, 400, 100, 200, 110, "PolyRect", invalid, "原来如此" );
+	WaitEffect( "*なるほど" );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッド◇私のは", 101, 430, 170, 260, 110, "PolyRect", invalid, "我的目的要得多" );
+	WaitEffect( "*私のは" );
+	
+	wait 500;
+	
+	CreateBalloon( "エレン◇何", 101, 200, 330, 180, 110, "FlickerEllipse", invalid, "什？" );
+	WaitEffect( "*何" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-2
+	
+	Opaque( "*なるほど", 300, 0, false );
+	wait 50;
+	Opaque( "*私のは", 300, 0, false );
+	wait 50;
+	Opaque( "*何", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "スパッド", 100, 0, 120, "I06/6-13-3.bmp" );
+	Opaque( "スパッド", 0, 0, false );
+	
+	Opaque( "スパッド", 500, 1000, false );
+	wait 300;
+	
+	CreateBalloon( "スパッド◇平和", 101, 110, 110, 240, 130, "PolyRect", 350, "<FONT size='24' face='ＭＳ ゴシック'>和平" );
+	wait 300;
+	CreateText( "スパッド◇ルビ", 102, 200, 147, 200, 100, "<FONT size=12><TYPE interval=40>Peace" );
+	WaitEffect( "*平和" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "スパッド◇*", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "エレン◇フン", 101, 70, 70, 280, 150, "FlickerEllipse", 280, "……得<BR>可真冠冕堂皇" );
+	CreateBalloon( "スパッド◇無言", 101, 500, 470, 200, 110, "PolyRect", 80, "<TYPE interval=40>呵……" );
+	Request( "*◇*", "Erase" );
+	
+	CreateWindow( "エレン窓", 100, 0, 260, 320, 240, true );
+	CreateImage( "エレン窓/Image", 100, -80, 0, "I06/6-13-4.bmp" );
+	CreateOutlineEx( "エレン窓枠", 100, 0, 260, 320, 240, "Vivide", #FFF0C0, 1 );
+	Opaque( "エレン窓*", 0, 0, false );
+	
+	CreateFrameEx( "スパッド２", 100, 480, 200, "I06/6-13-5.bmp", "Vivide", #FFF0C0, 1 );
+	Opaque( "スパッド２", 0, 0, false );
+	
+	Opaque( "スパッド", 3000, 0, false );
+	
+	Opaque( "エレン窓*", 500, 1000, false );
+	Move( "エレン窓/Image", 2500, 0, @0, false );
+	
+	wait 800;
+	
+	Request( "*フン", "TapEnter" );
+	WaitEffect( "*フン" );
+	
+	Opaque( "スパッド２", 500, 1000, false );
+	MoveEx( "スパッド２", 1800, 460, @0, false, Dec2 );
+	wait 500;
+	
+	Request( "*無言", "TapEnter" );
+	
+	WaitAction( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-1
+	
+	Opaque( "*フン", 300, 0, false );
+	wait 50;
+	Opaque( "スパッド２", 300, 0, false );
+	wait 50;
+	Opaque( "エレン窓*", 300, 0, false );
+	wait 50;
+	Opaque( "*無言", 300, 0, true );
+	Delete( "エレン*" );
+	Delete( "スパッド*" );
+	
+	//プリクリ
+	CreateBalloon( "エレン◇Ｂ計画", 101, 370, -10, 240, 110, "FlickerEllipse", invalid, "B是什？" );
+	CreateBalloon( "スパッド◇古痕", 101, 150, 450, 270, 150, "PolyRect", invalid, "身在古痕的<BR>居然不知道" );
+	CreateBalloon( "エレン◇ええ", 101, 520, 40, 160, 100, "FlickerEllipse", invalid, "是的" );
+	CreateBalloon( "スパッド◇フム", 101, 270, 390, 220, 110, "PolyRect", invalid, "<TYPE interval=40>……" );
+	Request( "*◇*", "Erase" );
+	
+	CreateImage( "二人", 100, -160, 100, "I06/6-13-6.bmp" );
+	Opaque( "二人", 0, 0, false );
+	
+	Opaque( "二人", 500, 1000, false );
+	Move( "二人", 5300, 0, @0, false );
+	
+	wait 300;
+	
+	Request( "*Ｂ計画", "TapEnter" );
+	WaitEffect( "*Ｂ計画" );
+	
+	wait 500;
+	
+	Request( "*古痕", "TapEnter" );
+	WaitEffect( "*古痕" );
+	
+	wait 400;
+	
+	Request( "*ええ", "TapEnter" );
+	WaitEffect( "*ええ" );
+	
+	wait 500;
+	
+	Request( "*フム", "TapEnter" );
+	WaitEffect( "*フム" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*Ｂ計画", 300, 0, false );
+	wait 50;
+	Opaque( "*ええ", 300, 0, false );
+	wait 50;
+	Opaque( "*フム", 300, 0, false );
+	wait 50;
+	Opaque( "*古痕", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 100;
+	
+	CreateBalloon( "スパッド◇まあ", 101, 310, 330, 240, 150, "PolyRect", invalid, "嘛……<BR>怎" );
+	WaitEffect( "*まあ" );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッド◇言う", 101, 350, 430, 280, 160, "PolyRect", invalid, "非要的……<BR>就是神明<BR>是否存在的" );
+	WaitEffect( "*言う" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*まあ", 300, 0, false );
+	wait 50;
+	Opaque( "*言う", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 200;
+	
+	CreateBalloon( "エレン◇へえ", 101, 320, 230, 180, 105, "FlickerEllipse", invalid, "哦" );
+	WaitEffect( "*◇*" );
+	
+	wait 400;
+	
+	CreateBalloon( "エレン◇くだら", 101, 350, 290, 290, 150, "FlickerEllipse", invalid, "那家……<BR>弄出些无聊的西……" );
+	WaitEffect( "*くだら" );
+	
+	wait 600;
+	
+	CreateBalloon( "エレン◇らしい", 101, 270, 430, 250, 150, "FlickerEllipse", invalid, "要符合他的作……<BR>倒也" );
+	WaitEffect( "*らしい" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*へえ", 300, 0, false );
+	wait 50;
+	Opaque( "*くだら", 300, 0, false );
+	wait 50;
+	Opaque( "*らしい", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "スパッド◇くだら", 101, 170, 390, 250, 110, "PolyRect", invalid, "无聊的西……" );
+	WaitEffect( "*くだら" );
+	
+	wait 400;
+	
+	CreateBalloon( "スパッド◇キリスト", 101, 200, 460, 280, 110, "PolyRect", invalid, "不信基督？" );
+	WaitEffect( "*キリスト" );
+	
+	wait 500;
+	
+	CreateBalloon( "エレン◇宇宙の", 101, 480, 390, 250, 150, "FlickerEllipse", invalid, "我信仰的是<BR>宇宙法" );
+	WaitEffect( "*宇宙の" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*くだら", 300, 0, false );
+	wait 50;
+	Opaque( "*キリスト", 300, 0, false );
+	wait 50;
+	Opaque( "*宇宙の", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 100;
+	
+	CreateBalloon( "エレン◇あなた", 101, 320, 260, 250, 150, "FlickerEllipse", invalid, "？<BR>信神？" );
+	WaitEffect( "*あなた" );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッド◇信じて", 101, 170, 430, 300, 150, "PolyRect", invalid, "我信不信神？……<BR>女人真有意思" );
+	WaitEffect( "*信じて" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-2
+	
+	Opaque( "*あなた", 300, 0, false );
+	wait 50;
+	Opaque( "二人", 300, 0, false );
+	wait 50;
+	Opaque( "*信じて", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "二人" );
+	
+	//プリクリ
+	CreateBalloon( "エレン◇早死に", 101, 370, 70, 280, 120, "FlickerEllipse", 190, "看起来像会早死的男人" );
+	CreateBalloon( "エレン◇だけど", 101, 470, 140, 190, 100, "FlickerEllipse", invalid, "不<TYPE interval=40>……" );
+	CreateBalloon( "スパッド◇だけど", 101, 220, 360, 230, 120, "PolyRect", 355, "不什？" );
+	Request( "*◇*", "Erase" );
+	
+//	CreateImage( "エレン", 100, 100, 80, "I06/6-13-7.bmp" );
+	CreateImage( "エレン", 100, 0, 80, "I06/6-13-7.bmp" );
+	Opaque( "エレン", 0, 0, false );
+	
+	CreateImage( "スパッド", 100, 460, 280, "I06/6-13-5.bmp" );
+//	CreateImage( "スパッド", 100, 300, 280, "I06/6-13-5.bmp" );
+	Opaque( "スパッド", 0, 0, false );
+	
+	wait 500;
+	
+	Opaque( "エレン", 500, 1000, false );
+//	MoveEx( "エレン", 3500, 0, @0, false, Dec2 );
+	
+	Opaque( "スパッド", 500, 1000, false );
+//	MoveEx( "スパッド", 3500, 460, @0, false, Dec2 );
+	
+	wait 300;
+	
+	Request( "*早死に", "TapEnter" );
+	WaitEffect( "*早死に" );
+	
+	wait 500;
+	
+	Request( "エレン◇だけど", "TapEnter" );
+	WaitEffect( "エレン◇だけど" );
+	
+	wait 500;
+	
+	Request( "スパッド◇だけど", "TapEnter" );
+	
+	WaitAction( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-3
+	
+	Opaque( "*早死に", 300, 0, false );
+	wait 50;
+	Opaque( "エレン◇だけど", 300, 0, false );
+	wait 50;
+	Opaque( "エレン", 300, 0, false );
+	wait 50;
+	Opaque( "スパッド", 300, 0, false );
+	wait 50;
+	Opaque( "スパッド◇だけど", 300, 0, true );
+	Delete( "エレン*" );
+	Delete( "スパッド*" );
+	
+	//プリクリ
+	CreateBalloon( "エレン◇頭の", 101, 400, 100, 270, 150, "FlickerEllipse", 200, "我可不<BR>明的坏蛋" );
+	Request( "*頭の", "Erase" );
+	
+	CreateImage( "エレン", 100, 100, 100, "I06/6-13-8.bmp" );
+	Opaque( "エレン", 0, 0, false );
+	
+	Opaque( "エレン", 500, 1000, false );
+	Move( "エレン", 1900, 130, @0, false );
+	wait 300;
+	
+	Request( "*頭の", "TapEnter" );
+	WaitEffect( "*頭の" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-1
+	
+	Opaque( "*頭の", 300, 0, false );
+	wait 100;
+	Opaque( "エレン", 500, 0, true );
+	Delete( "エレン*" );
+	
+	wait 500;
+	
+	CreateColor( "黒", 200, 0, 20, 800, 440, black );
+	CreateClass( "ぶちゅー", 100, 0, 0, "Lovers_6_13" );
+	/*
+	CreateImage( "a背景", 94, -10, 20, "I06/6-13-9a.bmp" );
+	CreateImage( "aエレン", 95, 507, 20, "I06/6-13-9c.bmp" );
+	CreateImageEx( "b光1", 96, 0, 20, "I06/6-13-9e1.bmp", "Add" );
+	CreateImage( "aスパッド", 97, -10, 20, "I06/6-13-9b.png" );
+	CreateImage( "aエレン服", 98, 460, 300, "I06/6-13-9d.png" );
+	CreateImageEx( "b光2", 99, 0, 20, "I06/6-13-9e2.bmp", "Add" );
+	
+	Opaque( "b光1", 0, 600, false );
+	*/
+	Opaque( "黒", 1000, 0, false );
+	wait 500;
+	
+	Request( "ぶちゅー", "Move" );
+	
+	wait 300;
+	
+	CreateBalloon( "スパッド◇君は", 101, 100, 400, 250, 150, "PolyRect", invalid, "比起神明<BR>更喜坏蛋？" );
+	WaitEffect( "*君は" );
+	
+	wait 500;
+	
+	CreateBalloon( "エレン◇あなたは", 101, 360, 440, 250, 150, "FlickerEllipse", invalid, "喜不信神的女人？" );
+	WaitEffect( "*あなたは" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*君は", 300, 0, false );
+	wait 50;
+	Opaque( "*あなたは", 300, 0, true );
+	Delete( "*◇*" );
+	
+	Request( "ぶちゅー", "Shine" );
+	
+	wait 200;
+	
+	CreateBalloon( "スパッド◇久々に", 101, 90, 360, 280, 150, "PolyRect", invalid, "好久没遇到<BR>我想看看裸体的女人了" );
+	WaitEffect( "*久々に" );
+	
+	wait 500;
+	
+	CreateBalloon( "エレン◇ずいぶん", 101, 350, 340, 270, 150, "FlickerEllipse", invalid, 
+		"<TYPE interval=30>……</TYPE>男人<BR>真直白的" );
+	WaitEffect( "*ずいぶん" );
+	
+	wait 500;
+	
+	CreateBalloon( "エレン◇でも", 101, 400, 440, 290, 150, "FlickerEllipse", invalid, 
+		"不…… 我也<BR>想看看的裸体了" );
+	WaitEffect( "*でも" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 10000, 300 );
+	
+	Opaque( "*久々に", 300, 0, false );
+	wait 50;
+	Opaque( "*ずいぶん", 300, 0, false );
+	wait 50;
+	Opaque( "*でも", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "スパッド◇なら", 201, 300, 400, 280, 160, "PolyRect", invalid, 
+		"既然如此。<BR>就看点<BR>有趣的西" );
+	Request( "*◇*", "Erase" );
+	
+	CreateColor( "桃", 199, 0, 0, 800, 600, #FFC8C8 );
+	CreateColor( "白", 200, 0, 0, 800, 600, white );
+	Opaque( "桃", 0, 0, false );
+	Opaque( "白", 0, 0, false );
+	
+//	Request( "ぶちゅー", "Move" );
+	/*
+	Move( "a*", 2000, @10, @0, false );
+	Move( "b*", 2000, @-10, @0, false );
+	Move( "aスパッド", 2000, @34, @0, false );
+	*/
+	Request( "*なら", "TapEnter" );
+	wait 1100;
+	
+	Opaque( "桃", 1400, 800, true );
+	Opaque( "白", 600, 1000, true );
+	wait 700;
+	Opaque( "*なら", 500, 0, true );
+	Delete( "*なら" );
+	Delete( "ぶちゅー" );
+	Delete( "桃" );
+	
+	wait 800;
+	
+//	CreateImage( "手袋", 100, 400, 220, "I06/6-13-11.bmp" );
+	
+//	Opaque( "白", 2000, 0, true );
+	CreateImage( "手袋", 200, 400, 220, "I06/6-13-11.bmp" );
+	Opaque( "手袋", 0, 0, false );
+	Opaque( "手袋", 2000, 1000, true );
+	
+	//-----
+	WaitKey();
+	
+	Opaque( "白", 1000, 0, true );
+	
+	CreateColorEx( "白減算", 201, 400, 220, 400, 200, white, "Sub" );
+	Opaque( "白減算", 0, 0, false );
+	Opaque( "白減算", 1800, 1000, true );
+	
+	wait 2000;
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+	
+}
+
+
+

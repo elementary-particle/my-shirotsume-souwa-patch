@@ -1,0 +1,323 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//4.シュミレーションテスト
+	CreateColor("白", -15, 0, 0, 800, 600,"black");
+
+	// 背景指定	
+	CreateImage("背景", -10, 0, 0, "B/ope2.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 1000, 1000, false);
+
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_18.ogg", 950, 0, 1000, true );
+	//SoundVolume( BGM0, 4000, 950);
+	SoundStop( BGM1 );
+
+	//後半は1話の冒頭と同じようなシーン。（多少は各部の値や台詞の言い回しが違う
+
+	//変更
+	SoundPlayEx( SE0, "K/自動ドアあく２.wav", 950, 1000, 1000, false );
+	WaitPlay( SE0 );
+	SoundPlayEx( SE1, "K/荒山足音.wav", 950, 1000, 900, false );
+	SoundPan( SE1, 1500, 0 );
+
+	CreateFrameEx("画像◇研究員①", 100, 60, 60, "I05/5-4-1.bmp","Fade", gray, "8");
+	Opaque("画像◇研究員①", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川②", 100, 180, 180, "I05/5-4-2.bmp","Fade", white, "8");
+	Opaque("画像◇津名川②", 0, 0, false);
+
+	wait 1000;
+
+	CreateBalloon("研究員Aセリフ◇ご苦労様", 110, 190, 50, 230, 123, "Ellipse", 225, "<TYPE interval=78><FONT size=15>ご苦労様です　..<BR>津名川さん");
+	Request("研究員Aセリフ◇ご苦労様","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇研究員①", 300, 1000, false);
+	WaitEffect("研究員Aセリフ◇ご苦労様");
+
+	wait 800;
+
+	Opaque("研究員Aセリフ◇ご苦労様", 200, 0, false);
+	Opaque("画像◇研究員①", 300, 0, true);
+
+	CreateBalloon("津名川セリフ◇うん", 110, 160, 50, 260, 136, "PolyRect", 290, 
+	"<TYPE interval=65><FONT size=15>うん,<BR>セットアップは..<BR>出来ているかな");
+
+	Opaque("画像◇津名川②", 300, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+
+	wait 400;
+
+	CreateBalloon("研究員Bセリフ◇昨日から", 110, 508, 100, 325, 153, "Ellipse", 250, 
+	"<FONT size=15><TYPE interval=55>昨日から寝ずに　..ですよ,<BR>もう少し効率化を..<BR>進めたいところです");
+	WaitEffect("研究員Bセリフ◇*");
+
+	wait 300;
+	
+	CreateBalloon("研究員Bセリフ◇鄭さんとか", 110, 20, 350, 295, 153, "Ellipse", invalid, 
+	"<TYPE interval=65><FONT size=15>鄭さんとかは<BR>３日前からって<BR>ところですか");
+	WaitEffect("研究員Bセリフ◇鄭さんとか");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇はは", 110, 20, 460, 200, 102, "PolyRect", invalid, "<TYPE interval=85><FONT size=15>はは　...お疲れ");
+	WaitEffect("津名川セリフ◇*");
+
+	wait 500;
+	
+/*	CreateBalloon("研究員Bセリフ◇はい", 110, 420, 195, 210, 140, "Ellipse", invalid, "はい");
+	WaitEffect("研究員Bセリフ◇*");
+	wait 1000;
+*/
+	//区切
+	
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川③", 100, 500, 100, "I05/5-4-3.bmp","Fade", gray, "8");
+	Opaque("画像◇津名川③", 0, 0, false);
+
+	Move("画像◇研究員①", 0, 100, 200, false);
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, true);
+	wait 50;
+	Opaque("画像◇津名川②", 500, 0, true);
+	Delete("*セリフ*");
+	Delete("画像◇津名川②");
+	wait 200;
+
+	CreateBalloon("研究員Aセリフ◇あ", 110, 120, 75, 315, 173, "Ellipse", 250, 
+	"<TYPE interval=65><FONT size=15>あ　..そういえば<BR>..軍の方から実戦テストを<BR>見せろと圧力があるとか");
+	wait 300;
+
+	Opaque("画像◇研究員①", 300, 1000, false);
+	WaitEffect("研究員Aセリフ◇あ");
+
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇まだ", 110, 283, 200, 260, 130, "PolyRect", 0, 
+	"<TYPE interval=65><FONT size=15>まだ研究は...<BR>初期段階なのにな");
+	wait 300;
+
+	Opaque("画像◇津名川③", 300, 1000, false);
+	WaitEffect("津名川セリフ◇まだ");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇数値", 110, 340, 300, 267, 130, "PolyRect", invalid, 
+	"<TYPE interval=65><FONT size=15>数値を出しすぎるのは...<BR>良くないのかも");
+	WaitEffect("津名川セリフ◇数値");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("研究員Aセリフ◇あ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇まだ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇数値", 200, 0, true);
+	Delete("津名川セリフ*");
+	wait 100;
+
+
+	CreateBalloon("研究員Aセリフ◇現在", 110, 110, 80, 300, 170, "Ellipse", 250, 
+	"<TYPE interval=55><FONT size=15>現在のデータだけでも<BR>十分に認められてる<BR>って事じゃないですか？");
+	WaitEffect("研究員Aセリフ◇現在");
+
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇それは", 110, 320, 363, 255, 127, "PolyRect", 50, 
+	"<TYPE interval=65><FONT size=15>それはそうかも<BR>しれないけど<TYPE interval=40>･･････");
+	WaitEffect("津名川セリフ◇それは");
+
+
+	wait 500;
+
+	WaitKey();
+
+	CreateWindow("沙友窓", 99, 40, 200, 200, 400, true);
+	CreateOutlineEx("沙友窓枠", 99, 40, 200, 200, 400, "Vivide", "white", 2);
+	CreateImage("沙友窓/沙友④", 100, 0, 0, "I05/5-4-4.bmp");
+	Opaque("沙友窓*", 0, 0, false);
+
+	CreateWindow("透花窓", 99, 300, 0, 200, 400, true);
+	CreateOutlineEx("透花窓枠", 99, 300, 0, 200, 400, "Vivide", "white", 2);
+	CreateImage("透花窓/透花⑤", 100, 0, @-300, "I05/5-4-5.bmp");
+	Opaque("透花窓*", 0, 0, false);
+
+	CreateWindow("エマ窓", 99, 560, 200, 200, 400, true);
+	CreateOutlineEx("エマ窓枠", 99, 560, 200, 200, 400, "Vivide", "white", 2);
+	CreateImage("エマ窓/エマ⑥", 100, 0, 0, "I05/5-4-6.bmp");
+	Opaque("エマ窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("研究員Aセリフ◇現在", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇それは", 200, 0, true);
+	Opaque("画像◇研究員①", 300, 0, false);
+	Opaque("画像◇津名川③", 300, 0, true);
+
+	Delete("画像◇研究員①");
+	Delete("画像◇津名川③");
+	Delete("津名川セリフ*");
+
+
+	//先読み
+ 	CreateBalloon("津名川セリフ◇最初", 110, 70, 50, 270, 127, "PolyRect", invalid, 
+	"<TYPE interval=77>最初はこの子達を..<BR>実戦に");
+
+	CreateBalloon("津名川セリフ◇なんて", 110, 180, 134, 254, 122, "PolyRect", invalid, 
+	"<TYPE interval=75>なんて考えもして<BR>なかったからね");
+
+	CreateBalloon("研究員Aセリフ◇そうですね", 110, 420, 275, 225, 107, "Ellipse", invalid, "<TYPE interval=75>そうですね<TYPE interval=60>･･････");
+
+	CreateBalloon("研究員Aセリフ◇ここ", 110, 317, 360, 300, 135, "Ellipse", invalid, 
+	"<TYPE interval=65>ここ数年の成果は...<BR>凄いものがありますから");
+
+	Request("*セ*","Erase");
+
+	wait 100;
+
+	Opaque("*窓*", 1000, 1000, true);
+	wait 200;
+	Move("沙友窓/沙友④", 17000, @0, @-250, false);
+	Move("透花窓/透花⑤", 17000, @0, @200, false);
+	Move("エマ窓/エマ⑥", 17000, @0, @-250, false);
+
+
+	Request("津名川セリフ◇最初","TapEnter");
+	WaitEffect("津名川セリフ◇最初");
+
+	wait 300;
+
+
+	Request("津名川セリフ◇なんて","TapEnter");
+	WaitEffect("津名川セリフ◇なんて");
+
+	wait 500;
+
+	Request("研究員Aセリフ◇そうですね","TapEnter");
+	WaitEffect("研究員Aセリフ◇そうですね");
+
+	wait 300;
+
+
+	Request("研究員Aセリフ◇ここ","TapEnter");
+	WaitEffect("研究員Aセリフ◇ここ");
+
+	wait 1200;
+
+	Opaque("津名川セリフ◇最初", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇なんて", 300, 0, false);
+	wait 100;
+	Opaque("研究員Aセリフ◇そうですね", 300, 0, false);
+	wait 100;
+	Opaque("研究員Aセリフ◇ここ", 300, 0, true);
+	Delete("*セリフ*");
+
+	CreateBalloon("研究員Aセリフ◇でも一番", 110, 370, 90, 315, 153, "Ellipse", invalid, 
+	"<TYPE interval=75>でも一番途惑ってるのは..<BR>あの子達かもしれませんね");
+
+	CreateBalloon("津名川セリフ◇その通り", 110, 90, 297, 355, 154, "PolyRect", invalid, 
+	"<TYPE interval=65>その通りさ.....<BR>今更ながら軍事研究なんだって...<BR>思い知らされるよ");
+
+	CreateBalloon("研究員Bセリフ◇……", 110, 415, 460, 180, 100, "Ellipse", invalid, "<TYPE interval=60>･･････");
+	Request("*セ*","Erase");
+
+	wait 100;
+
+
+	Request("研究員Aセリフ◇でも一番","TapEnter");
+	WaitEffect("研究員Aセリフ◇でも一番");
+	wait 500;
+	
+
+	Request("津名川セリフ◇その通り","TapEnter");
+	WaitEffect("津名川セリフ◇その通り");
+	wait 400;
+
+	Request("研究員Bセリフ◇……","TapEnter");
+	WaitEffect("研究員Bセリフ◇……");
+
+	wait 500;
+
+	WaitKey();
+
+	//区切
+
+
+	wait 300;
+
+	Opaque("研究員Aセリフ◇でも一番", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇その通り", 300, 0, false);
+	wait 100;
+	Opaque("研究員Bセリフ◇……", 300, 0, true);
+	wait 100;
+	Opaque("*窓*", 800, 0, true);
+	Delete("*セリフ*");
+	Delete("*窓*");
+
+	CreateFrameEx("画像◇津名川②b", 100, 100, 100, "I05/5-4-2.bmp","Fade", white, "8");
+	Opaque("画像◇津名川②b", 0, 0, false);
+
+	CreateWindow("背景窓⑦", 99, 500, 300, 280, 200, true);
+	CreateOutlineEx("背景窓枠⑦", 99, 500, 300, 280, 200, "Fade", "white", 8);
+	CreateImage("背景窓⑦/背景⑦", 100, 0, @-200, "I05/5-4-7.bmp");
+	Opaque("背景窓*", 0, 0, false);
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇テスト", 110, 10, 20, 280, 143, "PolyRect", 285, "<TYPE interval=68>テスト　...どれぐらいから<BR>いけるかな");
+	wait 300;
+
+	Opaque("画像◇津名川②b", 300, 1000, false);
+	WaitEffect("津名川セリフ◇テスト");
+
+
+	Opaque("背景窓*", 500, 1000, false);
+	Move("背景窓⑦/背景⑦", 4000, @0, @200, false);
+	wait 500;
+
+	CreateBalloon("研究員Bセリフ◇あとは", 110, 260, 292, 312, 172, "Ellipse", invalid, 
+	"<TYPE interval=68>あとはネットワークの<BR>チェックだけです....<BR>２　..３分で始められます");
+
+	
+	WaitEffect("研究員Bセリフ◇あとは");
+
+	wait 400;
+	
+	CreateBalloon("津名川セリフ◇わかった", 110, 205, 409, 210, 107, "PolyRect", invalid, "<TYPE interval=68>わかった");
+	WaitEffect("津名川セリフ◇わかった");
+
+	wait 500;
+	
+
+	WaitKey();
+
+	CreateColor("黒", -5, 0, 0, 800, 600,"black");
+	Opaque("黒", 0, 0, false);
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, false);
+	wait 50;
+	Opaque("*窓*", 500, 0, false);
+	Opaque("画像*", 500, 0, true);
+	Opaque("黒", 2000, 1000, false);
+	DrawEffect("黒", 2000, "CurtainLeft", 1000, 0);
+
+	wait 2000;
+
+	Delete("*");
+
+}
+

@@ -1,0 +1,156 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	SoundContinueEx( BGM0, "M/BGM_23.ogg", 950, 0, 1000, true );
+
+	// １３．タクシーの帰宅。
+	CreateColor("白", -10, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 60 );
+
+	CreateWindow("背景①窓", 100, 300, 40, 500, 200, true);
+	CreateOutlineEx("背景①窓枠", 100, 300, 40, 500, 200, "Fade", "white", 8);
+	CreateImage("背景①窓/背景", 100, @-100, 0, "I03/3-13-1.bmp");
+	Opaque("背景①窓*", 0, 0, false);
+
+	CreateFrameEx("画像◇背景②", 100, 40, 340, "I03/3-13-2.bmp", "Fade",#ffffff,6);
+	Opaque("画像◇背景②", 0, 0, false);
+
+	wait 1000;
+
+    	Opaque("背景①窓*", 500, 1000, false);
+	Move("背景①窓/背景", 3000, @100, @0, false);
+	wait 1000;
+
+	//変更
+	//追加
+	//SoundPlayEx( SE0, "K/自動車通過sm.wav", 950, -1000, 1000, false);
+	SoundPlayEx( SE0, "K/自動車通過２.wav", 950, -1000, 1000, false);
+	SoundPan( SE0, 4000, 1000 );
+	wait 1000;
+
+	Opaque("画像◇背景②", 500,1000, false);
+	Opaque("画像◇背景②/Outline", 0, 0, false);
+
+
+	DrawEffect("画像◇背景②", 1200, "CurtainDown", 1000, 0);
+	MoveEx("画像◇背景②", 1400, @0, @60, false, "Dec4");
+	wait 1000;
+	Opaque("画像◇背景②/Outline", 400, 1000, true);
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇あの", 101, 320, 300, 270, 135, "PolyRect", "invalid", "在那家店拿到的礼物……<BR>到底是什？");
+	WaitAction("*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrame("画像◇エマ③", 100, 250, 160, "I03/3-13-3.bmp");
+	Opaque("画像◇エマ③", 0, 0, false);
+
+	CreateFrame("画像◇透花④", 100, 500, 40, "I03/3-13-4.bmp");
+	Opaque("画像◇透花④", 0, 0, false);
+
+	CreateFrame("画像◇沙友⑤", 100, 20, 80, "I03/3-13-5.bmp");
+	Opaque("画像◇沙友⑤", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇あの", 200, 0, false);
+	Opaque("背景①窓*", 500, 0, true);
+	Delete("背景①窓*");
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("エマセリフ◇ひー", 101, 342, 23, 200, 162, "Ellipse", 266, "<TYPE interval=44><FONT size='18' face='ＭＳ ゴシック'>秘～密！");
+	Request("エマセリフ◇ひー","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇エマ③", 500, 1000, false);
+	WaitAction("エマセリフ◇ひー");
+
+	CreateBalloon("透花セリフ◇ふふ", 101, 490, 205, 310, 150, "Dumpling", 80, "呵呵……<BR><TYPE interval=80>能收到好的西……<BR>真害。");
+	wait 300;
+
+	Opaque("画像◇透花④", 500, 1000, false);
+	WaitAction("透花セリフ◇ふふ");
+
+	CreateBalloon("沙友セリフ◇えへ", 101, 47, 223, 320, 237, "Cloud", 105, "<FONT size='18' face='ＭＳ ゴシック'>，<BR>回～家以后……<BR>再～。");
+	wait 300;
+
+	Opaque("画像◇沙友⑤", 500, 1000, false);
+	WaitAction("沙友セリフ◇えへ");
+
+	wait 300;
+
+	WaitKey();
+
+	Delete("画像◇背景");
+	Delete("津名川セリフ◇あの");
+
+	CreateWindow("津名川窓⑥", 100, 80, 100, 320, 180, true);
+	CreateOutlineEx("津名川窓枠⑥", 100, 80, 100, 320, 180, "Fade", "white", 8);
+	CreateImage("津名川窓⑥/津名川⑥", 100, 0, -20, "I03/3-13-6.bmp");
+	Opaque("津名川窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("エマセリフ◇ひー", 200, 0, false);
+	Opaque("透花セリフ◇ふふ", 200, 0, false);
+	Opaque("沙友セリフ◇えへ", 200, 0, true);
+
+	Opaque("画像◇エマ③", 300, 0, false);
+	Opaque("画像◇透花④", 300, 0, false);
+	Opaque("画像◇沙友⑤", 300, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇ずいぶん", 101, 355, 30, 280, 140, "PolyRect", "invalid", "拿到了挺不的西……");
+	WaitAction("津名川セリフ◇ずいぶん");
+
+	Opaque("津名川窓*", 500, 1000, false);
+	Move("津名川窓⑥/津名川⑥", 3000, @0, @-80, false);
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇まあ", 101, 320, 215, 295, 143, "PolyRect", 127, "<TYPE interval=80>算了…… 不管了<BR>今天不知怎的<TYPE interval=45>……");
+	Request("津名川セリフ◇まあ","Enter");
+	WaitAction("津名川セリフ◇まあ");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇疲れたよ", 101, 475, 305, 225, 120, "PolyRect", "invalid", "真累。");
+	Request("津名川セリフ◇疲れたよ","Enter");
+	WaitAction("津名川セリフ◇疲れたよ");
+
+	wait 300;
+
+	WaitKey();
+
+	Delete("画像◇エマ③");
+	Delete("画像◇透花④");
+	Delete("画像◇沙友⑤");
+
+	wait 300;
+
+
+	Opaque("津名川セリフ◇ずいぶん", 200, 0, false);
+	Opaque("津名川セリフ◇まあ", 200, 0, false);
+	Opaque("津名川セリフ◇疲れたよ", 200, 0, true);
+
+	Opaque("*窓*", 1000, 0, false);
+	Opaque("画像◇*", 1000, 0, true);
+
+	// BGM消え
+	//追加
+	SoundVolume( BGM0, 6000, 0);
+
+	wait 1000;
+
+	Delete("*");
+
+
+}
+
+

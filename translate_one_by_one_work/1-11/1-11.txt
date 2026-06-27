@@ -1,0 +1,244 @@
+//1-11. 暗闇の胎動
+
+#base_path "../"
+
+class 煙
+{
+	method Main
+	{
+		CreateAnimationEx("煙", 0, 0, 0, "I01/タバコの煙.bmp","Add");
+		Opaque( "煙", 0, 400, false );
+		while(1)
+		{
+			SetChip("煙",   0, 0, 64, 64);
+			wait 200;
+			SetChip("煙",  64, 0, 64, 64);
+			wait 200;
+			SetChip("煙", 128, 0, 64, 64);
+			wait 200;
+			SetChip("煙", 192, 0, 64, 64);
+			wait 200;
+			SetChip("煙", 256, 0, 64, 64);
+			wait 200;
+			SetChip("煙", 320, 0, 64, 64);
+			wait 200;
+			SetChip("煙", 384, 0, 64, 64);
+			wait 200;
+			SetChip("煙", 448, 0, 64, 64);
+			wait 200;
+			SetChip("煙", 512, 0, 64, 64);
+			wait 200;
+		}
+	}
+}
+
+
+page Main
+{
+	// １１．暗闇の胎動。
+
+	//背景：真っ暗
+	CreateColor( "背景", -5, 0, 0, 800, 600, "black" );
+
+	//BGM: 
+	SoundPlayEx( BGM0, "M/BGM_15.ogg", 1000, 0, 1000, true);
+	
+	CreateColorEx("白減算", 101, 0, 0, 800, 600, "white", "Sub");
+
+	CreateColorEx( "光加算", 101, 0, 100, 800, 255, #3AFFFF, "Add" );
+	Opaque( "光加算", 0, 0, false );
+	
+	CreateWindow( "窓", 100, 0, 100, 800, 250, true );
+	CreateImage("窓/歩行戦車", 100, -40, -10, "I01/1-11-1b.bmp" );
+
+	wait 1000;
+	
+	Opaque("白減算", 600, 0, false);
+	
+	wait 500;
+	
+	//SE: ロボットの電子音？
+	SoundPlayEx( SE0, "K/パソコン起動cut.wav", 1000, 0, 1000, false );
+	
+	MoveEx( "窓/歩行戦車", 1100, @40, @-40, false, "DecSin" );
+	
+	Opaque( "光加算", 500, 150, true );
+	Opaque( "光加算", 500, 0, true );
+	Opaque("白減算", 700, 150, true);
+
+
+
+	Opaque("窓", 1000, 0, true);
+	Opaque("白減算", 0, 1000, true);
+	
+	Delete( "光加算" );
+	Delete( "窓" );
+	
+	
+	SoundStop( SE0 );
+	SoundStop( SE1 );
+	
+	SoundPlayEx( SE0, "K/ジッポあけるfast.wav", 1000, 0, 1000, false );
+	WaitPlay( SE0 );
+	SoundPlayEx( SE0, "K/ジッポ着火.wav", 1000, 0, 1000, false );
+	
+	wait 800;
+	
+	CreateFrameEx("画像◇男達", 100, 0, 100, "I01/1-11-2_b.bmp", "None", clear, 8);
+
+
+	CreateBalloon("Ａセリフ◇大丈夫", 101, 545, 0, 235, 134, "Ellipse", "invalid", "<TYPE interval=110>大丈夫ですかね");
+	wait 500;
+
+	Opaque( "白減算", 1000, 0, false );
+	CreateClass("画像◇男達/Window/煙", 0, 194, -8, "煙"); 
+
+	WaitAction("Ａセリフ◇大丈夫");
+
+	CreateBalloon("Ａセリフ◇いくら", 101, 390, 310, 270, 150, "Ellipse", "invalid", 
+		"いくら偽装してる<BR>.っていっても");
+	WaitAction("Ａセリフ◇いくら");
+
+
+	wait 1000;
+
+
+	CreateBalloon("Ｂセリフ◇うちの", 102, 30, 297, 253, 142, "PolyRect", "invalid", 
+		"ウチのボスも...<BR>無茶な事をやるよな");
+	WaitAction("Ｂセリフ◇うちの");
+	
+	wait 200;
+	
+	CreateBalloon("Ｂセリフ◇真相", 102, 140, 390, 300, 142, "PolyRect", "invalid", 
+		"真相が知れたら..<BR>国際問題どころじゃないぜ");
+	WaitAction("Ｂセリフ◇真相");
+
+	wait 500;
+
+		
+	CreateBalloon("Ｂセリフ◇ま", 102, 440, 460, 250, 132, "PolyRect", "invalid", "<TYPE interval=90>ま,　そんなこと...<BR>あるはずないがな");
+	WaitAction("Ｂセリフ◇ま");
+
+	wait 500;
+
+
+                                
+	
+
+	WaitKey();
+
+	
+
+                 
+	CreateImage("画像◇風景鳥③", 100, -5, 140, "I01/1-11-3.bmp");
+	Opaque("画像◇風景鳥③", 0, 0, false);
+
+
+	wait 200;
+
+	Opaque("*セリフ*大丈夫", 500, 0, false);
+	Opaque("*セリフ*いくら", 500, 0, true);
+
+	Opaque("*セリフ*うちの", 500, 0, false);
+	Opaque("*セリフ*真相", 500, 0, false);
+	Opaque("*セリフ*ま", 500, 0, true);
+	
+	Delete( "*セリフ*" );
+
+
+	CreateBalloon("Ａセリフ◇後始末", 103, 370, -5, 280, 145, "Ellipse", "invalid", "<TYPE interval=90>後始末は..<BR>どうするんです");
+	WaitAction("Ａセリフ◇後始末");
+	
+	wait 300;
+
+	CreateBalloon("Ｂセリフ◇後始末も", 104, 440, 305, 300, 150, "PolyRect", "invalid", "後始末も何も....<BR>建物ごとなくなっちまうだろ");
+	WaitAction("Ｂセリフ◇後始末も");
+
+	wait 500;
+
+	CreateBalloon("Ｂセリフ◇それまで", 105, 300, 400, 300, 150, "PolyRect", "invalid", 
+		"それまでのデータ取りが<BR>俺達の仕事さ");
+	WaitAction("Ｂセリフ◇それまで");
+
+	wait 500;
+
+                                
+	
+
+	WaitKey();
+
+	
+
+	wait 300;
+                              
+	Opaque("*セリフ*後始末", 500, 0, false); 
+	Opaque("*セリフ*後始末も", 500, 0, false);
+	wait 300;
+
+	Opaque("*セリフ*それまで", 500, 0, false);
+	wait 300;
+
+
+                    
+	Delete("Ａセリフ*");
+
+	Opaque("画像◇男達", 1000, 0, false);
+	wait 500;
+
+
+	CreateBalloon("Ａセリフ◇作戦", 103, 107, 15, 360, 170, "Ellipse", "invalid", 
+		"こんな作戦までやって,<BR>あの組織...　何作ってるんですか");
+	wait 500;
+
+	Opaque("画像◇風景鳥③", 1000, 1000, false);
+	WaitAction("Ａセリフ◇作戦");
+ 	
+ 	wait 500;
+
+	CreateBalloon("Ｂセリフ◇さあね", 105, 540, 100, 185, 100, "PolyRect", "invalid", "さあね");
+	WaitAction("Ｂセリフ◇さあね");
+
+	wait 500;	
+
+	CreateBalloon("Ｂセリフ◇またしかに", 103, 60, 380, 200, 120, "PolyRect", "invalid", "ま,<BR>確かなのは");
+	WaitAction("Ｂセリフ◇またしかに");
+ 
+ 	wait 200;
+
+	CreateBalloon("Ｂセリフ◇作戦", 103, 180, 440, 350, 147, "PolyRect", "invalid", 
+		"これが終わっちまえば...<BR>奴らはもう..　ウチに頼るしか<BR>なくなるってことだ");
+	WaitAction("Ｂセリフ◇作戦");
+ 
+
+
+	wait 500;
+                         
+	
+
+	WaitKey();
+
+	
+
+	wait 300;
+
+
+	SoundVolume( BGM0, 6000, 0);
+
+
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("白減算", 2500, 1000, true);
+	Opaque("画像*", 500, 0, false);
+
+	wait 2500;
+
+
+	SoundStop( BGM0 );
+
+	Delete("*");
+
+
+
+
+
+
+}

@@ -1,0 +1,634 @@
+// 2-10. 階段のスパッド
+#base_path "../"
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：真っ暗
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+	Delete( "黒*" );
+	
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateColorEx( "白減算１", 101, 500, 0, 209, 600, white, "Sub" );
+	CreateImage( "月夜", 100, 500, 0, "I02/2-10-1.bmp" );
+	
+	wait 1000;
+	
+	//SE: かつんかつんと鉄階段を下りる音
+	SoundPlayEx( SE0, "K/鉄階段メタル.wav", 1000, 1000, 1000, false );
+	SoundPan( SE0, 2800, 150);
+	
+	Opaque( "白減算１", 3700, 0, true );
+	
+	wait 1000;
+	
+	SoundPlayEx( BGM0, "M/BGM_31.ogg", 1000, 0, 1000, true );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッドセリフ◇で", 101, 170, 230, 300, 150, "PolyRect", invalid, 
+		"<TYPE interval=30>･･････</TYPE>で..　何か<BR>分かったのか" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	Opaque( "*セリフ*", 300, 0, true );
+	Delete( "*セリフ*" );
+	Delete( "白減算１" );
+	
+	CreateColorEx( "白減算２", 101, 110, 340, 378, 238, white, "Sub" );
+	
+	CreateWindow( "パン窓", 100, 110, 340, 360, 220, true );
+	CreateImage( "パン窓/Image", 100, 0, 0, "I02/2-10-2.bmp" );
+	CreateOutlineEx( "パン枠", 100, 110, 340, 360, 220, "Shadow", #501048, 18 );
+	
+	Opaque( "白減算２", 1000, 0, false );
+	
+	Move( "パン窓/Image", 4300, @0, @-129, false );
+	
+	wait 1100;
+	
+	CreateBalloon( "諜報員セリフ◇は", 101, 430, 200, 180, 110, "Ellipse", invalid, "は" );
+	WaitEffect( "*は" );
+	
+	wait 500;
+	
+	CreateBalloon( "諜報員セリフ◇データ", 101, 460, 260, 300, 150, "Ellipse", 230, "データの引き出しには<BR>成功しました" );
+	WaitEffect( "*データ" );
+	
+	WaitMove( "*" );
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "*は", 300, 0, false );
+	wait 50;
+	Opaque( "*データ" , 300, 0, true );
+	Delete( "*セリフ*" );
+	Delete( "白減算２" );
+	
+	wait 500;
+	
+	
+	CreateBalloon( "スパッドセリフ◇データ", 101, 240, 20, 200, 140, "PolyRect", invalid, "データ？,.<BR>見せてみろ" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	//SE: 書類に目を通す
+	SoundPlayEx( SE0, "K/ページめくる早.wav", 950, 0, 1000, false );
+	wait 900;
+	SoundPlayEx( SE0, "K/ページめくる早.wav", 950, 0, 1000, false );
+	
+	wait 700;
+	
+	CreateFrameEx( "報告書", 100, 450, 80, "I02/2-10-3.bmp", "Fade", #501048, 14 );
+	Opaque( "報告書", 0, 0, false );
+	Opaque( "報告書", 700, 1000, true );
+	
+	wait 800;
+	
+	
+	CreateBalloon( "スパッドセリフ◇くだらん", 101, 220, 160, 320, 180, "PolyRect", invalid, 
+		"くだらん<TYPE interval=40>･･････</TYPE><BR>....こんなもの..　その辺の<BR>小学生でもでっち上げられる<BR>というのだ" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "スパッドセリフ◇うんぬん", 101, 370, 290, 270, 150, "PolyRect", invalid, 
+		"データうんぬんの<BR>問題ではない....<BR><TYPE interval=50>分からんのか" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*データ", 300, 0, false );
+	wait 50;
+	Opaque( "*くだらん", 300, 0, false );
+	wait 50;
+	Opaque( "*うんぬん", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "スパッドセリフ◇兵器", 101, 30, 10, 300, 180, "PolyRect", invalid, 
+		"兵器というのはな....<BR>勝つためにあるのだ,.<BR>結果が全てなのだ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	
+	CreateBalloon( "スパッドセリフ◇ソレだけ", 101, 110, 130, 320, 150, "PolyRect", invalid, 
+		"<TYPE interval=90>ソレだけが存在原理なのだ</TYPE>,.<BR>それが<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "スパッドセリフ◇それが", 101, 460, 330, 300, 170, "PolyRect", invalid, 
+		"それが生身の<TYPE interval=40>･･････</TYPE>...<BR>しかも女子供に<BR>破壊されましたなどと" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "スパッドセリフ◇どうやって", 101, 390, 450, 300, 150, "PolyRect", invalid, 
+		"どうやって報告する<BR>つもりだ...</TYPE>　<TYPE interval=40>貴様" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*兵器", 300, 0, false );
+	wait 50;
+	Opaque( "*ソレだけ", 300, 0, false );
+	wait 50;
+	Opaque( "*それが", 300, 0, false );	
+	wait 50;
+	Opaque( "*どうやって", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "スパッドセリフ◇今必要", 101, 360, 70, 250, 150, "PolyRect", invalid, "今必要なのは<BR>こんな数字ではない" );
+	WaitEffect( "*今必要" );
+	
+	Move( "報告書", 700, @20, @0, false );
+	Opaque( "報告書", 700, 0, true );
+	
+	wait 600;
+	
+	CreateBalloon( "スパッドセリフ◇私が", 101, 480, 170, 260, 145, "PolyRect", invalid, 
+		"私が欲しいのは.<BR>秘密なのだよ" );
+	WaitEffect( "*" );
+	
+	wait 200;
+	
+	CreateBalloon( "スパッドセリフ◇あの", 101, 440, 270, 200, 110, "PolyRect", invalid, "<TYPE interval=100>あの強さの" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "諜報員セリフ◇は", 101, 490, 420, 150, 100, "Ellipse", 190, 
+		"<TYPE interval=30>･･････</TYPE>は" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	Opaque( "*今必要", 300, 0, false );
+	wait 50;
+	Opaque( "*私が", 300, 0, false );
+	wait 50;
+	Opaque( "*あの", 300, 0, false );
+	wait 50;
+	Opaque( "月夜", 300, 0, false );
+	wait 50;
+	Opaque( "*は", 300, 0, true );
+	Delete( "*セリフ*" );
+	Delete( "月夜" );
+	Delete( "報告書" );
+	
+	wait 500;
+	
+	
+	CreateWindow( "スパッド窓", 100, 400, 60, 400, 220, true );
+	CreateImage( "スパッド窓/Image", 100, 0, 0, "I02/2-10-4a.bmp" );
+	CreateImage( "スパッド窓/Image2", 101, 0, 230, "I02/2-10-4b.png" );
+	CreateOutlineEx( "スパッド窓枠", 100, 400, 60, 400, 220, "Shadow", #501048, 18 );
+	Opaque( "スパッド窓*", 0, 0, false );
+	
+	
+	CreateBalloon( "スパッドセリフ◇調べろ", 101, 250, 100, 250, 150, "PolyRect", 350, 
+		"調べろ....　それが<BR>お前の仕事だろう" );
+	wait 300;
+	
+	Opaque( "スパッド窓*", 500, 1000, false );
+	
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	Opaque( "諜報員セリフ*", 300, 0, false );
+	
+	CreateBalloon( "諜報員セリフ◇はっ", 101, 480, 410, 180, 120, "Ellipse", invalid, "<TYPE interval=40>はっ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*調べろ", 300, 0, false );
+	wait 50;
+	Opaque( "*はっ", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "スパッドセリフ◇このデータ", 101, 190, 140, 330, 170, "PolyRect", 10, 
+		"<TYPE interval=30>･･････</TYPE>このデータ,<BR>研究開発部に渡してやれ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッドセリフ◇あの", 101, 280, 260, 300 ,110, "PolyRect", invalid, "あのビデオも付けてな" );
+	WaitEffect( "*" );
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*このデータ", 300, 0, false );
+	wait 50;
+	Opaque( "*あの", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	CreateBalloon( "スパッドセリフ◇私には", 101, 400, 280, 320, 170, "PolyRect", invalid, 
+		"私には意味の無いものだが...<BR>あいつらにはなかなか<BR>面白いかもしれん" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "スパッドセリフ◇アタマ", 101, 490, 400, 300, 150, "PolyRect", invalid, 
+		"アタマデッカチどもには..<BR>こういうものが薬にもなる" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "諜報員セリフ◇了解", 101, 140, 190, 220, 110, "Ellipse", invalid, "<TYPE interval=50>了解しました" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+//---------------------------------------------------
+//コンテ2-2
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "*了解", 300, 0, false );
+	wait 100;
+	Opaque( "*このデータ", 300, 0, false );
+	wait 50;
+	Opaque( "*私には", 300, 0, false );
+	wait 50;
+	Opaque( "パン*", 300, 0, false );
+	wait 50;
+	Opaque( "*アタマ", 300, 0, true);
+	Delete( "*セリフ*" );
+	Delete( "パン*" );
+	
+	wait 500;
+	
+	Move( "スパッド窓/Image*", 6000, @0, @-220, false );
+	
+	wait 1700;
+	
+	//SE: 報告書を投げ捨てる
+	SoundPlayEx( SE0, "K/紙丸める２大聖堂.wav", 950, 0, 1000, false );
+	
+	wait 300;
+	
+	CreateBalloon( "スパッドセリフ◇どいつも", 101, 90, 220, 300, 150, "PolyRect", invalid, 
+		"<TYPE interval=90>どいつもこいつも</TYPE><TYPE interval=50>･･････</TYPE>....<BR>使えん奴等め" );
+	wait 200;
+	
+	Zoom( "スパッド窓/Image2", 2900, 1150, false );
+	wait 1200;
+	Opaque( "スパッド窓/Image2", 2400, 0, false );
+	
+	WaitAction( "*" );
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 7000, 300);
+	
+	CreateColorEx( "白減算", 150, 0, 0, 800, 600, white, "Sub" );
+	Opaque( "白減算", 0, 0, false );
+	Opaque( "白減算", 2000, 1000, true );
+	
+	Delete( "スパッド*" );
+	Delete( "白減算" );
+	
+	wait 1500;
+	
+	CreateColor( "背景白", -9, 0, 0, 800, 600, "white" );
+	Opaque( "背景白", 0, 0, false );
+	Opaque( "背景白", 1000, 1000, true );
+	Delete( "背景黒" );
+	
+	wait 400;
+	
+	SoundStop( SE0 );
+	
+	wait 100;
+	
+	SoundStop( BGM0 );
+	SoundPlayEx( BGM0, "M/BGM_29.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 5000, 1000 );
+	
+	
+	
+//---------------------------------------------------
+//コンテ3-1
+//三人娘のお風呂シーン
+	
+	CreateBalloon( "透花セリフ◇洗濯物", 101, 430, 0, 250, 140, "Ellipse", 210, "洗濯物<BR>これでぜんぶ？" );
+	CreateBalloon( "沙友セリフ◇さゆ", 101, 230, 350, 230, 150, "Ellipse", 120, "さゆ...　まだ<BR>ぬいでない" );
+	CreateBalloon( "透花セリフ◇あ", 101, 510, 190, 250, 140, "Ellipse", invalid, "<TYPE interval=50>あ..　下着は後で<BR>洗うからいいよ" );
+	CreateBalloon( "沙友セリフ◇ぱんつ", 101, 190, 450, 220, 160, "Ellipse", invalid, "ぱんつ<BR>ぬいだ！" );
+	Request( "*セリフ*", "Erase" );
+	wait 1500;
+	
+	CreateWindow( "パン窓", 100, 100, 0, 440, 600, true );
+	CreateImage( "パン窓/透花と沙友", 100, 0, -100, "I02/2-10-6.bmp" );
+	Opaque( "パン窓", 0, 0, false );
+	
+	Opaque( "パン窓", 600, 1000, false );
+	Move( "パン窓/透花と沙友", 6500, @0, 0, false );
+	
+	wait 500;
+	
+	Request( "*洗濯物", "TapEnter" );
+	WaitEffect( "*洗濯物" );
+	
+	wait 500;
+	
+	Request( "*さゆ", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	Request( "*あ", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	Request( "*ぱんつ", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-2
+	
+	Opaque( "*セリフ*洗濯物", 300, 0, false );
+	wait 50;
+	Opaque( "*さゆ", 300, 0, false );
+	wait 50;
+	Opaque( "洗濯物", 300, 0, false );
+	wait 50;
+	Opaque( "*あ", 300, 0, false );
+	wait 50;
+	Opaque( "*ぱんつ", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "洗濯物" );
+	
+	wait 500;
+	
+	CreateWindow( "エマ窓", 100, 460, 320, 320, 200, true );
+	CreateImage( "エマ窓/Image", 100, 0, -40, "I02/2-10-7.bmp" );
+	CreateOutlineEx( "エマ窓枠", 100, 460, 320, 320, 200, "Shadow", gray, 16 );
+	Opaque( "エマ窓*", 0, 0, false );
+	Opaque( "エマ窓*", 500, 1000, false );
+	
+	CreateBalloon( "エマセリフ◇順番", 101, 450, 140, 250, 150, "Ellipse", 280, "順番いい？...<BR>先に入っちゃって" );
+	wait 200;
+	
+	Opaque( "エマ窓*", 500, 1000, false );
+	Move( "エマ窓/Image", 2000, @0, 0, false );
+	
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "透花セリフ◇うん", 101, 220, 210, 200, 150, "Ellipse", 70, "うん...<BR>ごめんねエマ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "エマセリフ◇ううん", 101, 300, 370, 200, 140, "Ellipse", invalid, "ううん...　じゃ.<BR>入るね～" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "エマセリフ◇一番風呂", 101, 360, 460, 240, 150, "Ellipse", invalid, "一番風呂<BR>好きなんだ～" );
+	WaitEffect( "*" );
+	
+	wait 300;	
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-3
+	
+	Opaque( "*順番", 300, 0, false );
+	wait 50;
+	Opaque( "*◇うん", 300, 0, false );
+	wait 50;
+	Opaque( "*ううん", 300, 0, false );
+	wait 50;
+	Opaque( "*一番風呂", 300, 0, false );
+	wait 50;
+	Opaque( "エマ窓*", 300, 0, true );
+	wait 50;
+	Opaque( "パン窓", 600, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "パン窓" );
+	Delete( "エマ窓*" );
+	
+	wait 300;
+	
+	//SE: お風呂の戸を開ける
+	SoundPlayEx( SE0, "K/風呂場の戸あける.wav", 900, -500, 1000, false );
+	
+	wait 1300;
+	
+	//SE: お風呂に入る
+	SoundPlayEx( SE1, "K/湯船に湯を入れる02.wav", 800, 0, 1000, true );
+	SoundVolume( SE1, 2000, 900 );
+	wait 800;
+	SoundPlayEx( SE0, "K/風呂飛び込み２.wav", 1000, -500, 1000, false );
+	wait 500;
+	SoundPlayEx( SE2, "K/風呂飛び込み２.wav", 1000, 500, 1000, false );
+	
+	wait 500;
+	
+	CreateWindow( "大窓", 100, 0, 0, 800, 600, false );
+	
+	CreateFrame( "大窓/入浴", 100, 140, 130, "I02/2-10-8.bmp" );
+	Opaque( "大窓/入浴", 0, 0, false );
+	Opaque( "大窓/入浴", 1000, 1000, false );
+	
+	CreateBalloon( "大窓/エマセリフ◇ふぁ", 101, 20, 85, 240, 130, "Pool", 300, "<TYPE style=Fade interval=100>ふぁ～" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "大窓/沙友セリフ◇さゆ", 101, 220, 0, 250, 160, "Ellipse", 290, "さゆはからだを<BR>あらいますか？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "大窓/透花セリフ◇うん", 101, 560, 20, 240, 160, "Ellipse", 220, "うん..<BR>いっしょに洗おう" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+	Opaque( "大窓/エマセリフ◇ふぁ", 300, 0, false );
+	wait 50;
+	Opaque( "大窓/沙友セリフ◇さゆ", 300, 0, false );
+	wait 50;
+	Opaque( "大窓/透花セリフ◇うん", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+	
+	CreateBalloon( "大窓/沙友セリフ◇せけーん", 101, 190, 400, 200, 150, "Ellipse", 55, "せけーん..<BR>あけてい？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "大窓/透花セリフ◇石鹸は", 101, 510, 300, 300, 150, "Ellipse", 120, "石鹸はまだあるから..<BR>新しいの開けちゃだめ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "大窓/透花セリフ◇開けたら", 101, 450, 400, 280, 165, "Ellipse", invalid, 
+		"開けたら<BR>あんまり持たないの<BR>なんだから<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-1
+	
+	Opaque( "大窓/沙友セリフ◇せけーん", 300, 0, false );
+	wait 50;
+	Opaque( "大窓/透花セリフ◇石鹸は", 300, 0, false );
+	wait 50;
+	Opaque( "大窓/透花セリフ◇開けたら", 300, 0, true );
+	Delete( "大窓/*セリフ*" );
+	
+	CreateFrame( "大窓/エマ", 100, 30, 80, "I02/2-10-9.bmp" );
+	Opaque( "大窓/エマ", 0, 0, false );
+	
+	CreateBalloon( "大窓/エマセリフ◇その", 101, 300, 40, 200, 150, "Ellipse", 190, "その石鹸...<BR>香が好き" );
+	wait 300;
+	
+	Opaque( "大窓/エマ", 500, 1000, false );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "大窓/沙友セリフ◇うん", 101, 190, 430, 250, 160, "Ellipse", 70, "うん！...<BR>よいにおいです" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "大窓/透花セリフ◇確かに", 101, 550, 270, 270, 150, "Ellipse", 125, "確かに..普通のは<BR>ちょっと強すぎるよね" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//---
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-2
+	
+	SoundVolume( SE1, 7000, 400 );
+	SoundVolume( BGM0, 7000, 400 );
+	
+	
+	CreateColor( "大窓/白", 200, 0, 0, 800, 600, white );
+	Opaque( "大窓/白", 0, 0, true );
+	
+	ZoomEx( "大窓", 2400, 100, 100, false, Dec2 );
+	MoveEx( "大窓", 2400, 360, 270, false, Dec2 );
+	Opaque( "大窓/白", 2300, 750, false );
+	
+	WaitAction( "*" );
+	Draw();
+	
+	Delete( "大窓/*セリフ*" );
+	CreateImage( "大窓/背景", 201, 0, 0, "B/living2.bmp" );
+	Opaque( "大窓/背景", 0, 0, true );
+	
+	wait 200;
+	
+	ZoomEx( "大窓", 2000, 1000, 1000, false, Acc2 );
+	MoveEx( "大窓", 2000, 0, 0, false, Acc2 );
+	wait 300;
+	Opaque( "大窓/背景", 2100, 1000, false );
+	
+	WaitAction( "*" );
+	Draw();
+	
+	SoundStop( BGM0 );
+	SoundStop( SE1 );
+	
+	wait 1000;
+	
+	Delete( "*" );
+	
+}
+

@@ -1,0 +1,515 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+class 消滅
+{
+	method Main
+	{
+	}
+
+	method Vanish
+	{
+		WaitAction( "セリフ" );
+		wait 4200;
+	//	Move("セリフ", 8000, @0, @100, false);
+		Opaque( "セリフ", 500, 0, true );
+		wait 100;
+	}
+}
+class 移動
+{
+	method Main
+	{
+
+	CreateFrame("画像◇背景⑤", 100, 300, 100, "I05/5-9-5.bmp");
+	Opaque("画像◇背景⑤", 0, 0, false);
+
+	CreateFrame("画像◇背景⑦", 100, 140, -260, "I05/5-9-7.bmp");
+	Opaque("画像◇背景⑦", 0, 0, false);
+
+	}
+
+	method Move
+	{
+		Opaque("画像◇背景*", 1500, 1000, false);
+		Move("画像◇背景⑤", 39000, -250, @0, false);
+		Move("画像◇背景⑦", 39000, @0, 350, true);
+		Opaque("画像◇背景*", 1500, 0, true);
+		Delete("セリフ");
+	}
+}
+
+page Main
+{
+	
+	//9.グラハムと品藤の会話。グラハムがなぜエクストラを必要とするのか
+	CreateColor("black", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 80 );
+
+	// 背景指定	
+	CreateImage("背景", -10, 0, 0, "B/head.bmp");
+	Opaque("背景", 0, 0, false);
+
+	CreateWindow("背景①窓", 99, 200, 80, 500, 220, true);
+	CreateOutlineEx("背景①窓枠", 99, 200, 80, 500, 220, "Fade", gray, 8);
+	CreateImage("背景①窓/背景", 100, 0, @-100, "I05/5-9-1.bmp");
+	Opaque("背景①窓*", 0, 0, false);
+
+
+
+	//追加
+	//BGM
+	SoundPlayEx( BGM0, "M/BGM_13.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 4000, 950 );
+
+
+	wait 1000;
+
+	//バベルの写真を見ながら。
+	
+	Opaque("背景①窓*", 500, 1000, true);
+	Move("背景①窓/背景", 3000, @0, @100, true);
+
+	Opaque("背景", 1000, 1000, true);
+
+
+	CreateBalloon("グラハムセリフ◇君は自由", 110, 90, 200, 277, 150, "PolyRect", invalid, 
+	"<TYPE interval=65>君は..自由意志と運命論の...<BR>どちらを信じるかね？");
+	WaitEffect("グラハムセリフ◇*");
+	wait 500;
+	
+	CreateBalloon("品藤セリフ◇観念論と", 110, 232, 400, 227, 130, "Ellipse", invalid, "<TYPE interval=60>観念論と,<BR>唯物論ですか");
+	WaitEffect("品藤セリフ◇*");
+	wait 300;
+
+	WaitKey();
+	//区切
+
+	CreateFrameEx("画像◇品藤②", 100, 100, 200, "I05/5-9-2.bmp", "Fade", gray, 6);
+	Opaque("画像◇品藤②", 0, 0, false);
+
+	wait 300;
+	Opaque("グラハムセリフ◇君は自由", 300, 0, false);
+	wait 100;
+	Opaque("品藤セリフ◇観念論と", 300, 0, false);
+	Opaque("背景①窓*", 800, 0, true);
+	Delete("*セ*");
+	Delete("背景①窓*");
+	wait 100;
+
+	
+	Opaque("画像◇品藤②", 500, 1000, true);
+
+	CreateBalloon("グラハムセリフ◇ふむ", 110, 26, 37, 345, 167, "PolyRect", invalid, 
+	"<TYPE interval=55>ふむ,　皆なぜか.<BR>そのことになると..<BR>考えを中途半端なところで<BR>やめたがる");
+	WaitEffect("グラハムセリフ◇*");
+	wait 400;
+
+	CreateBalloon("グラハムセリフ◇自分の人生", 110, 250, 420, 315, 150, "PolyRect", invalid, 
+	"<TYPE interval=65>自分の人生には<BR>関係ないなどと言ってな......<BR><TYPE interval=55>大アリだというのだ");
+	WaitEffect("グラハムセリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	CreateWindow("背景③窓", 99, 620, 0, 180, 500, true);
+	CreateOutlineEx("背景③窓枠", 99, 620, 0, 180, 500, "Fade", gray, 8);
+	CreateImage("背景③窓/背景", 100, 0, @-200, "I05/5-9-3.bmp");
+	Opaque("背景③窓*", 0, 0, false);
+
+	CreateWindow("背景④窓", 99, 0, 100, 220, 500, true);
+	CreateOutlineEx("背景④窓枠", 99, 0, 100, 220, 500, "Fade", gray, 8);
+	CreateImage("背景④窓/背景", 100, 0, 0, "I05/5-9-4.bmp");
+	Opaque("背景④窓*", 0, 0, false);
+
+	CreateWindow("背景⑥窓", 99, 0, 360, 400, 180, true);
+	CreateOutlineEx("背景⑥窓枠", 99, 0, 360, 400, 180, "Fade", gray, 8);
+	CreateImage("背景⑥窓/背景", 100, @-200, 0, "I05/5-9-6.bmp");
+	Opaque("背景⑥窓*", 0, 0, false);
+
+
+	wait 300;
+	Opaque("グラハムセリフ◇ふむ", 300, 0, false);
+	wait 100;
+	Opaque("グラハムセリフ◇自分の人生", 300, 0, true);
+	Delete("*セ*");
+	wait 500;
+	
+
+	
+	//区切
+	Opaque("背景", 1500, 0, true);
+	Opaque("背景③窓*", 500, 1000, false);
+	Move("背景③窓/背景", 18000, @0, @200, false);
+	wait 500;
+	Opaque("背景④窓*", 500, 1000, false);
+	Move("背景④窓/背景", 17000, @0, @-200, false);
+	wait 500;
+
+	CreateClass("消滅①", 101, 0, 0, "消滅");
+	CreateBalloon("消滅①/セリフ", 110, 265, 100, 375, 145, "AngleRect", invalid, 
+	"簡単に言えば観念論というのは<TYPE interval=70>･･･</TYPE>,<BR><TYPE interval=75>人間に\"魂\"があるという説だ");
+	Request( "消滅①/セリフ", "Enter" );
+	Request( "消滅①", "Vanish" );
+	wait 3500;
+
+	
+	CreateClass("消滅②", 101, 0, 0, "消滅");
+	CreateBalloon("消滅②/セリフ", 110, 7, 317, 370, 160, "AngleRect", invalid, 
+	"唯物論というのは逆に　..<BR>精神や魂などというものは<BR>人間の脳の電気信号に過ぎないから");
+	Request( "消滅②/セリフ", "Enter" );
+	Request( "消滅②", "Vanish" );
+	wait 4200;
+
+	CreateClass("消滅③", 101, 0, 0, "消滅");
+	CreateBalloon("消滅③/セリフ", 110, 225, 420, 338, 150, "AngleRect", invalid, 
+	"すべてはビッグバンの時に<BR>物理法則で決定された運命だ..<BR>という説だ");
+	Request( "消滅③/セリフ", "Enter" );
+	Request( "消滅③", "Vanish" );
+	wait 3800;
+
+	//区切
+
+	CreateClass("消滅④", 101, 0, 0, "消滅");
+	CreateBalloon("消滅④/セリフ", 110, 393, 123, 360, 150, "AngleRect", invalid, 
+	"だが観念論と唯物論　..というのは..<BR>イコール自由意志と.運命ではない");
+	Request( "消滅④/セリフ", "Enter" );
+	Request( "消滅④", "Vanish" );
+	wait 4200;
+	
+
+	Opaque("画像◇品藤②", 100, 0, true);
+	Delete("画像◇品藤②");
+	Delete("消滅①");
+	Delete("消滅②");
+	wait 200;
+
+
+
+	Opaque("背景③窓*", 1000, 0, false);
+	Opaque("背景④窓*", 1000, 0, false);
+
+	Opaque("背景⑥窓*", 1000, 1000, false);
+	Move("背景⑥窓/背景", 20000, @200, @0, false);
+
+	CreateClass("移動①", 99, 0, 0, "移動");
+	Request( "移動①", "Move" );
+	//区切
+	
+	CreateClass("消滅⑤", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑤/セリフ", 110, 170, 285, 347, 160, "AngleRect", invalid, 
+	"私の結論はこうだ,<BR>\"人間は自由意志によって..<BR>運命を作り出している\"");
+	Request( "消滅⑤/セリフ", "Enter" );
+	Request( "消滅⑤", "Vanish" );
+	wait 4500;
+		
+	//区切
+	Delete("消滅③");
+	Delete("消滅④");
+	
+	CreateClass("消滅⑥", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑥/セリフ", 110, 60, 80, 318, 152, "AngleRect", invalid, 
+	"結局　..自分で自分のことを<BR>すべて決めているのだ.....<BR>理由の無い結果は無い");
+	Request( "消滅⑥/セリフ", "Enter" );
+	Request( "消滅⑥", "Vanish" );
+	wait 4200;
+	
+	CreateClass("消滅⑦", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑦/セリフ", 110, 400, 203, 315, 146, "AngleRect", invalid, 
+	"だが　...その理由を<BR>..作り出しているのは....<BR>常に自分自身なのだ");
+	Request( "消滅⑦/セリフ", "Enter" );
+	Request( "消滅⑦", "Vanish" );
+	wait 3800;
+	
+	
+
+	Delete("背景③窓*");
+	Delete("背景④窓*");
+	Delete("消滅⑤");
+
+	CreateWindow("背景⑧窓", 99, 600, 0, 200, 600, true);
+	CreateOutlineEx("背景⑧窓枠", 99, 600, 0, 200, 600, "Fade", gray, 8);
+	CreateImage("背景⑧窓/背景", 100, 0, 0, "I05/5-9-8.bmp");
+	Opaque("背景⑧窓*", 0, 0, false);
+
+	//区切
+	Delete("消滅⑥");
+	
+	CreateClass("消滅⑧", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑧/セリフ", 110, 225, 285, 288, 140, "AngleRect", invalid, 
+	"人間は自分以外を<BR>コントロールできない");
+	Request( "消滅⑧/セリフ", "Enter" );
+	Request( "消滅⑧", "Vanish" );
+	wait 4000;
+	
+	Opaque("背景⑥窓*", 500, 0, false);
+	Opaque("背景⑧窓*", 500, 1000, false);
+	wait 500;
+	Move("背景⑧窓/背景", 32000, @0, @-200, false);
+
+	CreateClass("消滅⑨", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑨/セリフ", 110, 70, 70, 290, 140, "AngleRect", invalid, 
+	"ならば　..自分自身以外は<BR>環境とみなすべきだ");
+	Request( "消滅⑨/セリフ", "Enter" );
+	Request( "消滅⑨", "Vanish" );
+	wait 3500;
+	
+	Delete("消滅⑦");
+	Delete("消滅⑧");
+
+	CreateClass("消滅⑩", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑩/セリフ", 110, 150, 237, 340, 147, "AngleRect", invalid, 
+	"誰かに傷つけられたなどと..<BR>人を呪うのは");
+	Request( "消滅⑩/セリフ", "Enter" );
+	Request( "消滅⑩", "Vanish" );
+	wait 3000;
+	
+	CreateClass("消滅⑪", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑪/セリフ", 110, 327, 308, 312, 154, "AngleRect", invalid, 
+	"地に落ちている釘で.<BR>足を傷つけられたと言って...<BR>その釘を呪うようなものだ");
+	Request( "消滅⑪/セリフ", "Enter" );
+	Request( "消滅⑪", "Vanish" );
+	wait 4000;
+
+	Delete("消滅⑨");
+
+
+	CreateClass("消滅⑫", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑫/セリフ", 110, 55, 50, 317, 150, "AngleRect", invalid, 
+	"自分に対して..自分自身より他に<BR>責任者がいるなんて...変な話だよ");
+	Request( "消滅⑫/セリフ", "Enter" );
+	Request( "消滅⑫", "Vanish" );
+	wait 4000;
+	
+	
+	//区切
+	Delete("消滅⑩");
+	
+	CreateClass("消滅⑬", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑬/セリフ", 110, 210, 180, 320, 150, "AngleRect", invalid, 
+	"自分の中に原因がある......<BR>自分は悪くないと<BR>考えようとしても");
+	Request( "消滅⑬/セリフ", "Enter" );
+	Request( "消滅⑬", "Vanish" );
+	wait 4000;
+	
+	CreateClass("消滅⑭", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑭/セリフ", 110, 260, 400, 340, 140, "AngleRect", invalid, 
+	"最後の最後　..突き詰めれば<BR>理由はやはり自分に帰ってくる");
+	Request( "消滅⑭/セリフ", "Enter" );
+	Request( "消滅⑭", "Vanish" );
+	wait 3000;
+
+	Delete("背景⑥窓*");
+	Delete("消滅⑪");
+	Delete("消滅⑫");
+
+	CreateWindow("背景⑪窓", 99, 340, 0, 140, 600, true);
+	CreateOutlineEx("背景⑪窓枠", 99, 340, 0, 140, 600, "Fade", gray, 8);
+	CreateImage("背景⑪窓/背景", 100, 0,@-200, "I05/5-9-11.bmp");
+	Opaque("背景⑪窓*", 0, 0, false);
+
+	CreateFrame("画像◇品藤⑨", 100, 445, 90, "I05/5-9-9.bmp");
+	Opaque("画像◇品藤⑨", 0, 0, false);
+
+	CreateFrame("画像◇グラ⑩", 100, 140, 238, "I05/5-9-10.bmp");
+	Opaque("画像◇グラ⑩", 0, 0, false);
+
+
+	wait 1500;
+	Opaque("背景⑧窓*", 1000, 0, false);
+	Opaque("消滅⑭/セリフ", 500, 0, false);
+	Opaque("背景⑪窓*", 500, 1000, false);
+	Move("背景⑪窓/背景", 22000, @0, @200, false);
+	wait 1000;
+
+	Delete("消滅*");
+	//区切
+
+
+	CreateClass("消滅⑮", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑮/セリフ", 110, 486, 220, 290, 175, "Ellipse", invalid, 
+	"仏教で言う...<BR>因果応報というもの<BR>でしょうか？");
+	Request( "消滅⑮/セリフ", "Enter" );
+	wait 300;
+
+	Opaque("画像◇品藤⑨", 300, 1000, false);
+	Request( "消滅⑮", "Vanish" );
+	wait 4000;
+
+	CreateClass("消滅⑯", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑯/セリフ", 110, 200, 403, 377, 160, "PolyRect", 110, 
+	"別に仏教に限ったことではない.....<BR>どんな宗教でも似たようなことを<BR>言ってるものさ");
+	Request( "消滅⑯/セリフ", "Enter" );
+	wait 300;
+
+	Opaque("画像◇グラ⑩", 300, 1000, false);
+	Request( "消滅⑯", "Vanish" );
+	wait 4200;
+
+	CreateClass("消滅⑰", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑰/セリフ", 110, 25, 60, 375, 150, "PolyRect", invalid, 
+	"なぜなら　..そもそも神とは関係なく<BR>このシステムは成立しているからだ");
+	Request( "消滅⑰/セリフ", "Enter" );
+	Request( "消滅⑰", "Vanish" );
+	wait 4000;
+
+	CreateClass("消滅⑱", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑱/セリフ", 110, 270, 155, 288, 147, "PolyRect", invalid, 
+	"考えてみれば<BR>あまりにも当たり前の<BR>ことだからな");
+	Request( "消滅⑱/セリフ", "Enter" );
+	Request( "消滅⑱", "Vanish" );
+	wait 4000;
+	//区切
+
+	CreateClass("消滅⑲", 101, 0, 0, "消滅");
+	CreateBalloon("消滅⑲/セリフ", 110, 340, 360, 350, 160, "PolyRect", invalid, 
+	"そして　..この考えを突き詰めれば...<BR>おのずと先の結論に行き当たるのさ");
+	Request( "消滅⑲/セリフ", "Enter" );
+	Request( "消滅⑲", "Vanish" );
+	wait 4000;
+
+	WaitKey();
+	//区切
+
+	CreateFrame("画像◇品藤⑫", 100, 140, 240, "I05/5-9-12.bmp");
+	Opaque("画像◇品藤⑫", 0, 0, false);
+
+	wait 400;
+
+	Opaque("消滅⑲/セリフ", 300, 0, false);
+	Opaque("画像◇品藤⑨", 300, 0, false);
+	wait 100;
+	Opaque("画像◇グラ⑩", 300, 0, true);
+	Opaque("背景⑪窓*", 500, 0, true);
+
+
+	CreateBalloon("品藤セリフ◇人間は自分", 110, 267, 104, 350, 180, "Ellipse", invalid, 
+	"<TYPE interval=65>人間は自分の意志で　..<BR>自分の運命を作り出している...<BR>ですか");
+	Request("品藤セリフ◇人間は自分","Enter");
+	WaitEffect("品藤セリフ◇*");
+	wait 200;
+	
+	Opaque("画像◇品藤⑫", 500, 1000, true);
+
+	CreateBalloon("品藤セリフ◇だけど", 110, 392, 345, 325, 140, "FlickerRect", invalid, 
+	"<TYPE interval=67>だけどそれは　..<BR>人を信じないということに<BR>なってしまうのかもしれない");
+	WaitEffect("品藤セリフ◇*");
+	wait 100;
+	
+	CreateBalloon("品藤セリフ◇寂しい", 110, 225, 470, 320, 125, "FlickerRect", invalid, 
+	"<TYPE interval=70>寂しい考え方なのかもしれない");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+	
+	Delete("画像◇グラ⑩");
+	Delete("背景⑪窓*");
+	Delete("画像◇品藤⑨");
+
+
+	WaitKey();
+
+	CreateFrame("画像◇品藤②", 100, 120, 220, "I05/5-9-2.bmp");
+	Opaque("画像◇品藤②", 0, 0, false);
+
+	wait 300;
+	Opaque("品藤セリフ◇人間は自分", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇だけど", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇寂しい", 200, 0, true);
+	Opaque("画像◇品藤⑫", 300, 0, true);
+	Delete("消滅*");
+	Delete("*セ*");
+	wait 100;
+
+	Opaque("背景", 1000, 1000, true);
+	Opaque("画像◇品藤②", 1000, 1000, false);
+
+
+	CreateBalloon("グラハムセリフ◇だから私は", 110,220, 110, 330, 157, "PolyRect", 260, 
+	"<TYPE interval=77>だから私は<BR>..自分の運命に対して<BR>責任を取らなければいけない");
+	WaitEffect("グラハムセリフ◇*");
+	wait 100;
+
+	CreateBalloon("グラハムセリフ◇た", 110, 20, 385, 285, 140, "PolyRect", invalid, 
+	"<TYPE interval=65>たとえ<BR>..人の血が流れる事に<BR>なろうとも");
+	WaitEffect("グラハムセリフ◇*");
+	wait 800;
+
+	CreateBalloon("品藤セリフ◇その為の",110, 345, 465, 270, 125, "Ellipse", 65, "<TYPE interval=77>その為のエクストラ<BR>..ですか？");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+	
+
+	WaitKey();
+
+	CreateFrameEx("画像◇グラ⑬", 100, 300, 160, "I05/5-9-13.bmp", "Fade", gray, 6);
+	Opaque("画像◇グラ⑬", 0, 0, false);
+
+	CreateImage("画像◇グラ⑭", 100, 0, 220, "I05/5-9-14.bmp");
+	Opaque("画像◇グラ⑭", 0, 0, false);
+
+
+	wait 300;
+
+	Opaque("グラハムセリフ◇だから私は", 200, 0, false);
+	wait 50;
+	Opaque("グラハムセリフ◇た", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇その為の", 200, 0, true);
+	Opaque("画像◇品藤②", 300, 0, true);
+	Delete("*セ*");
+	wait 100;
+	
+	Opaque("背景", 1000, 0, true);
+	MoveEx("画像◇グラ⑬", 1200, @0, @30, false, "Dec2");
+	Opaque("画像◇グラ⑬", 500, 1000, false);
+
+	CreateBalloon("グラハムセリフ◇力が", 110, 180, 63, 270, 132, "PolyRect", invalid, "<TYPE interval=80>力が足りないのだよ..<BR>この手だけでは");
+	Request("グラハムセリフ◇力が","Enter");
+	WaitEffect("グラハムセリフ◇力が");
+	wait 400;
+	
+//	WaitKey();
+
+
+
+	wait 300;
+
+
+	Opaque("グラハムセリフ◇力が", 200, 0, true);
+	Opaque("画像◇グラ⑬", 800, 0, true);
+	Delete("*セ*");
+	Delete("画像◇グラ⑬");
+	wait 100;
+
+	Opaque("画像◇グラ⑭", 500, 1000, false);
+	wait 300;
+
+	CreateBalloon("グラハムセリフ◇……エゴ", 110, 385, 30, 378, 170, "Gas", invalid, "<TYPE interval=40>･･････</TYPE><TYPE interval=80>エゴだと罵られても<BR>仕方ないかもしれないが");
+	Request("グラハムセリフ◇……エゴ","Enter");
+	WaitEffect("グラハムセリフ◇*");
+	wait 800;
+
+
+	WaitKey();
+
+
+	wait 400;
+	Opaque("*セリフ*", 800, 0, true);
+
+
+	//変更（↓変数の変更、ゆっくり）
+	//追加
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque("画像◇グラ⑭", 0, 0, true);
+
+	//追加
+	wait 4000;
+
+	
+	Delete("*");
+}

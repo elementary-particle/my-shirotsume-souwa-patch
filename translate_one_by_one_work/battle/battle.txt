@@ -1,0 +1,13 @@
+page Main
+{
+
+           far_call "battle01.txt", Main;
+           far_call "battle02.txt", Main;
+           far_call "battle03.txt", Main;
+           far_call "battle04.txt", Main;
+
+
+}
+
+
+

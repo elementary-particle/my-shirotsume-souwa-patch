@@ -1,0 +1,247 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	SoundContinueEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true );
+
+	//7.スパッドがエレンに接触
+	CreateColor("black", -10, 0, 0, 800, 600, "black");
+	
+
+	CreateImage("画像◇背景①", 100, 0, -40, "I05/5-7-1.bmp");
+	Opaque("画像◇背景①", 0, 0, false);
+
+	CreateFrameEx("画像◇背景②", 100, 730, 0, "I05/5-7-2.bmp", "Fade", gray,4);
+	Opaque("画像◇背景②", 0, 0, false);
+
+	wait 1000;
+
+
+	//変更
+	//螺旋階段を登り下りてしている最中。
+	SoundPlayEx( SE0, "K/革靴歩き反響.wav", 1000, -1000, 900, false );
+	SoundPan( SE0, 6000, 400 );
+	wait 1000;
+
+
+	//誰かからの報告を受け取る少佐（スパッド）
+	
+ 	Move("画像◇背景①", 1000, @0, @40, false);
+	Opaque("画像◇背景①", 1000, 1000, false);
+	Opaque("画像◇背景②", 1000, 1000, true);
+
+	CreateBalloon("軍人セリフ◇少佐", 110, 230, 100, 240, 110, "Ellipse", invalid, "少佐，<BR>原来在里。");
+	WaitEffect("軍人セリフ◇*");
+
+	wait 500;
+
+
+	//変更（↓この辺一帯）
+	//螺旋階段を登り下りてしている最中。
+	SoundPlayEx( SE1, "K/革靴早足反響.wav", 1000, -1000, 1000, false );
+	SoundPan( SE1, 4000, 400 );
+	wait 1500;
+
+
+	CreateBalloon("少佐セリフ◇どうした", 110, 380, 253, 210, 120, "Rock", invalid, "怎了？");
+	WaitEffect("少佐セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+
+	//変更
+	//SoundVolume( SE0, 2000, 0 );
+	//SoundVolume( SE1, 2000, 0 );
+
+
+	CreateImage("画像◇背景③", 100, 0, 300, "I05/5-7-3.bmp");
+	Opaque("画像◇背景③", 0, 0, false);
+
+	wait 300;
+
+	Opaque("軍人セリフ◇少佐", 300, 0, false);
+	wait 100;
+	Opaque("少佐セリフ◇どうした", 300, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+	Opaque("画像◇背景③", 1000, 1000, true);
+
+
+	CreateBalloon("軍人セリフ◇キリタの", 110, 365, 100, 240, 125, "Ellipse", invalid, "<TYPE interval=67>桐田那<BR>来了");
+	WaitEffect("軍人セリフ◇*");
+	wait 400;
+
+	CreateBalloon("少佐セリフ◇テストの", 110, 220, 210, 245, 140, "Rock", invalid, "<TYPE interval=88>日期？");
+	WaitEffect("少佐セリフ◇*");
+	wait 400;
+
+	CreateBalloon("軍人セリフ◇実戦テストは", 110, 480, 205, 340, 167, "Ellipse", invalid, 
+	"<TYPE interval=62>据<BR>按我的日程安排<BR>是不可能的");
+	WaitEffect("軍人セリフ◇*");
+	
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("軍人セリフ◇キリタの", 300, 0, false);
+	wait 50;
+	Opaque("少佐セリフ◇テストの", 300, 0, false);
+	wait 50;
+	Opaque("軍人セリフ◇実戦テストは", 300, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+
+	CreateBalloon("少佐セリフ◇まあ", 110, 25, 180, 365, 182, "Rock", 280, 
+	"<TYPE interval=60>嘛……我就知道他会……<BR>判才<BR>……始");
+	WaitEffect("少佐セリフ◇*");
+
+	wait 500;
+	
+	CreateBalloon("軍人セリフ◇他ソースの", 110, 482, 362, 380, 178, "Ellipse", invalid, 
+	"<TYPE interval=58>从其他渠道的情来看<BR>次的更在古痕内部<BR>似乎也是意分");
+	WaitEffect("軍人セリフ◇*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("少佐セリフ◇まあ", 300, 0, false);
+	wait 50;
+	Opaque("軍人セリフ◇他ソースの", 300, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+	CreateBalloon("軍人セリフ◇もう実戦", 110, 460, 90, 320, 153, "Ellipse", invalid, 
+	"<TYPE interval=68>明明已是中<BR>到水平的兵器了");
+	WaitEffect("軍人セリフ◇*");
+	wait 200;
+
+	CreateBalloon("軍人セリフ◇その", 110, 290, 200, 320, 150, "Ellipse", invalid, 
+	"<TYPE interval=72>也有声音<BR>不要故弄玄虚其真力……");
+	WaitEffect("軍人セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("軍人セリフ◇もう実戦", 300, 0, false);
+	wait 50;
+	Opaque("軍人セリフ◇その", 300, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+
+
+
+
+	CreateBalloon("少佐セリフ◇反対意見", 110, 295, 70, 300, 147, "Rock", invalid, "<TYPE interval=65>提出反意的<BR>代表人物是？");
+	WaitEffect("少佐セリフ◇*");
+
+	wait 500;
+	
+	CreateBalloon("軍人セリフ◇古痕品川", 110, 470, 150, 288, 150, "Ellipse", invalid, 
+	"<TYPE interval=77>是古痕品川研究所的高……<BR>据如此");
+	WaitEffect("軍人セリフ◇*");
+
+	wait 600;
+
+	CreateBalloon("少佐セリフ◇高宮エレン", 110, 250, 235, 235, 115, "Rock", invalid, "<TYPE interval=77>高艾");
+	WaitEffect("少佐セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("軍人セリフ◇はい", 110, 575, 410, 163, 95, "Ellipse", invalid, "是的。");
+	WaitEffect("軍人セリフ◇*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("少佐セリフ◇反対意見", 300, 0, false);
+	wait 50;
+	Opaque("軍人セリフ◇古痕品川", 300, 0, false);
+	wait 50;
+	Opaque("少佐セリフ◇高宮エレン", 300, 0, false);
+	wait 50;
+	Opaque("軍人セリフ◇はい", 300, 0, true);
+	Delete("*セリフ*");
+
+
+
+
+	//しばらくの沈黙。そしてゆっくりと階段を下り始める少佐。
+	//部下もそれについていく。
+	//そして数階降りたところで停止。
+
+	wait 500;
+
+	CreateBalloon("少佐セリフ◇わかった", 110, 260, 105, 195, 115, "Rock", invalid, "知道了。");
+	WaitEffect("少佐セリフ◇*");
+	wait 400;
+
+	CreateBalloon("少佐セリフ◇高宮に", 110, 280, 190, 290, 145, "Rock", invalid, 
+	"去系高，<BR>可以的我想直接。");
+	WaitEffect("少佐セリフ◇*");
+	wait 400;
+
+	//区切
+
+	CreateBalloon("軍人セリフ◇はい", 110, 532, 362, 150, 100, "Ellipse", invalid, "是的。");
+	WaitEffect("軍人セリフ◇*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("少佐セリフ◇わかった", 300, 0, false);
+	wait 50;
+	Opaque("少佐セリフ◇高宮に", 300, 0, false);
+	wait 50;
+	Opaque("軍人セリフ◇はい", 300, 0, true);
+	Opaque("*スパッド*", 500, 0, false);
+	Opaque("画像◇*", 500, 0, true);
+	Delete("*セリフ*");
+	Delete("画像*");
+
+	//区切
+	
+	CreateBalloon("スパッドセリフ◇勿論秘密", 110, 350, 275, 250, 130, "PolyRect", invalid, "当然要秘密行……");
+	WaitEffect("スパッドセリフ◇*");
+	wait 400;
+
+
+	WaitKey();
+
+	wait 400;
+
+
+	//変更
+	SoundStop( SE0 );
+	SoundStop( SE1 );
+
+
+	Opaque("*セリフ*", 800, 0, true);
+	wait 1000;
+
+	
+	Delete("*");
+}

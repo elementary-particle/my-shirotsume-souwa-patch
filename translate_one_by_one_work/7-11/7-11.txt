@@ -1,0 +1,98 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// １１．血液検査の結果
+	CreateColor( "back", -15, 0, 0, 800, 600, #000000 );
+	SetBaseTextInterval( 65 );
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/passage.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 2000, "CurtainLeft", 1000, 0);
+
+
+	//変更
+	SoundPlayEx( BGM1, "M/BGM_24.ogg", 950, 0, 1000, true );
+
+
+	CreateFrameEx("画像◇水滝①", 100, 100, 40, "I07/7-11-1.bmp", "Fade", #886644,6);
+	Opaque("画像◇水滝①", 0, 0, false);
+
+	wait 2000;
+
+	CreateBalloon("水滝セリフ◇津名川", 101, 315, 155, 285, 145, "DropEllipse", 152, 
+	"津名川さん<BR>....血液検査の結果<BR>でましたよ");
+	Request("水滝セリフ◇津名川","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇水滝①", 300, 1000, false);
+	WaitAction("*セ*");
+
+	wait 400;
+	
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川②", 100, 430, -40, "I07/7-11-2.bmp", "Fade", "white",6);
+	Opaque("画像◇津名川②", 0, 0, false);
+
+	wait 300;
+
+	Opaque("水滝セリフ◇津名川", 200, 0, false);
+	wait 50;
+	Opaque("画像◇水滝①", 300, 0, true);
+	Delete("*セ*");
+	wait 50;
+
+
+	CreateBalloon("水滝セリフ◇うん", 101, 200, 72, 362, 150, "Ellipse",invalid, 
+	"前回に比べて<BR>...赤血球と白血球の数が<BR>だいぶ増えているみたいです");
+	wait 300;
+
+	Opaque("画像◇津名川②", 500, 1000, false);
+	WaitAction("*セ*");
+	
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇食事", 101, 15, 230, 300, 140, "PolyRect", invalid, "食事が変わったことが<BR>原因かな？");
+	WaitAction("*セ*");
+
+	CreateBalloon("水滝セリフ◇血液", 101, 120, 317, 380, 162, "Ellipse", invalid, 
+	"血液濃度が上がりすぎないように<BR>..多めに水分をとらせた方が..<BR>いいかもしれません");
+	WaitAction("*セ*");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇そうだな", 101, 253, 460, 195, 100, "PolyRect", invalid, "そうだな");
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+
+
+	//変更
+	SoundVolume( BGM1, 8000, 0 );
+
+
+	wait 400;
+
+	Opaque("水滝セリフ◇うん", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇食事", 300, 0, false);
+	wait 50;
+	Opaque("水滝セリフ◇血液", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇そうだな", 300, 0, true);
+	Opaque("画像◇*", 500, 0, true);
+	Delete("*セ*");
+	wait 500;
+
+
+	SoundVolume( BGM0, 2000, 400);
+	wait 2000;
+	SoundStop( BGM0 );
+	
+	Delete("*");
+}

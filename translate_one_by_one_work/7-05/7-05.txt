@@ -1,0 +1,278 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// ５．兎と何かを受け渡す品藤
+	CreateColor( "back", 0, 0, 0, 800, 600, #000000 );
+	SetBaseTextInterval( 75 );
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_31.ogg", 600, 0, 1000, true );
+	SoundVolume( BGM0, 6000, 950 );
+
+
+	CreateBalloon("兎セリフ◇よお", 101, 12, 300, 285, 137, "Rock", invalid,
+	 "よお　..部長,<BR>久しぶりじゃないか" );
+
+	CreateBalloon("兎セリフ◇噂は", 101, 100, 400, 330, 150, "Rock", invalid, 
+	"噂は聞いてるよ,.<BR>うまくやってるんだってな" );
+
+	CreateBalloon("品藤セリフ◇どうしたの", 101, 432, 370, 275, 137, "Ellipse", invalid, 
+	"<TYPE interval=45>･･････</TYPE>どうしたの　..<BR>配置換え？" );
+	Request("*セ*","Erase");
+
+	wait 1000;
+
+	CreateWindow("兎①窓", 100, 0, 60, 800, 240, true);
+	CreateOutlineEx("兎①窓枠", 100, 0, 60, 800, 240, "Fade", "white", 6);
+	CreateImage("兎①窓/兎", 100, 0, -20, "I07/7-5-1.bmp");
+	CreateImageEx("兎①窓/フレア", 100, -175, -20, "I07/7-5-1b.png", "Screen");
+	Opaque("兎①窓*", 0, 0, false);
+
+	wait 300;
+	
+	MoveEx("兎①窓/兎", 8000, @-120, @0, false, "Linear");
+	Opaque("兎①窓*", 1000, 1000, false);
+	wait 1000;
+
+	Request("兎セリフ◇よお","Enter");
+	WaitAction("*セ*");
+	wait 700;
+
+	Request("兎セリフ◇噂は","Enter");
+	WaitAction("*セ*");
+	wait 400;
+
+	Request("品藤セリフ◇どうしたの","Enter");
+	WaitAction("*セ*");
+	
+	wait 400;
+	
+	WaitKey();
+	
+	Opaque("兎セリフ◇よお", 300, 0, false);
+	wait 50;
+	Opaque("兎セリフ◇噂は", 300, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇どうしたの", 300, 0, true);
+	Delete("*セ*");
+	wait 50;
+
+	CreateBalloon("兎セリフ◇そんな", 101, 25, 260, 425, 175, "Rock", invalid, 
+	"そんなワケないだろ,<BR>他の仕事をやることだってあるのさ,<BR>気晴らしだがね" );
+	Request("兎セリフ◇そんな","Enter");
+	WaitAction("*セ*");
+
+	wait 300;
+
+	CreateBalloon("品藤セリフ◇どこも", 101, 440, 365, 245, 125, "Ellipse", invalid, "どこも<BR>..人手不足なのね" );
+	Request("品藤セリフ◇どこも","Enter");
+	WaitAction("*セ*");
+
+	wait 500;
+
+	CreateBalloon("兎セリフ◇オレが", 101, 210, 444, 315, 140, "Rock", invalid, "オレが“仕事”で来たと<BR>..思ったか？" );
+	Request("兎セリフ◇オレが","Enter");
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+	
+	wait 300;
+	
+	Opaque("兎セリフ◇そんな", 300, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇どこも", 300, 0, false);
+	wait 50;
+	Opaque("兎セリフ◇オレが", 300, 0, true);
+	Delete("*セ*");
+	wait 50;
+
+
+	CreateBalloon("兎セリフ◇安心", 101, 95, 315, 310, 145, "Rock", invalid, "安心しな　,そん時は<BR>疑う瞬間も与えんさ" );
+	Request("兎セリフ◇安心","Enter");
+	WaitAction("*セ*");
+
+	wait 800;
+	
+	CreateBalloon("品藤セリフ◇優しい", 101, 380, 430, 215, 115, "Ellipse", invalid, "優しいのね" );
+	Request("品藤セリフ◇優しい","Enter");
+	WaitAction("*セ*");
+
+	wait 400;
+	
+	WaitKey();
+	
+	CreateFrameEx("画像◇背景②", 101, 480, 200, "I07/7-5-2.bmp", "Fade", gray,8);
+	Opaque("画像◇背景②", 0, 0, false);
+
+	CreateWindow("兎③窓", 100, 0,160, 540, 320, true);
+	CreateOutlineEx("兎③窓枠", 100, 0, 160, 540, 320, "Fade", "white", 6);
+	CreateImage("兎③窓/兎", 100, -80, 0, "I07/7-5-3.bmp");
+	Opaque("兎③窓*", 0, 0, false);
+
+	wait 300;
+	
+
+	Opaque("兎セリフ◇安心", 300, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇優しい", 300, 0, true);
+	Delete("*セ*");
+	CreateBalloon("兎セリフ◇ああ", 101, 80, 43, 353, 157, "Rock", invalid, 
+	"ああ　,.そうだ<BR>..こっちからも<BR>渡すものがあるんだ" );
+
+
+	//変更
+	SoundPlayEx( SE0, "K/手紙渡す.wav", 950, 0, 800, false );
+
+
+	CreateBalloon("品藤セリフ◇これ", 101, 222, 327, 215, 115, "Ellipse", invalid, "<TYPE interval=45>･･････</TYPE>これ" );
+	Request("品藤セリフ◇これ","Enter");
+
+	CreateBalloon("兎セリフ◇人使い", 101, 18, 412, 270, 122, "Rock", invalid, "人使い荒いよなぁ" );
+
+	Request("*セリフ◇*","Erase");
+	wait 50;
+
+
+
+
+	wait 300;
+
+	MoveEx("画像◇背景②", 1000, @0, @30, false, "Dec2");
+	Opaque("画像◇背景②", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 1300;
+	Opaque("兎①窓*", 1000, 0, false);
+	Opaque("品藤セリフ◇これ", 500, 0, false);
+
+
+	Request("兎セリフ◇ああ","Enter");
+	wait 500;
+
+	MoveEx("兎③窓/兎", 6000, -30, @0, false, "Dec2");
+	Opaque("兎③窓*", 500, 1000, true);
+	WaitAction("*セ*");
+
+	Opaque("画像◇背景②", 1500, 0, false);
+	wait 500;
+
+
+	Request("兎セリフ◇人使い","Enter");
+	WaitAction("*セ*");
+	wait 700;
+
+	CreateBalloon("品藤セリフ◇まったく", 101, 400, 430, 267, 130, "Ellipse", invalid, 
+	"まったくね<TYPE interval=60>･･････</TYPE>,...<BR>それじゃ" );
+	Request("品藤セリフ◇まったく","Enter");
+	WaitAction("*セ*");
+
+
+	wait 400;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/品藤立ち上がる.wav", 1000, 0, 1000, false );
+
+
+	WaitKey();
+
+	CreateWindow("兎④窓", 100, 400,100, 300, 500, true);
+	CreateOutlineEx("兎④窓枠", 100, 400, 100, 300, 500, "Fade", "white", 6);
+	CreateImage("兎④窓/兎", 100, 0, -80, "I07/7-5-4.bmp");
+	Opaque("兎④窓*", 0, 0, false);
+
+	wait 400;
+
+	Opaque("兎セリフ◇ああ", 300, 0, false);
+	wait 50;
+	Opaque("兎セリフ◇人使い", 300, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇まったく", 300, 0, true);
+	Opaque("兎③窓*", 500, 0, false);
+	Delete("*セ*");
+	Delete("兎①窓*");
+
+
+	CreateBalloon("兎セリフ◇オイオイ", 101, 75, 137, 325, 157, "Rock", invalid, 
+	"オイオイ,<BR>せっかく久しぶりに<BR>..会ったんだ" );
+	CreateBalloon("兎セリフ◇食事", 101, 5, 280, 256, 125, "Rock", invalid, 
+	"食事でも..しようぜ" );
+
+	CreateBalloon("品藤セリフ◇急いで", 101, 200, 395, 243, 125, "Ellipse", invalid, "急いでるの<BR>..また今度ね" );
+	Request("*セリフ*","Erase");
+	wait 250;
+
+
+	Request("兎セリフ◇オイオイ","Enter");
+	wait 300;
+
+	MoveEx("兎④窓/兎", 4000, @0,-55, false, "Dec2");
+	Opaque("兎④窓*", 1500, 1000, false);
+	WaitAction("*セ*");
+	
+	wait 500;
+	
+
+	Request("兎セリフ◇食事","Enter");
+	WaitAction("*セ*");
+	wait 600;
+
+
+	//変更
+	SoundPlayEx( SE1, "K/品藤立ち去る.wav", 1000, 0, 1000, false );
+	SoundPan( SE1, 2000, 1000 );
+
+
+	Request("品藤セリフ◇急いで","Enter");
+	WaitAction("*セ*");
+	
+	wait 400;
+	
+	WaitKey();
+
+	CreateWindow("兎①窓", 100, 0, 60, 800, 240, true);
+	CreateOutlineEx("兎①窓枠", 100, 0, 60, 800, 240, "Fade", "white", 6);
+	CreateImage("兎①窓/兎", 100, 0, -20, "I07/7-5-1d.bmp");
+	Opaque("兎①窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("兎セリフ◇オイオイ", 300, 0, false);
+	wait 50;
+	Opaque("兎セリフ◇食事", 300, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇急いで", 300, 0, true);
+	Opaque("兎④窓*", 500, 0, false);
+	Delete("*セ*");
+	wait 250;
+
+
+
+	CreateBalloon("兎セリフ◇沈黙", 101, 150, 345, 240, 105, "Rock", invalid, "<TYPE interval=60>･･････" );
+	Request("兎セリフ◇沈黙","Enter");
+	wait 300;
+
+	Opaque("兎①窓*", 1500, 1000, true);
+	WaitAction("*セ*");
+	
+	wait 800;
+	
+	WaitKey();
+	
+
+	wait 300;
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("*窓*", 1000, 0, true);
+
+	SoundVolume( BGM0, 2000, 400);
+	wait 1000;
+
+	SoundStop( BGM0 );
+
+	Delete( "*" );
+}

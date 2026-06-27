@@ -1,0 +1,1069 @@
+#base_path "../"
+
+
+//----------------------------------------------------------------------------------------------------------------------------------------
+class battle0000
+{
+method Main
+{
+
+//	CreateImage("画像◇41", 99, 0, 0, "I05/5-19-42.bmp");
+	CreateImage("画像◇41a", 100, 250, 0, "I05/5-19-42A.png");
+	CreateImage("画像◇41b", 100, 250, 0, "I05/5-19-42B.png");
+	CreateImage("画像◇41c", 100, 250, 0, "I05/5-19-42C.png");
+	CreateImage("画像◇41d", 100, 250, 0, "I05/5-19-42D.png");
+	CreateColorEx("画像◇41白", 100, 0,0,800, 600, "white", "Add");
+	CreateColorEx("画像◇41黒", 100, 0,0,800, 600, "white", "Sub");
+	Opaque("画像◇41*", 0, 0, false);
+
+
+}
+
+method battle
+{
+//	Opaque("画像◇41", 500, 1000, true);
+
+	//変更
+	SoundPlayEx( SE4, "K/受け止め音１.wav", 950,  500, 1000, true );
+	SoundPlayEx( SE5, "K/受け止め音３.wav", 950, -500, 1000, true );
+
+while(1)
+
+
+{
+
+//	Opaque("画像◇41", 20, 1000, true);
+//	wait 20;
+	Opaque("画像◇41a", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41a", 20, 0, true);
+	Opaque("画像◇41白", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41白", 20, 0, true);
+	Opaque("画像◇41b", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41b", 20, 0, true);
+	Opaque("画像◇41c", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41c", 20, 0, true);
+	Opaque("画像◇41白", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41白", 20, 0, true);
+	Opaque("画像◇41黒", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41黒", 20, 0, true);
+	wait 20;
+	Opaque("画像◇41d", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41d", 20, 0, true);
+	Opaque("画像◇41白", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41白", 20, 0, true);
+	wait 20;
+	Opaque("画像◇41b", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41b", 20, 0, true);
+	Opaque("画像◇41白",20, 1000, true);
+	wait 20;
+	Opaque("画像◇41白", 20, 0, true);
+	Opaque("画像◇41c", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41c", 20, 0, true);
+	Opaque("画像◇41d", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41d", 20, 0, true);
+	Opaque("画像◇41白", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41白", 20, 0, true);
+	Opaque("画像◇41黒", 20, 1000, true);
+	wait 20;	
+	Opaque("画像◇41黒", 20,0, true);
+	wait 20;
+	Opaque("画像◇41a", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41a", 20, 0, true);
+	Opaque("画像◇41白", 20, 1000, true);
+	wait 20;
+	Opaque("画像◇41白", 20, 0, true);
+
+
+
+
+}
+}
+}
+
+
+//----------------------------------------------------------------------------------------------------------------------------------------
+class battle0002
+{
+method Main
+{
+
+	CreateImage("画像◇52a", 99, 120, 100, "I05/5-19-52a.bmp");
+	CreateImage("画像◇52b", 100,  120, 100, "I05/5-19-52b.bmp");
+	CreateImage("画像◇52c", 100,  120, 100, "I05/5-19-52c.bmp");
+	Opaque("画像◇52*", 0, 0, false);
+
+
+}
+
+method battle
+{
+	Opaque("画像◇52a", 300, 1000, false);
+
+	//変更
+	SoundPlayEx( SE4, "K/瞬間移動LP.wav", 1000, 0, 1000, true );
+	SoundPlayEx( SE5, "K/受け止め音１.wav", 1000, 0, 1000, true );
+
+while(1)
+
+
+{
+
+	Opaque("画像◇52a", 30, 1000, true);
+	wait 30;
+	Opaque("画像◇52a", 30, 0, true);
+	Opaque("画像◇52b", 30, 1000, true);
+	wait 30;
+	Opaque("画像◇52b", 30, 0, true);
+	Opaque("画像◇52c", 30, 1000, true);
+	wait 30;
+	Opaque("画像◇52c", 30, 0, true);
+
+
+}
+}
+}
+
+
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	
+	//19-02..知佳知登と荒山の戦闘その２。
+	CreateColor("black", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval(60);
+
+	wait 500;
+
+	CreateWindow("①窓", 99, 0, 100, 800, 260, true);
+//	CreateOutlineEx("①窓枠", 99, 0, 100, 800, 400, "Fade", "white", 8);
+	CreateImage("①窓/荒山", 100, 0, -100, "I05/5-19-36-a.bmp");
+//	CreateImage("①窓/荒山b", 100, 0, -100, "I05/5-19-36-b.png");
+	Opaque("①窓*", 0, 0, false);
+
+	CreateWindow("②窓", 99, 180, 100, 460, 340, true);
+	CreateNode("②窓/中心", 0, center, middle);
+	CreateImage("②窓/中心/背景", 100, -420, -250, "I05/5-19-37.bmp");
+//	CreateImageEx("②窓/集中線", 100, 0, 0, "I05/5-19-37b.bmp", "Multiply");
+	Zoom("②窓/中心", 0, 200, false);
+	Opaque("②窓*", 0, 0, false);
+
+
+	//変更
+	SoundPlayEx( SE0, "K/気合LP.wav", 600, 0, 1000, true );
+	SoundVolume( SE0, 6000, 1000 );
+
+
+	CreateBalloon("荒山セリフ◇フ", 110, 30, 53, 340, 160, "Rock", invalid, 
+	"フン....<BR>負けると知っていながら<BR>..なお　..勝負を挑むか");
+
+	CreateBalloon("荒山セリフ◇正義は", 110, 130, 290, 300, 160, "Rock", invalid, "正義は勝ってこその<BR>..正義だと教えてやる");
+	Request("荒山セリフ◇フ","TapEnter");
+
+	Request("*セ*","Erase");
+
+	wait 500;
+
+	MoveEx("①窓/荒山", 6000, @0, @60, false, "Dec2");
+	Opaque("①窓*", 1000, 1000, false);
+
+	Request("荒山セリフ◇フ","TapEnter");
+	WaitEffect("荒山セリフ◇*");
+	wait 500;
+	
+
+	Request("荒山セリフ◇正義*","TapEnter");
+	WaitEffect("荒山セリフ◇正義は");
+	wait 400;
+
+	WaitKey();
+
+
+
+
+
+	CreateImage("画像◇38", 100, -300, 563, "I05/5-19-38.png");
+	Opaque("画像◇38", 0, 0, false);
+
+	CreateImage("画像◇39", 100, 700, -115, "I05/5-19-39.png");
+	Opaque("画像◇39", 0, 0, false);
+
+	CreateImage("画像◇40", 100, -470, -183, "I05/5-19-40.png");
+	Opaque("画像◇40", 0, 0, false);
+
+
+	wait 300;
+
+	Delete("①窓*");
+	Delete("*セ*");
+
+
+	//変更
+	SoundPlayEx( BGM1, "M/BGM_14.ogg", 950, 0, 1000, true );
+	SoundStop( BGM0 );
+	//変更
+	SoundPlayEx( SE0, "K/蹴り上げrev.wav", 1000, 0, 1000, false );
+	SoundPlayEx( SE1, "K/サーッ（フラッシュバック）.wav", 1000, 0, 1000, false );
+
+
+	Opaque("②窓*", 0, 1000, false);
+	Zoom("②窓/中心", 500, 800, false);
+	ShakeMove("②窓*", 500, @0, @0, 20, 10, 15, 8, false);
+	ShakeMove("②窓/背景", 500, @0, @0, 20, 10, 15, 8, true);
+	Opaque("画像◇*", 0, 1000, false);
+
+	MoveEx("画像◇38", 100, 0, 350, false, "Acc4");
+	MoveEx("画像◇39", 100, 450, 0, false, "Acc4");
+	MoveEx("画像◇40", 100, -160, -60, true, "Acc4");
+
+	wait 300;
+
+
+	WaitKey();
+
+
+/*
+	//すいません。この辺保留で。
+
+	CreateImage("画像◇41", 100, 0, 0, "I05/5-19-41.png");
+	CreateImageEx("画像◇41/a", 100, 550, -115, "I05/5-19-41a.png", "Multiply");
+	Opaque("画像◇41", 0, 0, false);
+
+	CreateImage("画像◇41a", 100, 0, 0, "I05/5-19-41b.png");
+	CreateImageEx("画像◇41b", 100, 0, 0, "I05/5-19-41b.png","Add");
+	Opaque("画像◇41*", 0, 0, false);
+
+	CreateColorEx("白", 505, 0,0,800, 600, "white", "Add");
+	Opaque("白", 0, 0, false);
+
+	wait 300;
+
+	Delete("②窓*");
+	Delete("画像◇38");
+	Delete("画像◇39");
+	Delete("画像◇40");
+
+	Opaque("画像◇41", 100, 1000, false);
+	MoveEx("画像◇41/a", 50, 240, 0, true, "Acc2");
+
+	Opaque("画像◇41a", 200, 800, true);
+	Opaque("画像◇41b", 300, 800, true);
+	Opaque("画像◇41b", 300, 0, false);
+	wait 100;
+ 	Opaque("白", 100, 1000, true);
+
+
+	wait 200;
+
+	WaitKey();
+
+*/
+
+
+	CreateImage("画像◇41", 50, 0, 0, "I05/5-19-42.bmp");
+ 	Opaque("画像◇41", 0, 0, false);
+
+	CreateClass("荒山", 100, 0, 0, "battle0000");
+
+	wait 300;
+
+	DrawEffect("画像◇38", 400, "ShakeHLine", 1000, 0);
+	DrawEffect("画像◇39", 400, "ShakeHLine", 1000, 0);
+	DrawEffect("画像◇40", 400, "ShakeHLine", 1000, 0);
+	Opaque("画像◇*", 300, 0, false);
+	wait 200;
+	Opaque("②窓*", 200, 0, true);
+
+	//横
+	CreateColor("b0", 125, 0,0,400, 600, "black");
+	CreateColor("b1", 125, 400,0, 400, 600, "black");
+
+	//縦
+	CreateColor("b3", 200, 0,-100,800, 100, "black");
+	CreateColor("b4", 200, 0,600,800, 300, "black");
+
+	Delete("②窓*");
+	Delete("画像◇38");
+	Delete("画像◇39");
+	Delete("画像◇40");
+
+	wait 100;
+ 	Opaque("画像◇41", 0, 1000, false);
+	DrawEffect("画像◇41", 400, "ShakeHLine", 1000, 0);
+	Request("荒山","battle");
+
+	MoveEx("b0", 150, @-160, @0, false, "Dec4");
+	MoveEx("b1", 150, @150, @0, false, "Dec4");
+
+	wait 800;
+//	WaitKey();
+
+
+	CreateColor("white", 115, 0,100,800, 200,"white");
+	Opaque("white", 0, 0, false);
+
+	CreateNode("中心", 115, 400, 200);
+	CreateImage("中心/40", 115, center, middle, "I05/5-19-43.bmp");
+	Opaque("中心", 0, 0, false);
+	Zoom("中心", 0, 0, true);
+
+	wait 500;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/気合LP.wav", 600, 0, 1000, true );
+	SoundVolume( SE0, 2000, 1000 );
+
+
+	MoveEx("b3", 500, @0, @100, false, "Dec2");
+	MoveEx("b4", 500, @0, @-300, true, "Dec2");
+ 	Opaque("荒山", 200, 0, false);
+
+	MoveEx("b0", 300, -450, @0, false, "Acc3");
+	MoveEx("b1", 300, 800, @0, true, "Acc3");
+
+	Opaque("white", 1000, 1000, true);
+	wait 500;
+	Opaque("中心", 300, 1000, false);
+	ShakeMove("中心", 400, @0, @0, 15,15, -15, -15, false);
+	Zoom("中心", 200, 1000, true);
+
+	wait 300;
+
+
+	WaitKey();
+
+
+	//変更
+	SoundVolume( SE4, 2000, 0 );
+	SoundVolume( SE5, 2000, 0 );
+
+
+	CreateColor("白", -5, 0,0,800, 600,"white");
+	CreateColorEx("wo", 115, 0,0,800, 600,"white", "Add");
+	Opaque("wo", 0, 0, true);
+
+
+	//変更
+	SoundVolume( SE0, 2000, 0 );
+
+
+	CreateWindow("44窓", 99, 300, 0, 420, 600, true);
+//	CreateOutlineEx("①窓枠", 99, 0, 100, 800, 400, "Fade", "white", 8);
+	CreateImage("44窓/透花", 100, 0, 0, "I05/5-19-44.bmp");
+	Opaque("44窓*", 0, 0, false);
+
+
+	CreateWindow("45窓", 99, 0, 360, 460, 160, true);
+	CreateOutlineEx("45窓枠", 99, 0, 360, 460, 160, "Fade", #000000, 4);
+	CreateImage("45窓/荒山", 100, 0, 0, "I05/5-19-45.bmp");
+	CreateImage("45窓/荒山a", 100, -60, 0, "I05/5-19-45a.bmp");
+	Opaque("45窓*", 0, 0, false);
+
+
+	CreateBalloon("荒山セリフ◇避ける", 110, 132, 272, 235, 120, "Rock",250, "<FONT size=18>避ける！？</FONT>");
+	Request("荒山セリフ◇避ける","Erase");
+
+	wait 300;
+
+	Opaque("wo", 200, 1000, true);
+	Delete("中心");
+	Delete("荒山");
+	Delete("画像◇41");
+	Delete("b*");
+	Delete("white");
+
+
+	//変更
+	SoundPlayEx( SE1, "K/パンチかすり.wav", 1000, 0, 1000, false );
+
+
+	Opaque("wo", 200, 0, false);
+	Opaque("44窓*", 300, 1000, false);
+	MoveEx("44窓/透花", 800, @0, @-200, false, "Dec4");
+	wait 500;
+
+
+	Request("荒山セリフ◇避ける","BoundEnter");
+	wait 300;
+
+	MoveEx("45窓/荒山", 800, @-60, @0, false, "Dec4");
+	Opaque("45窓*", 300, 1000, false);
+	Opaque("45窓/荒山a", 0, 0, false);
+	WaitEffect("荒山セリフ◇避ける");
+	wait 200;
+
+	Opaque("45窓/荒山a", 300, 1000, false);
+        wait 300;
+	
+	Delete("45窓/荒山");
+	WaitKey();
+
+
+	CreateWindow("46窓", 99, 100, 80, 700, 455, true);
+	CreateImage("46窓/荒山", 100, 0, 0, "I05/5-19-46.bmp");
+	CreateImage("46窓/荒山b", 100, 0, 0, "I05/5-19-46b.bmp");
+	CreateImage("46窓/荒山d", 100, 0, 0, "I05/5-19-46d.bmp");
+	CreateImage("46窓/荒山c", 100, 0, 0, "I05/5-19-46c.bmp");
+	Opaque("46窓*", 0, 0, false);
+
+
+	CreateColorEx("WO", 500, 0,0,800, 600, "white", "Add");
+	Opaque("WO", 0, 0, false);
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/瞬間移動３.wav", 1000, -1000, 1000, false );
+
+
+	Delete("*セ*");
+	MoveEx("45窓*", 200, @-800, @0, false, "Dec2");
+	Opaque("44窓*", 100, 0, false);
+	Opaque("45窓*", 100, 0, true);
+	Opaque("白", 500, 0, true);
+	Delete("白");
+	Delete("44窓*");
+	Delete("45窓*");
+	wait 100;
+
+
+	//変更
+	//SoundPlayEx( SE1, "K/サンドバッグミックス２.wav", 1000, 0, 1000, false );
+	SoundPlayEx( SE1, "K/鉄板殴りori.wav", 1000, 0, 1000, false );
+
+
+	// ３回ほどフラッシュ
+	Opaque("WO", 50, 1000, true);
+	wait 10;
+	Opaque("WO", 50, 0, true);
+
+	Opaque("WO", 50, 1000, true);
+	wait 10;
+	Opaque("WO", 50, 0, true);
+
+	Opaque("WO", 50, 1000, true);
+	wait 10;
+	Opaque("WO", 50, 0, true);
+
+	Opaque("46窓*", 500, 1000, false);
+	Opaque("46窓/荒山b", 0, 0, false);
+	Opaque("46窓/荒山c", 0, 0, false);
+	Opaque("46窓/荒山d", 0, 0, false);
+	wait 800;
+
+	// ３人着地
+	Opaque("46窓/荒山b", 200, 1000, true);
+	Opaque("46窓/荒山d", 100, 1000, true);
+	Opaque("46窓/荒山c", 300, 1000, true);
+	Delete("46窓/荒山b");
+	Delete("46窓/荒山d");
+	Delete("46窓/荒山");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateWindow("47窓", 99, 0, 40, 500, 260, true);
+	CreateOutlineEx("47窓枠", 99, 0, 40, 500, 260,"Fade", #000000, 4);
+	CreateImage("47窓/３人", 100, -100, 0, "I05/5-19-47.bmp");
+	Opaque("47窓*", 0, 0, false);
+
+	CreateWindow("48窓", 99, 300, 360, 500, 220, true);
+	CreateOutlineEx("48窓枠", 99, 300, 360, 500, 220, "Fade", #000000, 4);
+	CreateImage("48窓/荒山", 100, 0, 0, "I05/5-19-48.bmp");
+	Opaque("48窓*", 0, 0, false);
+
+	//先読み
+
+	CreateBalloon("セリフ◇は", 110,450, 155, 195, 95, "RippleEllipse", 180, "<FONT size=15>はぁ　はぁ");
+	CreateBalloon("セリフ◇この", 110, 185, 267, 260, 120, "Clay", 120, "<FONT size=15>このひと<BR>...･･････強い･･････</FONT>");
+	CreateBalloon("セリフ◇！", 110, 15, 335, 230, 90, "Ice", invalid, "･･････</FONT>");
+	Request("セ*","Erase");
+
+
+	wait 300;
+
+	MoveEx("47窓/３人", 1600, @80, @0, false, "Dec2");
+	Opaque("47窓*", 500, 1000, true);
+
+	wait 500;
+
+	Request("セリフ◇は","Enter");
+	WaitEffect("セリフ◇*");
+	wait 200;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/荒山じゃりっ.wav", 950, 0, 1000, false );
+
+
+	MoveEx("48窓/荒山", 4000, @-100, @0, false, "Dec2");
+	Opaque("48窓*", 500, 1000, false);
+
+	Request("セリフ◇この","Enter");
+	WaitEffect("セリフ◇*");
+	wait 200;
+
+	Request("セリフ◇！","Enter");
+	WaitEffect("セリフ◇*");
+	wait 200;
+
+	WaitKey();
+
+	CreateNode("中心", 115, 390, 120);
+	CreateImage("中心/49", 115, center, middle, "I05/5-19-49.png");
+	Opaque("中心", 0, 0, false);
+	Zoom("中心", 0, 400, true);
+
+	CreateImage("画像◇50", 115, -57, 273, "I05/5-19-50.png");
+	Opaque("画像◇50", 0, 0, false);
+
+	CreateImage("画像◇51", 115, 567, 505, "I05/5-19-51.bmp");
+	Opaque("画像◇51", 0, 0, false);
+
+
+	wait 200;
+
+	Delete("*セ*");
+	Delete("48窓*");
+	Delete("47窓*");
+	Delete("46窓*");
+	wait 100;
+
+
+	//変更
+	SoundPlayEx( SE1, "K/蹴り上げrev.wav", 1000, 0, 1000, false );
+
+
+	CreateBalloon("セリフ◇う", 130, 2, 105, 375, 170, "FatStar", invalid, "<FONT size=22 face=\"MS ゴシック\><TYPE interval=20>うにゃにゃ<BR>にゃー！</FONT>");
+	Request("セリフ◇う","ShockEnter");
+	wait 200;
+
+	Zoom("中心", 100, 980, false);
+	MoveEx("中心", 300, @0, @50, false, "Dec4");
+	Opaque("中心", 100, 1000, true);
+	WaitEffect("セリフ◇*");
+
+	CreateBalloon("セリフ◇エ", 130, 438, 340, 242, 130, "Ice", invalid, "<FONT size=18 face=\"MS ゴシック\><TYPE interval=0>エマ！</FONT>");
+	Request("セリフ◇エ","BoundEnter");
+	wait 300;
+
+	MoveEx("画像◇51", 200, @0, 105, false, "Dec4");
+	Opaque("画像◇51", 300, 1000, false);
+	WaitEffect("セリフ◇*");
+	wait 100;
+
+	CreateBalloon("セリフ◇だ", 130, 245, 475, 285, 115, "Ice", invalid, "<FONT size=18><TYPE interval=30>だめ！<BR>..<FONT size=16>バラバラじゃ･･･</FONT>");
+	Request("セリフ◇だ","BoundEnter");
+	wait 300;
+
+	MoveEx("画像◇50", 300, -7, @0, false, "Dec4");
+	Opaque("画像◇50", 300, 1000, false);
+	WaitEffect("セリフ◇*");
+
+	wait 300;
+
+
+	WaitKey();
+
+	wait 200;
+
+	Delete("セ*");
+	Opaque("画像◇*", 300, 0, false);
+	DrawEffect("画像◇*", 300, "ShakeHLine", 1000, 0);
+	DrawEffect("中心*", 300, "ShakeHLine", 1000, 0);
+	MoveEx("中心", 300, @0, @-500, false, "Dec4");
+	MoveEx("画像◇50", 300, @-500, @0, false, "Dec4");
+	MoveEx("画像◇51", 300, @500, @0, true, "Dec4");
+	Delete("画像◇*");
+	Delete("中心");
+
+	CreateImage("画像◇52", 115, 0, 100, "I05/5-19-52.bmp");
+ 	Opaque("画像◇52", 0, 0, false);
+
+	CreateColor("白", 115, 0,100,800, 350,"white");
+ 	Opaque("白", 0, 0, false);
+
+	CreateColor("黒", 150, 800,400,350, 160,"black");
+ 	Opaque("黒", 0, 0, false);
+
+	CreateFrameEx("画像◇53", 150, 400, 350, "I05/5-19-53.bmp", "Fade", #000000, 4);
+ 	Opaque("画像◇53", 0, 0, false);
+
+
+	CreateClass("荒山02", 120, 0, 0, "battle0002");
+
+	wait 100;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/瞬間移動.wav", 1000, -1000, 1000, false );
+
+
+ 	MoveEx("画像◇52", 400, @-600, @0, false, "Dec4");
+	Opaque("画像◇52", 200, 1000, true);
+	wait 400;
+
+ 	Opaque("白", 200, 1000, true);
+	Delete("画像◇52");
+
+	Request("荒山02","battle");
+	wait 1000;
+
+  	MoveEx("黒", 200, 400, @0, false, "Dec2");
+	Opaque("黒", 200, 1000, true);
+	Opaque("画像◇53", 300, 1000, false);
+
+	wait 300;
+
+	WaitKey();
+
+
+	wait 300;
+
+	Opaque("WO", 200, 1000, true);
+	Delete("黒");
+	Delete("白");
+	Delete("画像◇*");
+	Delete("荒山02");
+
+
+	//変更
+	SoundVolume( SE4, 2000, 0 );
+	SoundVolume( SE5, 2000, 0 );
+
+
+	CreateWindow("54窓", 99, 0, 0, 800, 600, true);
+	CreateImage("54窓/背景", 100, -100, -60, "I05/5-19-54a.bmp");
+	CreateImage("54窓/地面", 100, 335, 455, "I05/5-19-54d.png");
+	CreateImage("54窓/荒山", 100, 332, 317, "I05/5-19-54b.png");
+	CreateImage("54窓/エマ", 100, 170, 200, "I05/5-19-54c.png");
+	Opaque("54窓*", 0, 0, false);
+
+	CreateWindow("55窓", 99, 0, 30, 400, 180, true);
+	CreateOutlineEx("55窓枠", 99, 0, 30, 400, 180, "Fade", #000000, 4);
+	CreateImage("55窓/エマ", 100, 0, 0, "I05/5-19-55.bmp");
+	Opaque("55窓*", 0, 0, false);
+
+	CreateFrameEx("画像◇56", 550, 130, 400, "I05/5-19-56.bmp", "Fade", #000000, 4);
+ 	Opaque("画像◇56", 0, 0, false);
+
+	CreateFrameEx("画像◇57", 550, 540, 130, "I05/5-19-57.bmp", "Fade", #000000, 4);
+ 	Opaque("画像◇57", 0, 0, false);
+
+
+	wait 100;
+
+
+	//変更
+	SoundPlayEx( SE2, "K/叩きのめすecho.wav", 1000, 0, 1000, false );
+
+
+	Opaque("WO", 1000, 0, false);
+	Opaque("54窓*", 0, 1000, true);
+	MoveEx("54窓/荒山", 4000, 400, @10, false, "Dec2");
+	MoveEx("54窓/地面", 4000, 385, @0, false, "Dec2");
+	BezierMove ("54窓/エマ", 4000, (170, 200){100,180}{80,200}(60,250), false);
+	wait 3500;
+
+ 	CreateBalloon("エマセリフ◇かは！", 550, 257, 140, 287, 160, "Strike", invalid, "<FONT size=28 face=\"MS ゴシック\><TYPE interval=30>かはッ！</FONT>");
+	Request("エマセリフ◇かは！","ShockEnter");
+	wait 200;
+
+	MoveEx("55窓/エマ", 400, @-40, @0, false, "Dec2");
+	Opaque("55窓*", 300, 1000, false);
+	WaitEffect("エマセリフ◇*");
+ 
+	CreateBalloon("透花セリフ◇エマ！", 550, 342, 315, 230, 135, "Ice", invalid, "<FONT size=20 face=\"MS ゴシック\>エマ！？</FONT>");
+	Request("透花セリフ◇エマ！","BoundEnter");
+	wait 100;
+
+	Opaque("画像◇56", 100, 1000, false);
+ 	Opaque("画像◇57", 100, 1000, true);
+	WaitEffect("透花セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇58", 550, 130, 400, "I05/5-19-58.bmp", "Fade", #000000, 4);
+ 	Opaque("画像◇58", 0, 0, false);
+
+	CreateFrameEx("画像◇59", 550, 540, 130, "I05/5-19-59.bmp", "Fade", #000000, 4);
+ 	Opaque("画像◇59", 0, 0, false);
+
+	wait 300;
+
+	Opaque("*セリフ*", 200, 0, false);
+	Opaque("WO", 500, 1000, true);
+	Delete("*セ*");
+	Delete("55窓*");
+	wait 50;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/瞬間移動３.wav", 1000, 1000, 1000, false );
+	wait 100;
+	SoundPlayEx( SE4, "K/ドカン.wav", 1000,  0, 1000, false );
+
+
+	CreateBalloon("セリフ◇！", 550, 370, 163, 210, 113, "Ice", invalid, "<FONT size=18 face=\"MS ゴシック\>！</FONT>");
+	CreateBalloon("セリフ◇！！", 550, 217, 315, 165, 105, "Ice", invalid, "<FONT size=18 face=\"MS ゴシック\>！！</FONT>");
+	Request("セリフ◇*","ShockEnter");
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE2, "K/地鳴りLP.wav", 600, 0, 1000, false );
+	SoundVolume( SE2, 3000, 1000 );
+
+
+ 	Opaque("画像◇58", 0, 1000, false);
+ 	Opaque("画像◇59", 0, 1000, true);
+	ShakeMove("画像◇*", 500, @0, @0, 5, 2, 10, 0, true);
+	wait 50;
+	Delete("54窓*");
+	Delete("画像◇56");
+	Delete("画像◇57");
+	WaitEffect("セリフ◇*");
+	wait 400;
+
+//	WaitKey();
+
+	CreateWindow("60窓", 99, 0, 100, 800, 340, true);
+	CreateImage("60窓/背景", 100, -200, 0, "I05/5-19-60.bmp");
+	Opaque("60窓*", 0, 0, false);
+
+	wait 200;
+
+	Delete("*セ*");
+	Delete("画像◇*");
+ 	Opaque("WO", 500, 0, false);
+
+
+	//変更
+	SoundPlayEx( SE1, "K/ダイナマイト.wav", 1000, 0, 1000, false );
+	SoundPlayEx( SE3, "K/鉄板殴りori.wav", 1000, 0, 1000, false );
+
+
+	MoveEx("60窓/背景", 6000, @200, @0, false, "Dec2");
+	Opaque("60窓*", 0, 1000, false);
+
+
+	wait 5500;
+
+	WaitKey();
+
+
+	//変更
+	SoundVolume( SE2, 8000, 0 );
+
+
+	CreateImage("画像◇61", 110, 260, 40, "I05/5-19-61.bmp");
+ 	Opaque("画像◇61", 0, 0, false);
+
+
+	CreateWindow("62窓", 99, 0, 330, 550, 180, true);
+	CreateImage("62窓/津名川", 100, 0, 0, "I05/5-19-62.bmp");
+	CreateImage("62窓/津名川ピカ", 100, 0, 0, "I05/5-19-62a.bmp");
+	Opaque("62窓*", 0, 0, false);
+
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/３人倒れる.wav", 950, 0, 1000, false );
+
+
+	Opaque("60窓*", 1000, 0, true);
+	wait 500;
+
+	Opaque("画像◇61", 300, 1000, false);
+	Opaque("62窓*", 300, 1000, false);
+	Opaque("62窓/津名川ピカ", 0, 0, false);
+	wait 1000;
+
+
+//	WaitKey();
+
+
+	wait 300;
+
+
+	Opaque("画像◇61", 500, 0, false);
+	DrawEffect("画像◇61", 800, "ShakeHLine", 1000, 0);
+
+	ShakeMove("62窓/津名川*", 600, @0, @0, 15, 2, -5, 0, false);
+
+
+	//変更
+	SoundPlayEx( SE1, "K/津名川銃２.wav", 1000, 0, 1000, false );
+
+
+	Opaque("62窓/津名川ピカ", 100, 1000, true);
+	Opaque("62窓/津名川ピカ", 100, 0, true);
+
+	Opaque("62窓/津名川ピカ", 100, 1000, true);
+	Opaque("62窓/津名川ピカ", 100, 0, true);
+
+	Opaque("62窓/津名川ピカ", 100, 1000, true);
+	Opaque("62窓/津名川ピカ", 100, 0, true);
+	wait 500;
+
+	Opaque("WO", 200, 1000, true);
+	wait 300;
+
+	WaitKey();
+
+	Delete("60窓*");
+	Delete("画像◇61");
+	Delete("62窓*");
+
+	CreateWindow("63窓", 99, 0, 200, 800, 260, true);
+	CreateImage("63窓/津名川", 100, 0, 0, "I05/5-19-63.bmp");
+	Opaque("63窓*", 0, 0, false);
+
+	CreateWindow("64窓", 99, 0, 60, 600, 250, true);
+	CreateOutlineEx("64窓枠", 99,  0, 60, 600, 250, "Fade", #000000, 4);
+	CreateImage("64窓/津名川", 100, 0, 0, "I05/5-19-64.bmp");
+	Opaque("64窓*", 0, 0, false);
+
+	CreateWindow("65窓", 99, 300, 360, 500, 200, true);
+	CreateOutlineEx("65窓枠", 99,  300, 360, 500, 200, "Fade", #000000, 4);
+	CreateImage("65窓/透花", 100, -50, -60, "I05/5-19-65.bmp");
+	Opaque("65窓*", 0, 0, false);
+
+	CreateBalloon("津名川セリフ◇ぐっ！", 110, 425, 100, 225, 130, "Ice", invalid, "<FONT size=18 face=\"MS ゴシック\>ぐっ！</FONT>");
+	Request("津名川セリフ◇ぐっ！","Erase");
+
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE1, "K/津名川腹パンチ.wav", 1000, 0, 1000, false );
+
+
+	Opaque("WO", 200, 0, false);
+	MoveEx("63窓/津名川", 500, -180, @0, false, "Dec4");
+	Opaque("63窓*", 0, 1000, true);
+	wait 800;
+
+	Request("津名川セリフ◇ぐっ！","ShockEnter");
+	wait 300;
+
+	MoveEx("64窓/津名川", 500, @-60, @0, false, "Dec2");
+	Opaque("64窓*", 300, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 200;
+
+	CreateBalloon("透花セリフ◇御主人", 110, 155, 430, 248, 112, "RippleEllipse", invalid, "<FONT size=14>御主人さま<BR>･･････！</FONT>");
+	Request("透花セリフ◇御主人","Enter");
+	wait 300;
+
+	MoveEx("65窓/透花", 1500, -10, -35, false, "Dec2");
+	Opaque("65窓*", 500, 1000, false);
+	WaitEffect("透花セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateWindow("66窓", 99, 50,120, 250, 500, true);
+	CreateOutlineEx("66窓枠", 99,  50,120, 250, 500, "Fade", #000000, 6);
+	CreateImage("66窓/津名川", 100, 0, -50, "I05/5-19-66.bmp");
+	Opaque("66窓*", 0, 0, false);
+
+	CreateWindow("67窓", 99, 260, 40, 600, 300, true);
+	CreateOutlineEx("67窓枠", 99,  260, 40, 600, 300, "Fade", #000000, 6);
+	CreateImage("67窓/津名川", 100, 0, 0, "I05/5-19-67.bmp");
+	Opaque("67窓*", 0, 0, false);
+
+
+	wait 400;
+
+
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("63窓*", 800, 0, false);
+	Opaque("64窓*", 800, 0, false);
+	Opaque("65窓*", 800, 0, true);
+	Delete("*セリフ*");
+	Delete("63窓*");
+	Delete("64窓*");
+	Delete("65窓*");
+	wait 100;
+
+
+
+	//変更
+	SoundPlayEx( SE2, "K/つかむ４.wav", 900, 0, 1000, false );
+
+	Opaque("66窓*", 500, 1000, true);
+	MoveEx("66窓/津名川", 800, @0, @50, true, "Dec2");
+	MoveEx("66窓/津名川", 400, @0, @-20, true, "Dec2");
+
+	CreateBalloon("荒山セリフ◇この程度", 110, 290, 250, 280, 140, "Rock", invalid, "<TYPE interval=75>この程度か<BR>..津名川宗慈");
+	wait 300;
+
+	Opaque("67窓*", 500, 1000, false);
+	MoveEx("67窓/津名川", 500, @-20, @0, false, "Dec2");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("荒山セリフ◇お笑い", 110, 475, 370, 230, 120, "Rock", invalid, "<TYPE interval=80>お笑いだな");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇く････････････", 110, 175, 432, 210, 100, "Clay", invalid, "<TYPE interval=60>く･･･････");
+	Request("津名川セリフ◇く････････････","Enter");
+	WaitEffect("津名川*");
+	wait 400;
+
+	WaitKey();
+
+	wait 400;
+
+
+	Opaque("*セリフ◇この*", 300, 0, false);
+	wait 50;
+	Opaque("*セリフ◇お*", 300, 0, false);
+	wait 50;
+	Opaque("*セリフ◇く*", 300, 0, true);
+	Delete("*セ*");
+	wait 50;
+
+
+	CreateBalloon("荒山セリフ◇目先の", 110, 250, 155, 320, 145, "Rock", invalid, "<TYPE interval=75>目先の数字を追うから...<BR>こうなる");
+	WaitEffect("荒山セリフ◇*");
+	wait 500;
+
+	CreateBalloon("荒山セリフ◇そんなこと", 110, 420, 240, 323, 140, "Rock", invalid, "<TYPE interval=65>そんなことでは<BR>本質にはたどりつけんぞ");
+	WaitEffect("荒山セリフ◇*");
+	wait 200;
+	
+	CreateBalloon("荒山セリフ◇――おっと", 110, 275, 375, 325, 132, "Rock", invalid, "――おっと･･････<BR>...しゃべりすぎたな");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇････････････", 110, 113, 485, 235, 95, "Clay", invalid, "<TYPE interval=60>････････････");
+	Request("津名川セリフ◇････････････","Enter");
+	WaitEffect("津名川セリフ◇*");
+
+
+   	wait 400;
+
+	WaitKey();
+
+	CreateWindow("68窓", 99, 200, 100, 410, 220, true);
+//	CreateOutlineEx("65窓枠", 99,  300, 350, 500, 200, "Fade", #000000, 4);
+	CreateImage("68窓/荒山a", 100, 0, -40, "I05/5-19-68a.bmp");
+	CreateImage("68窓/荒山b", 100, 0, -40, "I05/5-19-68b.bmp");
+	CreateImage("68窓/荒山c", 100, 0, -40, "I05/5-19-68c.bmp");
+	CreateImage("68窓/荒山d", 100, 0, -40, "I05/5-19-68d.bmp");
+	Opaque("68窓*", 0, 0, false);
+
+
+	wait 400;
+
+
+	Opaque("*セリフ◇目先*", 300, 0, false);
+	wait 50;
+	Opaque("*セリフ◇そ*", 300, 0, false);
+	wait 50;
+	Opaque("*セリフ◇*お*", 300, 0, false);
+	wait 50;
+	Opaque("*セリフ◇･･････*", 300, 0, true);
+	Opaque("66窓*", 800, 0, false);
+	Opaque("67窓*", 800, 0, true);
+	Delete("*セ*");
+	Delete("66窓*");
+	Delete("67窓*");
+	wait 250;
+
+	CreateBalloon("荒山セリフ◇高宮は･･････", 110, 60, 185, 267, 140, "Rock", invalid, "高宮は･･････,<BR>消えたか");
+	Request("荒山セリフ◇高宮は･･････","Enter");
+	wait 300;
+
+	Opaque("68窓*", 500, 1000, false);
+	Opaque("68窓/荒山b", 0, 0, false);
+	Opaque("68窓/荒山c", 0, 0, false);
+	Opaque("68窓/荒山d", 0, 0, false);
+	WaitEffect("荒山セリフ◇*");
+	wait 600;
+	
+	CreateBalloon("荒山セリフ◇これが最後", 110, 355, 360, 325, 145, "Rock", invalid, "これが最後の警告だ　..<BR>津名川宗慈");
+	Request("荒山セリフ◇これが最後","Enter");
+	wait 300;
+
+	Opaque("68窓/荒山b", 800, 1000, false);
+	WaitEffect("荒山セリフ◇*");
+
+	wait 500;
+	Delete("68窓/荒山a");
+
+	WaitKey();
+
+	CreateImage("画像◇69", 100, 200, -200, "I05/5-19-69.bmp");
+	Opaque("画像◇69", 0, 0, false);
+
+	wait 400;
+
+	Opaque("*セリフ*", 400, 0, false);
+
+	Move("68窓/荒山*", 4000, @-80, @0, false);
+	wait 2000;
+	Opaque("68窓/荒山c", 800, 1000, false);
+	wait 2500;
+	Opaque("68窓/荒山d", 800, 1000, true);
+	Delete("68窓/荒山b");
+	Delete("68窓/荒山c");
+
+	wait 600;
+	Opaque("68窓*", 800, 0, true);
+
+	CreateBalloon("荒山セリフ◇学習", 110, 20, 130, 377, 165, "Rock", invalid, "<TYPE style=Fade interval=80>学習せぬ愚者は...<BR>命を失うことになる");
+	Request("荒山セリフ◇学習*","Erase");
+
+	wait 300;
+
+	MoveEx("画像◇69", 5000, @0, @100, false, "Dec2");
+	Opaque("画像◇69", 1000, 1000, true);
+	wait 1000;
+
+	Request("荒山セリフ◇学習*","Enter");
+	WaitEffect("荒山セリフ◇*");
+
+	wait 2500;
+
+	WaitKey();
+
+	wait 300;
+
+
+	//変更
+	SoundVolume( BGM1, 8000, 0 );
+
+
+	Opaque("*セ*", 800, 0, false);
+	Opaque("画像◇69", 1200, 0, true);
+	wait 2000;
+
+	//荒山は去る。
+
+	Delete("*");
+	
+}
+

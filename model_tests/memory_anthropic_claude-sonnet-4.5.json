@@ -1,0 +1,24 @@
+{
+  "glossary": {},
+  "characters": {},
+  "style": [
+    "Translate Japanese visual novel dialogue into natural Simplified Chinese.",
+    "Preserve script tags, markup, escapes, variables, and line breaks exactly unless they are human-readable prose.",
+    "Keep recurring names, places, items, and special terms consistent with the glossary."
+  ],
+  "decisions": [],
+  "pending_suggestions": [
+    {
+      "type": "style",
+      "source": "Japanese ellipsis ･･････",
+      "target": "Use Chinese ellipsis ……",
+      "note": "Standard Chinese punctuation for pauses and trailing thoughts"
+    },
+    {
+      "type": "style",
+      "source": "Reflective monologue tone",
+      "target": "Use contemplative, introspective phrasing",
+      "note": "Character appears to be in self-reflective internal dialogue"
+    }
+  ]
+}

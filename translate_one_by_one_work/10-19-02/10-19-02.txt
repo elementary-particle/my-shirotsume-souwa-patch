@@ -1,0 +1,114 @@
+ #base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	//１９－２．　●荒山を殺す
+	SetBaseTextInterval( 40 );
+	CreateColor( "back", -10, 0, 0, 800, 600, black );
+	CreateImage( "画像◇39", 100, 120, 80, "I10/10-18-39.bmp");
+	CreateFrameEx( "画像◇42", 100, 340, 300, "I10/10-18-42.bmp","Fade", black, 6 );
+	wait 500;
+
+
+	CreateBalloon("セリフ◇どうした", 101, 13, 152, 295, 143, "Ice", "invalid", 
+	"<TYPE interval=20>どうした！？,<BR>撃て！！");
+	Request("セリフ◇どうした","ShockEnter");
+	WaitAction("セ*");
+
+	
+	CreateBalloon("セリフ◇くっ", 101, 465, 225, 206, 120, "Ice", "invalid", 
+	"<TYPE interval=0>くっ！");
+	Request("セリフ◇くっ","BoundEnter");
+	WaitAction("セ*");
+
+	wait 400;
+	WaitKey();
+
+ 	CreateWindow( "①窓", 300, 300, 320, 500, 160, true );
+	CreateImage( "①窓/①", 200, -10, -10, "I10/10-19-2-1.bmp" );
+	Opaque( "①窓*", 0, 0, false );
+
+	CreateColorEx( "wo01", -10, 0, 0, 800, 600, white , "Normal");
+	CreateColorEx( "wo02", 110, 0, 0, 800, 600, white , "Normal");
+	Opaque("wo*", 0, 0, false);
+
+	wait 200;
+
+
+	//SEズキュン（銃声）
+
+
+	Opaque("wo*", 100, 1000, false);
+	Opaque( "①窓*", 100, 1000, true );
+	Delete("セ*");
+	Delete("画像◇39");
+	Delete("画像◇42");
+
+
+	//変更
+	SoundPlayEx( SE10, "K/１０話とどめ銃.wav", 1000, 0, 1000, false );
+
+
+	ShakeMoveEx("①窓/①", 1000, @0, @0, 15, 12, 0, 0, true, "Dec4");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrame( "画像◇③", 300, 320, 90, "I10/10-19-2-3.bmp" );
+	Opaque("画像◇③", 0, 0, false);
+
+	wait 200;
+
+	Opaque("①窓*", 800, 0, true);
+	Delete("①窓*");
+	wait 1000;
+
+	CreateBalloon("セリフ◇ふふ", 301, 185, 325, 290, 122, "Clay", "invalid", 
+	"<TYPE interval=90 style=Fade>ふふ<BR>,これで終われる･･････");
+	Request("セリフ◇ふふ","Enter");
+	wait 500;
+
+//	MoveEx("画像◇③", 2500, @0, 100, false, "Dec2");
+	Opaque("画像◇③", 800, 1000, true);
+	WaitAction("セ*");
+
+	wait 400;
+	WaitKey();
+
+	wait 400;
+
+	Opaque("セリフ◇*", 800, 0, true);
+	Delete("セ*");
+	wait 200;
+
+	CreateBalloonEx("セリフ◇オレは", 400, 130, 357, 495, 213, "FlickerRect", "invalid", 
+	"<TYPE interval=90 style=Fade>オレは自分の正義のために生きた･･････
+	<BR>,..正義...　それがオレの答え
+	<BR>,..津名川･･･　,...お前は･･･　
+	,...答えを見つけられたか？","None", clear, gray);
+	WaitAction("セ*");
+
+	wait 400;
+
+	WaitKey();
+
+ 	CreateColor("白", 500, 0, 0, 800, 600, "white");
+	Opaque( "白", 0, 0, false );
+
+	wait 400;
+
+	Opaque( "白", 2000, 1000, true );
+	wait 1000;
+
+ 	CreateColor("暗転", 500, 0, 0, 800, 600, "black");
+	Opaque( "暗転", 0, 0, true );
+	Opaque( "暗転", 2000, 1000, true );
+
+	Delete("*");
+
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+}

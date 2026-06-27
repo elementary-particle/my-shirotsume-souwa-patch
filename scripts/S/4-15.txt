@@ -1,0 +1,597 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// １５．起きたら服が脱げてるエマ
+	
+	SetBaseTextInterval( 60 );
+	
+	//エマフラグ有
+
+	CreateColor( "back", -20, 0, 0, 800, 600, "white" );
+
+// 背景指定
+
+	CreateImage("背景", -10, 0, 0, "B/room.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+// １段落準備
+
+// 夜中
+
+	wait 1000;
+
+	CreateFrameEx( "天井", 100, 80, 80, "I04/4-15-1.bmp", "Fade", #886644, 8 );
+	Opaque("天井", 0, 0, false);
+	Opaque("天井", 500, 1000, false);
+	
+	CreateBalloon( "津名川セリフ◇ん", 101, 450, 30, 200, 110, "PolyRect", invalid, 
+	"<TYPE interval=30>……" );
+	Request("津名川セリフ◇ん","Enter");
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇さすが", 101, 375, 220, 350, 140, "FlickerRect", invalid, 
+	"果然因白天睡了一整天<BR>……睡不着<TYPE interval=30>……" );
+	WaitAction("*");
+
+	wait 1500;
+	
+	CreateBalloon("津名川セリフ◇ん？", 101, 330, 315, 150, 100, "Ice", invalid, "？" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*ん", 300, 0, false );
+	wait 50;
+	Opaque( "*さすが", 300, 0, false );
+	wait 50;
+	Opaque( "*ん？", 300, 0, true );
+	Opaque( "天井", 300, 0, true );
+	
+	Delete( "天井" );
+	Delete( "*セリフ*");
+
+	wait 300;
+	
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_09.ogg", 950, 0, 1000, true );
+
+	CreateWindow( "エマ", 100, 380, 0, 300, 600, true );
+	CreateImage( "エマ/Image", 100, -77, -200, "I04/4-15-2.bmp" );
+	CreateOutlineEx("エマ枠", 100, 380, 0, 300, 800, "Vivide", white, 2);
+	
+	CreateBalloon( "エマセリフ◇んにゃ", 101, 100, 135, 320, 150, "Ellipse", 30, 
+	"<TYPE interval=30>……</TYPE><BR>宗～慈醒<TYPE interval=30>……</TYPE>？" );
+	Request("エマセリフ◇んにゃ","Erase");
+
+	Opaque("エマ*", 0, 0, false);
+	Opaque("エマ*", 500, 1000, false);
+	
+	Move("エマ/Image", 3200, -49, -32, false);
+
+	wait 800;
+	
+
+	Request("エマセリフ◇んにゃ","Enter");
+	WaitAction("*");
+
+	wait 400;
+
+	
+	WaitKey();
+	
+
+	CreateFrame( "津名川", 100, 20, 60, "I04/4-15-3.bmp" );
+	Opaque("津名川", 0, 0, false);
+
+	wait 300;
+
+	Opaque( "エマセリフ*", 300, 0, true );
+	Delete( "エマセリフ*" );
+
+
+	Opaque("津名川", 500, 1000, false);
+
+	CreateBalloon( "津名川セリフ◇お", 101, 40, 265, 350, 170, "FatStar", invalid, 
+	"<FONT size=18><TYPE interval=30>……</TYPE>艾，<BR>……怎把睡衣<BR>脱了！" );
+	WaitAction( "*" );
+
+	wait 400;
+
+	CreateBalloon( "エマセリフ◇はえ", 101, 520, 200, 300, 140, "Ellipse", invalid, 
+	"？因～<BR>太了嘛<TYPE interval=30>……");
+	WaitAction( "*" );
+
+	wait 400;
+
+	CreateBalloon( "エマセリフ◇でも裸で", 101, 390, 290, 320, 170, "Ellipse", invalid, 
+	"不……裸睡什的<BR>是第一次<BR>感好舒服呀" );
+	WaitAction( "*" );
+
+	wait 300;
+	WaitKey();
+	wait 300;
+
+	Opaque( "*お", 300, 0, false );
+	wait 50;
+	Opaque( "*はえ", 300, 0, false );
+	wait 50;
+	Opaque( "*でも裸で", 300, 0, true );
+
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "エマセリフ◇おふとん", 101, 495, 290, 300, 140, "Ellipse", invalid, 
+	"被子<BR>来去的真舒服～" );
+	WaitAction( "*" );
+
+	wait 600;
+
+	CreateBalloon( "エマセリフ◇えへへ", 101, 350, 360, 250, 120, "Ellipse", invalid, 
+	"<WAIT time=400> ～☆" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*おふとん", 300, 0, false );
+	wait 50;
+	Opaque( "*えへへ", 300, 0, true );
+	
+	Opaque( "津名川", 300, 0, true );
+	
+	Delete( "津名川*" );
+	Delete( "エマセリフ*" );
+
+	CreateFrame( "津名川", 100, 100, -200, "I04/4-15-4.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+	MoveEx("津名川", 500, @0, 0, false,"DecSin");
+	WaitAction("*");
+	
+		
+	CreateBalloon( "津名川セリフ◇☆", 101, -14, 235, 300, 130, "PolyRect", 70, 
+	"不是“～☆”，<BR>再一点<TYPE interval=30>……" );
+	WaitAction( "*" );
+
+	wait 1000;
+
+	CreateBalloon( "津名川セリフ◇服を", 101, 185, 305, 250, 110, "PolyRect", invalid, 
+	"把衣服穿上<TYPE interval=30>……" );
+	WaitAction( "*" );
+
+	wait 1000;
+
+	CreateBalloon("津名川セリフ◇エマ女の子が", 101, 110, 395, 360, 140, "PolyRect", invalid, 
+	"艾，女孩子可不能随便<BR>就脱光光哦……<BR>更何况是和人一起睡的候" );
+	WaitAction("*");
+
+
+	wait 700;
+
+	CreateBalloon( "エマセリフ◇えーどうして", 101, 523, 135, 280, 110, "Ellipse", 135, 
+	"？，～什？" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 300;
+	
+	
+	Opaque( "*☆", 300, 0, false );
+	wait 50;
+	Opaque( "*服を", 300, 0, false );
+	wait 50;
+	Opaque( "*エマ女の子が", 300, 0, false );
+	wait 50;
+	Opaque( "*えーどうして", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	CreateBalloon("津名川セリフ◇う", 101, 250, 90, 260, 130, "PolyRect", 173, 
+	"唔<TYPE interval=30>……</TYPE>那个是<BR><TYPE interval=30>……</TYPE>唔" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇また熱が", 101, -3, 230, 275, 127, "FlickerRect", invalid, 
+	"感又要<BR>了<TYPE interval=30>……");
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇･･････とにかく", 101, 95, 340, 230, 103, "PolyRect", invalid, 
+	"<TYPE interval=30>……</TYPE>之" );
+	WaitAction( "*" );
+
+	wait 1000;
+
+	// 選択肢準備
+
+	CreateColor( "黒", 101, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+
+	Opaque( "黒", 800, 250, true );
+
+	CreateBalloonBie ( "Selectどうしても", 501, 500, 150, 280, 150, "FatStar", invalid, 
+				"<TYPE interval=0><FONT color=red>就是不行！");
+	CreateBalloonBie ( "Select危ない", 501, 335, 310, 280, 133, "PolyRect", invalid, 
+				"<TYPE interval=0><FONT color=red>因很危");
+	CreateBalloonBie ( "Selectはしたない", 501, 220, 445, 260, 133, "PolyRect", invalid, 
+				"<TYPE interval=0><FONT color=red>因太不像了");
+
+	// 選択肢出現
+	Request ("Select*", "Show");
+	Request("Select*", "Enter");
+	WaitAction("Select*");
+	Request("Select*", "Soft" );
+
+	select
+	{
+		case "Select危ない":
+		{
+			call 危ない;
+		}
+
+		case "Selectどうしても":
+		{
+			call どうしても;
+		}
+
+		case "Selectはしたない":
+		{
+			call はしたない;
+		}
+	}
+
+	CreateColor( "背", -20, 0, 0, 800, 600, "black" );
+	wait 300;
+
+	SoundVolume( BGM0, 4000, 400);
+	
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("*画像◇*", 800, 0, true);
+	Opaque("背景", 2000, 0, false);
+	DrawEffect("背景", 2000, "CurtainDown", 0, 1000);
+
+	wait 2000;
+	
+	SoundStop( BGM0 );
+
+	Delete("*");
+}
+
+//a.危ないから===============================
+page 危ない
+{
+
+	//エマＨシーン導入
+
+	wait 500;
+
+	Opaque( "*セリフ*", 300, 0, false );
+	Opaque( "津名川*", 500, 0, false );
+	Opaque( "エマ*", 500, 0, true );
+	Opaque("黒", 1000, 0, true);
+	
+	Delete("津名川");
+	Delete("エマ");
+	
+	CreateFrame( "画像◇エマ", 100, -100, 340, "I04/4-15b-2.bmp" );
+	Opaque("画像◇エマ", 0, 0, false);
+	Opaque("画像◇エマ", 500, 1000, false);
+	MoveEx( "画像◇エマ", 600, 0, @0, true, "Dec2" );
+
+	CreateBalloon( "エマセリフ◇何が", 101, 150, 235, 300, 135, "Ellipse", 250, "有什危的呀？" );
+	WaitAction( "*" );
+
+	wait 700;
+
+	CreateFrame( "画像◇津名川", 100, 400, 120, "I04/4-15b-1.bmp" );
+	Opaque("画像◇津名川", 0, 0, false);
+	Opaque("画像◇津名川", 500, 1000, false);
+	MoveEx( "画像◇津名川", 600, 440, @0, true, "Dec2" );
+
+	CreateBalloon( "津名川セリフ◇とにかく", 101, 452, 325, 280, 110, "PolyRect", 75, 
+	"之就是<TYPE interval=30>……" );
+	WaitAction( "*" );
+
+	wait 200;
+	WaitKey();
+	Opaque( "*セリフ*", 300, 0, true );
+
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 3000, 1000, true );
+	
+	Delete("*セリフ*");
+	Delete("*◇*");
+
+	CreateBalloon( "エマセリフ◇宗慈さん", 101, 70, 100, 340, 140, "Ellipse", invalid, 
+	"宗慈……<BR>和我待在一起……？" );
+	WaitAction( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇嫌じゃ", 101, 445, 200, 280, 130, "PolyRect", invalid, 
+	"倒是不<TYPE interval=30>……" );
+	WaitAction( "*" );
+
+	wait 500;
+	WaitKey();
+	Opaque( "*宗慈さん", 300, 0, false );
+	wait 50;
+	Opaque( "*嫌じゃ", 300, 0, true );
+	Delete("*セリフ*");
+
+	CreateBalloon( "エマセリフ◇よかった", 101, 180, 260, 260, 130, "Ellipse", invalid, 
+	"<FONT size=18>太好了！<BR>～" );
+	WaitAction( "*" );
+
+	wait 400;
+
+	CreateBalloon( "津名川セリフ◇わ！", 101, 435, 340, 250, 140, "Pentagon", invalid, 
+	"<FONT size=18>哇！" );
+	WaitAction( "*" );
+
+	WaitKey();
+	Opaque( "*よかった", 300, 0, false );
+	wait 50;
+	Opaque( "*わ！", 300, 0, true );
+	Delete("*セリフ*");
+
+	/*
+	CreateBalloon( "エマセリフ◇ドキドキ", 101, 40, 180, 300, 130, "Ellipse", invalid, 
+	"そーじさん　..なんか<BR>..わたしドキドキしてきた" );
+	WaitAction( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "エマセリフ◇んにゃ", 101, 180, 260, 280, 130, "Ellipse", invalid, 
+	"<TYPE interval=30>････</TYPE>んにゃ　,.なんか<BR>..変な感じ" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇僕も", 101, 455, 338, 280, 130, "PolyRect", invalid, 
+	"<TYPE interval=30>･･･</TYPE>僕もだ<TYPE interval=30>･･･" );
+	WaitAction( "*" );
+
+
+	wait 300;
+	WaitKey();
+	Opaque( "*ドキドキ", 300, 0, false );
+	wait 50;
+	Opaque( "*んにゃ", 300, 0, false );
+	wait 50;
+	Opaque( "*僕も", 300, 0, true );
+	Delete("*セリフ*");
+
+	wait 300;
+	*/
+
+	/*
+	CreateBalloon( "エマセリフ◇カワイイ", 101, 130, 160, 280, 130, "Ellipse", invalid, 
+	"そーじさん.カワイイ" );
+	WaitAction( "*" );
+
+	wait 300;
+
+	CreateBalloon( "津名川セリフ◇エマの方", 101, 410, 260, 280, 130, "PolyRect", invalid, 
+	"エマの方が可愛いよ" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマセリフ◇えへ", 101, 235, 390, 300, 130, "Ellipse", invalid, 
+	"にゃふ<TYPE interval=30>･･････</TYPE>えへ<TYPE interval=30>･･････</TYPE>" );
+	WaitAction( "*" );
+
+	wait 300;
+	
+	WaitKey();
+	Opaque( "*カワイイ", 300, 0, false );
+	wait 50;
+	Opaque( "*エマの方", 300, 0, false );
+	wait 50;
+	Opaque( "*エヘ", 300, 0, true );
+	Delete( "*セリフ*" );
+	*/
+	
+	CreateBalloon( "津名川セリフ◇かわいい", 101, 460, 168, 280, 130, "PolyRect", invalid, 
+	"真可……" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エマセリフ◇にゃ", 101, 168, 253, 280, 130, "Ellipse", invalid, 
+	"！最喜宗慈了！" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川セリフ◇相思", 101, 325, 390, 280, 130, "PolyRect", invalid, 
+	"<TYPE interval=30>……</TYPE>就是所的情相悦" );
+	WaitAction( "*" );
+
+	wait 300;
+
+	WaitKey();
+	Opaque( "*かわいい", 300, 0, false );
+	wait 50;
+	Opaque( "*にゃ", 300, 0, false );
+	wait 50;
+	Opaque( "*相思", 300, 0, true );
+	Delete("*セリフ*");
+
+	//エマ+1
+	Operate( @110 += 1 );
+	//初Ｈフラグオン
+	Operate( @117 = 1 );
+	far_call "S/4-13-H.txt", Main;
+}
+
+//b.どうしても==============================
+page どうしても
+{
+	
+	wait 500;
+
+	Opaque( "*セリフ*", 300, 0, true );
+	Opaque( "津名川*", 800, 0, false );
+	Opaque( "エマ*", 800, 0, true );
+	Opaque("黒", 1000, 0, true);
+	Delete("津名川*");
+	Delete("エマ*");
+	
+	CreateFrame( "画像◇津名川", 100, 400, 120, "I04/4-15b-1.bmp" );
+	Opaque("画像◇津名川", 0, 0, false);
+	Opaque("画像◇津名川", 500, 1000, false);
+	MoveEx( "画像◇津名川", 600, 440, @0, true, "Dec2" );
+
+	wait 300;	
+
+	CreateBalloon("津名川セリフ◇どうしても", 101, 460, 300, 300, 130, "FatStar", invalid, 
+	"<FONT size=18>不行！" );
+	WaitAction( "*" );
+	
+	CreateFrame( "画像◇エマ", 100, -100, 340, "I04/4-15b-2.bmp" );
+	Opaque("画像◇エマ", 0, 0, false);
+	Opaque("画像◇エマ", 500, 1000, false);
+	MoveEx( "画像◇エマ", 600, 0, @0, true, "Dec2" );
+
+	wait 300;
+	
+	CreateBalloon("エマセリフ◇そんなに", 101, 20, 170, 300, 130, "Ellipse", invalid, 
+	"没必要大火<BR>" );
+	WaitAction( "*" );
+
+	wait 300;
+
+	CreateBalloon("エマセリフ◇へんなの", 101, 140, 235, 230, 110, "Ellipse", 250, "真奇怪" );
+	WaitAction( "*" );
+
+	wait 300;
+	
+	WaitKey();
+	Opaque( "*そんなに", 300, 0, false );
+	wait 50;
+	Opaque( "*へんなの", 300, 0, true );
+	Delete("*◇*");
+}
+
+//c.はしたない==============================
+page はしたない
+{
+	Opaque( "*セリフ*", 300, 0, true );
+	Opaque( "津名川*", 800, 0, false );
+	Opaque( "エマ*", 800, 0, true );
+	Opaque("黒", 1000, 0, true);
+	Delete("津名川*");
+	Delete("エマ*");
+	
+	
+	CreateFrame( "画像◇津名川", 100, 800, 120, "I04/4-15c-1.bmp" );
+	Opaque("画像◇津名川", 0, 0, false);
+	Opaque("画像◇津名川", 500, 1000, false);
+	MoveEx( "画像◇津名川", 600, 440, @0, true, "Dec2" );
+	
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇はしたない", 101, 233, 140, 280, 130, "PolyRect", 300, 
+	"因太不点了所以不行哦" );
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	CreateFrame( "画像◇エマ", 100, -300, 300, "I04/4-15c-2.bmp" );
+	Opaque("画像◇エマ", 0, 0, false);
+	Opaque("画像◇エマ", 500, 1000, false);
+	MoveEx( "画像◇エマ", 600, 0, @0, true, "Dec2" );
+	
+	wait 300;
+	
+	CreateBalloon("エマセリフ◇はしたない", 101, 183, 330, 247, 142, "Ellipse", 230, 
+	"不点是什意思？" );
+	WaitAction( "*" );
+	
+	wait 300;
+	WaitKey();
+	wait 300;
+
+	Opaque( "津名川セリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "エマセリフ*", 300, 0, true );
+	Delete( "*セリフ*" );
+	
+
+	CreateBalloon("津名川セリフ◇恥じらい", 101, 289, 40, 287, 142, "PolyRect", 292, 
+	"意思就是<BR>不害羞哦" );
+	WaitAction( "*" );
+	
+	wait 700;
+	
+	CreateBalloon("津名川セリフ◇女の子", 101, 82, 175, 395, 153, "PolyRect", invalid, 
+	"女孩子……着点害羞之心<BR>才会被更好哦 ……竟在社会上" );
+	WaitAction( "*" );
+
+	wait 300;
+	
+	CreateBalloon("エマセリフ◇ふーん", 101, 200, 350, 360, 173, "Ellipse", 215, 
+	"呼～，～……<BR>那什候<BR>害羞？" );
+	WaitAction( "*" );
+	
+	wait 300;
+	WaitKey();
+	wait 300;
+	
+	Opaque( "*恥じらい", 300, 0, false );
+	wait 50;
+	Opaque( "*女の子", 300, 0, false );
+	wait 50;
+	Opaque( "*ふーん", 300, 0, true );
+	Opaque("*津名川", 500, 0, true);
+	Delete("*セリフ*");
+	Delete("*津名川");
+	//画像差し替え
+
+	CreateFrame( "画像◇津名川２", 100, 400, 120, "I04/4-15c-3.bmp" );
+	Opaque("画像◇津名川２", 0, 0, false);
+	Opaque("画像◇津名川２", 500, 1000, false);
+
+	CreateBalloon("津名川セリフ◇あー", 101, 300, 55, 260, 130, "PolyRect", 300, 
+	"～ ，比如 ……<BR>被看到裸体之的" );
+	WaitAction( "*" );
+
+	wait 700;
+	
+	CreateBalloon("エマセリフ◇うーん", 101, 65, 190, 395, 180, "Dumpling", 250, 
+	"<TYPE interval=30>……</TYPE>～……<BR>
+	我……就算被宗慈看到裸体<BR>也完全不得害羞～" );
+	WaitAction( "*" );
+
+	wait 700;
+
+	CreateBalloon("津名川セリフ◇うーむ", 101, 385, 385, 215, 100, "Clay", invalid, 
+	"<TYPE interval=30>……</TYPE>唔～" );
+	Request("津名川セリフ◇うーむ","Enter");
+	WaitAction( "*" );
+
+	wait 300;
+	
+	WaitKey();
+
+	Opaque("*セリフ*", 300, 0, true);
+	Delete("*◇*");
+}
+
+//選択後=============================

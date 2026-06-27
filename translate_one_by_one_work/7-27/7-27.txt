@@ -1,0 +1,120 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// 27. 鎌倉に向かっている電車　自分の中での品藤の存在の大きさ。（過去シーン）
+	CreateColor( "back", -10, 0, 0, 800, 600, "white" );
+	SetBaseTextInterval( 80 );
+		
+	
+
+	//ガランとした社内。津名川達しかいない
+	//ＳＥ：ガタンゴトン
+	//変更
+	SoundPlayEx( SE0, "K/いなか電車走るLP.wav", 600, 0, 900, true );
+	SoundVolume( SE0, 6000, 950 );
+
+
+	//品藤の存在の大きさについて考える津名川
+	//モノローグ
+
+
+	CreateImage("画像◇津名川①", 100, 0, 80, "I07/7-27-1.bmp");
+	Opaque("画像◇津名川①", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川②", 100, 410, 315, "I07/7-27-2.bmp", "Fade", gray, 8);
+	Opaque("画像◇津名川②", 0, 0, false);
+
+
+	wait 1000;
+
+	Opaque("画像◇津名川①", 1000, 1000, true);
+	wait 1000;
+
+	Opaque("画像◇津名川②", 1000, 1000, true);
+	Opaque("画像◇津名川①", 1000, 0, false);
+
+	CreateBalloon( "セリフ◇古痕", 101, 205, 75, 317, 140, "FlickerRect", invalid, 
+	"古痕に来て..最初に声を<BR>かけてくれたのは品藤だった" );
+	Request("セリフ◇古痕","Enter");
+	WaitAction("*セ*");
+	
+	wait 300;
+	
+	CreateBalloon( "セリフ◇彼女", 101,15, 237, 312, 142, "FlickerRect", invalid, 
+	"彼女とは特に親しくしていた<BR>..わけではなかったが" );
+	Request("セリフ◇彼女","Enter");
+	WaitAction("*セ*");
+
+	wait 300;
+
+	CreateBalloon( "セリフ◇大事", 101, 70, 380, 325, 145, "FlickerRect", invalid, 
+	"大事なときにいつも<BR>..横にいてくれたのは彼女だった" );
+	Request("セリフ◇大事","Enter");
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+	
+	wait 300;
+
+	Opaque("セリフ◇古痕", 500, 0, false);
+	wait 200;
+	Opaque("セリフ◇彼女", 500, 0, false);
+	wait 200;
+	Opaque("セリフ◇大事", 500, 0, true);
+	Delete("セ*");
+	wait 300;
+
+	CreateBalloon( "セリフ◇彼女は", 101, 310, 10, 330, 140, "FlickerRect", invalid, 
+	"彼女は僕にとって...<BR>どういう存在なのだろう<TYPE interval=60>･･････" );
+	Request("セリフ◇彼女は","Enter");
+	WaitAction("*セ*");
+	
+	wait 300;
+	Opaque("画像◇津名川②", 500, 0, true);
+
+	CreateBalloon( "セリフ◇職場", 101, 44, 200, 357, 150, "FlickerRect", invalid, 
+	"職場の仲間<TYPE interval=60>･･･</TYPE>　..親友<TYPE interval=60>･･･</TYPE>　..
+	恋人<TYPE interval=60>･･･..　</TYPE><BR>..どれも違う" );
+	Request("セリフ◇職場","Enter");
+	WaitAction("*セ*");
+	
+	wait 800;
+
+	System( "DisableControl" );
+	SoundPlayEx( BGM0, "M/BGM_35.ogg", 1000, 0, 1000, false );
+	
+	CreateBalloon( "セリフ◇強いて", 101, 217, 370, 370, 160, "FlickerRect", invalid, 
+	"強いて言うなら<TYPE interval=45>･･････</TYPE>...　そう<BR>.....空気のような存在だった<BR>..のかもしれない" );
+	Request("セリフ◇強いて","Enter");
+	WaitAction("*セ*");
+	
+	wait 1500;
+	
+	CreateColor( "黒", 200, 0, 0, 800, 600, black );
+	Opaque( "黒", 0, 0, false );
+	
+//	WaitKey();
+
+
+	//変更
+	SoundVolume( SE0, 8000, 0 );
+
+
+	wait 300;
+
+	Opaque("セリフ*", 500, 0, false);
+	Opaque("画像◇*", 800, 0, true);
+	Delete("セ*");
+	
+	Opaque( "黒", 1500, 1000, true );
+	
+	wait 2000;
+	
+	SoundStop( SE0 );
+		
+	Delete( "*" );
+}

@@ -1,0 +1,91 @@
+//8-18. 封鎖されている研究所を遠巻きにみる倉巳
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 30 );
+	
+	CreateColor( "背", -11, 0, 0, 800, 600, "black" );
+
+	// ♪BGM
+	//変更
+	SoundContinueEx( BGM1, "M/BGM_26.ogg", 950, 0, 1000, true);
+	SoundContinueEx( SE1, "K/地鳴りLP.wav", 1000, 0, 1000, true);
+
+
+	//仮背景
+	CreateImage("背景", -10, 0, 0, "B/gaikan2.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	WaitAction("*");
+
+	//////////////////////////////////////////////////////////////////////////////////
+
+	// PreCreate
+	CreateWindow("CG森", 10, 300, 80, 500, 200, true);
+	CreateOutlineEx("CG森枠", 10, 300, 80, 500, 200, "Fade", #000000A0, 8);
+	CreateImage("CG森/画像"  , 10, in_right, in_bottom,"I08/8-18-1.bmp");
+	CreateWindow("CG爆発", 10, 88, 260, 350, 210, true);
+	CreateImage("CG爆発/古痕", 10, 0, 0, "I08/8-18-2.bmp");
+	CreateImage("CG爆発/枠", 10, 0, 0, "I08/8-18-2b.png");
+	CreateFrameEx("CG倉巳", 10, 350, 330, "I08/8-18-3.bmp", "Fade", #000000A0, 8);
+	Opaque("CG*", 0, 0, false);
+
+	// 森に潜む倉巳
+	Opaque("CG森", 1000, 1000, false);
+	Opaque("CG森枠", 1000, 1000, false);
+	MoveEx("CG森/画像", 2000, in_left, in_top, false, "AccSig");
+	WaitAction("*");
+
+	wait 500;
+
+	// ♪爆発音
+
+	//変更
+	SoundPlayEx( SE0, "K/８話建物爆発.wav", 1000, 0, 1000, false);
+
+	// 古痕爆発
+	Opaque("CG爆発", 0, 1000, false);
+	ShakeMoveEx("CG爆発/古痕", 1000, @0,@0, 16,16,0,0, false, "AccSig");
+	WaitAction("*");
+	
+	wait 1000;
+
+	// 倉巳の目
+	Opaque("CG倉巳", 300, 1000, false); // 瞬時表示
+	wait 2000;
+	CreateBalloon("倉巳セリフ◇何が", 101, 497, 393, 287, 140, "PolyRect", invalid, 
+		"到底……生了什事<BR><TYPE interval=20>……</TYPE>？");
+	Request("倉巳セリフ◇何が", "Enter");
+	WaitAction("*");
+	wait 300;
+
+	WaitKey(); //----------------------------------------------
+
+	wait 500;
+
+	// F.O
+	CreateColor("幕",100,0,0,800,600,black);
+	Opaque("幕",0,0,false);
+	Opaque("幕",1000,1000,false);
+	WaitAction("*");
+	Delete("CG*");
+	wait 500;
+	Opaque("倉巳セリフ◇何が", 500, 0, false);
+	WaitAction("*");
+
+
+	//変更（↓なし）
+	//SoundVolume( BGM0, 2000, 400);
+
+
+	wait 2000;
+
+	//変更（↓なし）
+	//SoundStop( BGM0 );
+
+	Delete("*");
+}

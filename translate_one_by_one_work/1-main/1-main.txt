@@ -1,0 +1,28 @@
+page Main
+{
+	//タイトル   
+//	far_call "start.txt", Main;
+	far_call "1-01.txt", Main;
+	far_call "1-03.txt", Main;
+	far_call "1-04.txt", Main;
+	far_call "1-05.txt", Main;
+	far_call "1-07.txt", Main;
+	far_call "1-08.txt", Main;
+	far_call "1-09.txt", Main;
+	far_call "1-10.txt", Main;
+	//11-12順番入れ替え
+	far_call "1-12.txt", Main;
+	
+	//アイキャッチ	
+	far_call "1-EC.txt", Main;
+	
+	far_call "1-11.txt", Main;
+	far_call "1-13.txt", Main;
+	far_call "1-13-9.txt", Main;
+	far_call "1-14.txt", Main;
+	far_call "1-15.txt", Main;
+	far_call "1-16.txt", Main;
+	far_call "1-17.txt", Main;
+	far_call "1-Ed.txt", Main;
+	System( "BackToTitle" );
+}

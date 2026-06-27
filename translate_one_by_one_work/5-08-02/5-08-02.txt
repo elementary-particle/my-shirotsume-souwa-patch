@@ -1,0 +1,219 @@
+
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	//津名川と品藤の会話。
+	CreateColor("black", -10, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 60 );
+	//ロビー
+
+	CreateWindow("背景窓①", 99, 0, 120, 800, 260, true);
+	CreateOutlineEx("背景窓枠①", 99, 0, 120, 800, 260, "Fade", gray, 8);
+	CreateImage("背景窓①/背景①", 100, 0, 0, "I05/5-8b-1.bmp");
+	Opaque("背景窓*", 0, 0, false);
+
+
+	//変更（↓この辺一帯）
+	//BGM
+	SoundPlayEx( BGM1, "M/BGM_11.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM1, 4000, 950 );
+	SoundStop( BGM0 );
+
+
+	wait 400;
+
+	Opaque("背景窓*", 1000, 1000, false);
+	MoveEx("背景窓①/背景①", 2000, @-40, @0, false, "Dec2");
+	wait 1000;
+
+	CreateBalloon("津名川セリフ◇……", 110, 440, 272, 185,94, "PolyRect", invalid, "<TYPE interval=40>･･････");
+	WaitEffect("津名川セリフ◇*");
+	wait 800;
+	
+	CreateBalloon("品藤セリフ◇気にしない", 110, 275, 335, 280, 140, "DropDumpling", 110, "気にしないでって<BR>...<TYPE interval=70>無理よね");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("津名川セリフ◇……", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇気にしない", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloon("津名川セリフ◇……自分", 110, 413, 345, 342, 143, "PolyRect", 90, "<TYPE interval=40>･･････</TYPE><TYPE interval=55>自分のやっていることが...<BR>分からなくなったよ");
+	WaitEffect("津名川セリフ◇*");
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇……", 110, 290, 464, 180, 100, "Ellipse", invalid, "<TYPE interval=40>･･････");
+	Request("品藤セリフ◇……","Enter");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("津名川セリフ◇……自分", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇……", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇君は本当", 110, 390, 45, 255, 130, "PolyRect", 300, "君は本当は...<BR>どう思ってるんだい");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	CreateBalloon("品藤セリフ◇グラハム", 110, 0, 350, 345, 170, "Dumpling", 80, 
+	"グラハム･ヘゼルは確かに..<BR>荒山の言うようなことを..<BR>やれるかもしれない");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇だけど", 110, 212, 445, 322, 145, "Dumpling", invalid, 
+	"だけど....<BR>きっとそんなことは<BR>しないでしょう");
+	WaitEffect("品藤セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("津名川セリフ◇君は本当", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇グラハム", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇だけど", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+
+
+	CreateBalloon("津名川セリフ◇女の勘", 110, 445, 310, 207, 110, "PolyRect", 63, "女の勘ってやつ？");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+	
+	CreateBalloon("品藤セリフ◇そうね", 110, 330, 385, 165, 100, "Ellipse", invalid, "そうね");
+	WaitEffect("品藤セリフ◇*");
+	wait 800;
+	
+	CreateBalloon("品藤セリフ◇でも", 110, 170, 450, 257, 130, "Ellipse", invalid, "でも...　間違って<BR>ないと思うわ");
+	WaitEffect("品藤セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("津名川セリフ◇女の勘", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇そうね", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇でも", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("品藤セリフ◇……あの人", 110, 315, 270, 332, 150, "Dumpling", invalid, 
+	"<TYPE interval=45>･･････</TYPE><TYPE interval=77>あの人の目は...<BR>外側（せかい）じゃなくて");
+	WaitEffect("品藤セリフ◇*");
+	wait 200;
+
+	CreateBalloon("品藤セリフ◇内", 110, 211, 400, 307, 140, "Dumpling", invalid, 
+	"<TYPE interval=77>内側（じぶん）に<BR>向いてるもの");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+
+	WaitKey();
+
+	CreateFrame("画像◇津名川②", 100, 300, 100, "I05/5-8-10.bmp");
+	Opaque("画像◇津名川②", 0, 0, false);
+
+	wait 300;
+	Opaque("品藤セリフ◇……あの人", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇そうね", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇内", 200, 0, true);
+	Opaque("背景窓*", 500, 0, true);
+	Delete("背景窓*");
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloon("津名川セリフ◇今日は", 110, 495, 140, 292, 145, "PolyRect", invalid, 
+	"今日は早めに<BR>あがるとするよ.....<BR>一人で考えたい");
+	wait 300;
+
+	Opaque("画像◇津名川②", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 600;
+	
+	CreateBalloon("品藤セリフ◇それがいい", 110, 63, 289, 272, 143, "Dumpling", invalid, "それがいいと思うわ");
+	WaitEffect("品藤セリフ◇*");
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇ん……", 110, 445, 366, 185, 103, "PolyRect", 110, "<FONT size=15>ん<TYPE interval=40>･･････");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("津名川セリフ◇今日は", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇それがいい", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ん……", 200, 0, true);
+	Opaque("画像◇津名川②", 800, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("品藤セリフ◇津名川君", 110, 240, 140, 210, 105, "Ellipse", invalid, "<TYPE interval=80>津名川君･･･");
+	Request("品藤セリフ◇津名川君","Enter");
+	wait 300;
+
+	Opaque("画像◇津名川③", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇なに？", 110, 430, 255, 170,98, "PolyRect", invalid, "なに？");
+	Request("品藤セリフ◇なに？","Enter");
+	WaitEffect("津名川セリフ◇*");
+	wait 800;
+
+	CreateBalloon("品藤セリフ◇私はあなた", 110, 85, 330, 335, 148, "Ellipse", invalid, "<TYPE interval=80>私は...あなたが<BR>どんな結論を出しても...<BR>あなたの味方よ");
+	Request("品藤セリフ◇私はあなた","Enter");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("品藤セリフ◇津名川君", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇なに？", 300, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇私はあなた", 300, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇……うん", 110, 335, 303, 275, 137, "Clay", invalid, "<TYPE interval=40>･･････</TYPE><TYPE interval=80>うん<BR>...ありがとう");
+	Request("津名川セリフ◇……うん","Enter");
+	WaitEffect("津名川セリフ◇*");
+	wait 1200;
+	Opaque("*セリフ*", 800, 0, true);
+	wait 500;
+
+
+	//変更
+	SoundVolume( BGM1, 6000, 0 );
+
+
+	//このあとセクースシーンあってもいいかも？
+
+	Delete("*");
+}

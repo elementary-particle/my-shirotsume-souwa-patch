@@ -1,0 +1,244 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// １９．筒井さんの電話
+
+	SetBaseTextInterval( 60 );
+
+	CreateColor( "背", -20, 0, 0, 800, 600, "black" );
+
+// 背景指定
+
+	CreateImage("背景", -10, 0, 0, "B/touka.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	CreateImage( "バー店内", -10, 380, 0, "I04/4-22a.png" );
+	Opaque("バー店内", 0, 0, false);
+	Opaque("バー店内", 2000, 1000, false);
+	
+	
+// １段落準備
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_07.ogg", 950, 0, 1000, true );
+	
+	CreateFrame( "筒井", 100, 520, 180, "I04/4-19-1.bmp" );
+	Opaque("筒井", 0, 0, false);
+
+	wait 2000;
+	
+	CreateBalloon( "筒井セリフ◇そうか", 101, 443, 70, 297, 132, "FlickerEllipse",287, 
+	"是……<BR>津名川君感冒了。" );
+	wait 500;
+
+
+	Opaque("筒井", 500, 1000, false);
+	WaitAction("*");
+	
+	wait 1500;
+
+	CreateBalloon( "透花セリフ◇そうなんです", 101, 213, 155, 300, 140, "Ellipse", 210, 
+	"是的，<BR>得很害……<TYPE interval=30>……" );
+	wait 300;
+
+	CreateWindow( "パン窓", 100, 40, 120, 230, 600, true );
+	CreateImage( "パン窓/透花", 100, 0, -120, "I04/4-19-3a.bmp" );
+	CreateOutline( "パン枠", 100, 40, 120, 230, 600 );
+	Opaque("パン*", 0, 0, false);
+	Opaque("パン*", 800, 1000, false);
+
+	wait 100;
+	Move( "パン窓/透花", 6000, @0, 0, false );
+
+	WaitAction("透花セリフ*");
+
+	wait 1000;
+	
+	CreateBalloon( "透花セリフ◇寝てれば", 101, 295, 244, 312, 150, "Ellipse", invalid, 
+	"然他睡一就会好，<BR>但我是很担心……<TYPE interval=30>……" );
+	WaitAction( "透花セリフ*" );
+
+	wait 800;
+	
+	CreateBalloon( "透花セリフ◇今まで", 101, 188, 417, 300, 140, "Ellipse", invalid, 
+	"竟以前……<BR>从来没……<TYPE interval=30>……" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 200;
+	
+	
+	Opaque( "筒井セリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "*そうなんです", 300, 0, false );
+	wait 50;
+	Opaque( "*寝てれば", 300, 0, false );
+	wait 50;
+	Opaque( "*今まで", 300, 0, true );
+	Opaque( "パン*", 500, 0, true );
+	
+	Delete( "筒井セリフ*" );
+	Delete( "パン*" );
+	Delete( "透花セリフ*" );
+
+	CreateBalloon( "筒井セリフ◇ふむ", 101, 460, 17, 340, 147, "FlickerEllipse", invalid, 
+	"……嘛，既然本人<BR>没事的，<BR>就没事。" );
+	WaitAction( "*" );
+
+	CreateBalloon( "筒井セリフ◇しかし", 101, 320, 113, 330, 140, "FlickerEllipse", 320, 
+	"不……照情况，今的<BR>定恐怕要泡了。" );
+	WaitAction( "*" );
+
+	wait 600;
+
+	CreateBalloon( "筒井セリフ◇じゃあ", 101, 405, 360, 300, 140, "FlickerEllipse", invalid, 
+	"那……<BR>能麻忙个？<BR>透花。" );
+	WaitAction( "*" );
+
+	wait 700;
+
+	CreateFrame( "透花", 100, 0, 160, "I04/4-19-3.bmp" );
+	Opaque("透花", 0, 0, false);
+	Opaque("透花", 500, 1000, false);
+	
+	CreateBalloon( "透花セリフ◇はい", 101, 170, 412, 250, 140, "Ellipse", 103, 
+	"好的！那个……<BR><WAIT time=500>。" );
+	WaitAction( "*" );
+
+	wait 300;
+	
+	WaitKey();
+	wait 300;
+	
+	
+	Opaque( "*ふむ", 300, 0, false );
+	wait 50;
+	Opaque( "*しかし", 300, 0, false );
+	wait 50;
+	Opaque( "*じゃあ", 300, 0, false );
+	wait 50;
+	Opaque( "*はい", 300, 0, true );	
+	Delete( "*セリフ*" );
+	
+	wait 300;
+
+	CreateBalloon( "筒井セリフ◇うん", 101, 337, 55, 373, 167, "FlickerEllipse", 300, 
+	"……今的定推……<BR>等身体恢了再，<BR>有……多保重。" );
+	WaitAction( "*" );
+
+	wait 800;
+
+	CreateBalloon( "筒井セリフ◇これだけ", 101, 403, 367, 280, 130, "FlickerEllipse", invalid, 
+	"就些，<BR>……麻了。" );
+	WaitAction( "*" );
+
+	wait 800;
+
+	CreateBalloon( "透花セリフ◇えと", 101, 90, 422, 340, 130, "Ellipse", 100, 
+	"那个……<BR>多<TYPE interval=30>……</TYPE>保<TYPE interval=30>……</TYPE>重……有<TYPE interval=30>……" );
+	WaitAction( "*" );
+
+	wait 400;
+	
+	WaitKey();
+
+	wait 200;
+	
+	
+	Opaque( "*うん", 300, 0, false );
+	wait 50;
+	Opaque( "*これだけ", 300, 0, false );
+	wait 50;
+	Opaque( "*えと", 300, 0, true );
+	
+	Delete("*セリフ*");
+
+	CreateBalloon( "透花セリフ◇わかり", 101, 277, 275, 260, 140, "Ellipse", invalid, 
+	"明白了，<BR>我会告他的。" );
+	WaitAction( "*" );
+
+	wait 600;
+
+	CreateBalloon( "透花セリフ◇はい", 101, 50, 395, 230, 110, "Ellipse", invalid, 
+	"好的……好的……<TYPE interval=30>……" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "透花セリフ◇それじゃ", 101, 140, 457, 280, 140, "Ellipse", invalid, 
+	"那……回<TYPE interval=30>……</TYPE>……<BR>好的……<TYPE interval=30>……" );
+	WaitAction( "*" );
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 200;
+	
+
+	Opaque( "*わかり", 300, 0, false );
+	wait 50;
+	Opaque( "*はい", 300, 0, false );
+	wait 50;
+	Opaque( "*それじゃ", 300, 0, true );
+
+	Opaque( "透花", 500, 0, false );
+	Opaque( "筒井", 500, 0, false );
+	Opaque( "電話", 500, 0, true );
+	wait 500;
+	
+	Delete( "筒井*");
+	Delete( "透花*" );
+	Delete( "電話" );
+	
+	CreateFrameEx( "電話", 100, 60, 60, "I04/4-19-4.bmp", "Fade", #886644, 6 );
+	Opaque("電話", 0, 0, false);
+
+	//ＳＥ ガチャン
+	//追加
+	SoundPlayEx( SE0, "K/ものを置く５.wav", 950, 0, 1000, false );
+
+	Opaque("電話", 500, 1000, false);
+	wait 1000;
+	
+	CreateWindow( "窓", 100, 440, 320, 800, 200, true );
+	CreateImage( "窓/Image", 101, 0, 0, "I04/4-1-1.bmp" );
+	CreateEffect("窓/雨", 102, 0, 0, 300, 200, "Rain"); 
+	
+	Opaque("窓*", 0, 0, false);
+	Opaque("窓*", 500, 1000, false);
+	
+
+	//ＳＥ ザー
+	//追加
+	SoundPlayEx( SE0, "K/小雨.wav", 850, 0, 1000, true );
+	SoundVolume( SE0, 4000, 950 );
+
+	wait 2000;
+	//SoundStop( SE0 );
+
+	
+	WaitKey();
+	
+
+	CreateColor( "bo1", -5, 0, 0, 800, 600, "black" );
+	CreateColor( "bo2", 505, 0, 0, 800, 600, "black" );
+	Opaque("bo*", 0, 0, false);
+	//追加
+	SoundVolume( SE0, 4000, 0 );
+	Opaque("bo*", 2000, 1000, false);
+	wait 1000;
+	
+	SoundStop( SE0 );
+	
+	SoundVolume( BGM0, 2000, 400);
+	wait 1000;
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

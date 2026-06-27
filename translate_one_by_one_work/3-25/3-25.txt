@@ -1,0 +1,62 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+
+	// 25.戦闘の中、倉見
+	CreateColor("back", -10, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 80 );
+
+
+	CreateImage("画像◇背景①", 100, 0, 80, "I03/3-25-1.bmp");
+	Opaque("画像◇背景①", 0, 0, false);
+
+	CreateFrameEx("画像◇倉巳②", 100, 580, -40, "I03/3-25-2.bmp", "Fade", #ffffff, 8);
+	Opaque("画像◇倉巳②", 0, 0, false);
+
+	wait 1000;
+
+	Opaque("画像◇背景①", 1000, 1000, false);
+	DrawEffect("画像◇背景①", 1000, "ShaveAll", 200, 0);
+
+	wait 1400;
+
+	WaitKey();
+
+	wait 400;
+
+	CreateBalloon("セリフ◇･･･", 101, 410, 85, 220, 110, "Ice", "invalid", "<TYPE interval=45>･･････</TYPE>");
+	Request("セリフ◇･･･","Enter");
+	wait 300;
+
+	MoveEx("画像◇倉巳②", 1500, @0, 0, false, "Dec4");
+	Opaque("画像◇倉巳②", 500, 1000, false);
+	WaitAction("セ*");
+
+	wait 800;
+
+	CreateBalloon("セリフ◇よ", 101, 300, 330, 370, 160, "Ice", 40, "<TYPE interval=45>･･････</TYPE>ようやく<BR>,<TYPE interval=45>･･････</TYPE>大きく張れるゲームに...<BR>ブチ当たったぜ");
+	Request("セリフ◇よ","Enter");
+	WaitAction("セ*");
+
+
+	wait 300;
+
+	WaitKey();
+
+	//変更
+	SoundVolume( BGM0, 12000, 0 );
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("*", 1000, 0, false);
+
+	wait 2000;
+
+
+	Delete("*");
+
+
+}
+
+

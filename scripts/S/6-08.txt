@@ -1,0 +1,1205 @@
+//6-8. プラネタリウムで
+
+#base_path "../"
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "背景白", -9, 0, 0, 800, 600, white );
+	
+	CreateWindow( "窓", -8, 240, 180, 320, 240, false );
+	CreateImage( "窓/Image", -10, 0, 0, "B/planetarium.bmp" );
+	Opaque( "窓/Image", 0, 0, false );
+	
+	Opaque( "窓/Image", 500, 50, true );
+	ZoomEx( "窓", 1000, 2500, 2500, false, Acc3 );
+	MoveEx( "窓", 1000, 0, 0, false, Acc3 );
+	Opaque( "窓/Image", 1700, 1000, true );
+	
+	//背景：プラネタリウム
+	CreateImage( "背景", -10, 0, 0, "B/planetarium.bmp" );
+	
+	Delete( "窓" );
+	Delete( "背景白" );
+
+	//変更（↓音量下げ）
+	SoundPlayEx( BGM0, "M/BGM_05.ogg", 950, 0, 1000, true );
+	
+	wait 500;
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateBalloon( "津名川◇さすが", 101, 100, 100, 290, 150, "PolyRect", invalid, "竟是工作日嘛……<BR>几乎没什人" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "沙友◇わー", 101, 400, 200, 250, 130, "Dumpling", invalid, "<FONT size='30' face='ＭＳ ゴシック'><TYPE style='Jump' speed=500>哇～" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "透花◇沙友", 101, 290, 370, 220, 110, "Ellipse", invalid, "<FONT size=15>沙友……安静点" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	Opaque( "*さすが", 300, 0, false );
+	wait 50;
+	Opaque( "*わー", 300, 0, false );
+	wait 50;
+	Opaque( "*沙友", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "アナウンス◇それでは", 101, center, 400, 320, 150, "Rectangle", invalid, 
+		"那，在的各位……<BR>接下来将始本天文的<BR>最后一放映" );
+	Request( "*それでは", "Erase" );
+	
+	CreateWindow( "席窓", 100, 0, 100, 800, 260, true );
+	CreateImage( "席窓/Image", 100, 0, -120, "I06/6-08-1.bmp" );
+	CreateColor( "席窓/Color", 101, 0, 0, 800, 260, #000050 );
+	Opaque( "席窓/Color", 0, 0, false );
+	Opaque( "席窓", 0, 0, false );
+	
+	Opaque( "席窓", 500, 1000, false );
+	Move( "席窓/Image", 4200, -100, 0, false );
+	
+	wait 1000;
+	
+	Request( "*それでは", "TapEnter" );
+	WaitEffect( "*それでは" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "*それでは", 600, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "沙友◇わ", 101, 330, 360, 200, 140, "SplashEllipse", 350, "<FONT size=22>哇" );
+	Request( "*わ", "Erase" );
+	
+	CreateColorEx( "白減算", -9, 0, 0, 800, 600, white, "Sub" );
+	Opaque( "白減算", 0, 0, false );
+	
+	Opaque( "白減算", 800, 300, false );
+	Opaque( "席窓/Color", 800, 350, false );
+	
+	wait 400;
+	
+	CreateNode( "沙友", 100, 630, 430 );
+	CreateFrameEx( "沙友/Image", 100, center, middle, "I06/6-08-3.bmp", "Fade", #000040, 10 );
+	Opaque( "沙友", 0, 0, false );
+	
+	Opaque( "沙友", 500, 1000, false );
+	Zoom( "沙友", 150, 1100, true );
+	Zoom( "沙友", 400, 1000, false );
+	
+	Request( "*わ", "TapEnter" );
+	MoveEx( "*わ", 600, @-20, @0, false, Dec2 );
+	
+	WaitAction( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	Opaque( "*わ", 300, 0, false );
+	wait 50;
+	Opaque( "沙友", 300, 0, true );
+	Delete( "沙友*" );
+	
+	wait 300;
+	
+	CreateBalloon( "アナウンス◇本日は", 101, 170, 370, 260, 150, "Rectangle", invalid, "迎各位今日<BR>光本" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "アナウンス◇今回の", 101, 390, 400, 290, 150, "Rectangle", invalid, 
+		"本次星空之旅的向<BR>将由我来担任……<BR>我是麻生適" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-2
+	
+	Opaque( "*本日は", 300, 0, false );
+	wait 50;
+	Opaque( "*今回の", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "沙友◇せんせー", 101, 260, 300, 180, 110, "Ellipse", 210, "<TYPE style='Fade' interval=80>老～" );
+	Request( "*せんせー", "Erase" );
+	
+	CreateFrameEx( "沙友", 100, 90, 380, "I06/6-08-4.bmp", "Fade", #000040, 10 );
+	Opaque( "沙友", 0, 0, false );
+	
+	wait 300;
+	
+	CreateBalloon( "アナウンス◇これから", 101, 400, 400, 320, 170, "Rectangle", invalid, 
+		"接下来的大45分里，<BR>需要各位<BR>配合我的解<TYPE interval=40>……" );
+	
+	wait 1700;
+	
+	Opaque( "沙友", 500, 1000, false );
+	MoveEx( "沙友", 1200, @0, 320, false, Dec2 );
+	
+	wait 600;
+	
+	Request( "*せんせー", "TapEnter" );
+	WaitEffect( "*せんせー" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇ん", 101, 440, 290, 220, 150, "PolyRect", 105, "？……怎了，<BR>沙友？" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "沙友◇ねむい", 101, 260, 400, 180, 110, "Ellipse", invalid, "<TYPE style='Fade' interval=80>好困～" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*せんせー", 300, 0, false );
+	wait 50;
+	Opaque( "*ん", 300, 0, false );
+	wait 50;
+	Opaque( "*ねむい", 300, 0, false );
+	wait 50;
+	Opaque( "*これから", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇はは", 101, 430, 290, 280, 150, "PolyRect", 105, "哈哈……要是困了的，<BR>睡一也没系哦" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "沙友◇はぁい", 101, 260, 390, 200, 110, "Ellipse", 170, "<TYPE style='Fade' interval=80>好～" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-3
+	
+	Opaque( "*はは", 300, 0, false );
+	wait 50;
+	Opaque( "*はぁい", 300, 0, false );
+	wait 50;
+	Opaque( "沙友", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "沙友" );
+	
+	//プリクリ
+	CreateBalloon( "透花◇ご主人様", 101, 300, 340, 200, 110, "Ellipse", 190, "<FONT size=15>主人<TYPE interval=40>……</TYPE></FONT>" );
+	CreateBalloon( "津名川◇どうした", 101, 280, 90, 180, 110, "PolyRect", 10, "怎了？" );
+	CreateBalloon( "透花◇わくわく", 101, 330, 410, 200, 110, "Ellipse", invalid, "<FONT size=15>我好期待</FONT>" );
+	CreateBalloon( "津名川◇そうか", 101, 320, 170, 190, 110, "PolyRect", invalid, "<TYPE interval=40>……" );
+	Request( "*◇*", "Erase" );
+	
+	CreateImage( "透花", 100, -60, 300, "I06/6-08-5.png" );
+	Opaque( "透花", 0, 0, false );
+	
+	CreateWindow( "津名川窓", 100, 550, 40, 290, 200, true );
+	CreateImage( "津名川窓/Image", 100, -100, 0, "I06/6-08-6.bmp" );
+	CreateOutlineEx( "津名川窓枠", 100, 550, 40, 290, 200, "Fade", #000040, 8 );
+	Opaque( "津名川窓*", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "透花", 500, 1000, false );
+	Move( "透花", 1200, 0, @0, false );
+	
+	wait 500;
+	
+	Request( "*ご主人様", "TapEnter" );
+	WaitEffect( "*ご主人様" );
+	
+	wait 300;
+	
+	Opaque( "津名川窓*", 500, 1000, false );
+	Move( "津名川窓*", 3700, 400, @0, false );
+	Move( "津名川窓/Image", 3700, 0, @0, false );
+	
+	wait 200;
+	
+	Request( "*どうした", "TapEnter" );
+	WaitEffect( "*どうした" );
+	
+	wait 400;
+	
+	Request( "*わくわく", "TapEnter" );
+	WaitEffect( "*わくわく" );
+	
+	wait 500;
+	
+	Request( "*そうか", "TapEnter" );
+	WaitEffect( "*そうか" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-1
+	
+	SoundVolume( BGM0, 8000, 300 );
+	
+	Opaque( "*どうした", 300, 0, false );
+	wait 50;
+	Opaque( "津名川窓*", 300, 0, false );
+	wait 50;
+	Opaque( "*そうか", 300, 0, false );
+	wait 50;
+	Opaque( "席窓", 300, 0, false );
+	wait 50;
+	Opaque( "*ご主人様", 300, 0, false );
+	wait 50;
+	Opaque( "透花", 300, 0, false );
+	wait 50;
+	Opaque( "*わくわく", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "透花" );
+	Delete( "津名川窓*" );
+	Delete( "席窓" );
+	
+	Opaque( "白減算", 2000, 1000, true );
+	
+	wait 1000;
+		
+	SoundPause( BGM0 );
+	
+	//SE: 上映開始ブザー
+	SoundPlayEx( SE0, "K/映画開始ブザー.wav", 1000, 0, 1000, false );
+	wait 2500;
+		
+	CreateBalloon( "アナウンス◇それでは", 101, center, middle, 300, 120, "Rectangle", invalid, "那，在始放映" );
+	WaitEffect( "*それでは" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-1,2
+	
+	SoundStop( SE0 );
+	Opaque( "アナウンス*", 300, 0, true );
+	Delete( "アナウンス*" );
+	
+	CreateColor( "背景黒", -9, 0, 0, 800, 600, black );
+	
+	Delete( "白減算" );
+	Delete( "背景" );
+	
+	//変更（↓音量下げ）
+	SoundPlayEx( BGM1, "M/BGM_29.ogg", 750, 0, 1000, true );
+	SoundVolume( BGM1, 6000, 950 );
+
+	
+	//プリクリ
+	CreateBalloon( "津名川◇この", 101, 200, 40, 300, 150, "PolyRect", invalid, "从天繁星中，<BR>找某个星座，" );
+	CreateBalloon( "津名川◇DNA", 101, 250, 140, 350, 150, "PolyRect", invalid, "就像是从整个DNA中<BR>找特定的基序列一" );
+	CreateBalloon( "品藤◇そんな", 101, 110, 300, 280, 160, "Ellipse", invalid, "会一想着事<BR>一看星星的……<BR>也就只有了" );
+	CreateBalloon( "津名川◇そうかな", 101, 370, 430, 220, 110, "PolyRect", invalid, "是<TYPE interval=40>……" );
+	Request( "*◇*", "Erase" );
+	
+	CreateWindow( "星空窓", 100, 320, 0, 260, 600, false );
+	CreateImage( "星空窓/Stars", 97, 100, -60, "I06/6-08-7a.bmp" );
+	CreateImage( "星空窓/Woods", 98, 100, 0, "I06/6-08-7b.png" );
+	CreateImage( "星空窓/fade", 99, 320, 0, "I06/6-08-7c.png" );
+	CreateColor( "星空窓/black", 100, 320, 0, 260, 600, black );
+	
+	Draw();
+	
+	wait 300;
+	
+	Opaque( "星空窓/black", 1500, 0, false );
+	Move( "星空窓", 9000, 440, @0, false );
+	Move( "星空窓/fade", 9000, 440, @0, false );
+	Move( "星空窓/black", 9000, 440, @0, false );
+	
+	wait 1000;
+	
+	Request( "*この", "TapEnter" );
+	WaitEffect( "*この" );
+	
+	Request( "*DNA", "TapEnter" );
+	WaitEffect( "*DNA" );
+	
+	wait 500;
+	
+	Request( "*そんな", "TapEnter" );
+	WaitEffect( "*そんな" );
+	
+	wait 500;
+	
+	Request( "*そうかな", "TapEnter" );
+	WaitEffect( "*そうかな" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-3
+	
+	Opaque( "*この", 300, 0, false );
+	wait 50;
+	Opaque( "*DNA", 300, 0, false );
+	wait 50;
+	Opaque( "*そんな", 300, 0, false );
+	wait 50;
+	Opaque( "*そうかな", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateClass( "デート", 100, 0, 0, "ZoomWindow_6_8" );
+	Draw();
+	
+	//プリクリ
+	CreateBalloon( "品藤◇星を", 101, 30, 200, 260, 120, "Ellipse", 290, "看星星很心？" );
+	CreateBalloon( "津名川◇そうだね", 101, 370, 160, 200, 110, "PolyRect", invalid, "是" );
+	CreateBalloon( "津名川◇でも", 101, 460, 260, 250, 140, "PolyRect", invalid, 
+		"不……比起看星星本身，" );
+	CreateBalloon( "津名川◇そこ", 101, 350, 360, 320, 160, "PolyRect", invalid, 
+		"去思考由此想到的<BR>各事物，<BR>或才是趣所在" );
+	CreateBalloon( "品藤◇そう", 101, -10, 270, 190, 110, "Ellipse", invalid, "<TYPE interval=40>……" );
+	Request( "*◇*", "Erase" );
+	
+	wait 300;
+	
+//	Move( "星空窓/Stars", 9000, @18, @0, false );
+	
+	Request( "デート", "Zoom" );
+	
+	wait 800;
+	
+	Request( "*星を", "TapEnter" );
+	WaitEffect( "*星を" );
+	
+	wait 500;
+	
+	Request( "*そうだね", "TapEnter" );
+	WaitEffect( "*そうだね" );
+	
+	wait 300;
+	
+	Request( "*でも", "TapEnter" );
+	WaitEffect( "*でも" );
+	
+	Request( "*そこ", "TapEnter" );
+	WaitEffect( "*そこ" );
+	
+	wait 600;
+	
+	Request( "*そう", "TapEnter" );
+	WaitEffect( "*そう" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ5-1
+	
+	Opaque( "*そう", 300, 0, false );
+	wait 50;
+	Opaque( "*星を", 300, 0, false );
+	wait 50;
+	Opaque( "*そうだね", 300, 0, false );
+	wait 50;
+	Opaque( "*でも", 300, 0, false );
+	wait 50;
+	Opaque( "*そこ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "津名川◇複雑", 101, 370, 110, 280, 150, "PolyRect", invalid, "也是我得<BR>太了……" );
+	CreateBalloon( "津名川◇普通に", 101, 460, 260, 300, 170, "PolyRect", invalid, "得无法像普通那……自然而然地……<BR>去享受所有的喜悦了" );
+	CreateBalloon( "品藤◇遠くの", 101, 0, 220, 300, 170, "Ellipse", 290, "是只看着遥的西……<BR>却看不身的事物，<BR>也是因个？" );
+	Request( "*◇*", "Erase" );
+	
+	wait 300;
+	
+//	Move( "星空窓/Stars", 9000, @18, @0, false );
+	
+	Request( "*複雑", "TapEnter" );
+	WaitEffect( "*複雑" );
+	
+	wait 500;
+	
+	Request( "*普通に", "TapEnter" );
+	WaitEffect( "*普通に" );
+	
+	wait 600;
+	
+	Request( "*遠くの", "TapEnter" );
+	WaitEffect( "*遠くの" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*複雑", 300, 0, false );
+	wait 50;
+	Request( "デート", "Vanish" );
+	wait 50;
+	Opaque( "*遠くの", 300, 0, false );
+	wait 50;
+	Opaque( "*普通に", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 100;
+	
+//	Move( "星空窓/Stars", 7000, @14, @0, false );
+	
+	CreateBalloon( "津名川◇そう", 101, 350, 90, 180, 110, "PolyRect", invalid, "是？" );
+	WaitEffect( "*そう" );
+	
+	wait 400;
+	
+	CreateBalloon( "品藤◇あなた", 101, 150, 170, 220, 110, "Ellipse", invalid, "的眼神就是如此" );
+	WaitEffect( "*あなた" );
+	
+	wait 200;
+	
+	CreateBalloon( "品藤◇いつも", 101, 60, 240, 260, 150, "Ellipse", invalid, "是只着眺望<BR>遥的地方" );
+	WaitEffect( "*いつも" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇近い", 101, 130, 370, 270, 165, "Ellipse", invalid, "近却完全……<BR>看似在看<BR>而不" );
+	WaitEffect( "*近い" );
+	
+	wait 600;
+	
+	CreateBalloon( "品藤◇だから", 101, 390, 470, 240, 110, "Ellipse", invalid, "所以会稍微<TYPE interval=40>……" );
+	WaitEffect( "*だから" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ5-2
+	
+	Opaque( "*そう", 300, 0, false );
+	wait 50;
+	Opaque( "*あなた", 300, 0, false );
+	wait 50;
+	Opaque( "*いつも", 300, 0, false );
+	wait 50;
+	Opaque( "*近い", 300, 0, false );
+	wait 50;
+	Opaque( "*だから", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "デート" );
+	
+	CreateFrameEx( "二人", 100, 120, 260, "I06/6-08-9.bmp", "Fade", #000040, 10 );
+	Opaque( "二人", 0, 0, false );
+	
+	wait 300;
+	
+//	Move( "星空窓/Stars", 4000, @8, @0, false );
+	
+	Opaque( "二人", 800, 1000, false );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇だから", 101, 0, 130, 300, 160, "Ellipse", 290, 
+		"所以有候……会我得有些焦躁<BR>" );
+	WaitEffect( "*だから" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇沈黙", 101, 430, 340, 220, 110, "PolyRect", invalid, "<TYPE interval=40>……" );
+	WaitEffect( "*沈黙" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//遠藤さん指定で削除↓
+	/*
+	wait 500;
+	
+	CreateBalloon( "津名川◇そっか", 101, 450, 120, 200, 110, "PolyRect", invalid, "<TYPE interval=30>･･････</TYPE>そっか" );
+	WaitEffect( "*そっか" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇自分じゃ", 101, 490, 180, 300, 150, "PolyRect", invalid, "自分じゃ気づかなかったよ,<BR>品藤はすごいね" );
+	WaitEffect( "*自分じゃ" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇ふふ", 101, 20, 450, 170, 140, "Ellipse", invalid, "ふふ<BR>そう？" );
+	WaitEffect( "*ふふ" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ5-3
+	/*
+	Delete( "デート" );
+	Opaque( "*だから", 300, 0, false );
+	wait 50;
+	Opaque( "*そっか", 300, 0, false );
+	wait 50;
+	Opaque( "*自分じゃ", 300, 0, false );
+	wait 50;
+	Opaque( "*ふふ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇これから", 101, -10, 140, 280, 160, "Ellipse", 290, "これからは近くにも<BR>目を向けてくれると<BR>嬉しいわね" );
+	WaitEffect( "*これから" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇心に", 101, 490, 210, 250, 110, "PolyRect", invalid, "心に留めておくよ" );
+	WaitEffect( "*心に" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇ホント", 101, 460, 270, 250, 150, "PolyRect", invalid, "ホント..　品藤には<BR>かなわないな" );
+	WaitEffect( "*ホント" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ6-1
+	
+	Opaque( "*これから", 300, 0, false );
+	wait 100;
+	Opaque( "二人", 500, 0, false );
+	wait 100;
+	Opaque( "*心に", 300, 0, false );
+	wait 100;
+	Opaque( "*ホント", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "二人" );
+	*/
+//削除ここまで↑
+	
+	SoundVolume( BGM1, 8000, 400 );
+	
+	Opaque( "*だから", 400, 0, false );
+	wait 100;
+	Opaque( "*沈黙", 400, 0, false );
+	wait 100;
+	Opaque( "二人", 600, 0, true );
+	Delete( "*◇*" );
+	Delete( "二人" );
+	Delete( "デート" );
+	
+	wait 200;
+	
+	CreateColorEx( "白減算手前", 200, 0, 0, 800, 600, white, "Sub" );
+	Opaque( "白減算手前", 0, 0, false );
+	Opaque( "白減算手前", 2000, 1000, true );
+	
+	Delete( "星空窓" );
+	Delete( "背景黒" );
+	
+	CreateColorEx( "白減算奥", -9, 0, 0, 800, 600, white, "Sub" );
+	CreateImage( "背景", -10, 0, 0, "B/planetarium.bmp" );
+	
+	CreateImage( "津名川", 100, 210, 170, "I06/6-08-10.bmp" );
+	CreateOutlineEx( "枠", 100, 210, 170, 380, 260, "Fade", #000040, 10 );
+	
+	Opaque( "白減算手前", 1500, 0, true );
+	wait 500;
+	Opaque( "白減算奥", 1300, 0, true );
+	Delete( "白減算*" );
+	
+	SoundStop( BGM1 );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇ちょっと", 101, 460, 80, 260, 150, "FlickerRect", invalid, "才稍微<BR>睡着了呀" );
+	WaitEffect( "*ちょっと" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ6-2
+
+
+	//変更（↓音量下げ）
+	SoundResume( BGM0 );
+	SoundVolume( BGM0, 1000, 950 );
+
+
+	Opaque( "*ちょっと", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "沙友◇すー", 102, 320, 450, 200, 110, "Pool", 5, "<TYPE style='Fade'>呼～……呼～" );
+	CreateBalloon( "エマ◇終わった", 102, 80, 100, 230, 150, "Ellipse", 300, "沙友。沙友……<BR>束了哦" );
+	CreateBalloon( "沙友◇むにゃ", 102, 200, 490, 200, 110, "Pool", invalid, "<TYPE style='Fade'>唔<TYPE interval=50>……</TYPE></TYPE>" );
+	CreateBalloon( "透花◇困って", 102, 340, 0, 270, 150, "Ellipse", 260, "沙友…… 主人……<BR>遇到了呀<TYPE interval=40>……" );
+	CreateBalloon( "透花◇あ", 102, 480, 70, 250, 150, "Ellipse", invalid, "<TYPE interval=40>……<BR>流口水了流口水了！" );
+	Request( "*◇*", "Erase" );
+	
+	CreateWindow( "沙友窓", 101, 620, 260, 180, 340, true );
+	CreateImage( "沙友窓/Image", 101, 0, -80, "I06/6-08-11.bmp" );
+	CreateOutlineEx( "沙友窓枠", 101, 620, 260, 180, 340, "Vivide", #B0B0C0, 2 );
+	Opaque( "沙友窓*", 0, 0, false );
+	
+	CreateWindow( "二人窓", 100, 210, 170, 380, 260, true );
+	CreateImage( "二人窓/Image", 100, 0, -40, "I06/6-08-12.bmp" );
+	Opaque( "二人窓", 0, 0, false );
+	
+	Draw();
+	
+	Opaque( "沙友窓*", 500, 1000, false );
+	Move( "沙友窓*", 3000, 520, @0, false );
+	Move( "沙友窓/Image", 3000, @0, 0, false );
+	
+	wait 300;
+	
+	Request( "*すー", "Enter" );
+	WaitEffect( "*すー" );
+	
+	Opaque( "二人窓", 800, 1000, false );
+	Move( "二人窓/Image", 3000, @0, 0, false );
+	
+	wait 500;
+	
+	Request( "*終わった", "TapEnter" );
+	WaitEffect( "*終わった" );
+	
+	wait 500;
+	
+	Request( "*むにゃ", "Enter" );
+	WaitEffect( "*むにゃ" );
+	
+	wait 500;
+	
+	Request( "*困って", "TapEnter" );
+	WaitEffect( "*困って" );
+	wait 200;
+	
+	Request( "*あ", "TapEnter" );
+	WaitEffect( "*あ" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ6-3
+	
+	Delete( "津名川" );
+	Opaque( "*困って", 300, 0, false );
+	wait 50;
+	Opaque( "*あ", 300, 0, false );
+	wait 50;
+	Opaque( "*終わった", 300, 0, false );
+	wait 50;
+	Opaque( "二人窓", 300, 0, false );
+	Opaque( "枠", 300, 0, false );
+	wait 50;
+	Opaque( "*むにゃ", 300, 0, false );
+	wait 50;
+	Opaque( "*すー", 300, 0, false );
+	wait 50;
+	Opaque( "沙友窓*", 300, 0, true );
+	
+	Delete( "*◇*" );
+	Delete( "沙友窓*" );
+	Delete( "二人窓" );
+	Delete( "枠" );
+	
+	
+	//プリクリ
+	CreateBalloon( "品藤◇沙友", 101, 230, 10, 240, 150, "Ellipse", 350, "沙友……<BR>睡得好？" );
+	CreateBalloon( "品藤◇ほら", 101, 270, 110, 220, 150, "Ellipse", invalid, "。口水<BR>得擦擦才行" );
+	CreateBalloon( "津名川◇品藤", 101, 0, 220, 340, 150, "Octagon", invalid, "品藤？……<BR>什候来的" );
+	Request( "*◇*", "Erase" );
+	
+	CreateWindow( "品藤窓", 100, 480, -20, 240, 360, true );
+	CreateImage( "品藤窓/Image", 100, 0, 0, "I06/6-08-13.bmp" );
+	CreateOutlineEx( "品藤窓枠", 100, 480, -20, 240, 360, "Fade", #000040, 10 );
+	Opaque( "品藤窓*", 0, 0, false );
+	
+	CreateFrameEx( "津名川", 100, 160, 360, "I06/6-08-14.bmp", "Vivide", #B0B0C0, 2 );
+	Opaque( "津名川", 0, 0, false );
+	
+	
+	Opaque( "品藤窓*", 500, 1000, false );
+	MoveEx( "品藤窓*", 3000, @0, 40, false, DecSin );
+	MoveEx( "品藤窓/Image", 3000, -90, @0, false, DecSin );
+	
+	wait 200;
+	
+	Request( "*◇沙友", "TapEnter" );
+	WaitEffect( "*◇沙友" );
+	
+	wait 300;
+
+	Request( "*ほら", "TapEnter" );
+	WaitEffect( "*ほら" );
+	
+	wait 200;
+	
+	Request( "*◇品藤", "TapEnter" );
+	wait 100;
+	
+	Opaque( "津名川", 500, 1000, false );
+	MoveEx( "津名川", 1000, 60, @0, false, Dec3 );
+	
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ7-1
+	
+	Opaque( "*◇沙友", 300, 0, false );
+	wait 50;
+	Opaque( "*ほら", 300, 0, false );
+	wait 50;
+	Opaque( "*品藤", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇上映が", 101, 270, 40, 250, 150, "Ellipse", 350, 
+		"从放映始<BR>就一直在哦" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇気づ", 101, 250, 150, 220, 120, "Ellipse", invalid, 
+		"没注意到？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇ああ", 101, 260, 460, 200, 110, "PolyRect", invalid, "<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*上映が", 300, 0, false );
+	wait 50;
+	Opaque( "*気づ", 300, 0, false );
+	wait 50;
+	Opaque( "*ああ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 100;
+	
+	CreateBalloon( "品藤◇楽し", 101, 300, 50, 220, 140, "Ellipse", 350, "看得很心<BR>一直望着" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "品藤◇昔の", 101, 260, 140, 260, 150, "Ellipse", invalid, "是在回<BR>以前的事情？" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "津名川◇え", 101, 220, 280, 250, 120, "PolyRect", invalid, "<TYPE interval=40>…… 一直在看？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ7-2
+	
+	Opaque( "*楽し", 300, 0, false );
+	wait 50;
+	Opaque( "*昔の", 300, 0, false );
+	wait 50;
+	Opaque( "津名川", 300, 0, false );
+	wait 50;
+	Opaque( "*え", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "津名川" );
+	
+	//プリクリ
+	CreateBalloon( "品藤◇冗談", 101, 240, 190, 270, 160, "Ellipse", 340, "玩笑的……<BR>那暗怎可能<BR>看得" );
+	CreateBalloon( "津名川◇からか", 101, 330, 460, 260, 130, "PolyRect", invalid, "<TYPE interval=30>……</TYPE>是在捉弄我" );
+	CreateBalloon( "品藤◇うん", 101, 520, 350, 280, 160, "Ellipse", invalid, "…… 津名川君……<BR>因手忙脚乱的候<BR>很可呀" );
+	Request( "*◇*", "Erase" );
+	
+	CreateFrameEx( "品藤", 100, 520, 80, "I06/6-08-16.bmp", "Vivide", #000040, 2 );
+	Opaque( "品藤", 0, 0, false );
+	
+	CreateWindow( "津名川窓", 100, 60, 360, 350, 180, true );
+	CreateImage( "津名川窓/Image", 100, -110, 0, "I06/6-08-15.bmp" );
+	CreateOutlineEx( "津名川窓枠", 100, 60, 360, 350, 180, "Vivide", #000040, 2 );
+	Opaque( "津名川窓*", 0, 0, false );
+	
+	Draw();
+	wait 100;
+	
+	Request( "*冗談", "TapEnter" );
+	Opaque( "品藤窓*", 500, 0, false );
+	wait 200;
+	
+	Opaque( "品藤", 500, 1000, false );
+	
+	WaitEffect( "*冗談" );
+	
+	wait 400;
+	
+	Opaque( "津名川窓*", 500, 1000, false );
+	Move( "津名川窓/Image", 4200, 0, @0, false );
+	
+	wait 400;
+	
+	Request( "*からか", "TapEnter" );
+	WaitEffect( "*からか" );
+	
+	wait 500;
+	
+	Request( "*うん", "TapEnter" );
+	WaitEffect( "*うん" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*冗談", 300, 0, false );
+	wait 50;
+	Opaque( "*うん", 300, 0, false );
+	wait 50;
+	Opaque( "*からか", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 500;
+	
+	CreateImage( "沙友コマ", 100, 80, 60, "I06/6-08-17.bmp" );
+	CreateOutlineEx( "沙友コマ枠", 100, 80, 60, 200, 180, "Fade", #000040, 8 );
+	Opaque( "沙友コマ*", 0, 0, false );
+	
+	Opaque( "沙友コマ*", 500, 1000, false );
+	wait 300;
+	
+	CreateBalloon( "沙友◇とう", 101, 270, 80, 270, 160, "Pool", 190, 
+		"透～<TYPE interval=40>……</TYPE>……<TYPE interval=40>……</TYPE>……<BR>老" );
+	Request( "*とう", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "沙友◇おはよ", 101, 230, 210, 240, 150, "Dumpling", invalid, "早～上<BR>好<TYPE interval=40>……" );
+	Request( "*おはよ", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "沙友◇むにゃ", 101, 160, 300, 180, 110, "Dumpling", invalid, "唔" );
+	Request( "*むにゃ", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ7-3
+	
+	Opaque( "*とう", 300, 0, false );
+	wait 50;
+	Opaque( "*おはよ", 300, 0, false );
+	wait 50;
+	Opaque( "*むにゃ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇よし", 101, 210, 190, 180, 110, "PolyRect", invalid, "好好" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇仕事", 101, 340, 280, 220, 120, "PolyRect", 235, "工作？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "品藤◇今日は", 101, 440, 410, 250, 150, "Ellipse", 70, "今天休假……<BR>久的休假……" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ8-1
+	
+	Opaque( "*よし", 300, 0, false );
+	wait 50;
+	Opaque( "*仕事", 300, 0, false );
+	wait 50;
+	Opaque( "津名川窓*", 300, 0, false );
+	wait 50;
+	Opaque( "*今日は", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "津名川窓*" );
+	
+	//プリクリ
+	CreateBalloon( "品藤◇こんにち", 101, 440, 360, 300, 150, "Ellipse", invalid, 
+		"好……艾……<BR>透花……沙友……" );
+	CreateBalloon( "エマ◇こんに", 101, 280, 50, 220, 110, "Ellipse", 220, "好呀" );
+	CreateBalloon( "透花◇こんち", 101, 300, 250, 220, 140, "Ellipse", 190, "好……<BR>品藤小姐" );
+	CreateBalloon( "沙友◇こにち", 101, 270, 460, 250, 150, "Dumpling", 170, 
+		"品藤小姐<TYPE interval=40>……</TYPE>……<BR>好呀～" );
+	Request( "*◇*", "Erase" );
+	
+	CreateFrameEx( "エマ", 99, -40, 40, "I06/6-08-18.bmp", "Fade", #000040, 8 );
+	Opaque( "エマ", 0, 0, false );
+	CreateFrameEx( "透花", 99, 0, 240, "I06/6-08-19.bmp", "Fade", #000040, 8 );
+	Opaque( "透花", 0, 0, false );
+	
+	wait 300;
+	
+	Request( "品藤◇*", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 200;
+	
+	Opaque( "エマ", 500, 1000, false );
+	MoveEx( "エマ", 1000, 100, @0, false, Dec3 );
+	
+	MoveEx( "沙友コマ*", 1400, @0, 200, false, Dec2 );
+	
+	wait 400;
+	
+	
+	Request( "エマ◇*", "TapEnter" );
+	WaitAction( "*" );
+	
+	wait 200;
+	
+	Opaque( "透花", 500, 1000, false );
+	MoveEx( "透花", 1000, 100, @0, false, Dec2 );
+	
+	wait 100;
+	
+	MoveEx( "沙友コマ*", 1300, @0, 400, false, Dec2 );
+	
+	wait 700;
+	
+	Request( "透花◇*", "TapEnter" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	Request( "沙友◇*", "Enter" );
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ8-2
+	
+	Opaque( "エマ◇*", 300, 0, false );
+	wait 50;
+	Opaque( "透花◇*", 300, 0, false );
+	wait 50;
+	Opaque( "品藤◇*", 300, 0, false );
+	wait 50;
+	Opaque( "沙友◇*", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateImage( "沙友", 101, 80, 400, "I06/6-08-21.bmp" );
+	Opaque( "沙友", 0, 0, false );
+	
+	Opaque( "沙友", 1000, 1000, false );
+	
+	wait 800;
+	
+	CreateBalloon( "沙友◇すー", 101, 300, 400, 200, 110, "Pool", invalid, "<TYPE style='Fade'>呼～……呼～" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 6000, 300 );
+	
+	Opaque( "エマ", 300, 0, false );
+	wait 150;
+	Opaque( "透花", 300, 0, false );
+	wait 150;
+	Opaque( "品藤", 300, 0, false );
+	wait 150;
+	Opaque( "沙友コマ", 0, 0, false );
+	Opaque( "沙友", 300, 0, false );
+	Opaque( "沙友コマ枠", 300, 0, false );
+	wait 150;
+	Opaque( "*すー", 300, 0, true );
+	Delete( "*◇*" );
+	
+//	CreateColor( "白", 200, 0, 0, 800, 600, white );
+//	Opaque( "白", 0, 0, false );
+	
+//	Opaque( "白", 2000, 1000, true );
+	
+	wait 2800;
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}
+
+
+
+//===================================================
+class ZoomWindow_6_8
+{
+	method Main
+	{
+		CreateWindow( "二人窓", 100, 120, 260, 360, 280, true );
+		CreateNode( "二人窓/中心", 99, 170, 54 );
+		CreateImage( "二人窓/中心/Image", 99, -170, -54, "I06/6-08-8a.bmp" );
+		CreateNode( "二人窓/中心２", 100, 170, 54 );
+		CreateImage( "二人窓/中心２/Image", 100, -306, -97, "I06/6-08-8b.bmp" );
+		CreateOutlineEx( "二人窓枠", 100, 120, 260, 360, 280, "Fade", #000040, 10 );
+		Opaque( "二人窓/中心２", 0, 0, false );
+		Zoom( "二人窓/中心２", 0, 778, false );
+		Opaque( "二人窓*", 0, 0, false );
+	}
+	
+	
+	method Zoom
+	{
+		Opaque( "二人窓*", 800, 1000, false );
+		Zoom( "二人窓/中心", 4300, 1400, true );
+		Opaque( "二人窓/中心２", 0, 1000, false );
+		Zoom( "二人窓/中心２", 4300, 1000, true );
+		Opaque( "二人窓/中心", 0, 0, false );
+	}
+	
+	
+	method Vanish
+	{
+		Opaque( "二人窓*", 500, 0, true );
+		Delete( "二人窓*" );
+	}
+}

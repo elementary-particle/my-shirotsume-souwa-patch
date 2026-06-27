@@ -1,0 +1,389 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+	// ８－５．早朝の散歩。
+	CreateColor("白", -10, 0, 0, 800, 600, "white");
+
+	// 背景指定
+//	CreateImage("背景", -5, 0, 0, "B/gyoen.bmp");
+//	Opaque("背景", 0, 0, false);
+//	Opaque("背景", 2000, 1000, false);
+
+
+	// BGM: 
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_19.ogg", 950, 0, 1000, true);
+
+
+	CreateFrameEx("画像◇風景①", 100, 510, -120, "I03/3-8_5-1.bmp","Fade", "white", 5);
+	CreateImageEx("画像◇風景①b", 100, 510, -120, "I03/3-8_5-1.bmp","Screen");
+	Opaque("画像◇風景①*", 0, 0, false);
+
+	CreateWindow("背景②窓", 100, 40, 280, 500, 200, true);
+	CreateOutlineEx("背景②窓枠", 100, 40, 280, 500, 200, "Vivide", "white", 2);
+	CreateImage("背景②窓/背景", 100,0, 0, "I03/3-8_5-2.bmp");
+	Opaque("背景②窓*", 0, 0, false);
+
+	CreateWindow("津名川窓③", 100, 320, 190, 240, 420, true);
+	CreateOutlineEx("津名川窓枠③", 100, 320, 190, 240, 420, "Vivide", "white", 2);
+	CreateImage("津名川窓③/津名川③", 100,0, @-150, "I03/3-8-5-3.bmp");
+	Opaque("津名川窓*", 0, 0, false);
+
+	wait 1000;
+
+	Opaque("画像◇風景①*", 1000, 1000, true);
+	Opaque("画像◇風景①b", 3000, 0, false);
+	Move("画像◇風景①*", 3200, @0, -20, false);
+	wait 2500;
+	Opaque("背景②窓*", 500, 1000, false);
+ 	Move("背景②窓/背景", 4000, @-100, @0, false);
+
+	wait 3000;
+
+	Opaque("背景②窓*",1000, 0, false);
+	wait 500;
+	MoveEx("津名川窓*", 1000, @0, @10, false, "Dec2");
+	Opaque("津名川窓*", 1000, 1000, true);
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+
+	//追加
+	//Move("津名川窓③/津名川③", 3000, @0, @200, true);
+	Move("津名川窓③/津名川③", 4200, @0, @130, false);
+	wait 1000;
+
+	//変更
+	SoundPlayEx( SE0, "K/木を揺らす風cut2.wav", 1000, -1000, 1000, false);
+	SoundPan( SE0, 6000, 1000 );
+
+
+	wait 2500;
+
+	WaitKey();
+
+	CreateWindow("筒井窓④", 100, 140, 260, 460, 240, true);
+	CreateOutlineEx("筒井窓枠④", 100, 140, 260, 460, 240, "Fade", "white", 12);
+	CreateImage("筒井窓④/筒井④", 100, 0, 0, "I03/3-8_5-4.bmp");
+	Opaque("筒井窓*", 0, 0, false);
+
+	wait 300;
+
+//	Opaque("背景", 2000, 1000, false);
+	Opaque("画像◇風景②", 1000, 0, false);
+	wait 500;
+	Opaque("津名川窓*", 1000, 0, true);
+
+	CreateBalloon("津名川セリフ◇･･････おや", 101, 60, 185, 215, 110, "PolyRect", "invalid", "･･･おや");
+	Request("津名川セリフ◇･･････おや","Enter");
+	WaitAction("津名川セリフ◇･･････おや");
+
+	Opaque("筒井窓*", 1000, 1000, true);
+	Move("筒井窓④/筒井④", 3000, @0, @-70, true);
+
+	CreateBalloon("筒井セリフ◇おやおや", 101, 507, 400, 182, 100, "Ellipse", "invalid", "おやおや");
+	Request("筒井セリフ◇おやおや","Enter");
+	WaitAction("筒井セリフ◇おやおや");
+
+
+	wait 500;
+
+	
+
+	WaitKey();
+
+	
+
+//	Delete("画像◇風景①");
+	Delete("背景②窓*");
+	Delete("津名川窓*");
+
+	CreateWindow("風景窓⑤", 100, 250, 0, 280, 600, true);
+	CreateOutlineEx("風景窓枠⑤", 100, 250, 0, 280, 600, "Fade", "white", 5);
+	CreateImage("風景窓⑤/風景⑤", 100, 0, @-280, "I03/3-8_5-5.bmp");
+	Opaque("風景窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("画像◇風景①", 500, 0, false);
+	wait 200;
+	Opaque("津名川セリフ◇･･････おや", 200, 0, false);
+	Opaque("筒井セリフ◇おやおや", 200, 0, false);
+	Opaque("筒井窓*", 500, 0, true);
+
+	Delete("津名川セリフ*");
+	Delete("筒井セリフ*");
+	Delete("画像◇風景①");
+
+
+	wait 100;
+
+	Opaque("風景窓*", 1000, 1000, true);
+
+	CreateBalloon("津名川セリフ◇おはようございます", 101, 425, 70, 235, 115, "PolyRect", "invalid", "<TYPE interval=65>おはようございます");
+	WaitAction("津名川セリフ◇おはようございます");
+
+	wait 500;
+
+	CreateBalloon("筒井セリフ◇おはよう", 101, 130, 166, 168, 93, "Ellipse", "invalid", "<TYPE interval=70>おはよう");
+	WaitAction("筒井セリフ◇おはよう");
+
+	wait 300;
+
+	CreateBalloon("筒井セリフ◇奇遇", 101, 13, 265, 263, 143, "Ellipse", "invalid", "<TYPE interval=70>奇遇だね...<BR>こんな時間に..<BR>仕事かい");
+	WaitAction("筒井セリフ◇奇遇");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("津名川セリフ◇おはようございます", 300, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇おはよう", 300, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇奇遇", 300, 0, true);
+	wait 100;
+	Delete("*セリフ*");
+
+	CreateBalloon("津名川セリフ◇いえ", 101, 375, 136, 293, 135, "PolyRect", "invalid", "<TYPE interval=70>ええ..　まあ<TYPE interval=50>･･･<TYPE interval=80>.....<BR>奇遇ですね..　ほんとに");
+	WaitAction("津名川セリフ◇いえ");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇仕事の", 101, 479, 278, 292, 145, "PolyRect", "invalid", "<TYPE interval=60>仕事の整理をしていたら...<BR>ずいぶん時間が..<BR>かかってしまって");
+	WaitAction("津名川セリフ◇仕事の");
+
+	wait 500;
+
+
+	CreateBalloon("筒井セリフ◇そうかね", 101, 45, 420, 268, 140, "Ellipse", "invalid", "<TYPE interval=70>そうかね....<BR>大変な仕事のようだ");
+	WaitAction("筒井セリフ◇そうかね");
+
+
+	wait 500;
+
+	WaitKey();
+
+	Delete("筒井窓*");
+	Delete("津名川セリフ◇･･････おや");
+	Delete("筒井セリフ◇おやおや");
+
+	CreateWindow("津名川窓⑥", 100, 430, 320, 420, 200, true);
+	CreateOutlineEx("津名川窓枠⑥", 100, 430, 320, 420, 200, "Fade", #aaaaaa, 5);
+	CreateImage("津名川窓⑥/津名川⑥", 100, @-60, 0, "I03/3-8_5-6.bmp");
+	Opaque("津名川窓*", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("津名川セリフ◇いえ", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇仕事の", 300, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇そうかね", 300, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("津名川セリフ◇いえいえ", 101, 72, 73, 318, 155, "PolyRect", "invalid", "<TYPE interval=80>いえいえ...<BR>やらなきゃいけないことでは..<BR>ないんですが･･･");
+	WaitAction("津名川セリフ◇いえいえ");
+
+	Opaque("津名川窓*", 500,1000, true);
+	Move("津名川窓⑥/津名川⑥", 4500, @40, @0, false);
+
+	CreateBalloon("津名川セリフ◇どうも", 101, 163, 200, 295, 135, "PolyRect", "invalid", "<TYPE interval=70>どうも..　気になると..<BR>放って置けなくなる性分で");
+	WaitAction("津名川セリフ◇どうも");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇筒井さん", 101, 477, 238, 238, 120, "PolyRect", "invalid", "<TYPE interval=80>筒井さんこそ...<BR>こんな時間に");
+	WaitAction("津名川セリフ◇筒井さん");
+
+
+	wait 500;
+
+	WaitKey();
+
+	CreateWindow("筒井窓⑦", 100, 0, 40, 400, 300, true);
+	CreateOutlineEx("筒井窓枠⑦", 100, 0, 40, 400, 300, "Fade", #aaaaaa, 6);
+	CreateImage("筒井窓⑦/筒井⑦", 100, 0, 0, "I03/3-8_5-7.bmp");
+	Opaque("筒井窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇いえいえ", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇どうも", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇筒井さん", 300, 0, true);
+
+	Delete("津名川セリフ◇いえいえ");
+	Delete("津名川セリフ◇どうも");
+	Delete("津名川セリフ◇筒井さん");
+	wait 200;
+
+	Opaque("筒井窓*", 500,1000, true);
+	Move("筒井窓⑦/筒井⑦", 4500, @-60, @0, false);
+
+	CreateBalloon("筒井セリフ◇私の方は", 101, 355, 44, 360, 180, "Ellipse", "invalid", "<TYPE interval=65>私のはそう意味が...<BR>あるわけじゃない...<BR>年をとると朝が早くなる..<BR>ってだけの話だ");
+	WaitAction("筒井セリフ◇私の方は");
+
+
+	CreateBalloon("筒井セリフ◇じっとしてる", 101, 280, 180, 333, 168, "Ellipse", "invalid", "<TYPE interval=60>だが...　じっとしてるのは<BR>性に合わなくてね,<BR>散歩をしてるんだよ");
+	WaitAction("筒井セリフ◇じっとしてる");
+
+	wait 500;
+
+	CreateBalloon("筒井セリフ◇たまに", 101, 15, 367, 320, 168, "Ellipse", "invalid", "<TYPE interval=70>たまには..<BR>こういう偶然もある,<BR>なかなかいいものだよ");
+	WaitAction("筒井セリフ◇たまに");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇風景⑧", 100, 340, 40, "I03/3-8_5-8.bmp", "Fade", "white", 4);
+	Opaque("画像◇風景⑧", 0, 0, false);
+
+
+	wait 300;
+
+	Opaque("筒井セリフ◇私の方は", 200, 0, false);
+	Opaque("筒井セリフ◇じっとしてる", 200, 0, false);
+	Opaque("筒井セリフ◇たまに", 200, 0, false);
+	Opaque("津名川窓*", 500, 0, false);
+	Opaque("筒井窓*", 500, 0, true);
+
+	Delete("津名川窓*");
+	Delete("筒井窓*");
+	Delete("筒井セリフ◇私の方は");
+	Delete("筒井セリフ◇じっとしてる");
+	Delete("筒井セリフ◇たまに");
+
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇なるほど", 101, 390, 20, 208, 110, "PolyRect", "invalid", "なるほど");
+	WaitAction("津名川セリフ◇なるほど");
+
+	Opaque("画像◇風景⑧", 1500, 1000, true);
+	Move("画像◇風景⑧", 5000, @0, 140, false);
+
+	CreateBalloon("筒井セリフ◇馴れ馴れしい", 101, -4, 80, 328, 177, "Ellipse", "invalid", "<TYPE interval=70>はは..<BR>馴れ馴れしいようだが...<BR>近くを通ったら<BR>また寄ってくれよ");
+	WaitAction("筒井セリフ◇馴れ馴れしい");
+
+	wait 500;
+
+	CreateBalloon("筒井セリフ◇キミ", 101, 62, 216, 335, 155, "Ellipse", "invalid", "<TYPE interval=70>キミみたいな若者と話すのは..<BR>なかなか楽しいんだ");
+	WaitAction("筒井セリフ◇キミ");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇･･････わかりました", 101, 450, 325, 230, 115, "PolyRect", "invalid", "･･･<TYPE interval=75>わかりました");
+	WaitAction("津名川セリフ◇･･････わかりました");
+
+	wait 200;
+
+
+	CreateBalloon("津名川セリフ◇なんだか", 101, 545, 405, 235, 107, "FlickerRect", "invalid", "<TYPE interval=80>なんだか...<BR>気持ちのいい人だな");
+	WaitAction("津名川セリフ◇なんだか");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇筒井⑨", 100, 400, 10, "I03/3-8-5-9.bmp", "Vivide", "white", 2);
+	Opaque("画像◇筒井⑨", 0, 0, false);
+
+//	CreateFrame("画像◇津名川⑩", 100, 100, 300, "dummy/dummy_nh3.bmp");
+//	Opaque("画像◇津名川⑩", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇なるほど", 300, 0, false);
+	Opaque("筒井セリフ◇馴れ馴れしい", 300, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇キミ", 300, 0, false);
+	Opaque("津名川セリフ◇･･････わかりました", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇なんだか", 300, 0, true);
+	Opaque("画像◇風景⑧", 500, 0, true);
+
+	Delete("画像◇風景⑧");
+	Delete("津名川セリフ*");
+	Delete("筒井セリフ*");
+
+	CreateBalloon("津名川セリフ◇この辺は", 101, 32, 60, 277, 143, "PolyRect", "invalid", "<TYPE interval=80>この辺は..<BR>良く通りますから...<BR>また今度");
+	WaitAction("津名川セリフ◇この辺は");
+
+	wait 500;
+
+	CreateBalloon("筒井セリフ◇美味しいコーヒー", 101, 255, 170, 335, 148, "Ellipse", 56, "<TYPE interval=70>では..　そのときは...<BR>美味しいコーヒーをいれよう");
+	wait 300;
+
+	Move("画像◇筒井⑨", 800, @0, 40, false);
+	Opaque("画像◇筒井⑨", 500, 1000, false);
+	WaitAction("筒井セリフ◇美味しいコーヒー");
+
+	wait 500;
+
+//	Opaque("画像◇津名川⑩", 500, 1000, false);
+	CreateBalloon("津名川セリフ◇いいですね", 101, 450, 327, 235, 130, "PolyRect", invalid, "<TYPE interval=80>いいですね...<BR>それは");
+	WaitAction("津名川セリフ◇いいですね");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateColorEx("WO", 500, 0, 0, 800, 600, "white", "Screen");
+	Opaque("WO", 0, 0, false);
+	wait 300;
+
+	Opaque("津名川セリフ◇この辺は", 300, 0, false);
+	wait 50;
+	Opaque("筒井セリフ◇美味しいコーヒー", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇いいですね", 300, 0, false);
+	wait 50;
+	Opaque("画像*", 300, 0, true);
+
+	Delete("画像*");
+	Delete("津名川セリフ◇この辺は");
+	Delete("筒井セリフ◇美味しいコーヒー");
+	Delete("津名川セリフ◇いいですね");
+
+	//追加
+	//Move("風景窓⑤/風景⑤", 3000, @0, @200, true);
+	Move("風景窓⑤/風景⑤", 8000, @0, @280, false);
+	wait 1000;
+	SoundPlayEx( SE0, "K/森の朝cut2.wav", 950, 0, 1000, false);
+	wait 1000;
+	Opaque("WO", 5000, 1000, false);
+	wait 2000;
+
+	WaitKey();
+
+	wait 300;
+
+
+	// BGM消え
+	//追加
+	SoundVolume( BGM0, 6000, 0);
+
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("*窓*", 1000, 0, false);
+	Opaque("画像*", 1000, 0, false);
+
+	wait 2000;
+
+
+	Delete("*");
+
+
+}
+

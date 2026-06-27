@@ -1,0 +1,234 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// 25. エレンとスパッドの関係。品藤の写真を見つけて嫉妬するエレン
+	CreateColor( "黒", -10, 0, 0, 800, 600, "black" );
+	SetBaseTextInterval( 65 );
+
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_31.ogg", 600, 0, 1000, true );
+	SoundVolume( BGM0, 6000, 950 );
+
+
+
+	CreateImage("画像◇スパ①", 100, 60, -100, "I07/7-25-1.bmp");
+	Opaque("画像◇スパ①", 0, 0, false);
+
+	CreateImage("画像◇エレン②", 100, 540, 0, "I07/7-25-2.bmp");
+	Opaque("画像◇エレン②", 0, 0, false);
+
+	wait 1000;
+
+	Opaque("画像◇スパ①", 500, 1000, false);
+	Move("画像◇スパ①", 2000, @0, @100, true);
+
+
+	CreateBalloon( "エレンセリフ◇マーチ", 101, 300, 73, 295, 140, "Dumpling", 310, "看来“奇”行<BR>中止了" );
+	Request("エレンセリフ◇マーチ","Enter");
+	wait 400;
+
+	Opaque("画像◇エレン②", 500, 1000, false);
+	WaitAction("*セ*");
+	
+	wait 500;
+
+	CreateBalloon( "スパッドセリフ◇ああ", 101, 227, 275, 305, 140, "Rock", invalid, "……稍微<BR>有些。" );
+	WaitAction("*セ*");
+	
+	wait 400;
+
+	CreateBalloon( "スパッドセリフ◇ヤツは", 101, 113, 410, 312, 140, "Rock", invalid, 
+	"决定那家<BR>再多游一会儿。" );
+	WaitAction("*セ*");
+	
+	wait 500;
+	
+	WaitKey();
+	
+
+	wait 300;
+
+	Opaque("エレンセリフ◇マーチ", 200, 0, false);
+	wait 50;
+	Opaque("スパッドセリフ◇ああ", 200, 0, false);
+	wait 50;
+	Opaque("スパッドセリフ◇ヤツは", 200, 0, true);
+	Delete("*セリフ◇*");
+	wait 250;
+
+	CreateBalloon( "エレンセリフ◇悪い芽は", 101, 320, 292, 330, 150, "Dumpling", 75, 
+	"坏苗是早点<BR>掉比好<BR>？" );
+	WaitAction("*セ*");
+	
+	wait 300;
+
+	CreateBalloon( "スパッドセリフ◇悪い芽も", 101, 144, 420, 300, 130, "Rock", 110, "坏苗也能<BR>派上点用。" );
+	WaitAction("*セ*");
+	
+	wait 500;
+	
+	WaitKey();
+	
+ 	CreateImage("画像◇スパ③", 100, 0, 260, "I07/7-25-3.bmp");
+	Opaque("画像◇スパ③", 0, 0, false);
+
+	wait 300;
+
+	Opaque("エレンセリフ◇*", 200, 0, false);
+	wait 50;
+	Opaque("スパッドセリフ◇*", 200, 0, true);
+	Opaque("画像◇*①", 300, 0, true);
+	Delete("*セリフ◇*");
+	Delete("画像◇*①");
+	wait 250;
+
+	CreateBalloon( "エレンセリフ◇グラハム", 101, 310, 52, 280, 135, "Dumpling", 300, "格拉姆那<BR>有什静？" );
+	WaitAction("*セ*");
+	
+	wait 300;
+
+	CreateBalloon( "スパッドセリフ◇相変わらず", 101, 0, 140, 365, 155, "Rock", 280, 
+	"好像是一如既往地<BR>装充。" );
+	wait 300;
+
+	Opaque("画像◇スパ③", 500, 1000, false);
+	WaitAction("*セ*");
+	
+	wait 500;
+	
+	WaitKey();
+
+	wait 300;
+
+
+	Opaque("エレンセリフ◇グラハム", 200, 0, false);
+	wait 50;
+	Opaque("スパッドセリフ◇*", 200, 0, true);
+	Delete("*セリフ◇*");
+	wait 250;
+
+	CreateBalloon( "スパッドセリフ◇いずれ", 101, 215, 127, 272, 123, "Rock", invalid, "早会露出尾巴的。" );
+	WaitAction("*セ*");
+	
+	wait 300;
+
+	CreateBalloon( "スパッドセリフ◇知識", 101, 280, 247, 355, 160, "Rock", invalid, 
+	"求知欲……就是大的肉欲<BR>……是没法忍耐的。" );
+	WaitAction("*セ*");
+	
+	wait 300;
+
+	CreateBalloon( "エレンセリフ◇そうね", 101, 590, 405, 185, 100, "Dumpling", invalid, "是。" );
+	Request("エレンセリフ◇そうね","Enter");
+	WaitAction("*セ*");
+	
+	wait 400;
+	
+	WaitKey();
+
+	
+ 
+//	CreateWindow("窓", 100, 0, 100, 250,600, true);
+//	CreateImage("窓/エレン", 100, 0, 0, "I07/7-25-6.bmp");
+//	Opaque("窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("スパッドセリフ◇いずれ", 200, 0, false);
+	wait 50;
+	Opaque("スパッドセリフ◇知識", 200, 0, false);
+	wait 50;
+	Opaque("エレンセリフ◇そうね", 200, 0, true);
+	Opaque("画像◇*②", 500, 0, false);
+	Opaque("画像◇*③", 500, 0, true);
+	Delete("*セリフ◇*");
+	wait 250;
+
+
+//	Opaque("窓*", 1000, 1000, false);
+//	Move("窓/エレン", 8000, @0, @0, false);
+//	wait 200;	
+
+	CreateBalloon( "スパッドセリフ◇君の", 101, 335, 130, 310, 130, "Rock", invalid, "那的研究<BR>怎了？" );
+	Request("スパッドセリフ◇君の","Enter");
+	WaitAction("*セ*");
+	
+	wait 300;
+	
+	CreateBalloon( "エレンセリフ◇もう最終", 101, 150, 260, 300, 130, "Ellipse", invalid, "已推到<BR>最段了。" );
+	Request("エレンセリフ◇もう最終","Enter");
+	WaitAction("*セ*");
+	
+	wait 500;
+
+
+	//変更
+	SoundPlayEx( SE1, "K/スパッド部屋歩く.wav", 1000, 0, 1000, false );
+
+
+	CreateBalloon( "スパッドセリフ◇そうか", 101, 412, 400, 290, 125, "Rock", invalid, "是……<BR>真人期待。" );
+	Request("スパッドセリフ◇そうか","Enter");
+	WaitAction("*セ*");
+	
+
+	wait 500;
+	
+	WaitKey();
+
+
+	CreateImage("画像◇エレン⑧", 101, 340, 80, "I07/7-25-8.bmp");
+	Opaque("画像◇エレン⑧", 0, 0, false);
+
+
+	CreateWindow("窓", 100, 100, 250, 350,250, true);
+	CreateImage("窓/写真", 100, 0, -100, "I07/7-25-7.bmp");
+	Opaque("窓*", 0, 0, false);
+
+	wait 800;
+
+	Opaque("*セリフ*", 800, 0, true);
+
+	MoveEx("窓/写真", 2000, @0, @100, false, "Dec2");
+	Opaque("窓*", 1000, 1000, false);
+	wait 2000;
+		
+	Opaque("画像◇エレン⑧", 500, 1000, true);
+
+
+	CreateBalloon( "エレンセリフ◇･･･", 101, 150, 260, 220, 95, "Clay", invalid, "<TYPE interval=55>……" );
+	Request("エレンセリフ◇･･･","Enter");
+	WaitAction("*セ*");
+	
+	wait 400;
+	WaitKey();
+
+	CreateImage("画像◇⑨", 100, 230, 130, "I07/7-25-9.bmp");
+	Opaque("画像◇⑨", 0, 0, false);
+
+	wait 400;
+
+	Opaque("*セリフ*", 300, 0, true);
+	Opaque("画像◇エレン⑧", 800, 0, false);
+	Opaque("窓*", 800, 0, true);
+	wait 1500;
+
+
+	// SE.写真をやぶる音
+	SoundPlayEx( SE0, "K/写真破る１.wav", 1000, 0, 1000, false );
+
+
+	//変更
+	//SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque("画像◇⑨", 1000, 1000, true);
+	wait 1000;
+	Opaque("画像◇⑨", 1500, 0, true);
+	wait 500;
+	
+	Delete( "*" );
+}

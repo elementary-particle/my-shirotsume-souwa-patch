@@ -1,0 +1,507 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	
+	//18.荒山と品藤の過去
+	CreateColor("white", -15, 0, 0, 800, 600, "white");
+	SetBaseTextInterval( 70 );		
+
+
+	CreateWindow("背景①窓", 99, 60, 40, 500, 200, true);
+	CreateOutlineEx("背景①窓枠", 99, 60, 40, 500, 200, "Fade", "white", 8);
+	CreateImage("背景①窓/空", 100, -150, 0, "I05/5-18-1d.bmp");
+	CreateImage("背景①窓/背景", 100, -50, 0, "I05/5-18-1c.png");
+	CreateImage("背景①窓/樹", 100, -20, 0, "I05/5-18-1b.png");
+	CreateImage("背景①窓/光", 100, -50, 0, "I05/5-18-1a.png");
+	Opaque("背景①窓*", 0, 0, false);
+
+
+	//変更
+	SoundPlayEx( SE0, "K/風が吹く.wav", 1000, -1000, 1000, false );
+	SoundPan( SE0, 9000, 1000 );
+
+
+	CreateColor("white00", 115, 0, 0, 800, 600, "white");
+
+
+	//変更（↓ウェイト１０００→２０００）
+	wait 2000;
+
+
+	Opaque("white00", 1000, 0, false);
+	Opaque("背景①窓*", 0, 1000, false);
+	Move("背景①窓/空", 4500, 0, @0,false);
+	Move("背景①窓/背景", 4500, @60, @0,false);
+
+	
+	wait 4500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇荒山②", 100, 520, 140, "I05/5-18-2.bmp", "Vivide", gray, 2);
+	CreateEffect("画像◇荒山②/ノイズ", 110, 0, 0, 220, 367, "LightNoise");
+	Opaque("画像◇荒山②", 0, 0, false);
+
+	CreateFrameEx("画像◇品藤③", 100, 0, 130, "I05/5-18-3.bmp", "Vivide", gray, 2);
+	CreateEffect("画像◇品藤③/ノイズ", 110, 0, 0, 240, 475, "LightNoise");
+	Opaque("画像◇品藤③", 0, 0, false);
+
+
+	wait 300;
+
+	//品藤の回想。大学の研究室時代。荒山が自らをエクストラ化する前。
+	//キャンパスの屋上
+
+
+	//追加
+	//BGM
+	SoundPlayEx( BGM1, "M/BGM_11.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM1, 4000, 950 );
+	SoundStop( BGM0 );
+
+
+	CreateBalloon("荒山セリフ◇ここに", 110, 350, 57, 262, 135, "PolyRect", 295, "ここにいたのか<BR>..聡美");
+	wait 300;
+
+	Opaque("画像◇荒山②", 500, 1000, false);
+	WaitEffect("荒山セリフ◇*");
+	wait 500;
+	
+	CreateBalloon("品藤セリフ◇あ", 110, 170, 350, 200, 103, "Ellipse", 170, "あ　..荒山さん");
+	wait 300;
+
+	Opaque("画像◇品藤③", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	
+	// ７月６日修正: 誤字を修正
+	CreateBalloon("品藤セリフ◇研究室", 110, 200, 430, 322, 143, "Ellipse", invalid, 
+	"研究室の方は<BR>大丈夫なんですか？,<BR>抜けてきちゃって");
+	WaitEffect("品藤セリフ◇*");
+	
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇品藤③b", 100, 0, 130, "I05/5-18-3b.bmp", "Vivide", gray, 2);
+	CreateEffect("画像◇品藤③b/ノイズ", 110, 0, 0, 240, 475, "LightNoise");
+	Opaque("画像◇品藤③b", 0, 0, false);
+
+	CreateFrameEx("画像◇荒山④", 100, 520, 140, "I05/5-18-4.bmp", "Vivide", gray, 2);
+	CreateEffect("画像◇荒山④/ノイズ", 110, 0, 0, 220, 367, "LightNoise");
+	Opaque("画像◇荒山④", 0, 0, false);
+
+	wait 300;
+
+	Opaque("荒山セリフ◇ここに", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇あ", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇研究室", 200, 0, true);
+	Delete("*セ*");
+	wait 50;
+
+
+	CreateBalloon("荒山セリフ◇ああ", 110, 244, 263, 325, 156, "PolyRect", 0, 
+	"ああ<BR>..どうにも煮詰まっちゃってね....<BR>一息入れようかと思ってさ");
+	wait 300;
+
+	Opaque("画像◇荒山④", 500, 1000, false);
+	WaitEffect("荒山セリフ◇*");
+	wait 200;
+	
+	CreateBalloon("荒山セリフ◇教授に", 110, 400, 415, 250, 123, "PolyRect", invalid, "教授に黙って<BR>出て来たトコ");
+	WaitEffect("荒山セリフ◇*");
+	wait 500;
+
+	CreateBalloon("品藤セリフ◇ふふ", 110,180, 470, 170, 100, "Dumpling", invalid, "ふふ");
+	wait 300;
+
+	Opaque("画像◇品藤③b", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+
+	//金網のところに並んで立つ二人。しばし無言。風。
+
+	wait 300;
+
+	Delete("画像◇荒山②");
+	Delete("画像◇品藤③");
+
+	WaitKey();
+
+	CreateWindow("背景⑤窓", 99, 100, 100, 600, 300, true);
+	CreateOutlineEx("背景⑤窓枠", 99, 100, 100, 600, 300, "Fade", "white", 8);
+	CreateImage("背景⑤窓/雲", 100, 0, 0, "I05/5-18-5.bmp");
+	CreateImage("背景⑤窓/人", 100, -100, 0, "I05/5-18-5a.png");
+	CreateEffect("背景⑤窓/ノイズ", 110, 0, 0,  600, 300, "LightNoise");
+	Opaque("背景⑤窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("荒山セリフ◇ああ", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇教授に", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇ふふ", 200, 0, true);
+	Opaque("背景①窓*", 500, 0, false);
+	Opaque("画像◇品藤*", 500, 0, false);
+	Opaque("画像◇荒山*", 500, 0, true);
+	Delete("背景①窓*");
+	Delete("画像◇品藤*");
+	Delete("画像◇荒山*");
+	Delete("*セ*");
+
+	CreateBalloon("荒山セリフ◇聡美", 110, 50, 15, 244, 115, "PolyRect", invalid, "――――聡美");
+	CreateBalloon("品藤セリフ◇はい", 110, 410, 50, 193, 110, "Ellipse", invalid, "はい？");
+	CreateBalloon("荒山セリフ◇君は", 110, 20, 330, 300, 140, "PolyRect", invalid, 
+	"君は<TYPE interval=45>･･････<TYPE interval=65>　ここを出たら<BR>..キリタに行くんだったな");
+	CreateBalloon("品藤セリフ◇…ええ", 110, 410, 375, 230, 120, "Ellipse", invalid, 
+	"<TYPE interval=45>･･････<TYPE interval=65>ええ....<BR>情報部に");
+	Request("*セ*","Erase");
+
+	wait 50;
+
+	Opaque("white00", 0, 1000, false);
+	Opaque("white00", 1000, 0, false);
+
+	Opaque("背景⑤窓*", 0, 1000, false);
+	Move("背景⑤窓/雲", 7000, @-60, @0, false);
+	Move("背景⑤窓/人", 7000, @100, @0, false);
+
+
+	Request("荒山セリフ◇聡美","TapEnter");
+	WaitEffect("荒山セリフ◇*");
+	wait 500;
+
+	Request("品藤セリフ◇はい","TapEnter");
+	WaitEffect("品藤セリフ◇*");
+	wait 500;
+
+	Request("荒山セリフ◇君は","TapEnter");
+	WaitEffect("荒山セリフ◇*");
+	wait 600;
+
+	Request("品藤セリフ◇…ええ","TapEnter");
+	WaitEffect("品藤セリフ◇…ええ");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateWindow("背景⑥窓", 99, 250, 100, 280, 280, true);
+	CreateOutlineEx("背景⑥窓枠", 99, 250, 100, 280, 280, "Fade", white, 8);
+	CreateImage("背景⑥窓/背景", 100, -100, -160, "I05/5-18-6.bmp");
+	CreateEffect("背景⑥窓/ノイズ", 110, 0, 0, 280, 280, "LightNoise");
+	Opaque("背景⑥窓*", 0, 0, false);
+
+	CreateColor("black", -5, 0, 0, 800, 600, "black");
+	Opaque("black", 0, 0, false);
+
+	wait 300;
+
+	Opaque("荒山セリフ◇聡美", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇はい", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇君は", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇*ええ", 200, 0, true);
+	Opaque("背景⑤窓*", 500, 0, true);
+	Opaque("black", 2000, 1000, false);
+	Delete("*セ*");
+
+	CreateBalloon("品藤セリフ◇私には", 110, 0, 60, 360, 163, "Ellipse", invalid, 
+	"私には<TYPE interval=45>･･････<TYPE interval=65><BR>他に選ぶべき道なんて...<BR>見つかりそうにないですし");
+
+	CreateBalloon("品藤セリフ◇これで", 110, 93, 177, 290, 130, "Ellipse", invalid, "これで<TYPE interval=45>･･････<TYPE interval=65><BR>いいんだと思います");
+
+	CreateBalloon("品藤セリフ◇もともと", 110, 475, 230, 333, 145, "Ellipse", invalid, 
+	"もともと　..選ぶ権利なんて..<BR>無いのかも知れませんけど");
+
+	CreateBalloon("品藤セリフ◇荒山さん", 110, 115, 355, 325, 147, "Ellipse", invalid, 
+	"荒山さんは？,<BR>どうするつもり<BR>なんですか？");
+
+	Request("*セ*","Erase");
+	wait 200;
+
+
+	Request("品藤セリフ◇私には","TapEnter");
+	wait 800;
+	WaitEffect("品藤セリフ◇*");
+
+
+	Request("品藤セリフ◇これで","TapEnter");
+	wait 200;
+
+	Move("背景⑥窓/背景", 7000, -160, 0, false);
+	Opaque("背景⑥窓*", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 500;
+
+	Request("品藤セリフ◇もともと","TapEnter");
+	WaitEffect("品藤セリフ◇*");
+	wait 500;
+
+	Request("品藤セリフ◇荒山さん","TapEnter");
+	WaitEffect("品藤セリフ◇荒山さん");
+	
+	wait 500;
+
+	WaitKey();
+
+
+	Opaque("品藤セリフ◇私には", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇これで", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇も*", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇荒山*", 200, 0, true);
+	Opaque("背景⑥窓*", 800, 0, true);
+	Delete("*セ*");
+	Delete("背景⑤窓*");
+	Delete("背景⑥窓*");
+	wait 50;
+
+
+	CreateBalloon("荒山セリフ◇………", 110, 170, 150, 300, 137, "PolyRect", invalid, 
+	"<TYPE interval=60><TYPE interval=45>･･････<TYPE interval=65></TYPE>俺も<BR>,キリタに行こうと思う");
+	WaitEffect("荒山セリフ◇*");
+	wait 200;
+	
+	CreateBalloon("品藤セリフ◇え？", 110, 393, 325, 175, 90, "Ellipse", invalid, "え？");
+	WaitEffect("品藤セリフ◇*");
+	
+	wait 300;
+
+	WaitKey();
+
+	CreateWindow("背景⑦窓", 99, 120, 180, 600, 280, true);
+	CreateOutlineEx("背景⑦窓枠", 99, 120, 180, 600, 280, "Fade", gray, 8);
+	CreateImage("背景⑦窓/背景", 100, 0, 0, "I05/5-18-7a.bmp");
+	CreateImage("背景⑦窓/品藤", 100, -70, 0, "I05/5-18-7b.png");
+	CreateImage("背景⑦窓/荒山", 100, 0, 0, "I05/5-18-7c.png");
+	CreateEffect("背景⑦窓/ノイズ", 110, 0, 0, 600, 280, "LightNoise");
+	Opaque("背景⑦窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("荒山セリフ◇………", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇え？", 200, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("荒山セリフ◇君とは", 110, 30, 52, 327, 155, "PolyRect", invalid, 
+	"君とは部門が違うけど....<BR>俺の専門は遺伝子工学<BR>だからな");
+
+	CreateBalloon("荒山セリフ◇俺は", 110, 380, 113, 337, 153, "PolyRect", invalid, 
+	"―――俺は<TYPE interval=45>･･････<TYPE interval=75>　キリタの<BR>..古痕のやり方に..諸手を挙げて<BR>賛成はできない");
+
+	CreateBalloon("荒山セリフ◇科学者が", 110, 0, 357, 315, 147, "PolyRect", invalid, 
+	"<TYPE interval=70>科学者が　..自分の技術に<BR>責任を持たないなんて<BR>おかしいと思う");
+
+	CreateBalloon("荒山セリフ◇でも…", 110, 225, 432, 360, 157, "PolyRect", invalid, 
+	"でも<TYPE interval=60><TYPE interval=45>･･････<TYPE interval=75>,きっと古痕の力は<BR>..正義のために使う事だって<BR>できると思うんだよ");
+
+	Request("*セ*","Erase");
+
+	wait 50;
+
+	CreateColor("black00", 115, 0, 0, 800, 600, "black");
+	Opaque("black00", 1000, 0, false);
+
+	Opaque("背景⑦窓*", 0, 1000, false);
+	MoveEx("背景⑦窓/品藤", 6000, 0, @0, false,"DecSin");
+	MoveEx("背景⑦窓/荒山", 6000, -100, @0, false,"DecSin");
+	wait 500;
+
+
+	Request("荒山セリフ◇君とは","TapEnter");
+	WaitEffect("荒山セリフ◇*");
+	wait 200;
+
+
+
+	Request("荒山セリフ◇俺は","TapEnter");
+	WaitEffect("荒山セリフ◇*");
+	wait 500;
+
+
+	Request("荒山セリフ◇科学者が","TapEnter");
+	WaitEffect("荒山セリフ◇*");
+	wait 100;
+	
+
+	Request("荒山セリフ◇でも*","TapEnter");
+	WaitEffect("荒山セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrame("画像◇荒山⑧", 100, 475, 100, "I05/5-18-8.bmp");
+	CreateEffect("画像◇荒山⑧/ノイズ", 110, 0, 0, 280, 266, "LightNoise");
+	Opaque("画像◇荒山⑧", 0, 0, false);
+
+	Opaque("荒山セリフ◇君とは", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇俺は", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇科学者が", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇でも*", 200, 0, true);
+	Opaque("black00", 1000, 1000, true);
+	Opaque("背景⑦窓*", 0, 0, true);
+	Delete("*セ*");
+	Delete("背景⑦窓*");
+	Opaque("black00", 0, 0, true);
+	wait 50;
+
+	CreateBalloon("荒山セリフ◇正義", 110, 163, 175, 305, 135, "PolyRect", 0, "『正義』なんて<TYPE interval=45>･･････<TYPE interval=65><BR>,照れくさい言葉だけど");
+	wait 300;
+
+	Opaque("画像◇荒山⑧", 500, 1000, false);
+	WaitEffect("荒山セリフ◇*");
+	wait 500;
+	
+	CreateBalloon("荒山セリフ◇そう", 110, 52, 320, 230, 115, "PolyRect", invalid, "そう<TYPE interval=45>･･････<TYPE interval=65><BR>思うんだよ");
+	WaitEffect("荒山セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+	
+	CreateFrameEx("画像◇品藤⑨", 100, 90, 225, "I05/5-18-9.bmp", "Fade", gray, 8);
+	CreateEffect("画像◇品藤⑨/ノイズ", 110, 0, 0, 236, 253, "LightNoise");
+	Opaque("画像◇品藤⑨", 0, 0, false);
+
+	wait 300;
+
+	Opaque("荒山セリフ◇正義", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇そう", 200, 0, true);
+	Delete("*セ*");
+	wait 50;
+
+
+	CreateBalloon("品藤セリフ◇荒山", 110, 285, 190, 205, 115, "Ellipse", invalid, "荒山さん");
+	wait 300;
+
+	Opaque("画像◇品藤⑨", 500, 1000, false);
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("荒山セリフ◇なに？", 110, 395, 325, 188, 110, "PolyRect", invalid, "なに？");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("品藤セリフ◇私は", 110, 200, 425, 330, 170, "Ellipse", 110, 
+	"私は　あなたが<BR>どんな結論を出しても<BR>あなたの味方よ");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+	
+	CreateWindow("背景⑤窓", 99, 100, 100, 600, 300, true);
+	CreateOutlineEx("背景⑤窓枠", 99, 100, 100, 600, 300, "Fade", "white", 8);
+	CreateImage("背景⑤窓/雲", 100, 0, 0, "I05/5-18-5.bmp");
+	CreateImage("背景⑤窓/人", 100, 0, 0, "I05/5-18-5a.png");
+	CreateEffect("背景⑤窓/ノイズ", 110, 0, 0, 600, 300, "LightNoise");
+	Opaque("背景⑤窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("品藤セリフ◇荒山", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇なに？", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇私は", 200, 0, true);
+	Opaque("画像*", 500, 0, true);
+	Delete("画像◇*");
+	Delete("*セ*");
+
+	wait 250;
+
+	Opaque("black00", 0, 1000, true);
+	Opaque("black00", 1000, 0, false);
+
+
+
+	Opaque("背景⑤窓*", 0, 1000, false);
+	CreateBalloon("荒山セリフ◇…あり", 110, 220, 362, 255, 115, "PolyRect", invalid, "<TYPE interval=45>･･････<TYPE interval=65>ありがとう");
+	Request("荒山セリフ◇…あり","Enter");
+	WaitEffect("荒山セリフ◇*");
+
+	wait 300;
+
+
+	//追加
+	SoundVolume( BGM1, 8000, 0 );
+
+
+	WaitKey();
+
+	CreateWindow("背景⑪窓", 99, 100, 200, 600, 340, true);
+	CreateOutlineEx("背景⑪窓枠", 99, 100, 200, 600, 340, "Fade", "white", 8);
+	CreateImage("背景⑪窓/廊下", 100, 0, 0, "I05/5-18-11.bmp");
+	CreateImage("背景⑪窓/人", 100, -40, 0, "I05/5-18-11a.png");
+	Opaque("背景⑪窓*", 0, 0, false);
+
+
+	//回想ここまで。古痕の廊下で一人の品藤
+ 	Opaque("white00", 2000, 1000, true);
+
+	wait 300;
+
+
+	Opaque("荒山セリフ◇*", 200, 0, true);
+	Opaque("white00", 1000, 1000, true);
+	Delete("背景⑤窓*");
+	Delete("black");
+
+
+	CreateBalloon("品藤セリフ◇津名川君", 110, 400, 147, 267, 133, "Ellipse", invalid, 
+	"津名川君が<BR>知ったら<TYPE interval=45>･･････");
+	CreateBalloon("品藤セリフ◇最低", 110, 462, 400, 295, 137, "Ellipse", invalid, 
+	"最低の女だって<BR>...思うでしょうね<TYPE interval=45>･･････<TYPE interval=65>");
+
+	Request("*セ*","Erase");
+	wait 500;
+	Opaque("背景⑪窓*", 0, 1000, false);
+	Opaque("white00", 2000, 0, true);
+
+
+	MoveEx("背景⑪窓/廊下", 5000, @-40, @0, false, "Dec2");
+
+
+	wait 300;
+
+	Request("品藤セリフ◇津名川君","TapEnter");
+	WaitEffect("品藤セリフ◇*");
+	wait 800;
+
+
+	Request("品藤セリフ◇最低","TapEnter");
+	WaitEffect("品藤セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+
+
+	Opaque("品藤セリフ◇津名川*", 400, 0, false);
+	Opaque("品藤セリフ◇最低", 400, 0, true);
+
+	Opaque("*窓*", 800, 0, true);
+	Delete("画像◇*");
+	Delete("*セ*");
+	wait 50;
+
+	Delete("*");
+}

@@ -1,0 +1,398 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// ８．古痕で上代と研究費開発費の話をする
+	CreateColor( "back", -15, 0, 0, 800, 600, #ffffff );
+	SetBaseTextInterval( 60 );
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/passage.bmp" );
+  	Opaque("背景", 0, 0, false);
+  	Opaque("背景", 2000, 1000, false);
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_24.ogg", 950, 0, 1000, true );
+
+
+	CreateFrameEx("画像◇津名川①", 100, 225, 240, "I07/7-8-1.bmp", "Fade", gray,6);
+	Opaque("画像◇津名川①", 0, 0, false);
+
+	wait 1000;
+
+	CreateBalloon("上代セリフ◇津名", 101, 72, 135, 335, 155, "Ellipse", 290, "津名　..研究員<BR>.かなり増強されたんだって？");
+	wait 300;
+
+	Opaque("画像◇津名川①", 500, 1000, false);
+	WaitAction("*セ*");
+	
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇いきなり", 101, 460, 115, 220, 110, "PolyRect", invalid, "いきなり倍だよ");
+	WaitAction("*セ*");
+	
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇高宮研", 101, 510, 185, 292, 133, "PolyRect", 260, 
+	"高宮研のことも<BR>...あるのかもしれないけど");
+	WaitAction("*セ*");
+	
+	wait 500;
+	CreateBalloon("津名川セリフ◇こっち", 101, 310, 460, 353, 145, "PolyRect", 75, 
+	"こっちはいままで<BR>少数精鋭だったから...<BR>みんな..てんやわんやになってる");
+	WaitAction("*セ*");
+	
+	wait 300;
+
+	WaitKey();
+
+	wait 400;
+
+	Opaque("上代セリフ◇津名", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇いきなり", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇高宮研", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇こっち", 200, 0, true);
+	Delete("*セ*");
+	wait 50;
+
+	CreateBalloon("上代セリフ◇こっちも", 101, 133, 190, 290, 140, "Dumpling", 290, 
+	"こっちも例の武器..<BR>来週上がりそうだよ");
+	WaitAction("*セ*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇そうか", 101, 340, 445, 310, 133, "PolyRect", 80,"そうか　..なんだか急に<BR>色々と.揃いはじめるもんだな");
+	WaitAction("*セ*");
+	
+	wait 400;
+
+	CreateBalloon("上代セリフ◇人生", 101, 105, 485, 230, 115, "Dumpling", invalid, "人生そんなもん");
+	WaitAction("*セ*");
+	
+	wait 600;
+
+	WaitKey();
+
+	CreateWindow("津名川②窓", 100, 400, 60, 400,180, true);
+	CreateOutlineEx("津名川②窓枠", 100, 400, 60, 400, 180, "Fade", gray, 6);
+	CreateImage("津名川②窓/津名川", 100, 0, 0, "I07/7-8-2.bmp");
+	Opaque("津名川②窓*", 0, 0, false);
+
+	CreateWindow("上代③窓", 100, 0, 300, 500, 240, true);
+	CreateOutlineEx("上代③窓枠", 100, 0, 300, 500, 240, "Fade", gray, 6);
+	CreateImage("上代③窓/背景", 100, 0, -80, "I07/7-8-3.bmp");
+	Opaque("上代③窓*", 0, 0, false);
+
+	wait 300;
+
+	Opaque("上代セリフ◇こっち*", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇そうか", 200, 0, false);
+	wait 50;
+	Opaque("上代セリフ◇人生", 200, 0, true);
+	Opaque("画像◇津名川①", 500, 0, false);
+	Delete("*セ*");
+	wait 250;
+
+	CreateBalloon("津名川セリフ◇なるほど", 101, 272, 115, 215, 105, "PolyRect", 0, "なるほどね？");
+	wait 300;
+
+	Opaque("津名川②窓*", 500, 1000, false);
+	WaitAction("*セ*");
+	
+	wait 400;
+
+
+	CreateBalloon("津名川セリフ◇上からは", 101, 427, 237, 335, 152, "PolyRect", invalid, 
+	"上からは..量産型エクストラの<BR>研究開発費が...いきなり<BR>降りて来たよ");
+
+	WaitAction("*セ*");
+	
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇現段階", 101, 150, 335, 305, 135, "PolyRect", invalid, 
+	"現段階では<BR>...まだ無理なんだけどね");
+	WaitAction("*セ*");
+	
+	wait 200;
+	
+	CreateBalloon("津名川セリフ◇あの", 101, 247, 450, 300, 135, "PolyRect", invalid, 
+	"あの子達も<BR>..まだまだ安定してないし");
+	WaitAction("*セ*");
+	
+	wait 400;
+	WaitKey();
+	wait 300;
+
+	Opaque("津名川セリフ◇な*", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇上から*", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇現段階", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇あの", 200, 0, true);
+	Delete("*セ*");
+	wait 250;
+
+	CreateBalloon("上代セリフ◇しかし", 101, 20, 190, 330, 150, "Dumpling", 285, 
+	"しかし現時点でも能力的には<BR>かなりイッてるからな");
+	wait 300;
+
+	MoveEx("上代③窓/背景", 4000, @0, @60, false, "Dec2");
+	Opaque("上代③窓*", 500, 1000, false);
+	WaitAction("*セ*");
+
+
+	wait 300;
+	CreateBalloon("上代セリフ◇ふん", 101, 430, 360, 255, 120, "Ellipse", invalid, 
+	"ふ<TYPE interval=45>･･･</TYPE>ん<TYPE interval=45>･･････</TYPE><BR>
+	,でも　..確かに<TYPE interval=45>･･････</TYPE>");
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloon("上代セリフ◇その", 101, 315, 470, 330, 132, "Ellipse", invalid, 
+	"その予算はちょっと怖いな,.<BR>上で何か動いているのかも");
+	WaitAction("*セ*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("上代セリフ◇しかし", 200, 0, false);
+	wait 50;
+	Opaque("上代セリフ◇ふん", 200, 0, false);
+	wait 50;
+	Opaque("上代セリフ◇その", 200, 0, true);
+	Opaque("津名川②窓*", 300, 0, false);
+	Opaque("上代③窓*", 300, 0, true);
+	Delete("*セ*");
+	Delete("津名川②窓*");
+	Delete("上代③窓*");
+	wait 250;
+
+	CreateBalloon("津名川セリフ◇高宮の", 101, 440, 160, 310, 140, "PolyRect", 260, 
+	"高宮の方にいってたのが<BR>別名目で回ってきただけかも");
+	wait 300;
+
+	Opaque("画像◇津名川①", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 200;
+
+	CreateBalloon("上代セリフ◇そうかな", 101, 160, 277, 187, 110, "Dumpling", 330, "そうかな");
+	WaitAction("*セ*");
+
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇品藤に", 101, 343, 475, 260, 123, "PolyRect", invalid, "品藤に聞いてみるよ");
+	WaitAction("*セ*");
+
+	wait 400;
+	WaitKey();
+
+	CreateFrameEx("画像◇水滝④", 100, 500, 70, "I07/7-8-4.bmp", "Fade", gray,6);
+	Opaque("画像◇水滝④", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑤", 100, 70, 270, "I07/7-8-5.bmp", "Fade", gray,6);
+	Opaque("画像◇津名川⑤", 0, 0, false);
+
+	wait 400;
+
+	Opaque("津名川セリフ◇高宮の", 200, 0, false);
+	wait 50;
+	Opaque("上代セリフ◇そうかな", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇品藤に", 200, 0, true);
+	Opaque("画像◇津名川①", 500, 0, true);
+	Delete("*セ*");
+	wait 250;
+
+	CreateBalloon("水滝セリフ◇あ", 101, 315, 137, 210, 115, "Ellipse", 0, "あ　..津名川さん");
+	wait 300;
+
+	MoveEx("画像◇水滝④", 800, @-50, @0, false, "Dec2");
+	Opaque("画像◇水滝④", 300, 1000, false);
+	WaitAction("*セ*");
+
+	Opaque("画像◇津名川⑤", 500, 1000, false);
+	wait 300;
+
+	CreateBalloon("水滝セリフ◇新しい", 101, 255, 245, 415, 170, "Dumpling", 55, 
+	"新しいテスト機器来てますんで...<BR>仕様だけでもチェックしておいて<BR>貰えるでしょうか");
+	WaitAction("*セ*");
+
+	wait 400;
+	WaitKey();
+
+	wait 400;
+
+	Opaque("水滝セリフ◇あ", 200, 0, false);
+	wait 50;
+	Opaque("水滝セリフ◇新しい", 200, 0, true);
+	Delete("*セ*");
+	wait 50;
+
+	CreateBalloon("水滝セリフ◇それから", 101, 180, 165, 370, 167, "Ellipse", 20, 
+	"それから血液分析でちょっと<BR>気になるところがあるって...<BR>ウェンさんが言ってました");
+	WaitAction("*セ*");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇後で", 101, 260, 395, 205, 115, "PolyRect", 193, 
+	"後で見とくよ");
+	WaitAction("*セ*");
+
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇新しい", 101, 325, 465, 300, 130, "PolyRect", invalid, 
+	"新しく入った研究員はどう？");
+	WaitAction("*セ*");
+
+
+	wait 400;
+	WaitKey();
+
+	CreateFrameEx("画像◇津名川⑥", 100, 100, 160, "I07/7-8-6a.bmp", "Fade", "white",6);
+	Opaque("画像◇津名川⑥", 0, 0, false);
+
+
+
+	wait 400;
+
+	Opaque("水滝セリフ◇それから", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇後で", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇新しい", 200, 0, true);
+	Opaque("画像◇水滝④", 300, 0, false);
+	Opaque("画像◇津名川⑤", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇水滝④");
+	Delete("画像◇津名川⑤");
+	wait 150;
+
+
+	CreateBalloon("水滝セリフ◇さすがに", 101, 345, 95, 325, 155, "Ellipse", 285, 
+	"さすがに<BR>人それぞれですけど,.<BR>なんとかなると思いますよ");
+	wait 300;
+
+	Opaque("画像◇津名川⑥", 500, 1000, false);
+	WaitAction("*セ*");
+
+	wait 400;
+
+	CreateBalloon("水滝セリフ◇ただ", 101, 460, 375, 360, 155, "Ellipse", invalid, 
+	"ただ　..プログラマだけは<BR>ちょっと力不足だったみたいで<BR>..鄭さんが泣いてました");
+	WaitAction("*セ*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇そうか", 101, 180, 363, 268, 130, "PolyRect", 70, "そうか,<BR>慰めといてくれよ");
+	WaitAction("*セ*");
+
+	wait 300;
+
+	CreateBalloon("水滝セリフ◇ええ", 101, 433, 495, 173, 90, "Ellipse", invalid, "ええ");
+	WaitAction("*セ*");
+
+	wait 400;
+	WaitKey();
+
+	wait 400;
+
+	Opaque("水滝セリフ◇さすがに", 200, 0, false);
+	wait 50;
+	Opaque("水滝セリフ◇ただ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇そうか", 200, 0, false);
+	wait 50;
+	Opaque("水滝セリフ◇ええ", 200, 0, true);
+	Delete("*セ*");
+	wait 150;
+
+	CreateBalloon("上代セリフ◇いそがしそう", 101, 67, 405, 210, 110, "Dumpling", 70, "忙しそうだな");
+	WaitAction("*セ*");
+
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇人生", 101, 347, 412, 250, 120, "Dumpling", 103, "人生そんなもんさ");
+	WaitAction("*セ*");
+
+	wait 400;
+	WaitKey();
+
+	CreateFrameEx("画像◇上代⑥", 100, 20, 60, "I07/7-8-6.bmp", "Fade", "white",6);
+	Opaque("画像◇上代⑥", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川⑥b", 100, 100, 160, "I07/7-8-6b.bmp", "Fade", "white",6);
+	Opaque("画像◇津名川⑥b", 0, 0, false);
+
+	wait 400;
+
+	Opaque("上代セリフ◇い*", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇人生", 200, 0, true);
+	Delete("*セ*");
+	wait 150;
+
+
+	CreateBalloon("上代セリフ◇あ", 101, 470, 255, 310, 135, "Dumpling", invalid, "<TYPE interval=30>あ　..透花ちゃ～ん！,<BR>ラブ！");
+	Request("上代セリフ◇あ","BounfEnter");
+	wait 200;
+
+	MoveEx("画像◇上代⑥", 300, 150, @0, false, "Dec2");
+	Opaque("画像◇上代⑥", 300, 1000, false);
+	WaitAction("*セ*");
+
+	wait 500;
+	Opaque("*セリ*", 300, 0, false);
+	Opaque("画像◇上代⑥", 300, 0, false);
+
+
+	//変更
+	SoundPlayEx( SE0, "K/上代ダッシュ仮.wav", 1000, 0, 1000, false );
+
+
+	Move("画像◇上代⑥", 400, @400, @0, false);
+	DrawEffect("画像◇上代⑥", 800, "ShakeHLine", 0, 1000);
+	wait 800;
+  	Opaque("画像◇津名川⑥b", 500, 1000, true);
+	Delete("画像◇津名川⑥");
+
+	CreateBalloon("津名川セリフ◇･･････", 101, 220, 380, 205, 95, "PolyRect", 77, "<TYPE interval=45>･･････");
+	Request("津名川セリフ◇･･････","Enter");
+	wait 300;
+
+	WaitAction("*セ*");
+
+	wait 300;
+	WaitKey();
+
+	CreateColor( "黒", -15, 0, 0, 800, 600, #000000 );
+	wait 400;
+
+	Opaque("上代セリフ◇あ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇･･････", 200, 0, true);
+	Opaque("画像◇*", 500, 0, true);
+	DrawEffect("背景", 2000, "CurtainDown", 0, 1000);
+	Delete("*セ*");
+	wait 150;	
+	wait 2000;
+
+		
+	//追加
+	SoundVolume( BGM0, 4000, 0 );
+	wait 4000;
+	SoundStop( BGM0 );
+	wait 1000;
+	
+	Delete("*");
+}

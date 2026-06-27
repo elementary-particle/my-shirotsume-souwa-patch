@@ -1,0 +1,174 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+
+	// １６．クレモナと倉巳。
+	CreateColor("黒", -10, 0, 0, 800, 600, #000000);
+	SetBaseTextInterval( 65 );
+
+	CreateColor("白", -10, 0, 0, 800, 600, #ffffff);
+	Opaque("白", 0, 0, false);
+	Opaque("白", 1000, 1000, true);
+	Delete("黒");
+	wait 1500;
+
+	// 背景指定
+	CreateImage("背景", -5, 0, 0, "B/cremona.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 1500, 1000, false);
+	DrawEffect("背景", 1500, "BlindLeft", 1000, 0);
+
+
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_23.ogg", 600, 0, 1000, true);
+	SoundVolume( BGM0, 6000, 950 );
+
+	CreateWindow("足窓②", 100, 0, 240, 800, 280, true);
+	CreateOutlineEx("足窓枠②", 100, 0, 240, 800, 280, "Fade", #886644, 4);
+	CreateImage("足窓②/足②", 100, 0, 0, "I03/3-16-2.bmp");
+	Opaque("足窓*", 0, 0, false);
+
+	wait 1800;
+
+	MoveEx("足窓*", 1000, @0, @40, false, "Dec2");
+	Opaque("足窓*", 500, 1000, true);
+
+	CreateBalloon("店員Ａセリフ◇津名川さん", 101, 12, 37, 350, 155, "Dumpling", "invalid", "津名川さんとこの<BR>..お嬢さんたち<BR>ほんとかわいいですよね");
+	WaitAction("店員Ａセリフ◇津名川さん");
+	wait 400;
+
+	CreateBalloon("店員Ａセリフ◇この", 101, 80, 155, 350, 183, "Potato", "invalid", "この水着も<BR>気合入っちゃうなぁ～,<BR>来るたびに写真撮りたく<BR>なりますよ..　わたし");
+	WaitAction("店員Ａセリフ◇この");
+	wait 500;
+
+	CreateBalloon("店員Ｂセリフ◇昨日", 101, 453, 180, 312, 170, "Dumpling", "invalid", "昨日も帰りに<BR>ネコミミつけてあげたら.<BR>もう！");
+	WaitAction("店員Ｂセリフ◇昨日");
+	wait 400;
+
+	CreateBalloon("店員Ｂセリフ◇でも", 101, 330, 300, 340, 170, "Potato", "invalid", "でも津名川さんには<BR>まだ見せてあげないだって,<BR>かっわいい～！");
+	WaitAction("店員Ｂセリフ◇でも");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("店員Ａセリフ◇津名川さん", 200, 0, false);
+	wait 50;
+	Opaque("店員Ａセリフ◇この", 200, 0, false);
+	wait 50;
+	Opaque("店員Ｂセリフ◇昨日", 200, 0, false);
+	wait 50;
+	Opaque("店員Ｂセリフ◇でも", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("店員Ｂセリフ◇私も", 101, 333, 15, 300, 182, "Dumpling", "invalid", "<TYPE interval=55>私もあんな子供だったら<BR>生みたいなぁ～！");
+	WaitAction("店員Ｂセリフ◇私も");
+
+	wait 400;
+
+	CreateBalloon("店員Ｂセリフ◇独身", 101, 440, 135, 350, 200, "Dumpling", "invalid", "でも実の子じゃないよね,<BR>みんな全然違うし<BR>津名川さん<BR>きっと独身よね･･･ぇ");
+	WaitAction("店員Ｂセリフ◇独身");
+
+	wait 400;
+
+	CreateBalloon("店員Ａセリフ◇また", 101, 180, 265, 285, 195, "Dumpling", "invalid", "またこの子の妄想が<BR>始まったよ");
+	WaitAction("店員Ａセリフ◇また");
+
+	wait 500;
+
+	CreateBalloon("店員セリフ◇あはは", 101, 330, 390, 238, 137, "Potato", "invalid", "<TYPE interval=40><FONT size=18 face=\"MS ゴシック\>アハハハハハ");
+	Request("店員セリフ◇あはは","BoundEntr");
+	WaitAction("店員セリフ◇あはは");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrame("画像◇背景④", 100, 100, @-40, "I03/3-16-4.bmp");
+	Opaque("画像◇背景④", 0, 0, false);
+
+	wait 500;
+
+	Opaque("店員Ｂセリフ◇私も", 200, 0, false);
+	wait 50;
+	Opaque("店員Ｂセリフ◇独身", 200, 0, false);
+	wait 50;
+	Opaque("店員Ａセリフ◇また", 200, 0, false);
+	wait 50;
+	Opaque("店員セリフ◇あはは", 200, 0, true);
+	Opaque("足窓*", 500, 0, true);
+	Opaque("背景", 800, 0, true);
+	Delete("*セ*");
+	Delete("足窓*");
+	wait 200;
+
+	CreateBalloon("倉巳セリフ◇あった", 101, 300, 45, 240, 123, "PolyRect", "invalid", "あったあった<BR>ここだな･･･");
+	WaitAction("倉巳セリフ◇あった");
+
+	wait 300;
+
+
+	//追加
+	SoundVolume( BGM0, 12000, 0);
+	wait 500;
+
+
+	CreateBalloon("倉巳セリフ◇さて", 101, 10, 250, 250, 120, "PolyRect", 80, "さて　...うまく<BR>やらないと");
+	Request("倉巳セリフ◇さて","Enter");
+	wait 300;
+
+	Move("画像◇背景④", 2000, @0, @40, false);
+	Opaque("画像◇背景④", 500, 1000, false);
+	WaitAction("倉巳セリフ◇さて");
+
+	wait 800;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇倉巳⑤", 100, 320, -40, "I03/3-16-5.bmp", "Fade", #886644, 6);
+	Opaque("画像◇倉巳⑤", 0, 0, false);
+
+	wait 500;
+
+
+	Opaque("倉巳セリフ◇あった", 200, 0, false);
+	wait 50;
+	Opaque("倉巳セリフ◇さて", 200, 0, false);
+	wait 50;
+	Opaque("画像◇背景③", 500, 0, false);
+	Opaque("画像◇背景④", 500, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	//追加
+	//SoundPlayEx( SE0, "K/クレモナドア.wav", 950, 0, 1000, false);
+	SoundPlayEx( SE0, "K/ドア開ける２enh.wav", 950, 0, 1000, false);
+
+	CreateBalloon("倉巳セリフ◇あの", 101, 83, 395, 360, 170, "Dumpling", 50, "あの<TYPE interval=45>･･････....<BR>上着をちょっと<BR>引っ掛けて<BR>しまったんですが･･･");
+	wait 300;
+
+	Move("画像◇倉巳⑤", 2000, @0, @40, false);
+	Opaque("画像◇倉巳⑤", 500, 1000, false);
+	WaitAction("倉巳セリフ◇あの");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("画像◇*", 1000, 0, true);
+
+	// BGM消え
+	SoundVolume( BGM0, 6000, 0);
+
+	wait 2000;
+
+
+	Delete("*");
+}

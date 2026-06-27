@@ -1,0 +1,317 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+
+	//3.荒山の行動開始
+	CreateColor("黒", -15, 0, 0, 800, 600,"black");
+
+
+	CreateImage("タイトル①", 102, 540, 20, "I05/001.png");
+	CreateImage("タイトル②", 102, 450, 57, "I05/000.png");
+	CreateImage("タイトル③", 102, 473, 122, "I05/episode05.png");
+	Opaque("タイトル*", 0, 0, false);
+
+	//追加
+	SoundPlayEx( BGM1, "M/BGM_31.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM1, 4000, 950);
+	SoundStop( BGM0 );
+
+	CreateWindow("荒山窓", 100, 0, 160, 800, 300,"true");
+	CreateImage("荒山窓/荒山①", 102, 0, 0, "I05/5-3-1.bmp");
+	Opaque("荒山窓*", 0, 0, false);
+
+	wait 1000;
+
+	MoveEx("タイトル①", 200, @60, @0, false, "Dec2");
+	Opaque("タイトル①", 200, 1000, false);
+	wait 150;
+	MoveEx("タイトル②", 200, @60, @0, false, "Dec2");
+	Opaque("タイトル②", 200, 1000, false);
+	wait 150;
+	MoveEx("タイトル③", 200, @60, @0, false, "Dec2");
+	Opaque("タイトル③", 200, 1000, false);
+
+	Opaque("荒山窓*", 1000, 1000, true);
+	Opaque("タイトル①", 400, 0, false);
+	wait 100;
+	Opaque("タイトル②", 400, 0, false);
+	wait 100;
+	Opaque("タイトル③", 400, 0, false);
+	wait 1000;
+
+	CreateBalloon("諜報員セリフ◇来週あたり", 110, 220, 365, 313, 135, "PolyRect", 60, 
+	"<TYPE interval=66>来週あたり..<BR>例のテストがあるようです");
+	WaitEffect("諜報員セリフ◇来週あたり");
+
+	wait 400;
+	
+	CreateBalloon("諜報員セリフ◇軍は例の", 110, 332, 453, 330, 145, "PolyRect", invalid, 
+	"<TYPE interval=66>軍は例のロボットの一件以来...<BR>ずいぶんEX計画に興味を.<BR>持っているようですね");
+	WaitEffect("諜報員セリフ◇軍は例の");
+
+	wait 500;
+
+	Delete("タイトル*");
+	WaitKey();
+
+	CreateImage("荒山窓/荒山②", 101, 0, 0, "I05/5-3-2.bmp");
+
+	wait 300;
+
+	Opaque("諜報員セリフ◇来週あたり", 300, 0, false);
+	wait 150;
+	Opaque("諜報員セリフ◇軍は例の", 300, 0, true);
+	Delete("諜報員セリフ*");
+	wait 100;
+
+	Opaque("荒山窓/荒山①", 1000, 0, false);
+	wait 500;
+
+	CreateBalloon("荒山セリフ◇なにかあった", 110, 15, 382, 377, 150, "Clay", 90, 
+	"<TYPE interval=67>何かあったのかも知れんな...<BR>例の事件自体<BR>..怪しいところばかりだ");	
+	WaitEffect("荒山セリフ◇なにかあった");
+
+	wait 500;
+	
+	CreateBalloon("荒山セリフ◇古痕の", 110, 268, 470, 230, 105, "Clay", invalid, "<TYPE interval=78>古痕の情報は？");
+	WaitEffect("荒山セリフ◇古痕の");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("荒山セリフ◇なにか*", 300, 0, false);
+	wait 150;
+	Opaque("荒山セリフ◇古痕*", 300, 0, true);
+	Delete("荒山セリフ*");
+	wait 100;
+
+
+	Opaque("荒山窓/荒山①", 1000, 1000, false);
+	wait 500;
+
+	CreateBalloon("諜報員セリフ◇品川の高宮", 110, 205, 46, 352, 150, "PolyRect", invalid, 
+	"<TYPE interval=65>品川の高宮エレンの方が..<BR>実戦テストには乗り気なようです");	
+	WaitEffect("諜報員セリフ◇品川の高宮");
+	wait 500;
+
+	CreateBalloon("諜報員セリフ◇上層部は", 110, 340, 175, 330, 153, "PolyRect", invalid, 
+	"上層部はずいぶん保守的で<BR>それを良くは思っていないとか");
+	WaitEffect("諜報員セリフ◇上層部は");
+
+	wait 500;
+
+	Opaque("荒山窓/荒山①", 1000, 0, false);
+	wait 500;
+
+	Opaque("諜報員セリフ◇品川の高宮", 300, 0, false);
+	wait 200;
+	Opaque("諜報員セリフ◇上層部は", 300, 0, true);
+	Delete("諜報員セリフ*");
+	wait 200;
+
+	CreateBalloon("荒山セリフ◇グラハムにも", 110, 63, 360, 250, 135, "Clay", invalid, "<TYPE interval=80>グラハムにも<BR>..良心があったか");
+	WaitEffect("荒山セリフ◇グラハムにも");
+	wait 300;
+
+
+	CreateBalloon("荒山セリフ◇それとも別の", 110, 187, 456, 285, 128, "Clay", invalid, "<TYPE interval=68>それとも別の理由かな？");
+	WaitEffect("荒山セリフ◇それとも別の");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("荒山セリフ◇グラハム*", 300, 0, false);
+	wait 150;
+	Opaque("荒山セリフ◇それとも*", 300, 0, true);
+	Delete("荒山セリフ*");
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇しかし", 110, 170, 115, 285, 135, "Clay", invalid, 
+	"<TYPE interval=78>しかし　..近頃は情報で<BR>後手に回る事が多いな");
+	WaitEffect("荒山セリフ◇しかし");
+	wait 300;
+	
+	CreateBalloon("荒山セリフ◇向こうが速い", 110, 340, 220, 287, 135, "Clay", invalid, 
+	"<TYPE interval=78>向こうが速いのやら...<BR>こちらが遅いのやら");
+	WaitEffect("荒山セリフ◇向こうが速い");
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("荒山セリフ◇しかし*", 300, 0, false);
+	wait 150;
+	Opaque("荒山セリフ◇向こう*", 300, 0, true);
+	Delete("荒山セリフ*");
+
+	CreateImage("荒山窓/荒山③", 100, 0, 0, "I05/5-3-3.bmp");
+	wait 100;
+
+	Opaque("荒山窓/荒山①", 1000, 0, false);
+	Opaque("荒山窓/荒山②", 1000, 0, false);
+	wait 500;
+	
+	CreateBalloon("諜報員セリフ◇こちらの動き", 110, 340, 80, 330, 146, "PolyRect", invalid, 
+	"<TYPE interval=64>こちらの動きが<BR>悟られているような気もします");
+	WaitEffect("諜報員セリフ◇こちらの動き");
+	wait 300;
+
+	CreateBalloon("諜報員セリフ◇内部にいる", 110,485,200, 293, 124, "PolyRect", invalid, "<TYPE interval=67>内部にいるのでしょう...<BR>悪い虫が");
+	WaitEffect("諜報員セリフ◇内部にいる");
+	wait 800;
+
+	CreateBalloon("荒山セリフ◇勘かね", 110, 282, 420, 213, 110, "Clay", 115, "<TYPE interval=80>勘かね");
+	WaitEffect("荒山セリフ◇勘かね");
+
+	wait 200;
+
+	CreateBalloon("諜報員セリフ◇勘です", 110, 473, 477, 185, 105, "PolyRect", invalid, "<TYPE interval=80>勘です");
+	WaitEffect("諜報員セリフ◇勘です");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("諜報員セリフ◇こちらの動き", 200, 0, false);
+	Opaque("諜報員セリフ◇内部*", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇勘*", 200, 0, false);
+	wait 50;
+	Opaque("諜報員セリフ◇勘*", 200, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+	
+	CreateBalloon("荒山セリフ◇ならその勘", 110, 240, 85, 300, 143, "Clay", 250, "<TYPE interval=70>ならその勘　..<BR>あてにしてみるとするか");
+	WaitEffect("荒山セリフ◇ならその勘");
+	wait 300;
+	
+	CreateBalloon("荒山セリフ◇獅子身中", 110, 373, 210, 230, 113, "Clay", invalid, "<TYPE interval=80>獅子身中の虫<BR>..だな");
+	WaitEffect("荒山セリフ◇獅子身中");
+	wait 800;
+
+	CreateBalloon("諜報員セリフ◇ええ", 110, 490, 430, 160, 96, "PolyRect", invalid, "ええ");
+	WaitEffect("諜報員セリフ◇ええ");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("荒山セリフ◇ならその*", 300, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇獅子身中", 300, 0, false);
+	wait 50;
+	Opaque("諜報員セリフ◇*", 300, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇面白くは", 110, 362, 232, 220, 115, "Clay", 230, "<TYPE interval=67>面白くは無い");
+	WaitEffect("荒山セリフ◇面白くは");
+	wait 500;
+
+	CreateBalloon("諜報員セリフ◇そうですね", 110, 463, 395, 320, 150, "PolyRect", invalid, 
+	"<TYPE interval=65>そうですね....<BR>その件はこちらで..<BR>対処すればよいでしょうか");
+	WaitEffect("諜報員セリフ◇そうですね");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("荒山セリフ◇面白く*", 200, 0, false);
+	wait 50;
+	Opaque("諜報員セリフ◇そうですね", 200, 0, true);
+	Delete("*セリフ*");
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇ああ", 110, 162, 67, 300, 150, "Clay", invalid, 
+	"<TYPE interval=78>ああ　..そうだな,<BR>幾つか罠をはって<BR>..待ってみるといい");
+	WaitEffect("荒山セリフ◇ああ");
+
+	wait 200;
+
+	CreateBalloon("荒山セリフ◇お", 110, 320, 230, 310, 142, "Clay", invalid, 
+	"<TYPE interval=72>おとり（デコイ）の使用も<BR>..許可する");
+	WaitEffect("荒山セリフ◇お");
+
+	wait 200;
+
+	CreateBalloon("諜報員セリフ◇はい", 110, 417, 433, 235, 115, "PolyRect", invalid, "はい　..<TYPE interval=68>わかりました");
+	WaitEffect("諜報員セリフ◇はい");
+
+	wait 500;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("荒山セリフ◇ああ", 300, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇お", 300, 0, false);
+	wait 50;
+	Opaque("諜報員セリフ◇はい", 300, 0, true);
+	Opaque("荒山窓*", 500, 0, true);
+
+	Delete("荒山窓*");
+	Delete("*セリフ*");
+	wait 500;
+
+	
+	//区切
+
+	CreateBalloon("荒山セリフ◇軍と古痕", 0, 193, 145, 275, 132, "Clay", invalid, "<TYPE interval=68>軍と古痕のほうは..<BR>こっちで対処しよう");
+	WaitEffect("荒山セリフ◇軍と古痕");
+	wait 500;
+
+	CreateBalloon("荒山セリフ◇このまま", 110, 345, 303, 347, 143, "Clay", invalid, 
+	"<TYPE interval=65>このまま<BR>トントン拍子でいかれては..<BR>手が出せなくなる");
+	WaitEffect("荒山セリフ◇このまま");
+	wait 500;
+	
+	WaitKey();
+
+	CreateColorEx( "白減算", 200, 0, 0, 800, 600, "white", "Sub" );
+	Opaque( "白減算", 0, 0, false );
+
+	CreateFrameEx("画像◇荒山④", 100, 200, 100, "I05/5-3-4.bmp", "Fade", gray, 6);
+	Opaque("画像◇荒山④", 0, 0, false);
+
+	wait 300;
+
+	Opaque("荒山セリフ◇軍と古痕", 300, 0, false);
+	wait 100;
+	Opaque("荒山セリフ◇このまま", 300, 0, true);
+	Delete("*セリフ*");
+
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇久しぶりに", 110, 370, 350, 330, 160, "Clay",132, 
+	"<TYPE interval=88>久しぶりに古い知り合いに..<BR>会ってみるとするか");
+	wait 300;
+
+	Opaque("画像◇荒山④", 800, 1000, false);
+	WaitEffect("荒山セリフ◇久しぶりに");
+
+	wait 2000;
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque( "白減算", 2000, 1000, true );
+
+	//追加
+	SoundVolume( BGM1, 4000, 600);
+
+	Delete("*");
+}

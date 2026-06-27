@@ -1,0 +1,336 @@
+//8-16. 新宿に戻ることにする津名川たち
+
+#base_path "../"
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：寺（たぶん…）
+	CreateImage( "背景", -10, 0, 0, "B/temple.bmp" );
+	
+	CreateColor( "背景白", -9, 0, 0, 800, 600, white );
+
+
+	//変更
+	SoundPlayEx( BGM0, "M/BGM_25.ogg", 950, 0, 1000, true);
+
+
+	wait 1000;
+	
+	Opaque( "背景白", 1500, 0, true );
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateImage( "沙友", 100, 220, 220, "I08/8-16-1.bmp" );
+	Opaque( "沙友", 0, 0, false );
+	
+	
+	CreateBalloon( "沙友◇ふぃー", 101, 380, 380, 240, 130, "Ellipse", invalid, 
+		"呼～……真好玩～" );
+	wait 100;
+	
+	Opaque( "沙友", 500, 1000, false );
+	
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*ふぃー", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "透花", 100, 520, 40, "I08/8-16-2.bmp" );
+	Opaque( "透花", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "透花", 500, 1000, false );
+	
+	wait 400;
+	
+	CreateBalloon( "透花◇もぅ", 101, 320, 5, 250, 120, "Ellipse", invalid, 
+		"真是的……沙友<TYPE interval=30>……" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "透花◇荒山さん", 101, 340, 230, 330, 150, "Ellipse", invalid, 
+		"那个人……好像想<BR>告我些什" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "透花◇悪い", 101, 500, 310, 260, 130, "Ellipse", invalid, 
+		"也不是个坏人" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "沙友◇かもー", 101, 80, 420, 200, 120, "Potato", invalid, "也～" );
+	WaitEffect( "*" );
+	
+	//エマセリフカット
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*もぅ", 300, 0, false );
+	wait 50;
+	Opaque( "*荒山さん", 300, 0, false );
+	wait 50;
+	Opaque( "沙友", 300, 0, false );
+	wait 50;
+	Opaque( "*悪い", 300, 0, false );
+	wait 50;
+	Opaque( "*かもー", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "沙友" );
+	
+	CreateImage( "津名川", 100, 60, 360, "I08/8-16-3.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	wait 300;
+	
+	CreateBalloon( "透花◇それに", 101, 270, 150, 300, 160, "Ellipse", invalid, 
+		"回来……古痕<BR>什的……<BR>，主人？" );
+	wait 2100;
+	
+	Opaque( "津名川", 700, 1000, false );
+	
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "津名川◇ああ", 101, 300, 440, 210, 140, "PolyRect", invalid, 
+		"<TYPE interval=30>……</TYPE>……<BR><TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*それに", 300, 0, false );
+	wait 50;
+	Opaque( "*ああ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "荒山", 100, 0, 140, "I08/8-16-4.bmp" );
+	Opaque( "荒山", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "津名川◇古痕", 101, 280, 50, 240, 130, "FlickerRect", invalid, "古痕的？" );
+	Request( "*◇*", "Erase" );
+	
+	wait 300;
+	
+	Opaque( "透花", 500, 0, false );
+	
+	Move( "津名川", 5000, @0, 210, false );
+	
+	wait 1000;
+	
+	Request( "*古痕", "TapEnter" );
+	WaitEffect( "*古痕" );
+	
+	wait 2000;
+	
+	Opaque( "*古痕", 500, 0, false );
+	
+	Opaque( "津名川", 1800, 0, false );
+	wait 500;
+	
+	Opaque( "荒山", 1500, 1000, false );
+	Opaque( "背景白", 1500, 1000, true );
+	
+	wait 300;
+	
+	CreateBalloon( "荒山◇ならば", 101, 180, 420, 360, 160, "Clay", invalid, 
+		"那就用自己的双眼去……<BR>古痕从身体上消散的瞬" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*ならば", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "透花" );
+	
+	//プリクリ
+	CreateBalloon( "津名川◇あの", 101, 360, 250, 330, 160, "FlickerRect", invalid, 
+		"如果荒山的是真的<BR>我就必回去一下" );
+	CreateBalloon( "津名川◇それには", 101, 280, 360, 320, 150, "FlickerRect", invalid, 
+		"那一定会伴随危，<BR>我自己…… 些孩子也是" );
+	Request( "*◇*", "Erase" );
+	
+	Draw();
+	
+	Move( "津名川", 5000, @0, 60, false );
+	
+	Opaque( "荒山", 1500, 0, false );
+	Opaque( "背景白", 1500, 0, false );
+	
+	wait 700;
+	
+	Opaque( "津名川", 1500, 1000, false );
+	
+	wait 800;
+	
+	Request( "*あの", "TapEnter" );
+	WaitEffect( "*あの" );
+	
+	wait 500;
+	
+	Request( "*それには", "TapEnter" );
+	WaitEffect( "*それには" );
+	
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*あの", 300, 0, false );
+	wait 50;
+	Opaque( "*それには", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "荒山" );
+	Delete( "背景白" );
+	
+	CreateImage( "沙友", 100, 580, 40, "I08/8-16-6.bmp" );
+	Opaque( "沙友", 0, 0, false );
+	
+	CreateImage( "透花", 100, 480, 280, "I08/8-16-7.bmp" );
+	Opaque( "透花", 0, 0, false );
+	
+	CreateImage( "エマ", 100, 20, 400, "I08/8-16-8.bmp" );
+	Opaque( "エマ", 0, 0, false );
+	
+	Draw();
+	
+	wait 300;
+	
+	//コンテ3-2の会話カット
+	
+	CreateBalloon( "沙友◇せんせ", 101, 400, 100, 190, 110, "Ellipse", invalid, "<TYPE interval=40>老！" );
+	wait 100;
+	
+	Opaque( "沙友", 500, 1000, false );
+	
+	WaitEffect( "*せんせ" );
+	
+	wait 500;
+	
+	CreateBalloon( "沙友◇さゆ", 101, 440, 160, 220, 150, "Ellipse", invalid, 
+		"<TYPE interval=40>沙友会加油的<BR>……得更" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "透花◇わ", 101, 270, 270, 280, 140, "Ellipse", invalid, 
+		"<TYPE interval=40>我 ……我也……<BR>会得更加" );
+	wait 100;
+	
+	Opaque( "透花", 500, 1000, false );
+	
+	WaitEffect( "*わ" );
+	
+	wait 500;
+	
+	CreateBalloon( "エマ◇ああ", 101, 320, 395, 210, 110, "Ellipse", invalid, "<TYPE interval=40> 真是的" );
+	wait 100;
+	
+	Opaque( "エマ", 500, 1000, false );
+	
+	WaitEffect( "*ああ" );
+	
+	wait 200;
+	
+	CreateBalloon( "エマ◇もう", 101, 220, 460, 280, 150, "Ellipse", invalid, 
+		"<TYPE interval=40>我才是<BR>会得最的" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*せんせ", 300, 0, false );
+	wait 50;
+	Opaque( "*さゆ", 300, 0, false );
+	wait 50;
+	Opaque( "*わ", 300, 0, false );
+	wait 50;
+	Opaque( "*ああ", 300, 0, false );
+	wait 50;
+	Opaque( "*もう", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "津名川２", 100, 60, 60, "I08/8-16-9.bmp" );
+	Opaque( "津名川２", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "津名川２", 500, 1000, false );
+	
+	wait 400;
+	
+	CreateBalloon( "津名川◇ははは", 101, 250, 180, 260, 120, "PolyRect", invalid, 
+		"哈哈哈<TYPE interval=30>……</TYPE>……" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "津名川◇だけど", 101, 120, 250, 330, 150, "PolyRect", invalid, 
+		"但是我……不想<BR>成荒山那" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+
+
+	//変更
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	Opaque( "*ははは", 300, 0, false );
+	wait 50;
+	Opaque( "*だけど", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateColor( "黒", 200, 0, 0, 800, 600, black );
+	Opaque( "黒", 0, 0, false );
+	
+	Opaque( "黒", 2000, 1000, true );
+	
+	wait 2000;
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

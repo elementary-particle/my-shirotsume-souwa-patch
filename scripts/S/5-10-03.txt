@@ -1,0 +1,253 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	// 5-10-3 ( 沙友 )
+	CreateColor("back", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 60 );
+
+	//沙友好感度フラグ　プラス1
+	Operate( @112 += 1 );
+
+	CreateFrame("画像◇津名川①", 100, 0, 100, "I05/5-10-7.bmp");
+	Opaque("画像◇津名川①", 0, 0, false);
+
+	CreateFrame("画像◇沙友②", 100, 600, 180, "I05/5-10-b.bmp");
+	Opaque("画像◇沙友②", 0, 0, false);
+
+
+	wait 1000;
+
+
+	//追加
+	SoundVolume( SE0, 8000, 0);
+	SoundPlayEx( BGM0, "M/BGM_05.ogg", 950, 0, 1000, true );
+
+
+	CreateBalloon("沙友セリフ◇えへへ", 110, 420, 75, 220, 135, "Cloud", 300, "～<BR>老～");
+	wait 300;
+
+	MoveEx("画像◇沙友②", 500, 500, @0, false, "Dec3");
+	Opaque("画像◇沙友②", 300, 1000, false);
+	WaitEffect("沙友セリフ◇*");
+	wait 500;
+	
+	CreateBalloon("津名川セリフ◇さ", 110, 35, 289, 255, 130, "PolyRect", 90, "沙……沙友？……<BR>怎了？");
+	wait 300;
+
+	Opaque("画像◇津名川①", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+	
+	CreateBalloon("沙友セリフ◇おせなか", 110, 295, 295, 270, 160, "Ellipse", 30, "要老<BR>洗～背？");
+	WaitEffect("沙友セリフ◇*");
+	wait 200;
+	
+	CreateBalloon("津名川セリフ◇背中", 110, 120, 420, 285, 135, "PolyRect", invalid, "洗背？……<BR>要我洗？");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("沙友セリフ◇えへへ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇さ", 200, 0, false);
+	wait 50;
+	Opaque("沙友セリフ◇おせなか", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇背中", 200, 0, true);
+	Delete("*セ*");
+
+
+	CreateBalloon("沙友セリフ◇ながーし", 110, 343, 150, 238, 135, "Ellipse", 330, "要洗～<BR>背哦～");
+	WaitEffect("沙友セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇はは", 110, 115, 300, 170, 100, "PolyRect", invalid, "哈哈");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇それじゃ", 110, 165, 377, 275, 128, "PolyRect", invalid, "那就……<BR>拜托");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	CreateBalloon("沙友セリフ◇へへ～", 110, 377, 430, 250, 144, "Dumpling", invalid, "～……<BR>洗～背洗～背");
+	WaitEffect("沙友セリフ◇*");
+	wait 300;
+
+
+	WaitKey();
+
+	CreateWindow("沙友④窓", 99, 180, 180, 520, 240, true);
+	CreateOutlineEx("沙友④窓枠", 99, 180, 180, 520, 240, "Fade", "white", 8);
+	CreateImage("沙友④窓/沙友", 100, 0,0, "I05/5-10-10s.bmp");
+	Opaque("沙友④窓*", 0, 0, false);
+
+	CreateFrame("画像◇津名川⑤", 100, 80, 0, "I05/5-10-11.bmp");
+	Opaque("画像◇津名川⑤", 0, 0, false);
+
+	CreateFrame("画像◇エマ⑥", 100, 480, 180, "I05/5-10-11s.bmp");
+	Opaque("画像◇エマ⑥", 0, 0, false);
+
+	CreateImage("画像◇ゴシゴシ", 100, 280, 180, "I05/5-10-54.png");
+	Opaque("画像◇ゴシゴシ", 0, 0, false);
+
+
+	wait 300;
+	Opaque("沙友セリフ◇ながーし", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇はは", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇それじゃ", 200, 0, false);
+	wait 50;
+	Opaque("沙友セリフ◇へへ～", 200, 0, true);
+	Opaque("画像*", 300, 0, true);
+	Delete("画像◇津名川①");
+	Delete("画像◇沙友②");
+	Delete("*セ*");
+
+	//津名川の背中をごしごし。
+	Move("沙友④窓/沙友", 2000, @-60, @0, false);
+	Opaque("沙友④窓*", 500, 1000, false);
+	wait 1000;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/ごしごし.wav", 950, 0, 1000, false );
+
+
+	Opaque("画像◇ゴシゴシ", 300, 1000, false);
+	MoveEx("画像◇ゴシゴシ", 400, @10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @5, @-2, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @-10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @5, @-2, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @5, @-2, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @-5, @5, false, "Dec2");
+	wait 200;
+	Opaque("画像◇ゴシゴシ", 1000, 0, false);
+	Opaque("沙友④窓*", 1000, 0, true);
+
+
+	CreateBalloon("沙友セリフ◇おわり", 110, 353, 70, 268, 155, "Potato", 320, "<FONT size='18' face='ＭＳ ゴシック'>洗好！");
+	Request("沙友セリフ◇おわり","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇エマ⑥", 500, 1000, false);
+	WaitEffect("沙友セリフ◇*");
+	wait 500;
+	
+	CreateBalloon("津名川セリフ◇ん", 110, 175, 340, 247, 130, "PolyRect", 125, "……<BR>……");
+	wait 300;
+
+	Opaque("画像◇津名川⑤", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	CreateFrame("画像◇沙友⑫", 100, 280, 0, "I05/5-10-12s.bmp");
+	Opaque("画像◇沙友⑫", 0, 0, false);
+
+	wait 300;
+	Opaque("沙友セリフ◇おわり", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ん", 200, 0, true);
+	Opaque("画像◇*", 300, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇気持ち", 110, 80, 180, 237, 123, "PolyRect", invalid, "真舒服");
+	wait 300;
+
+	Opaque("画像◇沙友⑫", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("沙友セリフ◇えぁは", 110, 190, 330, 165, 110, "Dumpling", invalid, "呀哈");
+	Request("沙友セリフ◇えぁは","えぁは");
+	WaitEffect("沙友セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("津名川セリフ◇気持ち", 200, 0, false);
+	wait 50;
+	Opaque("沙友セリフ◇えぁは", 200, 0, true);
+	Opaque("画像◇沙友⑫", 300, 0, true);
+	Delete("*セ*");
+	wait 200;
+	
+	CreateBalloon("沙友セリフ◇せんせい", 110, 500, 66, 300, 165, "Dumpling", 250, "老～精神<BR>好～点了？");
+	wait 300;
+
+	Opaque("画像◇エマ⑥", 500, 1000, false);
+	WaitEffect("沙友セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇ん？", 110, 2200, 305, 280, 160, "PolyRect", 110, "？……<TYPE interval=60>……</TYPE><BR>精神多了");
+	wait 300;
+
+	Opaque("画像◇津名川⑤", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("津名川セリフ◇ありがとう", 110, 150, 420, 218, 120, "PolyRect", invalid, "");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("沙友セリフ◇えへ", 110, 390, 440, 220, 110, "Cloud", invalid, "～");
+	WaitEffect("沙友セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("沙友セリフ◇せんせい", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ん？", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇あり*", 200, 0, false);
+	wait 50;
+	Opaque("沙友セリフ◇え*", 200, 0, true);
+	Opaque("画像◇*", 500, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+
+	CreateBalloon("津名川セリフ◇元気", 110, 215, 220, 277, 120, "FlickerRect", invalid, "是想我<BR>打起精神来……");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇そうだな", 110, 120, 350, 170, 100, "FlickerRect", invalid, "是");
+	WaitEffect("津名川セリフ◇*");
+	wait 800;
+	
+	CreateBalloon("津名川セリフ◇落ち込んで", 110, 353, 440, 270, 110, "FlickerRect", invalid, "看来也没法<BR>消下去了");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+
+	//追加
+	SoundVolume( BGM0, 8000, 0);
+
+
+	wait 300;
+	Opaque("津名川セリフ◇元気", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇そうだ*", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇落ち込んで", 300, 0, true);
+	Delete("*セ*");
+	wait 1000;
+
+	Delete("*");
+}
+

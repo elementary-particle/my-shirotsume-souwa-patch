@@ -1,0 +1,392 @@
+//6-6. 救急車
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景：白
+	CreateColor( "背景白", -10, 0, 0, 800, 600, white );
+	
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	
+	CreateFrameEx( "救急車", 100, 100, 360, "I06/6-06-1.bmp", "Vivide", #809080, 2 );
+	Opaque( "救急車", 0, 0, false );
+	
+	CreateColor( "白左", 99, 500, 0, 100, 600, white );
+	CreateColor( "白右", 99, 600, 0, 100, 600, white );
+	CreateWindow( "風景", 98, 500, 0, 200, 600, true );
+	CreateNode( "風景/軸", 98, center, -150 );
+	CreateImage( "風景/軸/Image", 98, center, 0, "I06/6-06-2.bmp" );
+	Zoom( "風景/軸", 0, 834, false );
+	
+	//プリクリ
+	CreateBalloon( "津名川◇新宿に", 101, 90, 30, 270, 150, "FlickerRect", invalid, "在新宿，常能听到救的<BR>警笛声。" );
+	CreateBalloon( "津名川◇いつの", 101, 20, 190, 300, 165, "FlickerRect", invalid, 
+		"不知不，声音已和街的喝、<BR>的手机通声<BR>没什了。" );
+	CreateBalloon( "津名川◇気に", 101, 60, 320, 320, 150, "FlickerRect", invalid, "成了人再也无心留意的<BR>声音。" );
+	Request( "*◇*", "Erase" );
+
+	
+	//SE: 救急車のサイレン
+	//変更
+	SoundPlayEx( SE0, "K/救急車サイレン２.wav", 1000, 1000, 1000, false );
+	SoundPan( SE0, 12000, -1000 );
+
+	
+	Opaque( "救急車", 500, 1000, false );
+	MoveEx( "救急車", 7000, 420, @0, false, DecSin );
+	
+	DrawEffectEx( "白左", 2500, "LinearLeft", 0, 1000, DecSin );
+	DrawEffectEx( "白右", 2500, "LinearRight", 0, 1000, DecSin );
+//	Zoom( "風景/軸", 7000, 1000, false );
+//	Move( "風景/軸", 7000, @0, 0, false );
+	
+	wait 500;
+	
+	Request( "*新宿に", "TapEnter" );
+	WaitEffect( "*新宿に" );
+	
+	wait 500;
+	
+	Request( "*いつの", "TapEnter" );
+	WaitEffect( "*いつの" );
+	
+	Request( "*気に", "TapEnter" );
+	WaitEffect( "*気に" );
+	
+	WaitAction( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*新宿に", 300, 0, false );
+	wait 50;
+	Opaque( "*いつの", 300, 0, false );
+	wait 50;
+	Opaque( "*気に", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "白*" );
+	
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇本当は", 101, 60, 60, 250, 165, "FlickerRect", invalid, "到底……需要叫救，<BR>本来可是非同小可的<BR>事。" );
+	WaitEffect( "*◇*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇あの", 101, 160, 270, 250, 150, "FlickerRect", invalid, "那警笛声所奔赴的<BR>点。" );
+	WaitEffect( "*◇*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇それが", 101, 110, 370, 240, 150, "FlickerRect", invalid, "而一切，天都在<BR>座城市里不断重演。" );
+	WaitEffect( "*それが" );
+	
+	wait 300;
+	
+	
+	SoundLoad( BGM0, "M/BGM_07.ogg" );
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	Opaque( "*本当は", 300, 0, false );
+	wait 50;
+	Opaque( "*あの", 300, 0, false );
+	wait 50;
+	Opaque( "*それが", 300, 0, true );
+	Delete( "*◇*" );
+
+
+	//変更（↓音量下げ）
+	SoundPlayEx( BGM0, "M/BGM_07.ogg", 950, 0, 1000, true );
+
+	
+	wait 500;
+	
+	Zoom( "風景/軸", 8800, 1000, false );
+	Move( "風景/軸", 8800, @0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "沙友◇どうした", 101, 270, 60, 240, 120, "Ellipse", 170, "怎了？" );
+	CreateBalloon( "津名川◇ん", 101, 310, 320, 240, 150, "PolyRect", 340, "……，<BR>是警笛声。" );
+	CreateBalloon( "エマ◇救急車", 101, 220, 220, 210, 110, "Ellipse", 210, "救？" );
+	CreateBalloon( "津名川◇この街", 101, 220, 360, 320, 180, "PolyRect", 5, 
+		"只是感慨，在座城市里，<BR>叫救竟然已成了<BR>如此司空的<BR>日常。" );
+	Request( "*◇*", "Erase" );
+	
+	CreateFrameEx( "沙友", 100, 10, 40, "I06/6-06-3.bmp", "Fade", #809080, 8 );
+	Opaque( "沙友", 0, 0, false );
+	
+	CreateFrameEx( "津名川", 100, 420, 360, "I06/6-06-4.bmp", "Vivide", #809080, 2 );
+	Opaque( "津名川", 0, 0, false );
+	
+	CreateFrameEx( "エマ", 100, 100, 360, "I06/6-06-5.bmp", "Fade", #809080, 8 );
+	Opaque( "エマ", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "沙友", 500, 1000, false );
+	MoveEx( "沙友", 800, 60, @0, false, Dec2 );
+	
+	wait 400;
+	
+	Request( "*どうした", "TapEnter" );
+	WaitEffect( "*どうした" );
+	
+	wait 300;
+	
+	Opaque( "津名川", 800, 1000, false );
+	wait 500;
+	
+	Request( "*ん", "TapEnter" );
+	WaitEffect( "*ん" );
+	
+	wait 200;
+	
+	Opaque( "エマ", 500, 1000, false );
+	MoveEx( "エマ", 1200, @0, 260, false, Dec3 );
+	
+	wait 800;
+	
+	Request( "*救急車", "TapEnter" );
+	WaitEffect( "*救急車" );
+	
+	wait 500;
+	
+	Opaque( "津名川◇ん", 300, 0, false );
+	Request( "*この街", "TapEnter" );
+	
+	WaitAction( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "*どうした", 300, 0, false );
+	wait 50;
+	Opaque( "沙友", 300, 0, false );
+	wait 50;
+	Opaque( "*救急車", 300, 0, false );
+	wait 50;
+	Opaque( "エマ", 300, 0, false );
+	wait 50;
+	Opaque( "*この街", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "沙友" );
+	Delete( "エマ" );
+	Delete( "救急車" );
+	
+	wait 100;
+	
+	CreateFrameEx( "透花", 100, 40, 40, "I06/6-06-6.bmp", "Fade", #809080, 8 );
+	Opaque( "透花", 0, 0, false );
+	
+	Opaque( "透花", 500, 1000, false );
+	
+	wait 200;
+	
+	CreateBalloon( "透花◇でも", 101, 310, 30, 250, 150, "Ellipse", 190, "不，竟人多嘛……<TYPE interval=40>……" );
+	WaitEffect( "*でも" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇そう", 101, 390, 240, 260, 110, "PolyRect", 290, "是。" );
+	WaitEffect( "*そう" );
+	
+	wait 500;
+	
+	CreateBalloon( "透花◇わかり", 101, 240, 130, 270, 120, "Ellipse", invalid, "我也不清……<TYPE interval=30>……</TYPE>只是。" );
+	WaitEffect( "*わかり" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*でも", 300, 0, false );
+	wait 50;
+	Opaque( "*そう", 300, 0, false );
+	wait 50;
+	Opaque( "*わかり", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇昔は", 101, 310, 170, 350, 160, "PolyRect", 290, 
+		"以前听到声音，怕只有一瞬，<BR>也会忍不住去挂那些<BR>等待救的人。" );
+	WaitEffect( "*昔は" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇もちろん", 101, 120, 340, 300, 150, "PolyRect", invalid, "当然……我也不是<BR>只要抱有同情心就行了。" );
+	WaitEffect( "*もちろん" );
+	
+	wait 200;
+	
+	CreateBalloon( "津名川◇自分が", 101, 200, 440, 300, 160, "PolyRect", invalid, 
+		"只是得，自己的心似乎<BR>得越来越冷漠了。" );
+	WaitEffect( "*自分が" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*昔は", 300, 0, false );
+	wait 50;
+	Opaque( "*もちろん", 300, 0, false );
+	wait 50;
+	Opaque( "*自分が", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateFrameEx( "津名川２", 100, 420, 360, "I06/6-06-8.bmp", "Vivide", #809080, 2 );
+	Opaque( "津名川２", 0, 0, false );
+	
+	wait 300;
+	
+	CreateFrameEx( "エマ", 100, 0, 360, "I06/6-06-7.bmp", "Fade", #809080, 8 );
+	Opaque( "エマ", 0, 0, false );
+	
+	Opaque( "エマ", 500, 1000, false );
+	wait 200;
+	
+	CreateBalloon( "エマ◇でも", 101, 190, 210, 300, 160, "Ellipse", 230, "不……不定也只是我想太多，<BR>其没什大不了的。" );
+	WaitEffect( "*でも" );
+	
+	wait 300;
+	
+	Opaque( "津名川２", 600, 1000, false );
+	wait 200;
+	
+	CreateBalloon( "津名川◇他人事", 101, 420, 130, 200, 110, "PolyRect", invalid, "真是事不己。" );
+	WaitEffect( "*他人事" );
+	
+	wait 400;
+	
+	CreateBalloon( "津名川◇いや", 101, 470, 190, 300, 150, "PolyRect", 260, "不……要是作平，我自己也<BR>根本不会在意的。" );
+	WaitEffect( "*いや" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*でも", 300, 0, false );
+	wait 50;
+	Opaque( "透花", 300, 0, false );
+	wait 50;
+	Opaque( "*他人事", 300, 0, false );
+	wait 50;
+	Opaque( "エマ", 300, 0, false );
+	wait 50;
+	Opaque( "*いや", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "津名川" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇そんな", 101, 190, 460, 260, 150, "PolyRect", invalid, "也，<BR>而且……<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 200;
+	
+	CreateFrameEx( "沙友", 100, 40, 100, "I06/6-06-9.bmp", "Fade", #809080, 8 );
+	Opaque( "沙友", 0, 0, false );
+	
+	Opaque( "沙友", 500, 1000, false );
+	wait 400;
+	
+	CreateBalloon( "沙友◇？", 101, 250, 250, 210, 120, "Potato", 120, "<FONT size=30><TYPE style='Fade'>？" );
+	Request( "沙友◇？", "Enter" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*そんな", 300, 0, false );
+	wait 50;
+	Opaque( "沙友", 300, 0, false );
+	wait 50;
+	Opaque( "津名川２", 300, 0, false );
+	wait 50;
+	Opaque( "*？", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 100;
+	
+	CreateBalloon( "津名川◇はは", 101, 130, 40, 260, 150, "PolyRect", invalid, "哈哈，<BR>没事。" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇さて", 101, 240, 200, 250, 150, "PolyRect", invalid, "好了，差不多<BR>到了。" );
+	WaitEffect( "*さて" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇行こう", 101, 370, 290, 180, 110, "PolyRect", invalid, "走。" );
+	WaitEffect( "*行こう" );
+	
+	wait 500;
+	
+	CreateBalloon( "３人娘◇はーい", 101, 60, 410, 300, 140, "Lump", invalid, "<TYPE style='Wave' speed=700><FONT size='30' face='ＭＳ ゴシック'>好～" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 7000, 400 );
+	
+	Opaque( "*はは", 300, 0, false );
+	wait 50;
+	Opaque( "*さて", 300, 0, false );
+	wait 50;
+	Opaque( "*行こう", 300, 0, false );
+	wait 50;
+	Opaque( "*はーい", 300, 0, true );
+	Delete( "*◇*" );
+	Opaque( "風景", 1500, 0, true );
+	
+	wait 2000;
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+	
+}

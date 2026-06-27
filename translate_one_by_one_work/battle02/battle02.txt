@@ -1,0 +1,462 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+//背景指定 
+CreateColor("white",-10,0,0,800,600,"white");
+wait 500;
+
+	// BGM: 
+	//追加
+	//SoundPlayEx( BGM0, "M/BGM_27x.ogg", 950, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_26.ogg", 950, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_27.ogg", 900, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_14.ogg", 950, 0, 1000, true);
+	//SoundPlayEx( BGM0, "M/BGM_30.ogg", 950, 0, 1000, true);
+
+
+// battle-2-1------------------------------------------------------------------------------------
+// battle-2-2------------------------------------------------------------------------------------
+// 横ぶれ登場
+
+	//追加
+	SoundPlayEx( SE0, "K/瞬間移動.wav", 1000, 0, 1000, false);
+
+CreateImage("img01",10,300,100,"I03/3bt2-1.png");
+DrawEffect("img01", 500, "ShakeHLine", 1000, 0);
+
+// クリック待ち
+	//追加
+	//WaitKey();
+	//wait 300;
+
+// battle-2-3------------------------------------------------------------------------------------
+// 透花セリフ「！？」
+CreateBalloon("！？", 101, 500, 25, 220, 130, "Pentagon", "invalid", 
+"<TYPE interval=0 style=Jump><FONT size=24 face=\"MS ゴシック\>！？");
+RotateEx("！？", 0, 10, true,"Acc4");
+Request( "！？", "ShockEnter" );
+WaitAction("！？");
+
+CreateWindow("win01",0,0,0,440,600,true);
+CreateImage("win01/img02",0, @-400, @-280,"I03/3bt2-3b.bmp");
+Opaque("win01*", 0, 0, false);
+wait 50;
+
+	//追加
+	//SoundPlayEx( SE0, "K/ジャンプ.wav", 1000, 1000, 1000, false);
+	//変更（↓なし）
+	//SoundPlayEx( SE0, "K/瞬間移動.wav", 1000, 1000, 1000, false);
+
+// 手動マスク
+Opaque("win01*", 200, 1000, false);
+CreateImage("win01/01",1010,0,0,"I03/mask2-01.png");
+CreateImage("win01/02",101,370,0,"I03/mask2-02.png");
+
+// コマ内移動
+CreateBalloon("セえ", 501, 237, 120, 200, 150, "Pentagon", "invalid", "<FONT size=18 face=\"MS ゴシック\><TYPE interval=0>え!?");
+Request("ShockEnter","セえ");
+MoveEx("win01/img02", 100, -330, -280, true, "Dec4");
+
+	//追加
+	//変更（↓なし）
+	//SoundPlayEx( SE1, "K/瞬間移動３.wav", 1000, -1000, 1000, false);
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+// メモリクリア
+Delete("！？");
+
+// battle-2-4------------------------------------------------------------------------------------
+// たてぶれ消滅
+
+	//変更
+	SoundPlayEx( SE1, "K/瞬間移動３.wav", 1000, -1000, 1000, false);
+
+DrawEffect("img01", 10000, "ShakeVLine", 1000, 0);
+Opaque("img01", 500, 0, false);
+Opaque("セ*", 200, 0, false);
+
+// battle-2-5------------------------------------------------------------------------------------
+/*
+フラグが無いのでカット。
+// SSP準備
+CreateColor("black",100,0,0,800,600,"black");
+Opaque("black", 0, 0, false);
+
+
+// 透花SSP---------------------------------------------------------------------------------------
+Opaque("black", 500, 300, false);
+DrawEffect("black", 250, "CircleCenter", 1000, 0);
+wait 500;
+
+// ★SSP
+CreateBalloonBie("SSPえ", 501, 450, 120, 200, 150, "Pentagon", "invalid", "<FONT color=blue face=\"MS ゴシック\><TYPE interval=0>え!?");
+CreateBalloonBie("SSP後", 501, 520, 330, 230, 150, "Pentagon", "invalid", "<FONT color=blue face=\"MS ゴシック\><TYPE interval=0>･･･後ろ！");
+Request( "SSP*", "ShockEnter" );
+
+Request("SSP*", "Soft" );
+wait 500;
+
+Request("SSP*", "KillFocus");
+Request("SSPえ", "SetFocus");
+wait 200;
+
+Request("SSP*", "KillFocus");
+Request("SSP後", "SetFocus");
+wait 400;
+
+Request("SSP*", "KillFocus");
+Request("SSPえ", "SetFocus");
+wait 400;
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+// 「え!?」を選択---------------------------------------------------------------------------------
+
+Request("SSP*", "Unselect");
+Request("SSPえ", "Select");
+wait 500;
+
+// battle-2-7 / SSP「え!?」----------------------------------------------------------------------
+*/
+
+	//変更
+	SoundPlayEx( SE2, "K/サーッ.wav", 1000, 0, 1000, false);
+MoveEx("win01/img02", 300, -50, -75, true, "Dec4");
+wait 300;
+
+
+// コマ移動
+	//変更
+	SoundPlayEx( SE1, "K/棒を振り回す４.wav", 1000, 0, 1000, false);
+MoveEx("win01", 500, out_left, @0, false, "Acc4");
+Opaque("win01", 300, 0, false);
+	wait 500;
+
+	//追加
+	//変更（↓このへん一帯）
+	//SoundPlayEx( SE0, "K/鉄板殴りori.wav", 1000, 0, 1000, false);
+	SoundPlayEx( SE0, "K/叩きのめすecho.wav", 1000, 0, 1000, false);
+/*
+	wait 100;
+	SoundPlayEx( SE1, "K/肉塊を蹴るrev.wav", 1000, 1000, 1000, false);
+	SoundPan( SE1, 2000, -1000);
+	wait 200;
+	SoundPlayEx( SE2, "K/肉塊を蹴るrev.wav", 1000, -1000, 1000, false);
+	SoundPan( SE2, 2000, 1000);
+*/
+
+// battle-2-9------------------------------------------------------------------------------------
+// 透花セリフ「きゃああ」
+CreateBalloon("透花き", 101, 60, 87, 350, 200, "FatStar", "invalid", "<FONT size=24 face=\"MS ゴシック\><TYPE interval=0>きゃああ！");
+Request( "透花き", "ShockEnter" );
+WaitAction("透花き");
+
+	//追加
+	SoundPlayEx( SE3, "K/倒れるmix.wav", 1000, 0, 1000, false);
+
+CreateImage("img04",10,300,220,"I03/3bt2-4.png");
+
+// コマ移動してから振動
+// MoveEx("win02/img04", 400, @-200, @0, true,"Dec4");
+ShakeMoveEx("img04", 300, 0, @0, 0, 5, 5, 15, true, "Dec4");
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+// メモリクリア
+Delete("透花き");
+Delete("SSP");
+
+// battle-2-10------------------------------------------------------------------------------------
+CreateFrameEx("img05",10,20,0,"I03/3bt2-05.bmp", "Vivide", gray, 2);
+CreateBalloon("セ◇こ", 501, 242, 100, 265, 135, "Ice", 180, "<FONT size=22 face=\"MS ゴシック\><TYPE interval=0>このぉ！");
+Request("セ◇こ","ShockEnter");
+WaitAction("セ◇こ");
+
+	WaitKey();
+
+
+/*
+フラグが無いのでカット。
+// 沙友SSP----------------------------------------------------------------------------------------
+Opaque("black", 500, 300, true);
+
+// ★SSP
+CreateBalloonBie("SSPと", 501, 310, 40, 200, 150, "Pentagon", "invalid", "<FONT color=blue face=\"MS ゴシック\><TYPE interval=0>とーかー！");
+CreateBalloonBie("SSPこ", 501, 480, 200, 230, 150, "Pentagon", "invalid", "<FONT color=blue face=\"MS ゴシック\><TYPE interval=0>このぉ");
+Request( "SSP*", "ShockEnter" );
+
+Request("SSP*", "Soft" );
+wait 500;
+
+Request("SSP*", "KillFocus");
+Request("SSPと", "SetFocus");
+wait 300;
+
+Request("SSP*", "KillFocus");
+Request("SSPこ", "SetFocus");
+wait 200;
+                            
+Request("SSP*", "KillFocus");
+Request("SSPと", "SetFocus");
+wait 300;
+
+Request("SSP*", "KillFocus");
+Request("SSPこ", "SetFocus");
+wait 200;
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+// 「とーかー」を選択
+Request("SSP*", "Unselect");
+Request("SSPこ", "Select");
+wait 500;
+
+/*
+// battle-2-13 / 沙友SSP「とーかー!?」------------------------------------------------------------
+Opaque("win*", 300, 0, false);
+Opaque("img*", 300, 0, true);
+Opaque("black", 300, 0, true);
+
+//メモリクリア
+Delete("win*");
+Delete("img*");
+wait 300;
+*/
+
+// 「このお！」を選択---------------------------------------------------------------------------------
+
+Opaque("セ*", 100, 0, false);
+Opaque("win*", 100, 0, false);
+Opaque("img*", 100, 0, true);
+//Opaque("black", 300, 0, true);
+
+//メモリクリア
+Delete("win*");
+Delete("img*");
+Delete("セ*");
+
+CreateImage("img11",10,-100,0,"I03/3bt2-11.png");
+Opaque("img11", 0, 0, true);
+
+CreateImage("img12",10,200,270,"I03/3bt2-12.bmp");
+Opaque("img12", 0, 0, true);
+
+wait 50;
+
+	//変更
+	SoundPlayEx( SE1, "K/棒を振り回す４.wav", 1000, 0, 1000, false);
+
+Opaque("img11", 300, 1000, false);
+DrawEffect("img11", 250, "ShakeHLine", 1000, 0);
+MoveEx("img11", 500, 0, @0, true, "Dec4");
+wait 100;
+
+	//変更
+	//SoundPlayEx( SE3, "K/鉄板殴りori.wav", 1000, 0, 1000, false);
+	SoundPlayEx( SE3, "K/鉄板殴りori２.wav", 1000, 0, 1000, false);
+
+Opaque("img12", 200, 1000, false);
+DrawEffect("img12", 250, "ShakeHLine", 1000, 0);
+MoveEx("img12", 300, 380, @0, true, "Dec4");
+wait 300;
+
+WaitKey();
+
+CreateColorEx("wo",110,0,0,800,600,"white", "Add");
+Opaque("wo", 0, 0, true);
+
+CreateNode("node", 100, 400, 300);
+CreateFrameEx("node/img13",10, center,middle,"I03/3bt2-13.bmp", "Vivide", gray, 2);
+Opaque("node/img13", 0, 0, true);
+Zoom("node", 0, 0, false);
+
+wait 200;
+
+	//変更
+	//SoundPlayEx( SE0, "K/サーッ.wav", 900, 0, 1000, false);
+	SoundPlayEx( SE2, "K/タタタ.wav", 1000, 0, 1000, false);
+
+MoveEx("img11", 300, -500, @0, false, "Acc4");
+MoveEx("img12", 300, 800, @0, false, "Acc4");
+Opaque("wo", 300, 1000, false);
+Opaque("img11", 300, 0, false);
+Opaque("img12", 300, 0, true);
+Opaque("wo", 150, 0, false);
+
+Opaque("node/img13", 100, 1000, false);
+Zoom("node", 200, 1000, true);
+ShakeMove("node", 400, @0, @0, 10, 5, 0, 0, true);
+
+	wait 200;
+
+	WaitKey();
+
+	wait 200;
+
+	Opaque("node", 500, 0, true);
+	Delete("node");
+
+// battle-2-14------------------------------------------------------------------------------------
+
+
+
+/*
+CreateWindow("win06",10,500,40,200,280,true);
+CreateOutlineEx("win06l", 10, 500,40,200,280, "Vivide", #886644, 2);
+CreateImage("win06/img06",5,0,0,"I03/3bt2-06.bmp");
+
+
+// コマ移動
+Move("win06/img06", 1000, @0, @-200, false);
+wait 500;
+*/
+
+	//追加
+	//変更（↓なし）
+	//SoundPlayEx( SE0, "K/パタッ.wav", 1000, 0, 800, false);
+
+
+// 沙友セリフ「だいじょぶー」
+CreateBalloon("セ沙友だ", 101, 415, 160, 317, 189, "Cloud", invalid, 
+"<TYPE interval=40><FONT size=18 face=\"MS ゴシック\>だいじょぶー？");
+Request("セ沙友だ","BoundEnter");
+WaitAction("セ沙友だ");
+
+CreateWindow("win07",10,60,300,500,200,true);
+CreateOutlineEx("win07l", 10,60,300,500,200, "Vivide", #886644, 2);
+CreateImage("win07/img07",5,0,@-100,"I03/3bt2-07.bmp");
+
+// コマ移動
+Move("win07/img07", 1000, @0, @70, true);
+
+// 透花セリフ「うん」
+CreateBalloon("セ透花う", 101, 52, 223, 185, 100, "Ellipse", 300, 
+"<TYPE interval=40>うん･･･");
+WaitAction("セ透花う");
+
+// 透花セリフ「ほん」
+CreateBalloon("セ透花ほん", 101, 463, 375, 275, 125, "Ellipse", 180, 
+"<TYPE interval=70>ほんとうに強いね...<BR><TYPE interval=90>･･･あの子達");
+WaitAction("セ透花ほん");
+
+// クリック待ち
+	//追加
+	WaitKey();
+
+	CreateFrameEx("img21", 100, 470, 190, "I03/3bt2-21.bmp","Vivide", #886644, 2);
+	Opaque("img21", 0, 0, false);
+
+	CreateFrameEx("img22", 100,0,100, "I03/3bt2-22.bmp","Vivide", #886644, 2);
+	Opaque("img22", 0, 0, false);
+
+	//wait 300;
+
+// セリフ消し
+Opaque("セ*", 300, 0, true);
+Delete("セ*");
+
+// battle-2-15------------------------------------------------------------------------------------
+// コマ内部で入れ替え
+/*
+Opaque("win06/img06", 500, 0, false);
+Opaque("win07/img07", 500, 0, false);
+*/
+// コマ移動
+MoveEx("win07*", 3500, @0, 60, false, "Dec2");
+	wait 500;
+
+// 沙友セリフ「ぶ」
+CreateBalloon("セ沙友ぶ", 101, 377, 80, 310, 160, "Cloud", 280, 
+"<TYPE interval=40><FONT size=20 face=\"MS ゴシック\>でも　さゆ...<BR>まけなもんっ");
+wait 300;
+
+
+Opaque("img21", 500, 1000, false);
+WaitAction("セ沙友ぶ");
+
+Opaque("win07*", 500, 0, false);
+	wait 300;
+
+// 透花セリフ「そうだね」
+CreateBalloon("セ透花そ", 101, 143, 290, 250, 120, "Potato", 110, 
+"<TYPE interval=60>･･･そうだね");
+wait 300;
+
+Opaque("img22",500, 1000, false);
+WaitAction("セ透花そ");
+
+// クリック待ち
+	//追加
+	//WaitKey();
+	wait 800;
+
+// セリフ消し
+Opaque("セ*", 300, 0, true);
+Delete("セ*");
+
+// battle-2-16------------------------------------------------------------------------------------
+// 沙友セリフ「いこせんせいたすよ」
+CreateBalloon("セ沙友い", 101, 190, 200, 387, 190, "Ellipse", 310, 
+"<TYPE interval=30><FONT size=22 face=\"MS ゴシック\>いこ！<BR>...<FONT size=20>せんせい.たすくよっ！");
+WaitAction("セ沙友い");
+
+
+// 透花セリフ「うん」
+CreateBalloon("セ透花う", 101, 112, 356, 190, 110, "Ellipse", "invalid", 
+"<TYPE interval=0>うんっ！");
+wait 300;
+
+Opaque("win07*", 300, 0, false);
+wait 200;
+WaitAction("セ透花う");
+
+// クリック待ち
+	//追加
+	WaitKey();
+	//wait 300;
+
+// セリフ消し
+Opaque("セ*", 300, 0, true);
+Opaque("img*", 500, 0, true);
+Delete("img*");
+/*
+
+// battle-2-17------------------------------------------------------------------------------------
+CreateImage("img10",0,0,60,"I03/3bt2-10.png");
+DrawEffect("img10", 1000, "TerecoVDouble", 1000, 0);
+wait 1000;
+
+// battle-2-18------------------------------------------------------------------------------------
+// battle-2-19------------------------------------------------------------------------------------
+//CreateImage("img11",0,200,300,"I03/3bt2-11.bmp");
+
+	//追加
+//	SoundPlayEx( SE0, "K/キーン.wav", 1000, 0, 1000, false);
+
+//MoveEx("img11", 2000, @0, 40, true, "Acc4");
+
+// クリック待ち
+
+	WaitKey();
+	wait 300;
+	Opaque("img10", 800, 0, true);
+*/
+
+Delete("*");
+
+}

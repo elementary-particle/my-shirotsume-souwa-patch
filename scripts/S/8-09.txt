@@ -1,0 +1,713 @@
+//8-9. グラハムと津名川の会話
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "白", 200, 0, 0, 800, 600, white );
+	
+	//背景：リビング
+	CreateImage( "背景", -10, 0, 0, "B/living1.bmp" );
+	
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateImage( "津名川", 100, 500, 0, "I08/8-09-1.bmp" );
+	CreateImage( "グラハム", 100, 0, 300, "I08/8-09-2.bmp" );
+	
+	Opaque( "白", 1500, 0, true );
+
+
+	//変更
+	SoundContinueEx( BGM0, "M/BGM_02.ogg", 950, 0, 1000, true );
+
+
+	wait 500;
+	
+	CreateBalloon( "津名川◇どうして", 101, 150, 130, 340, 150, "PolyRect", 5, 
+		"什<TYPE interval=30>……</TYPE>那孩子……<BR>会那在意艾？" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "グラハム◇その", 101, 250, 450, 310, 160, "Polygon", 160, 
+		"答案很……<BR>但要出口却没那容易" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	Opaque( "*どうして", 300, 0, false );
+	wait 50;
+	Opaque( "*その", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇聞かせて", 101, 260, 180, 270, 130, "PolyRect", invalid, 
+		"能我听听？" );
+	WaitEffect( "*" );
+
+	wait 500;
+
+	CreateBalloon( "グラハム◇聞かせる", 101, 270, 430, 280, 150, "Polygon", invalid, 
+		"既然要，我早就决定<BR>第一个听就是了" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "*聞かせて", 300, 0, false );
+	wait 50;
+	Opaque( "*聞かせる", 300, 0, true );
+	Delete( "*◇*" );
+	
+	Opaque( "白", 1500, 1000, true );
+	
+	Delete( "津名川" );
+	Delete( "グラハム" );
+	
+	CreateColor( "背景白", -9, 0, 0, 800, 600, white );
+	Opaque( "白", 0, 0, false );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇昔", 101, 150, 30, 260, 130, "Polygon", invalid, 
+		"去，我曾有一位妻子" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "グラハム◇妻の", 101, 250, 100, 270, 150, "Polygon", invalid, 
+		"妻子名叫埃加，<BR>是我此生最的人" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "津名川◇沈黙", 101, 410, 310, 200, 120, "PolyRect", invalid, 
+		"<TYPE interval=50>……" );
+	WaitEffect( "*" );
+
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-1,2
+	
+	Opaque( "*昔", 300, 0, false );
+	wait 50;
+	Opaque( "*妻の", 300, 0, false );
+	wait 50;
+	Opaque( "*沈黙", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateWindow( "窓", 100, 160, 0, 240, 600, true );
+	CreateImage( "窓/Image", 100, 0, 0, "I08/8-09-3_.bmp" );
+	Opaque( "窓", 0, 0, false );
+	
+	CreateWindow( "墓地", 100, 160, 90, 240, 420, true );
+	CreateImage( "墓地/Image", 100, 0, 0, "I08/8-09-3a.bmp" );
+	CreateImageEx( "墓地/Light1", 101, 0, 0, "I08/8-09-3b.png", "Screen" );
+	CreateImage( "墓地/Wood", 102, 100, 0, "I08/8-09-3c.png" );
+	CreateImageEx( "墓地/Light2", 103, 0, 0, "I08/8-09-3d.png", "Screen" );
+	Opaque( "墓地", 0, 0, false );
+	Opaque( "墓地/Light*", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "グラハム◇知って", 101, 400, 80, 280, 150, "Polygon", invalid, 
+		"如所知，<BR>如今已不在我身" );
+	CreateBalloon( "グラハム◇あの", 101, 470, 170, 300, 155, "Polygon", invalid, 
+		"在那片白草墓地中，<BR>与女儿一同眠" );
+	CreateBalloon( "津名川◇娘", 101, 440, 370, 180, 110, "PolyRect", invalid, "女儿？" );
+	Request( "*◇*", "Erase" );
+	
+	Draw();
+	
+	Opaque( "窓", 500, 1000, false );
+	Move( "窓/Image", 4000, -90, @0, false );
+	
+	wait 2500;
+	Opaque( "窓", 1500, 0, false );
+	wait 800;
+	Opaque( "墓地", 1500, 1000, false );
+	Move( "墓地/Image", 4000, @0, -90, false );
+	Move( "墓地/Wood", 4000, @0, -60, false );
+	Opaque( "墓地/Light*", 4000, 1000, false );
+	
+	wait 300;
+	
+	Request( "*知って", "TapEnter" );
+	WaitEffect( "*知って" );
+	
+	wait 400;
+
+	Request( "*あの", "TapEnter" );
+	WaitEffect( "*あの" );
+	
+	wait 800;
+	
+	Request( "*娘", "TapEnter" );
+	WaitEffect( "*娘" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-3,3-1
+	
+	Opaque( "*知って", 300, 0, false );
+	wait 50;
+	Opaque( "*あの", 300, 0, false );
+	wait 50;
+	Opaque( "*娘", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "窓" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇ああ", 101, 450, 90, 160, 100, "Polygon", invalid, "是" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "グラハム◇心臓", 101, 480, 140, 310, 170, "Polygon", invalid, 
+		"患有重的心缺陷，<BR>在个世界上<BR>存活了39个小" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+	
+	CreateBalloon( "グラハム◇名は", 101, 430, 400, 200, 110, "Polygon", invalid, "名叫斯特拉" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-2
+	
+	Opaque( "*ああ", 300, 0, false );
+	wait 50;
+	Opaque( "*心臓", 300, 0, false );
+	wait 50;
+	Opaque( "*名は", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "グラハム", 100, 120, 0, "I08/8-09-4.bmp" );
+	Opaque( "グラハム", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "グラハム◇妻も", 101, 420, 60, 360, 420, "NumbRect", invalid, 
+	"妻子也在那世了
+	……<BR>我同失去了<BR>位之人
+	……<BR><BR>我向神吐了腔的蔑
+	……<BR>什……什荒之事<BR>会被允存在
+	……<BR>怕能理解……也<BR>无法
+	……<BR><BR>我誓要向神明起挑
+	……<BR>我要将世的荒底除" );
+	Request( "*妻も", "Erase" );
+	
+	Draw();
+	
+	wait 300;
+	
+	Opaque( "墓地", 1500, 0, false );
+	wait 700;
+	Opaque( "グラハム", 1500, 1000, true );
+	
+	Move( "グラハム", 13000, @0, -330, false );
+	
+	wait 500;
+	
+	Request( "*妻も", "Enter" );
+	WaitAction( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ3-3
+	
+	Opaque( "グラハム*", 300, 0, true );
+	Delete( "グラハム*" );
+	Delete( "墓地" );
+	
+	CreateText( "グラハム◇私が", 101, center, middle, 500, 100, 
+		"<FONT size=30 color='#604020'><B><TYPE interval=0>我要成新的神" );
+	Opaque( "*私が", 0, 0, false );
+	
+	wait 500;
+	
+	Opaque( "*私が", 1300, 1000, true );
+	wait 1000;
+	Opaque( "*私が", 1300, 0, true );
+	Delete( "*◇*" );
+	
+//---------------------------------------------------
+//コンテ4-1
+	
+	CreateImage( "津名川", 100, 160, -50, "I08/8-09-5.bmp" );
+	Opaque( "津名川", 0, 0, false );
+	
+	//プリクリ
+	CreateText( "グラハム◇その結果", 101, 500, 370, 300, 200, "<FONT size=22>其果便是古痕由此生……<BR>而后，来到了里。" );
+	Request( "*その結果", "Erase" );
+	
+	wait 800;
+	
+	Opaque( "津名川", 500, 1000, false );
+	Move( "津名川", 4000, @0, -150, false );
+	
+	wait 1500;
+	
+	Request( "*その結果", "Typing" );
+	WaitEffect( "*その結果" );
+	
+	WaitMove( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ4-2,3
+	
+	Opaque( "*その結果", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "二人", 100, 0, 120, "I08/8-09-6.bmp" );
+	Opaque( "二人", 0, 0, false );
+	
+	Draw();
+	
+	
+	Opaque( "津名川", 2000, 0, false );
+	wait 1000;
+	Opaque( "背景白", 2000, 0, false );
+	Opaque( "二人", 2000, 1000, true );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇僕に", 101, 350, 80, 260, 120, "PolyRect", invalid, "打算我承担怎的角色？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇君には", 101, 0, 330, 300, 160, "Polygon", invalid, 
+		"我将自己数十年前<BR>失去之物的<BR>一半托付了" );
+	WaitEffect( "*" );
+	
+	wait 800;
+
+	CreateBalloon( "津名川◇まさか", 101, 430, 410, 260, 120, "PolyRect", invalid, 
+		"<TYPE interval=20>……</TYPE><TYPE interval=40>道！？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ5-1
+	
+	Opaque( "*僕に", 300, 0, false );
+	wait 50;
+	Opaque( "*君には", 300, 0, false );
+	wait 50;
+	Opaque( "*まさか", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇そう", 101, 340, 30, 330, 150, "Polygon", invalid, 
+		"没……那是承了我女儿……斯特拉<BR>基因的孩子" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇それが", 101, 320, 130, 200, 110, "Polygon", invalid, "就是答案" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ5-2
+	
+	Opaque( "*そう", 300, 0, false );
+	wait 50;
+	Opaque( "*それが", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇だが", 101, 0, 360, 350, 160, "Polygon", invalid, 
+		"但我，只是想看看那孩子<BR>究竟有怎的可能性了" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇花が", 101, 210, 430, 350, 160, "Polygon", invalid, 
+		"只是想看看，那在花前被拾起的子，<BR>究竟能放出怎的花了" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ5-3
+	
+	Opaque( "*だが", 300, 0, false );
+	wait 50;
+	Opaque( "*花が", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "エマ", 100, 300, 0, "I08/8-09-7.bmp" );
+	Opaque( "エマ", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "二人", 1500, 0, false );
+	wait 700;
+	Opaque( "背景白", 1500, 1000, false );
+	Opaque( "エマ", 1500, 1000, true );
+	
+	wait 200;
+	
+	CreateBalloon( "グラハム◇そして", 101, 20, 190, 260, 150, "Polygon", invalid, 
+		"而如今，个愿望<BR>已了" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇ありがとう", 101, 140, 315, 310, 150, "Polygon", invalid, 
+		"……我<BR>打心底里感激" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ6-1
+	
+	Opaque( "*そして", 300, 0, false );
+	wait 50;
+	Opaque( "*ありがとう", 300, 0, true );
+	Delete( "*◇*" );
+	
+	Opaque( "背景白", 1500, 0, false );
+	Opaque( "エマ", 1500, 0, false );
+	wait 700;
+	Opaque( "二人", 1500, 1000, true );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇いえ", 101, 420, 310, 300, 150, "PolyRect", invalid, 
+		"不<TYPE interval=40>……</TYPE>……我<TYPE interval=30>……</TYPE>……只是出于一己私欲<BR>在行了" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇感謝", 101, 510, 410, 250, 120, "PolyRect", invalid, "什感<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ6-2
+	
+	Opaque( "*いえ", 300, 0, false );
+	wait 50;
+	Opaque( "*感謝", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "エマ" );
+	
+	CreateImage( "エマ", 101, 450, 260, "I08/8-09-8.bmp" );
+	Opaque( "エマ", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "エマ", 800, 1000, false );
+	MoveEx( "エマ", 1500, 400, @0, true, Dec2 );
+	
+	CreateBalloon( "津名川◇エマ", 101, 400, 60, 220, 120, "PolyRect", invalid, "艾<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	CreateBalloon( "グラハム◇聞いて", 101, 50, 310, 260, 130, "Polygon", invalid, 
+		"都听到了？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "エマ◇うん", 101, 260, 460, 260, 130, "Ellipse", invalid, 
+		"<TYPE interval=30>……</TYPE>" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ6-3
+	
+	Opaque( "*◇エマ", 300, 0, false );
+	wait 50;
+	Opaque( "*聞いて", 300, 0, false );
+	wait 50;
+	Opaque( "*うん", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateBalloon( "グラハム◇そうか", 101, 0, 50, 240, 120, "Polygon", invalid, 
+		"<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "グラハム◇君の", 101, 10, 340, 310, 170, "Polygon", invalid, 
+		"的身体里<BR>承着斯特拉曾有的<BR>缺陷" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇だから", 101, 130, 450, 300, 150, "Polygon", invalid, 
+		"所以会感到痛苦……<BR>有也会使不上力气" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*そうか", 300, 0, false );
+	wait 50;
+	Opaque( "*君の", 300, 0, false );
+	wait 50;
+	Opaque( "*だから", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇彼は", 101, 0, 310, 330, 150, "Polygon", invalid, 
+		"他没有，<BR>如果要恨，就恨我<TYPE interval=30>……" );
+	WaitEffect( "*" );
+	
+	wait 700;
+
+	CreateBalloon( "エマ◇恨む", 101, 220, 470, 260, 130, "Ellipse", invalid, 
+		"恨<TYPE interval=40>……</TYPE>……什的<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ7-1
+	
+	Opaque( "*彼は", 300, 0, false );
+	wait 50;
+	Opaque( "*恨む", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "グラハム", 100, 200, 0, "I08/8-09-9.bmp" );
+	Opaque( "グラハム", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "グラハム◇沈黙", 101, 20, 330, 260, 130, "Polygon", invalid, "<TYPE interval=50>……" );
+	CreateBalloon( "エマ◇沈黙", 101, 510, 390, 260, 130, "Ellipse", invalid, "<TYPE interval=50>……" );
+	Request( "*◇*", "Erase" );
+	
+	wait 500;
+	
+	Opaque( "グラハム", 700, 1000, false );
+	Move( "グラハム", 3000, @0, 80, false );
+	Move( "エマ", 3000, @0, 180, false );
+	
+	wait 500;
+	
+	Request( "グラハム◇*", "Enter" );
+	WaitEffect( "グラハム◇*" );
+	
+	wait 500;
+	
+	Request( "エマ◇*", "Enter" );
+	WaitEffect( "エマ◇*" );
+	
+	WaitMove( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ7-2
+	
+	Opaque( "グラハム◇*", 300, 0, false );
+	wait 50;
+	Opaque( "エマ◇*", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇ステ", 101, 10, 310, 310, 170, "Polygon", invalid, 
+		"斯特<TYPE interval=30>……</TYPE>……不……艾<TYPE interval=30>……</TYPE>……
+		<BR>津名他<BR>是真的非常珍惜" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇そこには", 101, 120, 430, 300, 150, "Polygon", invalid, 
+		"其中没有先后<BR>与重之分" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇ただ", 101, 400, 440, 300, 160, "Polygon", invalid, "只是如此<BR>粹的感情了" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ7-3
+	
+	Opaque( "*ステ", 300, 0, false );
+	wait 50;
+	Opaque( "*そこには", 300, 0, false );
+	wait 50;
+	Opaque( "*ただ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "グラハム◇彼を", 101, 330, 20, 250, 130, "Polygon", invalid, 
+		"好好珍惜他" );
+	WaitEffect( "*" );
+	
+	wait 400;
+	
+	CreateBalloon( "グラハム◇彼の", 101, 50, 330, 250, 150, "Polygon", invalid, "成他的手，<BR>成他的脚" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*彼を", 300, 0, false );
+	wait 50;
+	Opaque( "*彼の", 300, 0, true );
+	Delete( "*◇*" );
+
+	CreateBalloon( "グラハム◇そう", 101, -10, 300, 300, 150, "Polygon", invalid, 
+		"如此一来，也一定<BR>会得到祝福" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "グラハム◇神", 101, 80, 400, 250, 150, "Polygon", invalid, "不是来自神明……<BR>而是来自人的祝福" );
+	WaitEffect( "*" );
+	
+	wait 1000;
+
+	CreateBalloon( "エマ◇はい", 101, 330, 450, 240, 120, "Ellipse", invalid, 
+		"<TYPE interval=30>……</TYPE><TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*そう", 300, 0, false );
+	wait 50;
+	Opaque( "*神", 300, 0, false );
+	wait 50;
+	Opaque( "*はい", 300, 0, true );
+	Delete( "*◇*" );
+	
+	Opaque( "白", 2000, 1000, true );
+	
+	wait 2000;
+	
+	Delete( "*" );
+	
+}

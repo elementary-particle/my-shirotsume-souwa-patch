@@ -1,0 +1,779 @@
+//1-7. 夢
+
+#base_path "../"
+
+ page Main
+{
+	// ７．夢
+	
+	//背景：真っ白
+	CreateColor("白", -5, 0, 0, 800, 600, "white");
+
+                                                      
+	wait 2000;
+	
+	//SE: 病院の環境音
+	SoundPlayEx(SE0, "K/keep01.wav", 880, 0, 1000, false);
+	SoundPlayEx(SE1, "K/革靴リノリウム歩く6sec.wav", 920, 500, 1000, false );
+	SoundPan(SE1, 6000, -500);
+
+	wait 1000;
+ 
+	CreateBalloonEx("医者セリフ◇今日は", 101, 495, 200, 280, 143, "PolyRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=120>今天……有特的<BR>治，<BR>津名川君", "Fade", "white", #997755);
+	wait 800;
+
+/*
+	CreateMask("マスク◇津名川顔46","100",300,70,"Image/mask01.bmp",true);
+	CreateImage("マスク◇津名川顔46/46", 100, 0, 0, "I01/1-7-46.bmp");
+	Opaque( "マスク◇津名川顔46", 0, 0, false );
+	Opaque( "マスク◇津名川顔46", 1500, 800, false );
+	MoveEx("マスク◇津名川顔46", 5000, @0, @100, false,"DecSin");
+*/
+
+	CreateImage("画像◇津名川顔46", 100, 290, 70, "I01/1-7-46.bmp");
+	CreateEffect("画像◇津名川顔46/ノイズ", 0,0,0,280,111, "LightNoise");
+	Opaque( "画像◇津名川顔46", 0, 0, false );
+	Opaque( "画像◇津名川顔46", 1500, 800, false );
+	MoveEx("画像◇津名川顔46", 5000, @0, @100, false,"DecSin");
+	
+//	WaitAction("医者セリフ◇今日は");
+	
+	wait 2500;
+
+	SoundVolume(SE0, 3000, 0);
+	wait 500;
+	Opaque( "画像◇津名川顔46", 1000, 0, false );
+
+	
+	WaitKey();
+	
+
+	wait 300;
+
+	Opaque("画像◇津名川顔46", 1000, 0, false);      
+	Opaque("医者セリフ◇今日は", 500, 0, true);
+	Delete( "*セリフ*" );
+
+	CreateWindow("窓", 100, 180, -5, 160, 400, true);
+	CreateOutlineEx("窓枠", 100, 180, -5, 160, 400, "Fade", #997755, 6);
+	CreateNode("窓/中心", 105, center, middle);
+	CreateImage("窓/中心/医者手47", 100, -90, -230, "I01/1-7-47c.bmp");
+	CreateEffect("窓/中心/医者手47/ノイズ", 0,0,0,800,600, "LightNoise");
+	Opaque("窓*", 0, 0, false);
+//	Zoom("窓/中心", 0, 900, false );
+
+
+	CreateBalloonEx("津名川セリフ◇･･････どんな", 102, 310, 25, 250, 150, "Ellipse", "invalid", 
+		"<FONT color='#885522'><TYPE interval=70>……</TYPE><TYPE interval=120>是什的<BR>治", "Fade", "white", #997755);
+	WaitAction("津名川セリフ◇･･････どんな");
+
+	wait 500;
+	
+	//SE: カルテを開く音
+	SoundPlayEx(SE1, "K/新聞紙ひらく１.wav", 800, 0, 800, false );
+
+	CreateBalloonEx("医者セリフ◇危険な", 103, -10, 160, 243, 130, "PolyRect", "invalid" , 
+		"<FONT color='#885522'>不是什危的西", "Fade", "white", #997755);
+	wait 300;
+
+	Opaque("窓*", 1000, 1000, false);
+	wait 500;
+
+//	Zoom("窓/中心", 5000, 1000, false);
+//	MoveEx("窓/中心", 5000, @0, @20, false,"DecSin");
+
+	WaitAction("医者セリフ◇危険な");
+
+	wait 300;
+
+
+	CreateBalloonEx("医者セリフ◇ただ", 103, 296, 268, 260, 145, "PolyRect", "invalid" , 
+		"<FONT color='#885522'>就当是……<BR>看", "Fade", "white", #997755);
+	WaitAction("医者セリフ◇ただ");                                       
+
+	Opaque("窓*", 1000, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇･･････どんな", 500, 0, false);
+	wait 100;
+	Opaque("医者セリフ◇危険な", 500, 0, false);
+	wait 100;
+
+	CreateBalloonEx("医者セリフ◇カウンセリング", 103, 460, 395, 277, 136, "PolyRect", "invalid" , 
+		"<FONT color='#885522'>算是心理咨的<BR>一<TYPE interval=50>……", "Fade", "white", #997755);
+	WaitAction("医者セリフ◇カウンセリング");
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+	
+	SoundStop( SE0 );
+
+
+	Delete("画像◇津名川顔46");
+
+	wait 300;
+
+
+
+	Opaque("医者セリフ◇ただ", 500, 0, false);
+	wait 300;
+	Opaque("医者セリフ◇カウンセリング", 500, 0, false);
+	wait 300;
+	
+	Delete( "*セリフ*" );
+
+	CreateFrameEx("画像◇窓49", 100, 100, -10, "I01/1-7-49.bmp","Fade", #997755, 10);
+	CreateEffect("画像◇窓49/ノイズ", 0,0,0,242,450, "LightNoise");
+	Opaque("画像◇窓49", 0, 0, false);
+	
+	
+	CreateBalloonEx("医者セリフ◇ああ", 103, 380, 50, 150, 110, "PolyRect", "invalid" , 
+		"<FONT color='#885522'>", "Fade", "white", #997755);
+ 	wait 300;
+
+	Opaque("画像◇窓49", 1000, 1000, false);
+	WaitAction("医者セリフ◇ああ");
+
+                                                  
+	CreateBalloonEx("医者セリフ◇専門の", 103, 422, 105, 340, 150, "PolyRect", "invalid" , 
+		"<FONT color='#885522'><TYPE interval=120>的医生上就到……<BR>能稍等一会儿", "Fade", "white", #997755);
+	WaitAction("医者セリフ◇専門の");
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+
+	
+	Opaque("画像◇窓49", 1000, 0, false);
+	Opaque("医者セリフ*ああ", 500, 0, true);
+	Opaque("医者セリフ*専門の", 500, 0, true);
+
+	Delete("*窓*");
+	Delete( "*セリフ*" );
+
+	wait 600;      
+
+	CreateBalloonEx("津名川独白◇少し", 103, 150, 60, 240, 120, "FlickerRect", "invalid", 
+		"<FONT color='#885522'>我稍微安心了些", "Vivide", "white", #997755);
+	Request( "*少し", "Enter" );
+	WaitAction("津名川独白◇少し");
+
+	wait 700;
+
+	CreateBalloonEx("津名川独白◇今回", 103, 330, 130, 380, 150, "FlickerRect", "invalid", 
+		"<FONT color='#885522'>次看来不是什来路不明的注射……<BR>也不是人失思考能力的臭……<BR>或是法之的西了", "Vivide", "white", #997755);
+	Request( "*今回", "Enter" );
+	WaitAction("津名川独白◇今回");
+
+	wait 400;          
+
+
+	
+	WaitKey();
+	
+
+
+	wait 300;
+
+	Opaque("津名川独白*", 1000, 0, true );
+	Delete( "*独白*" );
+
+	CreateBalloonEx("津名川独白◇僕に", 103, 460, 50, 256, 120, "FlickerRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=80>我没有", "Vivide", "white", #997755);
+	Request( "*僕に", "Enter" );
+	WaitAction("津名川独白◇僕に");
+	
+	wait 700;
+	
+	CreateBalloonEx("津名川独白◇僕の治療は", 103, 70, 220, 290, 140, "FlickerRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=80>我的治……<BR>全都交由<BR>医院方面决定了", "Vivide", "white", #997755);
+	Request( "*僕の治療は", "Enter" );
+	WaitAction("津名川独白◇僕の治療は");
+	
+	wait 1000;
+	
+	CreateBalloonEx("津名川独白◇人権", 103, 300, 290, 400, 160, "FlickerRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=80>所的人……<BR>早就在某个人，</TYPE><BR><TYPE style=Fade interval=0 speed=1000>（不，恐怕是家人的）</TYPE>……<BR><TYPE interval=80>字下从我手中消失了</TYPE>", "Vivide", "white", #997755);
+	Request( "*人権", "Enter" );
+	
+  	WaitAction("津名川独白◇人権");
+	
+	wait 500;   
+	
+	
+	
+	WaitKey();
+	
+
+
+	Opaque("津名川独白◇僕に", 300, 0, true);
+	Opaque("津名川独白◇僕の治療は", 300, 0, true);
+	Opaque("津名川独白◇人権", 300, 0, true);
+	
+	Delete( "*独白*" );
+	
+	Opaque("窓*", 0, 0, false);
+
+	wait 300;
+	
+	CreateBalloonEx("津名川独白◇その家族も", 103, 365, 60, 325, 130, "FlickerRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=80>就那家人……事到如今……<BR>我也已想不太起来了", "Vivide", "white", #997755);
+	Request( "*その家族も", "Enter" );
+	WaitAction("津名川独白◇その家族も");
+	
+	wait 600;
+	
+	CreateBalloonEx("津名川独白◇10の時", 103, 245, 220, 315, 130, "FlickerRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=80>自从10分后……<BR>我已整整7年没了", "Vivide", "white", #997755);
+	Request( "*10の時", "Enter" );
+	WaitAction("津名川独白◇10の時");
+
+
+	
+
+	WaitKey();
+
+	
+
+	Opaque("津名川独白◇その家族も", 500, 0, true);
+	Opaque("津名川独白◇10の時", 500, 0, true);
+	Delete( "*独白*" );
+
+	CreateWindow("窓", 100, 320, 150, 500, 120, true);
+	CreateOutlineEx("窓枠", 100, 320, 150, 500, 120,"Shadow", #997755, 5);
+	CreateNode("窓/中心", 105, center, middle);
+	CreateImage("窓/中心/津名川48", 100, center, middle, "I01/1-7-48b.bmp");
+	Zoom("窓/中心", 0, 840, false);
+	Opaque( "窓*", 0, 0, false );
+
+	CreateEffect("ノイズ", 101,320,150,500,120, "LightNoise");
+	Opaque( "ノイズ", 0, 0, false );
+	wait 300;
+
+	CreateBalloonEx("津名川セリフ◇そうですか", 103, 537, 33, 220, 120, "Ellipse", 250, 
+		"<FONT color='#885522'><TYPE interval=120>是", "Fade", "white", #997755);
+	wait 300;
+
+	Opaque( "ノイズ", 500, 1000, false );
+	Opaque("窓*", 500, 1000, false);
+	Zoom("窓/中心", 5000, 990, false);
+
+	WaitAction("津名川セリフ◇そうですか");
+
+                                          
+	CreateBalloonEx("津名川独白◇医者", 103, 25, 324, 270, 120, "FlickerRect", "invalid", 
+		"<FONT color='#885522'>医生的物", "Vivide", "white", #997755);
+	Request( "*医者", "Enter" );
+	WaitAction("津名川独白◇医者");
+	
+	wait 500;
+
+	CreateBalloonEx("津名川独白◇それが", 103, 214, 395, 300, 120, "FlickerRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=90>我正是“那西”", "Vivide", "white", #997755);
+	Request( "*それが", "Enter" );
+	WaitAction("津名川独白◇それが");
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+
+	wait 300;
+
+	Opaque("窓*", 500, 0, false); 
+	Opaque( "ノイズ", 500, 0, false );
+	Opaque("津名川セリフ*", 300, 0, true);
+
+	Opaque("津名川独白*医者", 500, 0, false );
+	wait 200;
+	Opaque("津名川独白*それが", 500, 0, true);
+
+	Delete( "ノイズ");
+	Delete( "*セリフ*" );
+	Delete( "*独白*" );
+	Delete( "窓*" );
+
+
+	wait 500;
+
+	//SE: グラハムの足音
+	SoundPlayEx(SE0, "K/革靴リノリウム歩く6sec.wav", 1000, 1000, 700, false );
+	SoundPan( SE0, 10000, -1000 );
+	
+	wait 2200;
+	
+	CreateColorEx( "白加算", 101, 0, 125, 624, 267, "white", "Add" );
+	CreateFrame("画像◇津名川50", 100, 0, 125, "I01/1-7-50.bmp");
+	CreateEffect("画像◇津名川50/ノイズ", 0,0,0,624, 267, "LightNoise");
+	Opaque( "白加算", 4000, 0, false );
+	
+	wait 3000;
+	
+	CreateBalloonEx("津名川セリフ◇来た", 103, 518, 358, 195, 105, "FlickerRect", "invalid" , 
+		"<FONT color='#885522'><TYPE interval=50>……</TYPE>，来了", "Vivide", "white", #997755);
+	Request( "*来た", "Enter" );
+	
+	WaitAction("津名川セリフ◇来た");
+	WaitAction( "白加算" );
+	
+	wait 800;
+	
+	
+	WaitKey();
+	
+	
+	SoundVolume( SE0, 2000, 0 );
+	
+	CreateFrameEx("画像◇ドア51", 100, 500, -5, "I01/1-7-51.bmp", "Shadow", #997755, 5);
+	CreateEffect("画像◇ドア51/ノイズ", 0,0,0,187, 416, "LightNoise");
+	Opaque("画像◇ドア51", 0, 0, false);
+
+	wait 300;
+
+	Opaque("画像◇津名川50", 500, 0, true);
+	Opaque("津名川セリフ◇来た", 500, 0, true);
+	
+	Delete( "画像*50" );
+	Delete( "*セリフ*" );
+	Delete( "白加算" );
+	
+	//SE: ドアが開く音
+	SoundPlayEx( SE1, "K/door01.wav", 1000, 0, 1000, false );
+	
+	wait 300;
+	
+	Opaque("画像◇ドア51", 1000, 1000, false);
+	WaitPlay( SE1 );
+	
+	wait 300;
+
+	CreateBalloonEx("グラハムセリフ◇君が", 103, 220, 170, 270, 130, "PolyRect", "invalid" , 
+		"<FONT color='#885522'><TYPE interval=130>就是……<BR>津名川君", "Fade", "white", #997755);
+	wait 300;
+
+	WaitAction("グラハムセリフ◇君が");
+
+	wait 500;
+
+
+	CreateWindow("窓２", 101, 0, 30, 450, 100, true);
+	CreateImage("窓２/津名川顔52", 100, -50, -50, "I01/1-7-52.bmp");
+	Opaque("窓２*", 0, 0, false);
+
+	
+	CreateWindow("窓", 101, 400, 200, 350, 300, true);
+	CreateImage("窓/グラハム横顔53", 100, 0, 0, "I01/1-7-53.bmp");
+	Opaque("窓*", 0, 0, false);
+
+	wait 500;
+
+	Opaque("グラハムセリフ◇君が", 1000, 0, false);
+
+	//BGM
+	SoundPlayEx(BGM0, "M/BGM_13.ogg", 1000, 0, 1000, true);
+                                                    
+                                
+	Opaque("窓*", 1500, 1000, false);
+	Opaque("窓２*", 1500, 1000, false);
+	Opaque("画像◇ドア51", 900, 0, false );
+
+ 
+	Move("窓２/津名川顔52",7000, @0, @50, false);
+	Move("窓/グラハム横顔53", 7000, @-50, @0, false);
+
+//	CreateFrameEx("画像◇グラハム手54", 103, 50, 400, "I01/1-7-54.bmp", "Fade", #997755, 12 );
+	CreateImage("画像◇グラハム手54", 103, 50, 400, "I01/1-7-54.bmp" );
+	Opaque("画像◇グラハム手54", 0, 0, false);
+
+	wait 4000;
+	
+	Opaque("画像◇グラハム手54", 3000, 1000, true );
+
+	wait 500;
+
+
+	
+	WaitKey();
+	
+
+	
+	Opaque( "窓*", 1000, 0, false );
+	wait 500;
+	Opaque( "画像*", 1000, 0, true );
+
+	Delete("窓*");
+	Delete("画像*50");
+	Delete("画像*51");
+	
+	CreateFrameEx("画像◇グラハム胸55", 100, 565, 0, "I01/1-7-55.bmp", "Fade", #997755, 5 );
+	CreateEffect("画像◇グラハム胸55/ノイズ", 0,0,0,180, 456, "LightNoise");
+	Opaque("画像◇グラハム胸55", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川顔56", 100, -15, 240, "I01/1-7-56.bmp", "Fade", #997755, 5 );
+	CreateEffect("画像◇津名川顔56/ノイズ", 0,0,0,417, 136, "LightNoise");
+	Opaque("画像◇津名川顔56", 0, 0, false);
+
+	
+	CreateBalloonEx("グラハムセリフ◇ヒュプノシス", 101, 347, 50, 248, 130, "PolyRect", 15, 
+		"<FONT color='#885522'>接受<BR>催眠？", "Fade", "white", #997755);
+	wait 300;
+
+	Opaque("画像◇グラハム胸55", 1000, 1000, false);
+	WaitAction("グラハムセリフ◇ヒュプノシス");
+
+	wait 300;
+
+
+	CreateBalloonEx("津名川セリフ◇さあ", 102, 5, 147, 195, 124, "Ellipse", "invalid", 
+		"<FONT color='#885522'><TYPE interval=50>……</TYPE>个嘛", "Fade", "white", #997755);
+	wait 300;
+
+	Opaque("画像◇津名川顔56", 1000, 1000, false);
+	WaitAction("津名川セリフ◇さあ");
+	
+	wait 300;
+	
+	CreateBalloonEx("津名川セリフ◇あったかも", 102, 230, 382, 297, 165, "Ellipse", "invalid", 
+		"<FONT color='#885522'>也有……<BR>也没有", "Fade", "white", #997755);
+	WaitAction("津名川セリフ◇あったかも");
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+
+	wait 300;
+
+
+	Opaque("画像◇グラハム胸55", 500, 0, false); 
+	Opaque("画像◇津名川顔56", 500, 0, false); 
+
+	Opaque("グラハムセリフ*", 300, 0, false);
+	Opaque("津名川セリフ*さあ", 300, 0, true);
+	Opaque("津名川セリフ*あった*", 300, 0, true);
+	
+	Delete( "*セリフ*" );
+	Delete( "画像*5*" );
+
+	
+	CreateFrame("画像◇遠景57", 100, 0, 40, "I01/1-7-57.bmp");
+//	CreateEffect("画像◇遠景57/ノイズ", 0,0,0,800, 253, "LightNoise");
+	Opaque("画像◇遠景57", 0, 0, false);
+
+	CreateFrameEx("画像◇グラハム上半身58", 100, 500, 0, "I01/1-7-58.bmp", "Fade", #997755, 5 );
+	CreateEffect("画像◇グラハム上半身58/ノイズ", 0,0,0,200, 600, "LightNoise");
+	Opaque("画像◇グラハム上半身58", 0, 0, false);
+
+	wait 500;
+
+
+	CreateBalloonEx("グラハムセリフ◇人と", 104, 85, 95, 280, 130, "PolyRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=120>人与人之的分……<BR>注定相遇的会相遇", "Fade", "white", #997755);
+
+	wait 500;
+
+	Opaque("画像◇遠景57", 1000, 1000, false);
+	WaitAction("グラハムセリフ◇人と");
+	
+	wait 300;
+
+	CreateBalloonEx("グラハムセリフ◇今日は", 104, 295, 335, 268, 132, "PolyRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=120>今天真是个美好的日子", "Fade", "white", #997755);
+	WaitAction("グラハムセリフ◇今日は");
+
+	wait 1200;
+
+	Opaque("グラハムセリフ*人*", 300, 0, false);
+	
+	wait 300;
+
+	Opaque("グラハムセリフ*今日*", 300, 0, false);
+
+
+	Opaque("画像◇グラハム上半身58", 1000, 1000, false);
+//	Move( "画像◇グラハム上半身58", 4500, @-50, @0, false );
+	
+	wait 500;
+	
+	CreateBalloonEx("グラハムセリフ◇君は", 105, 265, 195, 275, 138, "PolyRect", 20, 
+		"<FONT color='#885522'>似乎有着<BR>相当不的素", "Fade", "white", #997755);
+	WaitAction("グラハムセリフ◇君は");
+
+	wait 500;
+
+	CreateBalloonEx("津名川セリフ◇素質", 102, 123, 360, 180, 100, "Ellipse", "invalid", 
+		"<FONT color='#885522'>素？", "Fade", "white", #997755);
+	WaitAction("津名川セリフ◇素質");
+
+	WaitMove( "*" );
+	wait 300;	
+        
+
+	
+	WaitKey();
+	
+	
+	
+	Opaque("画像◇遠景57", 500, 0, false);
+	wait 300;
+	Opaque("画像◇グラハム上半身58", 800, 0, false);
+	Opaque("グラハムセリフ◇君は", 300, 0, true);
+	Opaque("津名川セリフ◇素質", 300, 0, true);
+	
+	Delete( "*セリフ*" );
+	Delete( "画像*57" );
+	
+	CreateFrameEx("画像◇津名川横顔59", 100, 140, 25, "I01/1-7-59.bmp", "Fade", #ffffff, 12 );
+	CreateEffect("画像◇津名川横顔59/ノイズ", 0,0,0,165, 580, "LightNoise");
+	Opaque("画像◇津名川横顔59", 0, 0, false);
+
+
+	CreateBalloonEx("グラハムセリフ◇ふふ", 103, 413, 133, 290, 160, "PolyRect", "invalid", 
+		"<FONT color='#885522'>呵呵……是紫色，<BR>像的人<BR>可不多", "Fade", "white", #997755);
+	wait 300;
+
+	Opaque("画像◇津名川横顔59", 1000, 1000, false);
+	WaitAction("グラハムセリフ◇ふふ");
+
+	wait 500;
+
+	CreateBalloonEx("津名川セリフ◇紫", 104, 280, 380, 158, 110, "Ellipse", "invalid", 
+		"<FONT color='#885522'>紫色？", "Fade", "white", #997755);
+	WaitAction("津名川セリフ◇紫");
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+	
+	
+	Delete( "画像*58" );
+
+	CreateWindow("別窓", 100, 270, 70, 440, 160, true);
+	CreateOutlineEx("別窓枠", 100, 270, 70, 440, 160, "Shadow", #997755, 5);
+	CreateNode("別窓/中心", 105, center, middle);
+	CreateImage("別窓/中心/グラハム60", 100, center, middle, "I01/1-7-60b.bmp");
+	Zoom("別窓/中心", 0, 870, false );
+	Opaque("別窓*", 0, 0, false);
+
+  	CreateEffect("ノイズ", 101,270, 70, 440, 160, "LightNoise");
+	Opaque("ノイズ", 0, 0, false);
+
+	wait 300;
+
+
+	Opaque("画像◇津名川横顔59", 1000, 0, false);
+	Opaque("グラハム*セリフ*", 300, 0, true);
+	Opaque("津名川*セリフ*", 300, 0, true);
+	
+	Delete( "*セリフ*" );
+
+
+	CreateBalloonEx("グラハムセリフ◇今に", 105,  40, 20, 215, 123, "PolyRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=120>很快就会明白了", "Fade", "white", #997755);
+	wait 300;
+
+	Opaque("ノイズ", 500, 1000, false);
+	Opaque("別窓*", 500, 1000, false);
+	ZoomEx("別窓/中心", 5400, 990, 990, false, "AccSin");
+	WaitAction("グラハムセリフ◇今に");
+
+
+	CreateBalloonEx("グラハムセリフ◇経験", 105, 480, 265, 302, 123, "PolyRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=120>“没有什信仰得”<BR>……就是回事", "Fade", "white", #997755);
+	WaitAction("グラハムセリフ◇経験");
+
+	wait 500;
+
+	CreateBalloonEx("津名川セリフ◇誰の", 106, 186, 350, 207, 125, "Ellipse", "invalid", 
+		"<FONT color='#885522'>是的？", "Fade", "white", #997755);
+
+	Opaque("グラハムセリフ◇今に", 1000, 0, false);
+	WaitAction("津名川セリフ◇誰の");
+
+	wait 900;
+
+
+	CreateBalloonEx("グラハムセリフ◇私の", 107, 425, 480, 180, 115, "PolyRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=120>是我的", "Fade", "white", #997755);
+	WaitAction("グラハムセリフ◇私の");
+
+
+	wait 300;
+
+
+	
+	WaitKey();
+	
+
+	CreateEffect("ノイズ02", 101, 100, 100, 600, 180, "LightNoise");
+	Opaque("ノイズ02", 0, 0, false);
+
+	CreateWindow("窓", 100, 100, 100, 600, 180, true);
+	CreateOutlineEx("窓枠", 100, 100, 100, 600, 180, "Shadow", #997755, 5);
+	CreateNode("窓/中心", 105, 300, 80 );
+	CreateImageEx("窓/中心/グラハム61b", 99, -440, -110, "I01/1-7-61b.bmp", "Normal");
+	Zoom( "窓/中心", 0, 850, false );
+	Opaque("窓*", 0, 0, false);
+	
+	wait 300;
+
+	Opaque("別窓*", 1000, 0, false);
+	Opaque("ノイズ", 500, 0, false);
+
+	Opaque("グラハムセリフ◇経験", 300, 0, true);
+	Opaque("津名川セリフ◇誰の", 300, 0, true);
+	Delete( "*セリフ*" );
+	
+	Opaque("グラハムセリフ◇私の", 1000, 0, false);
+
+//	Delete("別窓*");
+
+
+	wait 300;
+
+	Opaque("ノイズ02", 1000, 1000, false);
+	Opaque("窓*", 1000, 1000, false);
+
+	wait 500;
+
+	ZoomEx("窓/中心", 15000, 990, 990, false, "AccSin");
+
+	CreateBalloonEx("グラハムセリフ◇どんな", 108,  -10, 15, 330, 150, "PolyRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=110>无多荒……<BR>多令人以置信的歪理", "Fade", "white", #997755);
+	WaitAction("グラハムセリフ◇どんな"); 
+
+	wait 500;
+
+
+	CreateBalloonEx("グラハムセリフ◇経験", 108, 490, 230, 300, 150, "PolyRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=110>只要身……<BR>就不得不承", "Fade", "white", #997755);
+	WaitAction("グラハムセリフ◇経験");
+
+	wait 1000;
+
+	Opaque("グラハムセリフ◇どんな", 500, 0, true);
+	Opaque("グラハムセリフ◇経験", 500, 0, true);
+
+
+	CreateBalloonEx("グラハムセリフ◇そして", 109, 565, 280, 210, 115, "PolyRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=130>然后", "Fade", "white", #997755);
+	WaitAction("グラハムセリフ◇そして");
+	
+	wait 400;
+
+	CreateBalloonEx("グラハムセリフ◇信仰", 109, 380, 340, 320, 160, "PolyRect", "invalid", 
+		"<FONT color='#885522'>“”信仰……<BR>无多无懈可的正……<BR>都无法将其倒", "Fade", "white", #997755);
+	WaitAction("グラハムセリフ◇信仰");
+
+	wait 1000;
+
+	Delete("グラハムセリフ◇どんな");
+	Delete("グラハムセリフ◇経験");
+
+
+	Opaque("グラハムセリフ◇そして", 500, 0, true);
+	Opaque("グラハムセリフ◇信仰", 500, 0, true);
+
+	CreateBalloonEx("グラハムセリフ◇そうでは", 110, 190, 350, 275, 150, "PolyRect", "invalid", 
+		"<FONT color='#885522'>道不是？", "Fade", "white", #997755);
+	WaitAction("グラハムセリフ◇そうでは");
+
+
+	wait 500;
+                                        
+
+	
+	WaitKey();
+	
+	
+	Delete( "別窓*" );
+
+	CreateFrame("画像◇津名川顔62", 100, 200, 124, "I01/1-7-62.bmp" );
+	CreateEffect("画像◇津名川顔62/ノイズ", 0,0,0,210, 394, "LightNoise");
+	Opaque("画像◇津名川顔62", 0, 0, false);
+
+	wait 300;
+
+	Opaque("ノイズ02", 1000, 0, false);
+	Opaque("窓*", 1000, 0, true);
+	Opaque("グラハムセリフ◇そうでは", 300, 0, false);
+	Opaque("津名川セリフ*", 300, 0, true);
+
+
+	Delete("津名川セリフ*");
+	Delete("グラハムセリフ*");
+
+
+	Opaque("画像◇津名川顔62", 500, 1000, false);
+
+
+	CreateBalloonEx("津名川セリフ◇何", 111, 303, 66, 280, 165, "Ellipse", "invalid", 
+		"<FONT color='#885522'><TYPE interval=0>我要什？", "Fade", "white", #997755);
+	Opaque( "*何", 0, 0, false );
+	Request( "*何", "TypeOut" );
+	WaitAction( "*何" );
+	Opaque( "*何", 1000, 1000, false );
+	WaitAction("津名川セリフ◇何");	
+
+	wait 500;
+
+
+	
+
+	WaitKey();
+
+	
+
+
+	CreateColorEx("白減算", 100, 0, 0, 800, 600, "white", "Sub");
+	Opaque("白減算", 0, 0, false);
+
+	wait 300;
+
+	Opaque("白減算", 1500, 1000, true);
+
+	Opaque("津名川セリフ◇何", 800, 0, false);
+	Opaque("画像◇津名川顔62", 1000, 0, true);
+	
+	wait 500;
+
+	CreateBalloonEx("グラハムセリフ◇全て", 112, 280, 200, 250, 145, "PolyRect", "invalid", 
+		"<FONT color='#885522'><TYPE interval=0>是一切", "Fade", "white", #997755);
+	Opaque( "*全て", 0, 0, false );
+	Request( "*全て", "TypeOut" );
+	WaitAction( "*全て" );
+	Opaque( "*全て", 1000, 1000, false );
+	WaitAction("グラハムセリフ◇全て");
+
+
+	wait 2800;
+
+
+	SoundVolume(BGM0, 7000,    0);
+
+	Opaque("画像*", 500, 0, false);	
+	Opaque("白", 1000, 1000, false);
+	Opaque("*セリフ*", 1000, 0, false);
+
+	wait 3000;
+
+	SoundStop( BGM0 );
+
+	Delete("*");
+                       
+
+}

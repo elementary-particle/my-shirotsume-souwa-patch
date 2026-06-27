@@ -1,0 +1,450 @@
+//8-6. 津名川に諭されるが、嫉妬とかその辺の感情から反発してしまう
+
+#base_path "../"
+
+page Main
+{
+	//エマフラグが立っている場合
+
+	SetBaseTextInterval( 60 );
+
+
+// 背景指定
+
+	// ♪森のざわめき
+	//変更
+	SoundPlayEx( SE0, "K/木を揺らす風cut2.wav", 600, 0, 800, false);
+	SoundVolume( SE0, 3000, 850 );
+
+
+	//背景
+	CreateImage("背景", -1, 0, 0, "I08/8-6-0.bmp");
+	CreateColorEx( "幕", 1000, 0, 0, 800, 600, "white", "Sub" );
+	Opaque("幕", 2000, 0, false);
+	WaitAction("*");
+
+	// ♪虫の音
+	//変更
+	SoundPlayEx( SE1, "K/８話夜の虫.wav", 600, 0, 1000, true);
+	SoundVolume( SE1, 3000, 850 );
+
+
+	wait 1000;
+
+// １段落準備
+	
+	// ♪仮ＢＧＭ(?)
+	//変更（↓ＢＧＭ番号）
+//	SoundPlayEx( BGM0, "M/BGM_10.ogg", 600, 0, 1000, true );
+//	SoundVolume( BGM0, 6000, 950 );
+
+
+	// 静かな寺
+	CreateImage("CG01", 0, 0, middle, "I08/8-6-1.bmp");
+	DrawEffect("CG01", 2000, "RectCenter", 1000, 0);
+	WaitAction("*");
+
+	// 立つエマ
+	CreateFrameEx("CG03", 0, 58, 0, "I08/8-6-3.bmp", "Fade", black, 16);
+	MoveEx("CG03", 500, @0, in_top, false, "Dec4");
+	Opaque("CG03", 0, 0, false);
+	Opaque("CG03", 500, 1000, true);
+	WaitAction("*");
+
+	wait 500;
+	
+	CreateBalloon("津名川セリフ◇エマ", 101, 381, 90, 158, 107, "PolyRect", invalid, "艾");
+	WaitAction("*");
+
+	wait 500;
+
+	// 心配する津名川
+	CreateFrameEx("CG02", 0, 494, 0, "I08/8-6-2.bmp", "Fade", black, 16);
+	Opaque("CG02", 0, 0, false);
+	Opaque("CG02", 500, 1000, true);
+
+	wait 500;
+	
+	CreateBalloon("エマセリフ◇・・・", 101, 200, 194, 147, 89, "Ellipse", invalid, "<TYPE interval=30>……");
+	WaitAction("*");
+	
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇退屈", 101, 336, 266, 213, 109, "PolyRect", 30, "得无聊了？");
+	WaitAction("*");
+	
+	wait 300;
+	
+	CreateBalloon("エマセリフ◇はい", 101, 255, 396, 206, 116, "Ellipse", invalid, "<TYPE interval=100></TYPE><TYPE interval=50>……");
+	WaitAction("*");
+	
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("津名川セリフ◇エマ", 200, 0, false);
+	wait 100;
+	Opaque("エマセリフ◇・・・", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇退屈", 200, 0, false);
+	wait 100;	
+	Opaque("エマセリフ◇はい", 200, 0, true);
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateBalloon("津名川セリフ◇でも", 101, 300, 54, 260, 130, "PolyRect", invalid, 
+	"可是……我已不能<BR>回到那个家了。");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇お前", 101, 203, 138, 320, 181, "PolyRect", invalid, 
+	"只要有在……<BR>然能回去，但……<BR>像以前那生活<BR>已不可能了。");
+	WaitAction("*");
+	
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇それは", 101, 363, 339, 260, 130, "PolyRect", invalid, 
+	"点也明白？");
+	WaitAction("*");
+	
+	wait 500;
+
+	CreateBalloon("エマセリフ◇沈黙", 101, 256, 437, 159, 95, "Ellipse", invalid, 
+	"……");
+	WaitAction("*");
+	
+	wait 300;
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("津名川セリフ◇でも", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇お前", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇それは", 200, 0, false);
+	wait 100;	
+	Opaque("エマセリフ◇沈黙", 200, 0, true);
+	WaitAction("*");
+	Delete("*セリフ*");
+	
+	CreateBalloon("津名川セリフ◇沙友", 101, 301, 3, 302, 165, "PolyRect", 304, 
+		"沙友和透花<BR>也都在努力忍耐……<BR>
+		艾，能不能也<BR>再稍微忍耐一下？");
+	WaitAction("*");
+	
+	wait 1000;
+	
+	// ★SSP
+//	Opaque("幕", 0, 0, false);
+	Opaque("幕", 300, 250, true);
+	CreateBalloonBie("SSP◆はい", 1100, 18, 215, 222, 134, "Ice", invalid, "<TYPE interval=0><FONT color=blue >……");
+	Request("SSP◆はい", "Show");
+	Opaque("SSP◆はい",0,0,false);
+	Opaque("SSP◆はい",1000,1000,false);
+	Request("SSP◆はい", "Soft");
+	wait 1000;
+	Request("SSP◆はい", "SetFocus");
+	// 後から出てくる
+	CreateBalloonBie("SSP◆わたしは", 1100, 159, 395, 246, 136, "Ice", invalid, "<TYPE interval=0><FONT color=blue >我……");
+	Request("SSP◆わたしは", "Show");
+	Opaque("SSP◆わたしは",0,0,false);
+	Opaque("SSP◆わたしは",1000,1000,false);
+	Request("SSP◆わたしは", "Soft");
+	
+	wait 2000;
+	Request("SSP◆はい", "KillFocus");
+	Request("SSP◆わたしは", "SetFocus");
+	wait 300;
+	Request("SSP◆はい", "SetFocus");
+	Request("SSP◆わたしは", "KillFocus");
+	wait 2000;
+	
+	/*
+	//チェック用コード
+	select
+	{
+		case "SSP◆わたしは":
+		{
+			Operate( @110 = 15 );
+		}
+		case "SSP◆はい":
+		{
+			Operate( @110 = 14 );
+		}
+	}
+	*/
+
+	Operate( @80 = 0 );
+	
+	if( @110 <= 7 )
+	{
+		//エマフラグＯＦＦ=======================
+		Request("SSP◆はい", "SetFocus");
+		Request("SSP◆わたしは", "KillFocus");
+		wait 500;
+		Request("SSP◆はい", "Select");
+		Request("SSP◆わたしは", "Unselect");
+		wait 1000;
+		Opaque("幕", 250, 0, false);
+		WaitAction("*");
+
+		CreateBalloon("エマセリフ◇はい", 101, 144, 255, 164, 111, "Ellipse", invalid, 
+			"<TYPE interval=30>……</TYPE>");
+		WaitAction("*");
+		
+		wait 1000;
+
+		CreateBalloon("エマセリフ◇わかりました", 101, 191, 309, 303, 126, "Ellipse", invalid, 
+			"我明白了……<BR>我会再着忍耐一下的。");
+		WaitAction("*");
+		
+		wait 300;
+
+		CreateBalloon("津名川セリフ◇うん", 101, 416, 413, 297, 142, "PolyRect", invalid, 
+			"<TYPE interval=30>……</TYPE>再稍微<TYPE interval=30>……</TYPE><BR>
+			再稍微一段就一定<TYPE interval=30>……");
+		WaitAction("*");
+
+		wait 300;
+		WaitKey(); //----------------------------------------------
+		
+		Opaque("津名川セリフ◇沙友", 200, 0, false);
+		wait 100;
+		Opaque("エマセリフ◇はい", 200, 0, false);
+		wait 100;
+		Opaque("エマセリフ◇わかりました*", 200, 0, false);
+		wait 100;
+		Opaque("津名川セリフ◇うん", 200, 0, false);
+		wait 100;	
+		WaitAction("*");
+		
+		Delete("*セリフ*");
+
+		//B.O
+		Opaque("幕", 2000, 1000, true);
+	}
+	else
+	{
+		//分岐用フラグセット
+		Operate( @80 = 1 );
+		
+		//エマフラグＯＮ=================================
+		Request("SSP◆はい", "KillFocus");
+		Request("SSP◆わたしは", "SetFocus");
+		wait 500;
+		Request("SSP◆はい", "Unselect");
+		Request("SSP◆わたしは", "Select");
+		wait 1000;
+		Opaque("幕", 250, 0, false);
+		WaitAction("*");
+
+		CreateBalloon("エマセリフ◇わたしは", 101, 245, 168, 300, 140, "NoiseEllipse", invalid, 
+		"<TYPE interval=30>我……<BR>和沙友、透花不一！");
+		Request( "*◇わたしは", "Erase" );
+		
+		// 叫ぶエマ
+		CreateFrameEx("CG04", 0, out_left, 104, "I08/8-6-4.bmp", "Vivide", #111111, 2);
+		Opaque("CG04", 0,0, false);
+		Opaque("CG04", 500,1000, false);
+		MoveEx("CG04", 700, 0, @0, false, "Acc2");
+		MoveEx("CG03", 500, out_left, @0, false, "DecSin");
+		wait 500;
+		Delete("CG03");
+
+		Request( "*◇わたしは", "TapEnter" );
+		WaitAction("*");
+		
+		wait 1000;
+
+		CreateBalloon("津名川セリフ◇エマ", 101, 412, 389, 180, 106, "PolyRect", invalid, 
+		"<TYPE interval=30>……</TYPE>艾<TYPE interval=30>……");
+		WaitAction("*");
+
+		wait 300;
+		
+		WaitKey(); //----------------------------------------------
+	
+		// 消去	
+		Opaque("津名川セリフ◇沙友", 200, 0, false);
+		wait 100;
+		Opaque("エマセリフ◇わたしは", 200, 0, false);
+		wait 100;	
+		Opaque("津名川セリフ◇エマ", 200, 0, true);
+		WaitAction("*");
+		Delete("*セリフ*");
+
+		CreateBalloon("エマセリフ◇わたし", 101, 192, 196, 362, 168, "NoiseEllipse", invalid, 
+		"<TYPE interval=50>我……比沙友……比透花……<BR>能力差，也……做不到忍耐<TYPE interval=30>……");
+		WaitAction("*");
+		
+		wait 1000;
+
+		CreateBalloon("エマセリフ◇宗慈", 101, 56, 295, 320, 170, "Rock", invalid, 
+		"宗慈先生<TYPE interval=30>……</TYPE><BR>
+		什<TYPE interval=30>……</TYPE>……什……<BR>只有我弱<TYPE interval=30>……");
+		WaitAction("*");
+		
+		wait 1000;
+
+		CreateBalloon("エマセリフ◇良い子に", 101, 301, 404, 314, 167, "Rock", invalid, 
+		"我也想上宗慈先生的<BR>忙……<BR>想做个好孩子<TYPE interval=30>……");
+		WaitAction("*");
+		
+		wait 300;
+		WaitKey(); //----------------------------------------------
+		
+		// 消去	
+		Opaque("エマセリフ◇わたし", 200, 0, false);
+		wait 100;
+		Opaque("エマセリフ◇宗慈", 200, 0, false);
+		wait 100;	
+		Opaque("エマセリフ◇良い子に", 200, 0, true);
+		WaitAction("*");
+		Delete("*セリフ*");
+
+		CreateBalloon("エマセリフ◇でも", 101, 125, 260, 398, 177, "Explode", invalid, 
+		"<FONT size=24><TYPE interval=30>……</TYPE>但是不行！<BR>……<BR>
+		<TYPE interval=30>就是不行嘛！！！");
+		WaitAction("*");
+		
+		wait 1000;
+
+		CreateBalloon("エマセリフ◇駄目", 101, 77, 435, 300, 140, "Rock", invalid, 
+		"不……行<TYPE interval=30>……</TYPE>……什<TYPE interval=30>……");
+		WaitAction("*");
+		
+		wait 500;
+		
+		// ◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆ 選択肢 ◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆◆
+		//PS	「エマは頑張っているよ・・・それは僕が一番知っている」（エマ+1）
+		//	「エマ・・・」
+		//	「それは僕の責任だ」
+
+	//	CreateColor("幕", 50, 0,0,800,600, black);
+		Opaque("幕", 0, 0, false);
+		Opaque("幕", 300, 250, true);
+		CreateBalloonBie("選択肢◆エマ・・・", 1100, 605, 173, 222, 134, "Ice", invalid, "<TYPE interval=0><FONT color=red >艾……");
+		CreateBalloonBie("選択肢◆僕の責任", 1100, 544, 248, 246, 136, "Ice", invalid, "<TYPE interval=0><FONT color=red >那是我的任");
+		CreateBalloonBie("選択肢◆頑張って", 1100, 543, 338, 366, 141, "Ice", invalid, "<TYPE interval=0><FONT color=red >艾已很努力了……<BR>一点我最清楚");
+		Request("選択肢◆*", "Show");
+		Opaque("選択肢◆*",0,0,false);
+		Opaque("選択肢◆*",1000,1000,false);
+		Request("選択肢◆*", "Soft");
+		MoveEx("選択肢◆エマ・・・",1000,320,56,false,"AccSig");
+		MoveEx("選択肢◆僕の責任",1000,455,293,false,"AccSig");
+		MoveEx("選択肢◆頑張って",1000,445,434,false,"AccSig");
+		WaitAction("*");
+		select
+		{
+		case "選択肢◆頑張って":
+			{
+				wait 1000;
+				Opaque("幕", 250, 0, false);
+				WaitAction("*");
+				
+				Opaque("*セリフ*", 500, 0, true);
+				Delete("*セリフ*");
+
+				CreateBalloon("津名セリフ◆頑張って", 100, 223, 184, 342, 157, "PolyRect", 10, 
+					"艾已很努力了<TYPE interval=40>……</TYPE><BR>……一点我最清楚");
+				WaitAction("*");
+			}
+
+		case "選択肢◆エマ・・・":
+			{
+				wait 1000;
+				Opaque("幕", 250, 0, false);
+				WaitAction("*");
+
+				Opaque("*セリフ*", 500, 0, true);
+				Delete("*セリフ*");
+
+				CreateBalloon("津名セリフ◆エマ・・・", 100, 386, 259, 188, 108, "PolyRect", invalid, "艾……");
+				WaitAction("*");
+			}
+
+		case "選択肢◆僕の責任":
+			{
+				wait 1000;
+				Opaque("幕", 250, 0, false);
+				WaitAction("*");
+
+				Opaque("*セリフ*", 500, 0, true);
+				Delete("*セリフ*");
+
+				CreateBalloon("津名セリフ◆僕の責任", 100, 313, 35, 245, 150, "PolyRect", 308, "那是我的任");
+				WaitAction("*");
+			}
+		}
+		
+		wait 700;
+		
+		//↓いや、一言くらいいるでしょ
+		CreateBalloon("エマセリフ◇沈黙", 101, 180, 370, 240, 130, "Ellipse", invalid, "<TYPE interval=50>……" );
+		WaitEffect( "*" );
+		
+		wait 300;
+		
+		//-----
+		WaitKey();
+		
+		
+		Opaque( "津名セリフ◆*", 300, 0, false );
+		wait 50;
+		Opaque( "*沈黙", 300, 0, true );
+		Delete( "*セリフ*" );
+		
+
+	//	Delete("幕");
+/*		// 蛇足なのでカット
+		WaitKey(); //----------------------------------------------
+
+		CreateBalloon("エマセリフ◇沈黙", 101, 285, 30, 240, 130, "Ellipse", invalid, 
+		"<TYPE interval=30>･･････");
+		WaitAction("*");
+		
+		wait 1000;
+
+		CreateBalloon("津名川セリフ◇エマ", 101, 350, 130, 240, 130, "PolyRect", invalid, 
+		"エマ<TYPE interval=30>･･････");
+		WaitAction("*");
+		
+		wait 1000;
+
+		CreateBalloon("エマセリフ◇もう", 101, 330, 270, 380, 140, "Ellipse", invalid, 
+		"もう<TYPE interval=30>･･････</TYPE>寝ます,..<BR>
+		お休みなさい　..宗慈さん<TYPE interval=30>･･････");
+		WaitAction("*");
+		
+		wait 1000;
+
+		CreateBalloon("津名川セリフ◇おやすみ", 101, 230, 380, 300, 140, "PolyRect", invalid, 
+		"あ　..ああ<TYPE interval=30>･･････</TYPE>,<BR>おやすみ　..エマ<TYPE interval=30>･･････");
+		WaitAction("*");
+		
+		wait 1000;
+		
+		CreateBalloon("エマセリフ◇･･･", 101, 475, 445, 240, 130, "Ellipse", invalid, 
+		"<TYPE interval=30>･･････");
+		WaitAction("*");
+	
+		wait 500;
+*/		
+//		WaitKey(); //----------------------------------------------
+
+		//B.O
+		Opaque("幕", 2000, 1000, true);
+	}
+	
+	//変更（↓フェード時間など）
+//	SoundVolume( BGM0, 8000, 0 );
+	SoundVolume( SE1, 8000, 0 );
+
+
+	wait 4000;
+//	SoundStop( BGM0 );
+	SoundStop( SE1 );
+	
+	Delete("*");
+}

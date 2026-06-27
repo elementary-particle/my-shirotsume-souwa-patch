@@ -1,0 +1,271 @@
+//１話アイキャッチ
+
+#base_path "../"
+
+class rings
+{
+	method Main
+	{
+		CreateNode( "node01", 0, 216, 452 );
+		CreateImage( "node01/ring", 0, center, middle, "EC/01.png" );
+		CreateNode( "node02", 0, 255, 459 );
+		CreateImage( "node02/ring", 0, center, middle, "EC/02.png" );
+		CreateNode( "node03", 0, 301, 466 );
+		CreateImage( "node03/ring", 0, center, middle, "EC/03.png" );
+		CreateNode( "node04", 0, 297, 436 );
+		CreateImage( "node04/ring", 0, center, middle, "EC/04.png" );
+		CreateNode( "node05", 0, 338, 418 );
+		CreateImage( "node05/ring", 0, center, middle, "EC/05.png" );
+		CreateNode( "node06", 0, 390, 431 );
+		CreateImage( "node06/ring", 0, center, middle, "EC/06.png" );
+		CreateNode( "node07", 0, 408, 381 );
+		CreateImage( "node07/ring", 0, center, middle, "EC/07.png" );
+		CreateNode( "node08", 0, 420, 447 );
+		CreateImage( "node08/ring", 0, center, middle, "EC/08.png" );
+		CreateNode( "node09", 0, 454, 449 );
+		CreateImage( "node09/ring", 0, center, middle, "EC/09.png" );
+		CreateNode( "node10", 0, 471, 448 );
+		CreateImage( "node10/ring", 0, center, middle, "EC/10.png" );
+		Opaque( "node*", 0, 0, false );
+	}
+	
+	method spin01
+	{
+		Opaque( "node01", 0, 1000, false );
+		RotateEx(  "node01", 600, 360, false, "Acc4"  );
+		Opaque( "node01", 400, 0, true );
+	}
+	
+	method spin02
+	{
+		Opaque( "node02", 0, 1000, false );
+		RotateEx( "node02", 600, -360, false, "Acc4" );
+		Opaque( "node02", 400, 0, true );
+	}
+	
+	method spin03
+	{
+		Opaque( "node03", 0, 1000, false );
+		RotateEx( "node03", 600, 360, false, "Acc4" );
+		Opaque( "node03", 400, 0, true );
+	}
+	
+	method spin04
+	{
+		Opaque( "node04", 0, 1000, false );
+		RotateEx( "node04", 600, -360, false, "Acc4" );
+		Opaque( "node04", 400, 0, true );
+	}
+	
+	method spin05
+	{
+		Opaque( "node05", 0, 1000, false );
+		RotateEx( "node05", 600, 360, false, "Acc4" );
+		Opaque( "node05", 400, 0, true );
+	}
+	
+	method spin06
+	{
+		Opaque( "node06", 0, 1000, false );
+		RotateEx( "node06", 600, 360, false, "Acc4" );
+		Opaque( "node06", 400, 0, true );
+	}
+	
+	method spin07
+	{
+		Opaque( "node07", 0, 1000, false );
+		RotateEx( "node07", 600, 360, false, "Acc4" );
+		Opaque( "node07", 400, 0, true );
+	}
+	
+	method spin08
+	{
+		Opaque( "node08", 0, 1000, false );
+		RotateEx( "node08", 600, 360, false, "Acc4" );
+		Opaque( "node08", 400, 0, true );
+	}
+	
+	method spin09
+	{
+		Opaque( "node09", 0, 1000, false );
+		RotateEx("node09", 600, -360, false, "Acc4" );
+		Opaque( "node09", 400, 0, true );
+	}
+	
+	method spin10
+	{
+		Opaque( "node10", 0, 1000, false );
+		RotateEx( "node10", 600, 180, false, "Acc4");
+		Opaque( "node10", 800, 0, false);
+		ZoomEx( "node10", 0, 200, 200,false,"Acc2");
+		// wait 50;
+		ZoomEx( "node10", 700, 1000, 1000, false,"Dec4" );
+	}
+
+}
+
+
+//===================================================
+page Main
+{
+// ここから------------------------------------------------------------------------
+	CreateColor( "white", -10, 0, 0, 800, 600, "white" );
+	
+	// メニューを消す
+	System( "DisableControl" );
+	
+	//*** パーツロード ***
+	
+	//背景指定 
+	CreateImage( "back", -5, 0, 0, "EC/back.png" );
+	Opaque("back", 0, 0, false);
+	
+	//アミ準備
+	CreateImage( "net", 0, 422, 386, "EC/アミ.png" );
+	Opaque("net", 0, 0, false);
+	
+	// バー準備
+	CreateImage("bar",0,423,530,"EC/バー.png");
+	Opaque("bar", 0, 0, false);
+	
+	// 画像準備
+	CreateImage( "title01", 10, 432, 424, "EC/白.png" );
+	CreateImage( "title02", 10, 526, 426, "EC/詰.png" );
+	CreateImage( "title03", 10, 594, 425, "EC/草.png" );
+	CreateImage( "title04", 10, 685, 427, "EC/話.png" );
+	Opaque( "title*", 0, 0, false );
+	
+	//お花
+	CreateImage( "flower01", 0, 497, 471, "EC/花01.png" );
+	CreateImage( "flower02", 0, 576, 471, "EC/花01.png" );
+	CreateImage( "flower03", 0, 655, 471, "EC/花01.png" );
+	Opaque( "flower*", 0, 0, false );
+	
+	//文字
+	CreateImage("smalltext01",0,500,552,"EC/小文字a.png");
+	CreateImage("smalltext02",0,465,559,"EC/小文字b.png");
+	CreateImage("smalltext03",0,499,568,"EC/小文字c.png");
+	Opaque( "smalltext*", 0, 0, false );
+	
+	CreateClass( "リング", 0, 0, 0, "rings" );
+	
+	
+	//*** 表示スタート ***
+	Opaque( "back", 500, 1000, true );
+	
+	wait 500;
+	/*
+	// アミ移動しながら出現
+	Opaque("net", 500, 1000, false);
+	MoveEx("net", 600, 432, @0, true, "DecSin");
+	*/
+	// 回転しながらリング其の一
+	Request("リング", "spin01");
+	wait 50;
+	
+	// 回転しながらリング其の二
+	Request("リング", "spin02");
+	wait 50;
+	
+	// 回転しながらリング其の三
+	Request("リング", "spin03");
+	wait 50;
+	
+	// 回転しながらリング其の四
+	Request("リング", "spin04");
+	wait 50;
+	
+	// 回転しながらリング其の五
+	Request("リング", "spin05");
+	wait 50;
+	
+	// 回転しながらリング其の六
+	Request("リング", "spin06");
+	wait 50;
+	
+	// 回転しながらリング其の七
+	Request("リング", "spin07");
+	wait 50;
+	
+	// 回転しながらリング其の八
+	Request("リング", "spin08");
+	wait 50;
+	
+	// 回転しながらリング其の九
+	Request("リング", "spin09");
+	wait 400;
+	
+	//アミ出現
+	Opaque("net", 500, 1000, false);//
+	MoveEx("net", 600, 432, @0, false, "DecSin");//
+	
+	wait 200;//
+	
+	
+	// 回転しながらリング其の十
+	Request("リング", "spin10");
+	wait 50;
+	
+	// タイトル「白」
+	Opaque("title01", 250, 1000, false);
+	MoveEx("title01", 100, @12, @0, false, DecSin );
+	wait 50;
+	
+	// 花01
+	Opaque("flower01", 300, 1000, false);
+	Move("flower01", 100, @10, @0, false);
+	wait 50;
+	
+	// タイトル「詰」
+	Opaque("title02", 250, 1000, false);
+	MoveEx("title02", 100, @12, @0, false, DecSin );
+	wait 50;
+	
+	// 花02
+	Opaque("flower02", 300, 1000, false);
+	Move("flower02", 100, @10, @0, false);
+	wait 50;
+	
+	// タイトル「草」
+	Opaque("title03", 250, 1000, false);
+	MoveEx("title03", 100, @12, @0, false, DecSin );
+	wait 50;
+	
+	// 花03
+	Opaque("flower03", 300, 1000, false);
+	Move("flower03", 100, @10, @0, false );
+	wait 50;
+	
+	// タイトル「話」
+	Opaque("title04", 250, 1000, false);
+	MoveEx("title04", 100, @12, @0, false, DecSin );
+	
+	// バー
+	Opaque("bar", 100, 1000, false);
+	wait 100;
+	
+	// 小文字が移動しながら出現
+	Opaque("smalltext01", 200, 1000, false);
+	MoveEx("smalltext01", 200, 515, 552, true,"Dec4");
+	
+	Opaque("smalltext02", 200, 1000, false);
+	MoveEx("smalltext02", 200, 450, 559, true,"Dec4");
+	
+	Opaque("smalltext03", 200, 1000, false);
+	MoveEx("smalltext03", 200, 514, 568, true,"Dec4");
+	
+	wait 1000;
+	WaitAction("*");
+	
+	CreateColor( "black", -10, 0, 0, 800, 600, black );
+	CreateColorEx( "black02", 100, 0, 0, 800, 600, white, "Sub" );
+	Opaque( "black*", 0, 0, false );
+	Opaque( "black*", 2500, 1000, true );
+//ここまで-------------------------------------------------------------------------
+
+	//メニュー出る
+	System( "EnableControl" );
+
+	Delete( "*" );
+
+}

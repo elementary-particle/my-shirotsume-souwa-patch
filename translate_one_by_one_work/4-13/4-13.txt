@@ -1,0 +1,388 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// １３．夜。津名川私室④
+
+	SetBaseTextInterval( 60 );
+
+	CreateColor( "背", -10, 0, 0, 800, 600, "black" );
+
+// 背景指定
+
+
+// １段落準備
+
+	//追加
+	//↓前シーンからそのまま続き
+	SoundContinueEx( BGM0, "M/BGM_12.ogg", 950, 0, 1000, true );
+
+// まだ薄暗いリビング
+
+	wait 1000;
+
+//	CreateFrame( "津名川", 100, 80, 0, "I04/4-13-134d.bmp" );
+//	Opaque("津名川", 0, 0, false);
+//	Opaque("津名川", 500, 1000, false);
+
+	CreateBalloon("津名川セリフ◇なんだ", 101, 245, 160, 280, 130, "PolyRect", invalid, 
+	"なんだ..<BR>結局ついてきちゃうのか" );
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon( "エマセリフ◇だって", 101, 153, 290, 250, 140, "Dumpling", invalid, 
+	"だって不公平<BR>なんだも～ん" );
+	WaitAction("*");
+
+	wait 700;
+
+	CreateBalloon("津名川セリフ◇ふうむ", 101, 415, 392, 230, 130, "PolyRect",invalid, 
+	"ふうむ..<BR>まあ　.いいけどね");
+	WaitAction("*");
+
+	wait 500;
+
+	//SoundPlay( SE0, "", true );
+	//SoundPlay( SE1, "", true );
+
+	WaitKey();
+	wait 400;
+
+	//SoundStop( SE0 );
+	//SoundStop( SE1 );
+
+	
+	Opaque( "*なんだ", 300, 0, false );
+	wait 50;
+	Opaque( "*だって", 300, 0, false );
+	wait 50;
+	Opaque( "*ふ*", 300, 0, true );
+	Opaque("津名川", 500, 0, false);	
+	Opaque( "足", 500, 0, true );
+
+	Delete( "津名川*" );
+	Delete( "エマ*" );
+	Delete( "足" );
+
+// ふらっとよろめく
+	CreateFrame( "津名川", 100, 280, -10, "I04/4-13-2.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+	MoveEx( "津名川", 600, @0, 40, false, "Dec2" );
+	
+	CreateBalloon( "津名川セリフ◇あれ", 101, 210, 60, 150, 100, "PolyRect", 320, "あれっ" );
+	Request("津名川セリフ◇あれ","BoundEnter");
+	WaitAction("*");
+
+	wait 100;
+
+	CreateBalloon( "エマセリフ◇大丈夫", 101, 300, 250, 230, 130, "FatStar", invalid, "<FONT size=18>大丈夫！？" );
+	Request("エマセリフ◇大丈夫","BoundEnter");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*あれ", 300, 0, false );
+	wait 50;
+	Opaque("*大丈夫", 300, 0, true);
+	
+	Opaque("津名川", 300, 0, false);
+	Opaque("エマ", 300, 0, true);
+	
+	Delete( "津名川*" );
+	Delete( "エマ*" );
+
+	CreateBalloon( "津名川セリフ◇大丈夫", 101, 285, 0, 230, 130, "PolyRect", 230, 
+	"大丈夫　..大丈夫,<BR>ふー<TYPE interval=30>･･････" );
+	wait 500;
+	
+	CreateFrame( "エマ", 100, 60, 40, "I04/4-13-3.bmp" );
+	Opaque("エマ", 0, 0, false);
+	Opaque("エマ", 500, 1000, false);
+	WaitAction("*");
+
+
+	wait 600;
+
+	CreateBalloon( "エマセリフ◇･･････", 101, 285, 225, 200, 110, "Ellipse", 230, "<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 700;
+
+	CreateBalloon( "エマセリフ◇やっぱり", 101, 290, 300, 400, 150, "Ellipse", invalid, 
+	"やっぱりお医者さんとかに<BR>来てもらった方がいいんじゃ<TYPE interval=30>･･････" );
+	WaitAction("*");
+	
+	wait 300;
+	
+	WaitKey();
+	
+	Opaque( "*大丈夫", 300, 0, false );
+	wait 50;
+	Opaque( "*･･････", 300, 0, false );
+	wait 50;
+	Opaque( "*やっぱり", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川セリフ◇大丈夫だよ", 101, 435, 80, 230, 120, "PolyRect", 220, 
+	"<TYPE interval=30>･･････</TYPE>大丈夫だよ" );
+	WaitAction("*");
+
+	wait 300;
+
+	CreateBalloon( "津名川セリフ◇エマは", 101, 480, 160, 250, 110, "PolyRect", invalid, "エマは心配性だなあ" );
+	WaitAction("*");
+
+	wait 700;
+
+	CreateBalloon("エマセリフ◇だて", 101, 460, 370, 200, 110, "Ellipse", 160, 
+	"だ<TYPE interval=30>･･･</TYPE>て<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+	
+	
+	Opaque( "*大丈夫だよ", 300, 0, false );
+	wait 50;
+	Opaque( "*エマは", 300, 0, false );
+	wait 50;
+	Opaque( "*だて", 300, 0, true );
+	
+	Opaque( "津名川", 300, 0, false );
+	Opaque( "エマ", 300, 0, true );
+	
+	Delete( "津名川*" );
+	Delete( "エマ*" );
+	
+	CreateImage("背景", 10, 0, 0, "B/room1.bmp");
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+	
+	CreateBalloon( "津名川セリフ◇ベット", 101, 400, 80, 240, 130, "PolyRect", invalid, 
+	"ふぅ<TYPE interval=30>･･････</TYPE>..<BR>やっとベッドだ" );
+	
+	WaitAction("*");
+
+	//追加
+	SoundPlayEx( SE0, "K/バフッ.wav", 950, 0, 1000, false );
+
+	wait 1500;
+
+	Opaque( "ベッド", 300, 0, true );
+
+	Delete( "ベッド" );
+	Delete( "津名川*" );
+	
+	CreateFrameEx( "エマ洗面器", 100, 280, 240, "I04/4-13-4a.bmp", "Vivide", white, 2 );
+	Opaque("エマ洗面器", 0, 0, false);
+	Opaque("エマ洗面器", 500, 1000, false);
+	
+	wait 500;
+
+	CreateFrameEx( "洗面器", 100, 80, 60, "I04/4-13-4.bmp", "Fade", #886644, 8 );
+	Opaque("洗面器", 0, 0, false);
+	Opaque("洗面器", 500, 1000, false);
+	
+	//SoundPlay( SE0, "", false );
+	//追加
+	SoundPlayEx( SE0, "K/布巾をしぼる.wav", 850, 0, 1000, false );
+
+	wait 400;
+	WaitKey();
+	wait 400;
+	Opaque( "エマ洗面器", 300, 0, true );
+
+	CreateBalloon( "エマセリフ◇タオルを乗せる", 101, 270, 10, 200, 100, "Ellipse", invalid, 
+	"<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 800;
+	Opaque( "*タオルを乗せる", 300, 0, false );
+	wait 50;
+	
+	CreateBalloon( "津名川セリフ◇ありがとう", 101, 320, 240, 200, 110, "PolyRect", invalid, "ありがとう" );
+	wait 500;
+	
+	CreateFrame( "津名川", 100, 310, 280, "I04/4-13-5.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+
+	WaitAction("*");
+
+	Opaque( "洗面器", 300, 0, true );
+
+	CreateBalloon( "エマセリフ◇うん･･････", 101, 85, 180, 180, 110, "Ellipse", invalid, 
+	"うん<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*ありがとう", 300, 0, false );
+	wait 50;
+	Opaque( "エマセリフ*", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+	Delete( "エマ*" );
+	Delete( "洗面器" );
+
+	CreateFrame( "エマ", 100, 120, 40, "I04/4-13-6.bmp" );
+	Opaque("エマ", 0, 0, false);
+	Opaque("エマ", 500, 1000, false);
+	
+	wait 500;
+	
+//選択肢で置き換え
+
+	CreateColor( "黒", 200, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 1000, 250, true );
+	
+	CreateBalloonBie( "選択肢◇寝る", 201, 250, 200, 200, 120, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>一緒に寝るかい？</FONT>" );
+	CreateBalloonBie( "選択肢◇おやすみ", 201, 530, 200, 200, 120, "PolyRect", invalid, 
+	"<TYPE interval=0><FONT color=red>おやすみ</FONT>" );
+
+	Request( "選択肢*", "Show");
+	Request( "選択肢*", "Soft");
+	Opaque( "選択肢*", 0, 0, false );
+	Opaque( "選択肢*", 800, 1000, true );
+
+	select
+	{
+		case "選択肢◇寝る":
+		{
+			//エマ+1
+			Operate( @110 += 1 );
+			call 寝る;
+		}
+		case "選択肢◇おやすみ":
+		{
+			call おやすみ;
+		}
+	}
+}
+
+//13a=======================================
+page 寝る
+{	
+	wait 500;
+	Opaque("黒", 1000, 0, true);
+	
+	Delete("黒");
+	
+	CreateBalloon( "津名川◇一緒に", 101, 200, 200, 280, 120, "PolyRect", invalid, "一緒に寝るかい？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon("エマセリフ◇寝る", 101, 440, 60, 180, 110, "Ellipse", invalid, "寝る");
+	WaitAction("*");
+	
+	wait 600;
+	
+
+	Opaque( "*一緒に", 300, 0, false );
+	wait 50;
+	Opaque( "*寝る", 300, 0, true );
+	
+	Opaque( "津名川", 300, 0, false );
+	Opaque( "エマ", 300, 0, true );
+
+	Delete( "津名川*" );
+	Delete( "エマ*" );
+
+	CreateFrame( "エマ", 100, 160, 0, "I04/4-13a-1.bmp" );
+	Opaque("エマ", 0, 0, false);
+	Opaque("エマ", 500, 1000, false);
+	
+	// 「ガサゴソ」のＳＥ。
+	
+	//追加
+	SoundPlayEx( SE0, "K/布団を敷くcut.wav", 950, 0, 1000, false );
+
+	CreateBalloon( "エマセリフ◇そーじさん", 101, 475, 65, 200, 110, "Ellipse", 240, "そーじさん" );
+	WaitAction("*");
+
+	wait 600;
+
+	CreateBalloon( "津名川セリフ◇ん･･････", 101, 0, 130, 150, 100, "PolyRect", invalid, "ん<TYPE interval=30>･･････" );
+	WaitAction("*");
+
+	wait 600;
+
+	CreateBalloon( "エマセリフ◇あったかくて", 101, 460, 165, 300, 120, "Ellipse", invalid, "あったかくて気持ちいい") ;
+	WaitAction("*");
+
+	wait 700;
+
+	CreateBalloon( "津名川セリフ◇そりゃ", 101, 50, 280, 200, 110, "PolyRect", invalid, "そりゃ良かった" );
+	WaitAction("*");
+
+	wait 500;
+	
+	shift 選択後;
+}
+
+//13b=======================================
+page おやすみ
+{	
+	wait 500;
+	Opaque("黒", 1000, 0, true);
+	
+	Delete("黒");
+	Opaque("津名川セリフ*", 300, 0, true);
+	
+	CreateBalloon( "津名川セリフ◇そうか", 101, 60, 330, 250, 110, "PolyRect", invalid, 
+	"じゃ　..おやすみ" );
+	WaitAction("*");
+	
+	wait 700;
+
+	CreateBalloon( "エマセリフ◇おやすみなさい", 101, 410, 60, 220, 110, "Ellipse", invalid, "おやすみなさい" );
+	WaitAction("*");
+	
+	wait 500;
+
+	shift 選択後;
+}
+
+//SSP選択後=======================
+
+page 選択後
+{
+
+	WaitKey();
+
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("津名川*", 800, 0, false);
+	Opaque("エマ*", 800, 0, true);
+
+	CreateColor( "黒", 101, 0, 0, 800, 600, "black" );
+	Opaque( "黒", 0, 0, false );
+	Opaque( "黒", 2000, 1000, true );
+
+	wait 1000;
+	
+	
+
+	//追加
+	SoundVolume( BGM0, 6000, 0 );
+	
+	wait 2000;
+	
+	SoundStop( BGM0 );
+
+	Delete("*");
+}

@@ -1,0 +1,271 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	SoundContinueEx( BGM0, "M/BGM_27.ogg", 900, 0, 1000, true);
+
+	// ２４．戦闘
+	CreateColor("白", -10, 0, 0, 800, 600, "white");
+	SetBaseTextInterval( 60 );
+
+	CreateFrameEx("画像◇エレン29", 100, 240, 40, "I03/3-24-29.bmp", "Vivide", gray, 2);
+	Opaque("画像◇エレン29", 0, 0, false);
+
+	CreateFrameEx("画像◇知佳30", 100, 0, 350, "I03/3-24-30.bmp", "Vivide", gray, 2);
+	Opaque("画像◇知佳30", 0, 0, false);
+
+	wait 500;
+
+	CreateBalloon("エレンセリフ◇知佳", 101, 60, 100, 330, 150, "Dumpling", 345, "<TYPE interval=50>知佳...　知登...<BR>そろそろ片付けなさいな");
+	wait 300;
+
+	Opaque("画像◇エレン29", 300, 1000, false);
+	WaitAction("エレンセリフ◇知佳");
+
+	wait 500;
+
+	CreateBalloon("知佳セリフ◇第", 101, 263, 400, 340, 150, "Clay", 155, "<TYPE interval=45>･･････<TYPE interval=45>第２リミッタまで...<BR>解除してよろしいでしょうか");
+	wait 300;
+
+	Opaque("画像◇知佳30", 500, 1000, false);
+	WaitAction("知佳セリフ◇第");
+
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇エマ31", 100, 440, 220, "I03/3-24-31.bmp", "Vivide", gray, 2);
+	Opaque("画像◇エマ31", 0, 0, false);
+
+	wait 300;
+
+	Opaque("エレンセリフ◇知佳", 300, 0, false);
+	Opaque("知佳セリフ◇第", 300, 0, false);
+	Opaque("画像◇エレン29", 500, 0, false);
+	Opaque("画像◇知佳30", 500, 0, true);
+
+	Delete("エレンセリフ◇知佳");
+	Delete("知佳セリフ◇第");
+	Delete("画像◇エレン29");
+	Delete("画像◇知佳30");
+
+	Opaque("画像◇エマ31", 500, 1000, false);
+
+	CreateBalloon("エマセリフ◇リ", 101, 230, 400, 313, 135, "FlickerRect", invalid, "<TYPE interval=40>リミッタ？,<BR>今までのって..　手抜きなの？");
+	WaitAction("エマセリフ◇リ");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇エレン29b", 100, 0, 80, "I03/3-24-29b.bmp", "Vivide", gray, 2);
+	Opaque("画像◇エレン29b", 0, 0, false);
+
+//	CreateFrameEx("画像◇知佳30b", 100, 400, 400, "I03/3-24-30.bmp", "Vivide", gray, 2);
+//	Opaque("画像◇知佳30b", 0, 0, false);
+
+	wait 300;
+
+	Opaque("エマセリフ◇リ", 200, 0, false);
+	Opaque("画像◇エマ31", 200, 0, true);
+ 	Delete("*セリフ*");
+	Delete("画像◇エマ31");
+	wait 200;
+
+	CreateBalloon("エレンセリフ◇殺す", 101, 420, 237, 335, 155, "Ellipse", 145, "<TYPE interval=50>第２？,　殺すまで<BR>しなくてもいいって<BR>..言ったでしょ？");
+	wait 300;
+
+	MoveEx("画像◇エレン29b", 800, @0, @20, false, "Dec2");
+	Opaque("画像◇エレン29b", 500, 1000, false);
+	WaitAction("エレンセリフ◇殺す");
+
+	wait 500;
+
+	CreateBalloon("知佳セリフ◇タ", 101, 75, 366, 353, 157, "Clay", "invalid", "<TYPE interval=50>ターゲットを沈黙させるには...<BR>現在の状態では無理なようです");
+	WaitAction("知佳セリフ◇タ");
+
+	wait 800;
+
+	CreateBalloon("エレンセリフ◇な", 101, 560, 377, 210, 100, "Ellipse", "invalid", "･･･<TYPE interval=60>なるほどね");
+	WaitAction("エレンセリフ◇な");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇知佳知登32", 100, -40, 40, "I03/3-24-32.bmp", "Vivide", gray, 2);
+	Opaque("画像◇知佳知登32", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川33", 100, 440, 300, "I03/3-24-33.bmp", "Vivide", gray, 2);
+	Opaque("画像◇津名川33", 0, 0, false);
+
+	wait 300;
+
+	Opaque("エレンセリフ◇殺す", 300, 0, false);
+	Opaque("知佳セリフ◇タ", 300, 0, false);
+	Opaque("エレンセリフ◇な", 300, 0, false);
+
+	Opaque("画像◇エレン29b", 800, 0, true);
+
+	Delete("エレンセリフ◇殺す");
+	Delete("知佳セリフ◇タ");
+	Delete("エレンセリフ◇な");
+
+	Delete("画像◇エレン29b");
+ 	Delete("画像◇知佳30b");
+	wait 200;
+
+	CreateBalloon("津名川セリフ◇リ", 101, 433, 212, 233,110, "Ice", 300, "<TYPE interval=50>リミッタ？");
+	wait 300;
+
+	Opaque("画像◇津名川33", 500, 1000, false);
+	WaitAction("津名川セリフ◇リ");
+
+	wait 500;
+
+	CreateBalloon("エレンセリフ◇認", 101, 143, 225, 330, 143, "Dumpling", 120, "<TYPE interval=50>認めるしかないみたいね,<BR>あなたの能力<TYPE interval=45>･･････");
+	wait 300;
+
+	Opaque("画像◇知佳知登32", 500, 1000, false);
+	WaitAction("エレンセリフ◇認");
+
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇そ", 101, 290, 365, 220, 110, "PolyRect", 0, "<TYPE interval=60>そうかい");
+	WaitAction("津名川セリフ◇そ");
+
+	wait 500;
+
+	CreateBalloon("エレンセリフ◇こ", 101, 52, 410, 345, 155, "Dumpling", invalid, "<TYPE interval=50>これ以上やるのは,<BR>こっちにもメリットが<BR>無いみたいね");
+	WaitAction("エレンセリフ◇こ");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇篤子34", 100, 200, 60, "I03/3-24-34.bmp", "Vivide", gray, 2);
+	Opaque("画像◇篤子34", 0, 0, false);
+
+	CreateFrameEx("画像◇津名川35", 99, 210, 260, "I03/3-24-35.bmp", "Vivide", gray, 2);
+	Opaque("画像◇津名川35", 0, 0, false);
+
+	wait 300;
+
+	Opaque("津名川セリフ◇リ", 300, 0, false);
+	wait 50;
+	Opaque("エレンセリフ◇認", 300, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇そ", 300, 0, false);
+	wait 50;
+	Opaque("エレンセリフ◇こ", 300, 0, false);
+
+	Opaque("画像◇津名川33", 500, 0, false);
+	Opaque("画像◇知佳知登32", 500, 0, true);
+
+	Delete("津名川セリフ◇リ");
+	Delete("エレンセリフ◇認");
+	Delete("津名川セリフ◇そ");
+	Delete("エレンセリフ◇こ");
+	wait 200;
+
+	Delete("画像◇津名川33");
+	Delete("画像◇知佳知登32");
+
+
+	CreateBalloon("篤子セリフ◇き", 101, 250, 150, 192, 115, "VNoiseEllipse", 0, "<TYPE interval=0><FONT size=16 face=\"MS ゴシック\>きゃ");
+	Request("篤子セリフ◇き","BoundEnter");
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE2, "K/瞬間移動.wav", 1000, 0, 1000, false);
+	wait 100;
+	SoundPlayEx( SE0, "K/トッ.wav", 1000, 500, 1000, false);
+
+
+	Opaque("画像◇篤子34", 300, 1000, false);
+	MoveEx("画像◇篤子34", 500, 400, @0, false, "Dec4");
+	WaitAction("篤子セリフ◇き");
+
+	CreateBalloon("津名川セリフ◇わ", 101, 385, 388, 195, 120, "Ice", "invalid", "<TYPE interval=0>わッ");
+	Request("津名川セリフ◇わ","BoundEnter");
+	wait 300;
+
+
+	//変更
+	SoundPlayEx( SE0, "K/トッ.wav", 1000, -500, 1000, false);
+	wait 500;
+	SoundPlayEx( SE1, "K/水面に大岩rev.wav", 1000, -1000, 1000, false);
+
+
+	MoveEx("画像◇津名川35", 300, 0, @0, false, "Dec2");
+	Opaque("画像◇津名川35", 200, 1000, false);
+	WaitAction("津名川セリフ◇わ");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇透花36", 101, 340, 50, "I03/3-24-36.bmp", "Vivide", gray, 2);
+	Opaque("画像◇透花36", 0, 0, false);
+
+	CreateFrameEx("画像◇エレン37", 100, 80, -20, "I03/3-24-37.bmp", "Vivide", gray, 2);
+	Opaque("画像◇エレン37", 0, 0, false);
+
+	wait 300;
+
+	Opaque("篤子セリフ◇き", 200, 0, false);
+	Opaque("津名川セリフ◇わ", 200, 0, false);
+
+
+	Opaque("画像◇篤子34", 200, 0, false);
+	Opaque("画像◇津名川35", 200, 0, true);
+	Delete("*セ*");
+	Delete("画像◇篤子34");
+	Delete("画像◇津名川35");
+	wait 200;
+
+	CreateBalloon("透花セリフ◇ご", 101, 570, 190, 272, 127, "FatStar", "invalid", "<TYPE interval=10>ご主人様！");
+	Request("透花セリフ◇ご","BoundEnter");
+	wait 300;
+
+	MoveEx("画像◇透花36", 400, 370, @0, false, "Dec4");
+	Opaque("画像◇透花36", 300, 1000, false);
+	WaitAction("透花セリフ◇ご");
+
+	wait 200;
+
+	CreateBalloon("エレンセリフ◇知佳知登", 101, 273, 295, 347, 145, "Ice", 120, "<TYPE interval=20>知佳...　知登...<BR><TYPE interval=60>引き上げるわよ");
+	wait 300;
+
+	MoveEx("画像◇エレン37", 800, @0, @20, false, "Dec2");
+	Opaque("画像◇エレン37", 500, 1000, false);
+	WaitAction("エレンセリフ◇知佳知登");
+
+	wait 300;
+
+	WaitKey();
+
+	CreateColor("黒", -10, 0, 0, 800, 600, "black");
+	Opaque("黒", 0, 0, false);
+
+	wait 300;
+
+	Opaque("*セリフ*", 500, 0, false);
+	Opaque("画像*", 1000, 0, false);
+
+	wait 1000;
+
+ 	// BGM消え
+	//追加
+	SoundVolume( BGM0, 6000, 0);
+
+	Opaque("黒", 2000, 1000, true);
+
+
+	Delete("*");
+
+}
+
+

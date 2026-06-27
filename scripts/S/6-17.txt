@@ -1,0 +1,381 @@
+//6-17. 回想：筒井さん来訪
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "仮黒", -11, 0, 0, 800, 600, black );
+	
+	//背景：真っ白
+	CreateColor( "背景白", -10, 0, 0, 800, 600, white );
+	Opaque( "背景白", 0, 0, false );
+	Opaque( "背景白", 1000, 1000, true );
+	
+	wait 1000;
+
+
+	//変更（↓ＢＧＭ変更、音量下げ）
+	//SoundPlayEx( BGM0, "M/BGM_02.ogg", 950, 0, 1000, true );
+	SoundPlayEx( BGM0, "M/BGM_11.ogg", 950, 0, 1000, true );
+	//SoundVolume( BGM0, 6000, 950 );
+
+
+	wait 500;
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateImage( "二人", 100, 0, 140, "I06/6-17-1.bmp" );
+	Opaque( "二人", 0, 0, false );
+	
+	Opaque( "二人", 500, 1000, false );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井◇ほお", 101, 310, 50, 260, 150, "FlickerEllipse", 210, "哦……是捷豹……<BR>有点年了" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇もう", 101, 330, 450, 250, 150, "PolyRect", 40, "已是快二十年前的<BR>老了" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*ほお", 300, 0, false );
+	wait 50;
+	Opaque( "*もう", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 200;
+	
+	CreateBalloon( "筒井◇レストア", 101, 0, 0, 290, 150, "FlickerEllipse", 280, "翻新起来<BR>很辛苦？" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇ほんと", 101, 350, 0, 180, 110, "PolyRect", invalid, "可不是嘛" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇もっとも", 101, 460, 40, 330, 150, "PolyRect", 265, "不……辛苦的其不是我<BR>而是修傅" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "津名川◇新車を", 101, 330, 440, 300, 150, "PolyRect", invalid, "花的直跟新差不多了" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*レストア", 300, 0, false );
+	wait 50;
+	Opaque( "*ほんと", 300, 0, false );
+	wait 50;
+	Opaque( "*もっとも", 300, 0, false );
+	wait 50;
+	Opaque( "*新車を", 300, 0, true );
+	Delete( "*◇*" );
+	
+	CreateImage( "じゃがー", 100, 0, 140, "I06/6-17-2.bmp" );
+	Opaque( "じゃがー", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "筒井◆エンスー", 101, 30, 30, 220, 120, "FlickerEllipse", invalid, "真是个狂迷" );
+	CreateBalloon( "筒井◆昔", 101, 110, 90, 300, 150, "FlickerEllipse", invalid, "我以前也很憧憬E-Type款哦" );
+	CreateBalloon( "津名川◇スーパー", 101, 410, 30, 250, 150, "PolyRect", invalid, "那可是超代的典" );
+	CreateBalloon( "津名川◇僕は", 101, 520, 120, 260, 150, "PolyRect", invalid, "我没它起来的子" );
+	CreateBalloon( "筒井◇だろう", 101, 70, 280, 180, 110, "FlickerEllipse", invalid, "也是" );
+	CreateBalloon( "筒井◇しかし", 101, 120, 330, 250, 140, "FlickerEllipse", invalid, "不……<BR>真不" );
+	CreateBalloon( "筒井◇あまり", 101, 310, 450, 320, 160, "FlickerEllipse", invalid, "我不太……<BR>但造型真是了" );
+	Request( "*◆*", "Erase" );
+	Request( "*◇*", "Erase" );
+	Draw();
+	
+	wait 200;
+	
+	Opaque( "二人", 800, 0, false );
+	wait 400;
+	Opaque( "じゃがー", 800, 1000, false );
+	Move( "じゃがー", 14000, -445,@0, false );
+	
+	wait 600;
+	
+	Request( "*エンスー", "TapEnter" );
+	WaitEffect( "*エンスー" );
+	
+	wait 500;
+	
+	Request( "*昔", "TapEnter" );
+	WaitEffect( "*昔" );
+	
+	wait 300;
+	
+	
+	//-----
+	//WaitKey();
+	wait 300;
+	
+	Request( "*スーパー", "TapEnter" );
+	WaitEffect( "*スーパー" );
+	
+	wait 500;
+	
+	Request( "*僕は", "TapEnter" );
+	WaitEffect( "*僕は" );
+	
+	wait 600;
+	
+	Opaque( "*エンスー", 300, 0, false );
+	wait 50;
+	Opaque( "*昔", 300, 0, true );
+	Delete( "筒井◆*" );
+	
+	wait 200;
+	
+	Request( "*だろう", "TapEnter" );
+	WaitEffect( "*だろう" );
+	
+	wait 400;
+	
+	Request( "*しかし", "TapEnter" );
+	WaitEffect( "*しかし" );
+	
+	wait 600;
+	
+	Request( "*あまり", "TapEnter" );
+	WaitEffect( "*あまり" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*スーパー", 300, 0, false );
+	wait 50;
+	Opaque( "*僕は", 300, 0, false );
+	wait 50;
+	Opaque( "*だろう", 300, 0, false );
+	wait 50;
+	Opaque( "じゃがー", 400, 0, false );
+	wait 50;
+	Opaque( "*しかし", 300, 0, false );
+	wait 50;
+	Opaque( "*あまり", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "じゃがー" );
+	Delete( "二人" );
+	
+	wait 200;
+	
+	CreateBalloon( "津名川◇どうにも", 101, 290, 90, 280, 150, "PolyRect", invalid, 
+		"我是容易被老物件吸引<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇昔は", 101, 370, 190, 350, 170, "PolyRect", invalid, 
+		"以前倒不是……<BR>不知怎就喜上了古董……<BR>喜上了英国" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇年を", 101, 340, 390, 290, 120, "PolyRect", invalid, "是上了年了" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*どうにも", 300, 0, false );
+	wait 50;
+	Opaque( "*昔は", 300, 0, false );
+	wait 50;
+	Opaque( "*年を", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "筒井◇いいね", 101, 90, 100, 210, 150, "FlickerEllipse", invalid, "英国真好……" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "津名川◇本当に", 101, 360, 210, 290, 150, "PolyRect", invalid, "“真正好的西<BR> 没有必要去改”" );
+	WaitEffect( "*" );
+	
+	wait 200;
+	
+	CreateBalloon( "津名川◇考え", 101, 430, 310, 300, 150, "PolyRect", invalid, "理念……我深受震撼" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*いいね", 300, 0, false );
+	wait 50;
+	Opaque( "*本当に", 300, 0, false );
+	wait 50;
+	Opaque( "*考え", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//プリクリ
+	CreateBalloon( "津名川◇懐古", 101, 370, 40, 310, 150, "PolyRect", invalid, "并不是什旧情……<BR>也不是守的固" );
+	CreateBalloon( "津名川◇ロンドン", 101, 470, 130, 300, 160, "PolyRect", invalid, 
+		"敦我去几次……<BR>真的是座好城市" );
+	CreateBalloon( "筒井◇僕も", 101, 10, 60, 300, 150, "FlickerEllipse", invalid, "我也和妻子一起去哦" );
+	CreateBalloon( "筒井◇とても", 101, 80, 160, 250, 110, "FlickerEllipse", invalid, "真的是座好城市" );
+	CreateBalloon( "筒井◇そう", 101, 440, 370, 330, 170, "FlickerEllipse", invalid, 
+		"是……就像是将“好西无需改”<BR>一理念具象化了似的<BR>城市" );
+	Request( "*◇*", "Erase" );
+	Draw();
+	wait 100;
+	
+	CreateWindow( "ロンドン窓", 100, 175, 120, 450, 360, true );
+	CreateImage( "ロンドン窓/Image", 100, 0, -330, "I06/6-17-3.bmp" );
+	Opaque( "ロンドン窓", 0, 0, false );
+	
+	wait 300;
+	
+	Opaque( "ロンドン窓", 700, 1000, false );
+	Move( "ロンドン窓/Image", 16000, @0, 0, false );
+	
+	wait 500;
+	
+	Request( "*懐古", "TapEnter" );
+	WaitEffect( "*懐古" );
+	
+	wait 500;
+	
+	Request( "*ロンドン", "TapEnter" );
+	WaitEffect( "*ロンドン" );
+	
+	wait 300;
+	
+	
+	//-----
+	//WaitKey();
+	wait 800;
+	
+	Opaque( "*懐古", 300, 0, false );
+	wait 50;
+	Opaque( "*◇ロンドン", 300, 0, true );
+	Delete( "津名川◇*" );
+	
+	
+	wait 500;
+	
+	Request( "*僕も", "TapEnter" );
+	WaitEffect( "*僕も" );
+	
+	wait 400;
+	
+	Request( "*とても", "TapEnter" );
+	WaitEffect( "*とても" );
+	
+	wait 600;
+	
+	Request( "*そう", "TapEnter" );
+	WaitEffect( "*そう" );
+	
+	wait 300;
+	
+	
+	//-----
+	//WaitKey();
+	wait 1000;
+	
+	
+	Opaque( "*僕も", 300, 0, false );
+	wait 50;
+	Opaque( "*とても", 300, 0, false );
+	wait 50;
+	Opaque( "*そう", 300, 0, true );
+	Delete( "*◇*" );
+	
+	
+	WaitMove( "*" );
+	wait 200;
+	
+	CreateBalloon( "津名川◇ただ", 101, 400, 200, 300, 160, "PolyRect", invalid, 
+		"<TYPE interval=40>……</TYPE>不……<BR>据我所知，那个国家有<BR>一个致命的缺点" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "筒井◇ん", 101, 100, 320, 200, 140, "FlickerEllipse", invalid, "？……<BR>什缺点？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*ただ", 300, 0, false );
+	wait 50;
+	Opaque( "ロンドン窓", 300, 0, false );
+	wait 50;
+	Opaque( "*ん", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "ロンドン窓" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇紅茶", 101, 300, 100, 300, 150, "PolyRect", invalid,  "除了茶以外的食物<BR>大有改的余地" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "筒井◇はっは", 101, 240, 310, 220, 140, "FlickerEllipse", invalid, "哈哈……<BR>如此" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 6000, 400 );
+	
+	Opaque( "*紅茶", 400, 0, false );
+	wait 150;
+	Opaque( "*はっは", 400, 0, true );
+	Delete( "*◇*" );
+	
+	wait 500;
+	
+	Opaque( "背景白", 1500, 0, true );
+	
+	wait 2000;
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

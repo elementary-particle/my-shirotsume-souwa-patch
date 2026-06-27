@@ -1,0 +1,410 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+class Ready
+{
+method Main
+{
+	CreateWindow("背景⑪窓", 99, 0, 180, 800, 180, true);
+//	CreateOutlineEx("背景⑪窓枠", 99, 0, 180, 800, 180, "Vivide", "white", 2);
+	CreateImage("背景⑪窓/背景a", 100, 0, 0, "I05/5-14-11a.bmp");
+	CreateImage("背景⑪窓/背景b", 100, 0, 0, "I05/5-14-11b.bmp");
+	CreateImage("背景⑪窓/背景c", 100, 0, 0, "I05/5-14-11c.bmp");
+	CreateImage("背景⑪窓/背景d", 100, 0, 0, "I05/5-14-11d.bmp");
+	CreateImage("背景⑪窓/背景e", 100, 0, 0, "I05/5-14-11e.bmp");
+	CreateImage("背景⑪窓/背景f", 100, 0, 0, "I05/5-14-11f.bmp");
+	CreateImage("背景⑪窓/背景g", 100, 0, 0, "I05/5-14-11g.bmp");
+	CreateImage("背景⑪窓/背景h", 100, 0, 0, "I05/5-14-11h.bmp");
+	CreateImage("背景⑪窓/背景i", 100, 0, 0, "I05/5-14-11i.bmp");
+	Opaque("背景⑪窓*", 0, 0, false);
+
+}
+
+method ready01
+{
+	Opaque("背景⑪窓*", 500, 1000, false);
+	Opaque("背景⑪窓/背景b", 0, 0, false);
+	Opaque("背景⑪窓/背景c", 0, 0, false);
+	Opaque("背景⑪窓/背景d", 0, 0, false);
+	Opaque("背景⑪窓/背景e", 0, 0, false);
+	Opaque("背景⑪窓/背景f", 0, 0, false);
+	Opaque("背景⑪窓/背景g", 0, 0, false);
+	Opaque("背景⑪窓/背景h", 0, 0, false);
+	Opaque("背景⑪窓/背景i", 0, 0, false);
+	wait 300;
+	Opaque("背景⑪窓/背景b", 400, 1000, false);
+	wait 100;
+	Opaque("背景⑪窓/背景c", 200, 1000, false);
+	wait 100;
+	Opaque("背景⑪窓/背景d", 200, 1000, false);
+	wait 100;
+	Opaque("背景⑪窓/背景e", 200, 1000, false);
+	wait 100;
+	Opaque("背景⑪窓/背景f", 200, 1000, false);
+	wait 100;
+	Opaque("背景⑪窓/背景g", 200, 1000, false);
+	wait 100;
+	Opaque("背景⑪窓/背景h", 200, 1000, false);
+	wait 100;
+	Opaque("背景⑪窓/背景i", 100, 1000, true);
+
+	Delete("背景⑪窓/背景a");
+	Delete("背景⑪窓/背景b");
+	Delete("背景⑪窓/背景c");
+	Delete("背景⑪窓/背景d");
+	Delete("背景⑪窓/背景e");
+	Delete("背景⑪窓/背景f");
+	Delete("背景⑪窓/背景g");
+	Delete("背景⑪窓/背景h");
+}
+
+}
+//---------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	
+	//14.高宮研テスト準備
+	CreateColor("black", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 60 );
+
+	// 背景指定
+	CreateImage("背景", -10, 0, 0, "B/takamiya.bmp");
+	Opaque("背景", 0, 0, false);
+
+
+	//追加
+	//BGM
+	SoundPlayEx( BGM1, "M/BGM_18.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM1, 4000, 950 );
+	SoundStop( BGM0 );
+
+	CreateImage("画像◇知佳知登②", 100, 100, 0, "I05/5-14-2.png");
+	Opaque("画像◇知佳知登②", 0, 0, false);
+
+	CreateFrameEx("画像◇エレン③", 100, 40, 40, "I05/5-14-3.bmp", "Fade", gray, 8);
+	Opaque("画像◇エレン③", 0, 0, false);
+
+	wait 1000;
+	
+	Opaque("画像◇知佳知登②", 1500, 800, true);
+	wait 200;
+
+	DrawEffect("画像◇知佳知登②", 1800, "CurtainDown", 0, 1000);
+	Opaque("画像◇知佳知登②", 1500, 0, true);
+	Opaque("背景", 2000, 1000, false);
+	DrawEffect("背景", 1800, "CurtainUp", 1000, 0);
+	wait 2000;
+	
+	wait 300;
+
+	CreateBalloon("スタッフ１セリフ◇高宮主任", 110, 425, 90, 260, 125, "Potato", invalid, 
+	"高宮主任　..リフ<BR>..どうします？");
+	wait 300;
+
+	Opaque("画像◇エレン③", 500, 1000, false);
+	WaitEffect("スタッフ１セリフ◇*");
+	wait 200;
+
+	CreateBalloon("スタッフ１セリフ◇最初", 110, 455, 185, 315, 140, "Potato", invalid, 
+	"最初だけでも<BR>キャンセルしたほうが..<BR>いいんじゃないですか");
+	WaitEffect("スタッフ１セリフ◇*");
+	wait 500;
+
+
+	CreateBalloon("高宮セリフ◇様子見", 110, 160, 233, 200, 123, "Ellipse", 103, "様子見？");
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("スタッフ１セリフ◇高宮主任", 200, 0, false);
+	wait 50;
+	Opaque("スタッフ１セリフ◇最初", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇様子見", 200, 0, true);
+	Delete("*セ*");
+	Delete("画像◇知佳知登②");
+	wait 200;
+
+	CreateBalloon("スタッフ１セリフ◇ええ…", 110, 435, 140, 270, 137, "Potato", invalid, 
+	"ええ･･････<BR>....たしかに性能は<BR>..落ちますが");
+	WaitEffect("スタッフ１セリフ◇*");
+	wait 200;
+
+	CreateBalloon("スタッフ１セリフ◇充分", 110, 278, 233, 375, 160, "Potato", invalid, 
+	"十分なデータも取れてませんし....<BR>実戦では何があるかわかりません");
+	WaitEffect("スタッフ１セリフ◇*");
+	wait 600;
+
+	CreateBalloon("高宮セリフ◇……いえ", 110, 10, 337, 295, 145, "Ellipse", invalid, 
+	"<TYPE interval=45>･･････<TYPE interval=65>いえ<BR>..キャンセルしないで頂戴");
+	WaitEffect("高宮セリフ◇*");
+	wait 200;
+
+	CreateBalloon("高宮セリフ◇今", 110, 70, 440, 330, 150, "Ellipse", invalid, 
+	"今回はショーみたいなものよ....<BR>圧倒的な力を見せつけないと");
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇篤子④", 100, 500, 200, "I05/5-14-4.bmp", "Vivide", #ffffff, 2);
+	Opaque("画像◇篤子④", 0, 0, false);
+
+	wait 300;
+	Opaque("スタッフ１セリフ◇ええ…", 200, 0, false);
+	wait 50;
+	Opaque("スタッフ１セリフ◇充分", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇……いえ", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇今", 200, 0, true);
+	Delete("*セ*");
+	wait 200;
+
+	CreateBalloon("スタッフ１セリフ◇わかりました", 110, 312, 195, 253, 130, "Potato", invalid, 
+	"わかりました....<BR>念入りに　調整..<BR>かけときます");
+	WaitEffect("スタッフ１セリフ◇わかりました");
+	wait 200;
+
+	CreateBalloon("高宮セリフ◇よろしくね", 110, 120, 275, 265, 130, "Ellipse", invalid, "よろしくね....<BR>信頼してるわよ");
+	WaitEffect("高宮セリフ◇よろしくね");
+	wait 500;
+
+	CreateBalloon("篤子セリフ◇……", 110, 395, 422, 167, 90, "Ellipse", 30, "<TYPE interval=45>･･････");
+	Request("篤子セリフ◇……","Enter");
+	wait 400;
+
+	Opaque("画像◇篤子④", 500, 1000, false);
+	WaitEffect("篤子セリフ◇*");
+	wait 500;
+
+
+	WaitKey();
+
+	CreateFrameEx("画像◇背景⑤", 100, 450, 80, "I05/5-14-5.bmp", "Vivide", gray, 2);
+	Opaque("画像◇背景⑤", 0, 0, false);
+
+	CreateFrameEx("画像◇背景⑥", 100, 0, 280, "I05/5-14-6.bmp" ,"Fade", gray, 8);
+	Opaque("画像◇背景⑥", 0, 0, false);
+
+	CreateFrameEx("画像◇背景⑦", 100, 310, 430, "I05/5-14-7.bmp" ,"Fade", gray, 8);
+	Opaque("画像◇背景⑦", 0, 0, false);
+
+	wait 300;
+	Opaque("篤子セリフ◇……", 200, 0, false);
+	wait 50;
+	Opaque("スタッフ１セリフ◇わかりました", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇よろしくね", 200, 0, true);
+	Opaque("画像*", 500, 0, true);
+	Delete("画像◇知佳知登②");
+	Delete("画像◇エレン③");
+	Delete("画像◇篤子④");
+	Delete("*セ*");
+	wait 300;
+
+	Opaque("画像◇背景⑦", 500, 1000, false);
+	wait 300;
+
+	CreateBalloon("スタッフ１セリフ◇まかせと", 110, 240, 110, 285, 130, "Ice", invalid, "<TYPE interval=30>まかせといてください！");
+	Request("スタッフ１セリフ◇まかせと","BoundEnter");
+	WaitEffect("スタッフ１セリフ◇まかせと");
+	wait 200;
+
+	Opaque("画像◇背景⑤", 500, 1000, false);
+	wait 400;
+
+	CreateBalloon("スタッフ１セリフ◇おい！", 110, 90, 320, 320, 150, "Ice", invalid, 
+	"<TYPE interval=30>おい！<BR>...フルチェックかけるぞ！....<BR>準備いそげ！");
+	Request("スタッフ１セリフ◇おい！","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇背景⑥", 500, 1000, false);
+	WaitEffect("スタッフ１セリフ◇おい！");
+	wait 400;
+
+	Opaque("画像◇背景⑦", 300, 1000, true);
+
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇エレン⑧", 100, 60, 180, "I05/5-14-8.bmp", "Fade", gray, 6);
+	Opaque("画像◇エレン⑧", 0, 0, false);
+
+	CreateFrameEx("画像◇篤子⑨", 100, 380, 0, "I05/5-14-9.bmp", "Fade", gray, 6);
+	Opaque("画像◇篤子⑨", 0, 0, false);
+
+	wait 300;
+
+	Opaque("*セリフ*", 300, 0, true);
+	Delete("*セ*");
+	//区切
+	
+	CreateBalloon("高宮セリフ◇篤子", 110, 145, 135, 307, 155, "Dumpling", 250, 
+	"篤子　..例の視覚照準<BR>システムのほうは<BR>間に合わない？");
+	wait 300;
+
+	Opaque("画像◇エレン⑧", 300, 1000, false);
+	WaitEffect("高宮セリフ◇*");
+	wait 200;
+	
+	CreateBalloon("篤子セリフ◇エレンさん", 110, 490, 215, 325, 150, "Ellipse", 110, 
+	"エレンさん<BR>..いくらなんでも<BR>あれは今夜には無理です");
+	wait 300;
+
+	Opaque("画像◇篤子⑨", 300, 1000, false);
+	WaitEffect("篤子セリフ◇*");
+	wait 200;
+
+	CreateBalloon("篤子セリフ◇視点トレス", 110, 368, 330, 322, 140, "Ellipse", invalid, 
+	"視点トレスのは<BR>エクストラには<BR>追従できないですし");
+	WaitEffect("篤子セリフ◇*");
+
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("高宮セリフ◇篤子", 200, 0, false);
+	wait 50;
+	Opaque("篤子セリフ◇エレンさん", 200, 0, false);
+	wait 50;
+	Opaque("篤子セリフ◇視点トレス", 200, 0, true);
+	Delete("*セ*");
+
+	CreateBalloon("高宮セリフ◇それじゃ", 110, 80, 55, 328, 160, "Dumpling", 260, 
+	"それじゃ<BR>..今回は“爪（つめ）”を<BR>使うしかないわね･･････");
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+
+	CreateBalloon("篤子セリフ◇単純で", 110, 255, 195, 370, 158, "Ellipse", 65, 
+	"単純でいいと思います....<BR>基本能力を見せるには<BR>より効果的な気もしますし――");
+	WaitEffect("篤子セリフ◇*");
+	wait 400;
+
+	CreateBalloon("篤子セリフ◇多少原始的", 110, 395, 310, 355, 150, "Ellipse", invalid, 
+	"多少原始的なほうが..心理的にも<BR>インパクトはあると思います");
+	WaitEffect("篤子セリフ◇*");
+	wait 400;
+
+	CreateBalloon("高宮セリフ◇そうね", 110, 190, 435, 200, 105, "Dumpling", 110, "そうね");
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇エレン⑩", 100, 60, 180, "I05/5-14-10.bmp", "Fade", gray, 6);
+	Opaque("画像◇エレン⑩", 0, 0, false);
+
+	wait 300;
+	Opaque("高宮セリフ◇それじゃ", 200, 0, false);
+	wait 50;
+	Opaque("篤子セリフ◇単純で", 200, 0, false);
+	wait 50;
+	Opaque("篤子セリフ◇多少原始的", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇そうね", 200, 0, true);
+	Delete("*セ*");
+	wait 300;
+
+	Opaque("画像◇背景⑤", 200, 0, false);
+	Opaque("画像◇背景⑥", 200, 0, false);
+	Opaque("画像◇背景⑦", 200, 0, false);
+	Opaque("背景", 1000, 0, true);
+	Delete("画像◇背景⑤");
+	Delete("画像◇背景⑥");
+	Delete("画像◇背景⑦");
+	Delete("背景");
+	wait 100;
+
+	CreateBalloon("高宮セリフ◇見せれる", 110, 275, 275, 355, 165, "Dumpling", 180, 
+	"見せれるときに<BR>全部見せておきたかったけど<BR>まあこれで良かったのかもね");
+	wait 300;
+
+	Opaque("画像◇エレン⑩", 500, 1000, false);
+	WaitEffect("高宮セリフ◇*");
+	wait 600;
+
+	Delete("画像◇エレン⑧");
+	CreateBalloon("高宮セリフ◇それ", 110, 187, 415, 285, 130, "Dumpling", invalid, "それじゃ<BR>..後は待つとしますか");
+	WaitEffect("高宮セリフ◇*");
+	wait 200;
+
+	CreateBalloon("篤子セリフ◇はい", 110, 560, 405, 240, 110, "Ellipse", invalid, "はい　..エレンさん");
+	WaitEffect("篤子セリフ◇*");
+
+	wait 400;
+
+	WaitKey();
+
+	CreateClass("光", 10, 0, 0, "Ready");
+
+	CreateFrameEx("画像◇エレン⑫", 100, 180, 270, "I05/5-14-12.bmp", "Vivide", #000000, 2);
+	Opaque("画像◇エレン⑫", 0, 0, false);
+
+
+	wait 300;
+	Opaque("高宮セリフ◇見せれる", 200, 0, false);
+	wait 50;
+	Opaque("高宮セリフ◇それ", 200, 0, false);
+	wait 50;
+	Opaque("篤子セリフ◇はい", 200, 0, true);
+	Opaque("画像*", 500, 0, true);
+	Delete("画像◇篤子⑨");
+	Delete("画像◇エレン⑧");
+	Delete("画像◇エレン⑩");
+	Delete("*セ*");
+
+
+	//追加
+	SoundPlayEx( SE0, "K/インジケータ立ち上がり８.wav", 1000, 0, 1000, false );
+	//SoundPlayEx( SE1, "K/物質転送開始.wav", 1000, 0, 800, false );
+	SoundPlayEx( SE2, "K/インジケータ立ち上がりx.wav", 1000, 0, 1000, false );
+
+	//変更（↓タイミング合わせ）
+	wait 845;
+
+	Request("光","ready01");
+
+
+	//追加
+	SoundPlayEx( SE1, "K/物質転送開始.wav", 1000, 0, 1000, false );
+	wait 1500;
+
+	CreateBalloon("高宮セリフ◇見てな", 110, 180, 60, 273, 130, "Clay", invalid, "見てなさいよ<BR>..津名川<TYPE interval=40>･･････");
+	Request("高宮セリフ◇見てな","Enter");
+	wait 300;
+
+	Opaque("画像◇エレン⑫", 500, 1000, false);
+	WaitEffect("高宮セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("高宮セリフ◇今回は", 110, 312, 435, 293, 130, "Clay", invalid, "今回は..私が<BR>勝たせてもらうわ");
+ 	Request("高宮セリフ◇今回は","Enter");
+
+	//追加
+	SoundVolume( SE0, 6000, 0 );
+	SoundVolume( SE1, 4000, 0 );
+
+	WaitEffect("高宮セリフ◇*");
+
+	wait 400;
+
+	WaitKey();
+
+
+	//変更
+	SoundVolume( BGM1, 8000, 0 );
+
+
+	Opaque("光", 300, 0, false);
+	Opaque("*セリフ*", 800, 0, false);
+	Opaque("画像◇*", 800, 0, true);
+
+	wait 2000;
+	
+	Delete("*");
+}

@@ -1,0 +1,379 @@
+//6-12. 状況説明的うわさ
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	//背景：真っ黒
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+	
+	SetBaseTextInterval( 80 );//<-わざと
+	
+	wait 1000;
+
+
+	//変更（↓音量下げ）
+	SoundPlayEx( BGM0, "M/BGM_15.ogg", 950, 0, 1000, true );
+
+
+	wait 500;
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateFrameEx( "徽章", 100, center, middle, "I06/6-12-1.bmp", "Vivide", #606070, 1 );
+	Opaque( "徽章", 0, 0, false );
+	
+	Opaque( "徽章", 800, 1000, false );
+	
+	wait 1000;
+	
+	CreateBalloon( "Ａ◇もう", 101, 10, 290, 300, 150, "PolyRect", invalid, 
+		"もう30年　こんなことを<BR>やってるが<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	CreateBalloon( "Ａ◇今日", 101, 70, 390, 280, 150, "PolyRect", invalid, "今日ほどゾッとした<BR>ことはそうは無い" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*もう", 300, 0, false );
+	wait 50;
+	Opaque( "*今日", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "Ｂ◇アレ", 101, 470, 80, 200, 110, "WormEllipse", invalid, "アレか" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ｂ◇確かに", 101, 440, 250, 260, 160, "WormEllipse", invalid, 
+		"確かに..<BR>何か感じさせる<BR>ものがあったな" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ｂ◇兵器", 101, 520, 360, 270, 150, "WormEllipse", invalid, 
+		"兵器というより.<BR>何かこう<TYPE interval=40>･･････" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+	
+	Opaque( "*アレ", 300, 0, false );
+	wait 50;
+	Opaque( "*確かに", 300, 0, false );
+	wait 50;
+	Opaque( "徽章", 500, 0, false );
+	wait 50;
+	Opaque( "*兵器", 300, 0, true );
+	Delete( "*◇*" );
+	wait 150;
+	Delete( "徽章" );
+	
+	wait 350;
+	
+	CreateBalloon( "Ａ◇悪魔", 101, center, middle, 250, 150, "PolyRect", invalid, 
+		"悪魔<TYPE interval=40>･･････</TYPE>....<BR>のような？" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "*悪魔", 300, 0, true );
+	Delete( "*悪魔" );
+	
+	//プリクリ
+	CreateBalloon( "Ｂ◇いや", 101, 30, 390, 320, 150, "WormEllipse", invalid, "いや　..姿に惑わされている<BR>だけなのだろうが" );
+	CreateBalloon( "Ｂ◇よりに", 101, 180, 470, 240, 140, "WormEllipse", invalid, "よりによって<BR>あんな<TYPE interval=40>･･････" );
+	CreateBalloon( "Ｂ◇うちの", 101, 450, 410, 280, 150, "WormEllipse", invalid, "うちの娘より<BR>小さいじゃないか" );
+	Request( "*◇*", "Erase" );
+	
+	CreateFrameEx( "知佳知登", 100, 0, 170, "I06/6-12-2.bmp", "Vivide", #606070, 2 );
+//	CreateEffect( "テレビ効果", 101, 0, 170, 490, 240, "TVRaster" );
+	Opaque( "知佳知登", 0, 0, false );
+	
+	Opaque( "知佳知登", 1000, 1000, false );
+	Move( "知佳知登", 7500, 200, @0, false );
+	
+	wait 1200;
+	
+	Request( "*いや", "TapEnter" );
+	WaitEffect( "*いや" );
+	
+	wait 200;
+	
+	Request( "*よりに", "TapEnter" );
+	WaitEffect( "*よりに" );
+	
+	wait 500;
+	
+	Request( "*うちの", "TapEnter" );
+	WaitEffect( "*うちの" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*いや", 300, 0, false );
+	wait 50;
+	Opaque( "*よりに", 300, 0, false );
+	wait 50;
+	Opaque( "*うちの", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "黒" );
+	
+	wait 300;
+	
+	CreateBalloon( "Ｂ◇いくら", 101, 180, 390, 300, 160, "WormEllipse", invalid, "いくら人間離れした.<BR>その力を見せられてもな" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ｂ◇兵器と", 101, 400, 440, 320, 160, "WormEllipse", invalid, "兵器としては<BR>割り切れんものを感じるよ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-1
+	
+	Opaque( "*いくら", 300, 0, false );
+	wait 50;
+	Opaque( "知佳知登", 500, 0, false );
+	wait 50;
+	Opaque( "*兵器と", 300, 0, true );
+	wait 150;
+	Delete( "*◇*" );
+	Delete( "知佳知登" );
+	
+	wait 150;
+	
+	CreateFrameEx( "スパッド", 100, 120, 100, "I06/6-12-3.bmp", "Vivide", #606070, 2 );
+	Opaque( "スパッド", 0, 0, false );
+	
+	Opaque( "スパッド", 500, 1000, false );
+	
+	wait 300;
+	
+	CreateBalloon( "Ａ◇あの", 101, 410, 60, 300, 170, "PolyRect", invalid, 
+		"あの礼服の小僧...<BR>確かに能力はあろうが,<BR>底の見えん奴だ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ａ◇女", 101, 350, 180, 280, 170, "PolyRect", invalid, "女科学者も.紐を<BR>つけておいたほうが<BR>よさそうだな" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ａ◇今回の", 101, 410, 370, 260, 150, "PolyRect", invalid, "今回の追加予算....<BR>通すのか" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-2
+	
+	Opaque( "*あの", 300, 0, false );
+	wait 50;
+	Opaque( "スパッド", 600, 0, false );
+	wait 50;
+	Opaque( "*女", 300, 0, false );
+	wait 50;
+	Opaque( "*今回の", 300, 0, true );
+	Delete( "*◇*" );
+	wait 200;
+	Delete( "スパッド" );
+	
+	CreateFrameEx( "シルエット", 100, center, middle, "I06/6-12-4.bmp", "Vivide", #606070, 2 );
+	Opaque( "シルエット", 0, 0, false );
+	
+	wait 100;
+	
+	Opaque( "シルエット", 500, 1000, false );
+	wait 500;
+	
+	CreateBalloon( "Ｂ◇Ｂ計画", 101, 50, 380, 220, 110, "WormEllipse", invalid, "<TYPE interval=40>･･････</TYPE>Ｂ計画か" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ｂ◇あれも", 101, 130, 430, 300, 150, "WormEllipse", invalid, "あれもまた<BR>やっかいなシロモノだな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*Ｂ計画", 300, 0, false );
+	wait 50;
+	Opaque( "*あれも", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 200;
+	
+	CreateBalloon( "Ｂ◇もし", 101, 80, 360, 270, 150, "WormEllipse", invalid, "もし完成したとして...<BR>どう使うというのだ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ｂ◇我々の", 101, 170, 450, 250, 140, "WormEllipse", invalid, "我々の手に<BR>余るんじゃないのか" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ｂ◇それこそ", 101, 420, 410, 270, 150, "WormEllipse", invalid, "それこそ神にでも<BR>祈りたい気分だよ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*もし", 300, 0, false );
+	wait 50;
+	Opaque( "*我々の", 300, 0, false );
+	wait 50;
+	Opaque( "*それこそ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "Ａ◇私も", 101, 310, 0, 280, 160, "PolyRect", invalid, "私もそうは思うが..<BR>下手に安っぽい<BR>保守論を唱えれば" );
+	WaitEffect( "*" );
+	
+	wait 100;
+	
+	CreateBalloon( "Ａ◇年寄り", 101, 520, 60, 280, 150, "PolyRect", invalid, "年寄り扱いというのが<BR>軍という組織だしな" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ａ◇その点", 101, 480, 390, 300, 160, "PolyRect", invalid, "その点..「剣」ほど<BR>合っている奴も<BR>いないのかもしれん" );
+	wait 750;
+	CreateText( "Ａ◇ルビ", 102, 609, 423, 200, 100, "<FONT size=10><TYPE interval=60>スパッド" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*私も", 300, 0, false );
+	wait 50;
+	Opaque( "*年寄り", 300, 0, false );
+	wait 50;
+	Opaque( "*ルビ", 300, 0, false );
+	Opaque( "*その点", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "Ｂ◇危うい", 101, 60, 340, 200, 110, "WormEllipse", invalid, "危ういな" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ｂ◇剣は", 101, 230, 380, 280, 150, "WormEllipse", invalid, "剣は主の意のままに<BR>振るえてこそ剣だ" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ2-3
+	
+	Opaque( "*危うい", 300, 0, false );
+	wait 50;
+	Opaque( "シルエット", 500, 0, false );
+	wait 50;
+	Opaque( "*剣は", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 300;
+	
+	CreateBalloon( "Ａ◇手に", 101, 320, 170, 300, 150, "PolyRect", invalid, "手に負えんようなら<BR>別の剣で折るまでだよ" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "Ａ◇そう", 101, 400, 260, 300, 150, "PolyRect", invalid, "そうやってきたし...<BR>これからもそうする" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "Ｂ◇そうだ", 101, 180, 420, 210, 120, "WormEllipse", invalid, "<TYPE interval=40>･･････</TYPE>そうだな" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 5000, 400 );
+	
+	Opaque( "*手に", 300, 0, false );
+	wait 50;
+	Opaque( "*そう", 300, 0, false );
+	wait 50;
+	Opaque( "*そうだ", 300, 0, true );
+	Delete( "*◇*" );
+	
+	wait 2000;
+	
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

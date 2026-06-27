@@ -1,0 +1,18 @@
+{
+  "glossary": {},
+  "characters": {},
+  "style": [
+    "Translate Japanese visual novel dialogue into natural Simplified Chinese.",
+    "Preserve script tags, markup, escapes, variables, and line breaks exactly unless they are human-readable prose.",
+    "Keep recurring names, places, items, and special terms consistent with the glossary."
+  ],
+  "decisions": [],
+  "pending_suggestions": [
+    {
+      "type": "style",
+      "source": "Japanese ellipsis like ‘･･････’ or ‘...’",
+      "target": "Use Chinese ellipsis ‘……’",
+      "note": "统一使用中文省略号可以保持文本风格一致性并提高可读性。"
+    }
+  ]
+}

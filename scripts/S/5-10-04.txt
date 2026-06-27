@@ -1,0 +1,264 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+
+page Main
+{
+	// 5-10-4 ( 透花 )
+	CreateColor("back", -15, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 60 );
+
+	//透花好感度フラグ　プラス1
+	Operate( @111 += 1 );
+
+	CreateFrame("画像◇津名川①", 100, 0, 70, "I05/5-10-7.bmp");
+	Opaque("画像◇津名川①", 0, 0, false);
+
+	CreateFrame("画像◇透花②", 100, 500, 160, "I05/5-10-8t.bmp");
+	Opaque("画像◇透花②", 0, 0, false);
+
+	CreateFrame("画像◇透花⑨", 100, 500, 160, "I05/5-10-9t.bmp");
+	Opaque("画像◇透花⑨", 0, 0, false);
+
+	wait 1000;
+
+	//追加
+	SoundVolume( SE0, 8000, 0);
+	SoundPlayEx( BGM0, "M/BGM_08.ogg", 950, 0, 1000, true );
+
+
+	CreateBalloon("透花セリフ◇ご主人様…", 110, 350, 150, 213, 122, "Ellipse", invalid, "<FONT size=15>主人……");
+	wait 300;
+
+	MoveEx("画像◇透花*", 800, @0, @-25, false, "Dec2");
+	Opaque("画像◇透花②", 500, 1000, false);
+	WaitEffect("透花セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇どうした", 110, 92, 247, 262, 140, "PolyRect", 100, "透花？ 怎了……<BR>生什事了？");
+	wait 300;
+
+	Opaque("画像◇津名川①", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	CreateBalloon("透花セリフ◇いえ", 110, 243, 350, 307, 145, "Ellipse", 0, "<FONT size=15>没……那个……我想<BR>搓搓背……");
+	WaitEffect("透花セリフ◇*");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇背中を？", 110, 13, 422, 285, 138, "PolyRect", invalid, "洗背？……<BR>要我洗？");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+
+	wait 300;
+	Opaque("透花セリフ◇ご主人様…", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇どうした", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇いえ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇背中を？", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("透花セリフ◇はい", 110, 395, 335, 145, 90, "Ellipse", invalid, "<FONT size=15>是的");
+	WaitEffect("透花セリフ◇*");
+	wait 500;
+	
+	CreateBalloon("津名川セリフ◇そうか", 110, 90, 350, 280, 135, "PolyRect", invalid, "……那就……<BR>麻了");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+
+	CreateBalloon("透花セリフ◇はい！", 110, 263, 427, 200, 120, "Ellipse", 0, "<FONT size=16><TYPE interval=33>好的！");
+	Request("透花セリフ◇はい！","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇透花⑨", 300, 1000, false);
+	WaitEffect("透花セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateWindow("透花④窓", 99, 180, 180, 520, 240, true);
+	CreateOutlineEx("透花④窓枠", 99, 180, 180, 520, 240, "Fade", "white", 8);
+	CreateImage("透花④窓/透花", 100, 0,0, "I05/5-10-10t.bmp");
+	Opaque("透花④窓*", 0, 0, false);
+
+	Delete("画像◇透花②");
+
+	CreateFrame("画像◇津名川⑤", 100, 80, 0, "I05/5-10-11.bmp");
+	Opaque("画像◇津名川⑤", 0, 0, false);
+
+	CreateFrame("画像◇透花⑥", 100, 480, 180, "I05/5-10-12t.bmp");
+	Opaque("画像◇透花⑥", 0, 0, false);
+
+	CreateImage("画像◇ゴシゴシ", 100, 280, 140, "I05/5-10-54.png");
+	Opaque("画像◇ゴシゴシ", 0, 0, false);
+
+	wait 300;
+	Opaque("透花セリフ◇はい", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇そうか", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇はい！", 200, 0, true);
+	wait 50;
+	Opaque("画像◇*", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇津名川①");
+	Delete("画像◇透花⑨");
+	wait 300;
+
+	//津名川の背中をごしごし。
+
+
+	//変更
+	SoundPlayEx( SE0, "K/ごしごし.wav", 950, 0, 1000, false );
+
+
+	Move("透花④窓/透花", 2000, @-60, @0, false);
+	Opaque("透花④窓*", 500, 1000, false);
+	Opaque("画像◇ゴシゴシ", 300, 1000, false);
+	MoveEx("画像◇ゴシゴシ", 400, @10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @5, @-2, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @-10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @5, @-2, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @10, @5, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @5, @-2, true, "Dec2");
+	MoveEx("画像◇ゴシゴシ", 400, @-5, @5, false, "Dec2");
+	wait 200;
+	Opaque("画像◇ゴシゴシ", 1000, 0, false);
+	Opaque("透花④窓*", 1000, 0, true);
+
+
+	CreateBalloon("透花セリフ◇は", 110, 345, 93, 257, 156, "Dumpling", 320, "好的……洗完了……<BR>主人");
+	wait 300;
+
+	Opaque("画像◇透花⑥", 500, 1000, false);
+	WaitEffect("透花セリフ◇*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇ああ", 110, 143, 305, 240, 130, "PolyRect", 110, "……<BR>……");
+	wait 300;
+
+	Opaque("画像◇津名川⑤", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+
+	Delete("透花④窓*");
+	WaitKey();
+
+	CreateFrame("画像◇透花⑨", 100, 500, 160, "I05/5-10-9t.bmp");
+	Opaque("画像◇透花⑨", 0, 0, false);
+
+	wait 300;
+	Opaque("透花セリフ◇は", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ああ", 200, 0, true);
+	Opaque("画像◇透花⑥", 300, 0, true);
+	Delete("*セ*");
+	Delete("画像◇透花⑥");
+	wait 100;
+
+
+	CreateBalloon("透花セリフ◇あの…", 110, 400, 87, 230, 115, "Ellipse", 280, "<FONT size=15>那个……<BR>……主人");
+	wait 300;
+
+	Opaque("画像◇透花⑨", 500, 1000, false);
+	WaitEffect("透花セリフ◇*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇ん？", 110, 337, 220, 160, 95, "PolyRect", invalid, "<TYPE interval=0>？");
+	WaitEffect("津名川セリフ◇*");
+	wait 600;
+
+	CreateBalloon("透花セリフ◇え", 110, 210, 370, 237, 120, "Ellipse", invalid, "<FONT size=15>……那个……<BR>那个……");
+	WaitEffect("透花セリフ◇*");
+	wait 300;
+
+	CreateBalloon("透花セリフ◇げ", 110, 290, 440, 277, 126, "Ellipse", 45, "<FONT size=15>……精神……<BR>好……好些了？");
+	WaitEffect("透花セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("透花セリフ◇あの…", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ん？", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇え", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇げ", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("透花セリフ◇ご主人", 110, 285, 250, 290, 152, "Ellipse", 320, 
+	"<FONT size=15>主人……从昨天起……<BR>看起来就没什精神……");
+	WaitEffect("透花セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇ん…元気", 110, 70, 345, 260, 115, "PolyRect", 90, "……<BR>……已好多了");
+	WaitEffect("津名川セリフ◇ん…元気");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇心配", 110, 177, 412, 242, 120, "PolyRect", invalid, "担心了……<BR>……");
+	WaitEffect("津名川セリフ◇心配");
+	wait 800;
+
+	CreateBalloon("透花セリフ◇あ…", 110, 435, 465, 165, 90, "Ellipse", invalid, "<FONT size=15>……");
+	WaitEffect("透花セリフ◇*");
+	wait 400;
+	
+
+	WaitKey();
+
+	wait 300;
+	Opaque("透花セリフ◇ご主人", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇ん…元気", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇心配", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇あ*", 200, 0, true);
+	Opaque("画像*", 500, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	//区切
+	
+	CreateBalloon("津名川セリフ◇元気", 110, 215, 220, 277, 120, "FlickerRect", invalid, "原来是了我振作起来<BR>才做的……");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+	
+	CreateBalloon("津名川セリフ◇そうだな", 110, 120, 350, 170, 100, "FlickerRect", invalid, "也是");
+	WaitEffect("津名川セリフ◇*");
+	wait 800;
+	
+	CreateBalloon("津名川セリフ◇落ち込んで", 110, 353, 440, 270, 110, "FlickerRect", invalid, "不能……<BR>一直消下去");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+
+	//追加
+	SoundVolume( BGM0, 8000, 0);
+
+
+	wait 300;
+	Opaque("津名川セリフ◇元気", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇そうだ*", 300, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇落ち込んで", 300, 0, true);
+	Delete("*セ*");
+	wait 1000;
+
+
+	Delete("*");
+}
+	                                        

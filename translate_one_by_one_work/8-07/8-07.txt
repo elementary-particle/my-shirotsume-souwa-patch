@@ -1,0 +1,194 @@
+//8-7. エマ家出。前の新宿の家へ
+
+#base_path "../"
+
+page Main
+{
+	SetBaseTextInterval( 60 );
+
+// 背景指定
+
+	//仮背景
+	CreateImage("背景", -1, 0, 0, "B/temple.bmp");
+	CreateColorEx( "幕", 1000, 0, 0, 800, 600, "white", "Add");
+	Opaque("幕", 2000, 0, false);
+	WaitAction("*");
+
+// １段落準備
+
+	//仮ＢＧＭ
+	SoundPlayEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true );
+
+	CreateBalloon("透花セリフ◇さま", 101, 126, 34, 150, 100, "Ellipse", "invalid", 
+	"<TYPE interval=30>･･･</TYPE>さま");
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon("透花セリフ◇ご主人", 101, 185, 75, 251, 112, "Ellipse", "invalid", 
+	"<TYPE interval=30>･･････ご主人さま？</TYPE>");
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇う", 101, 465, 190, 170, 113, "PolyRect", "invalid", 
+	"う<TYPE interval=30>･･･</TYPE>,ん<TYPE interval=30>･･･</TYPE>？");
+	Request("津名川セリフ◇う", "Enter");
+	WaitAction("*");
+
+	wait 800; 
+
+	// 寝起きの津名川
+	CreateColorEx("光",10,441,238, 333, 180, white, "Add");
+	Opaque("光", 0, 0, false);
+	Opaque("光", 500, 1000, false);
+	WaitAction("*");
+	CreateImage("CG03", 0, 441, 238, "I08/8-7-3.bmp");
+	Opaque("光", 1000, 0, false);
+	WaitAction("*");
+
+	// あわてる透花
+	CreateImage("CG02", 0, 0, 126, "I08/8-7-2.bmp");
+	DrawEffect("CG02", 500, "CurtainLeft", 1000, 0);
+	Opaque("CG02", 0,0, false);
+	Opaque("CG02", 1000, 1000, false);
+	WaitAction("*");
+
+	// 寝起きの津名川2
+	CreateFrameEx("CG04", 10, 349, 267, "I08/8-7-4.bmp", "Vivide", white, 2);
+	Opaque("CG04", 0,0, false);
+	Opaque( "CG03", 1500, 0, false );
+	Opaque("CG04", 2000,1000, false);
+	CreateBalloon("津名川セリフ◇おはよう", 101, 240, 445, 280, 130, "PolyRect", "invalid", 
+	"おはよう<TYPE interval=30>･･･,</TYPE>透花<BR>,..どう<TYPE interval=30>･･･</TYPE>したんだい？");
+	Request("津名川セリフ◇おはよう", "ExpandEnter");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("透花セリフ◇さま", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇ご主人", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇う", 200, 0, false);
+	wait 100;	
+	Opaque("津名川セリフ◇おはよう", 200, 0, false);
+	wait 100;	
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+	CreateBalloon("透花セリフ◇エマが", 101, 171, 44, 194, 131, "LackEllipse", invalid, "エマがいません");
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇えっ！？", 101, 405, 140, 141, 110, "PolyRect", "invalid", 
+	"<TYPE interval=0>えっ！？");
+	Request("津名川セリフ◇えっ！？", "Enter");
+	WaitAction("*");
+
+	wait 800;
+	
+	CreateBalloon("津名川セリフ◇エマが", 101, 447, 187, 253, 126, "Rock", "invalid", 
+	"エマがいない？");
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon("透花セリフ◇置手紙", 101, 39, 287, 310, 190, "Dumpling", invalid, 
+	"置手紙に.<BR>“ちょっとだけ.<BR>　家に帰ってきます”...<BR>　　って");
+	WaitAction("*");
+
+	wait 800;
+	
+	CreateBalloon("津名川セリフ◇沈黙", 101, 362, 443, 136, 107, "Rock", "invalid", 
+	"･･････");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+	
+	// 消去
+	Opaque("透花セリフ◇エマが", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇えっ！？", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇エマが", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇置手紙", 200, 0, false);
+	wait 100;	
+	Opaque("津名川セリフ◇沈黙", 200, 0, false);
+	wait 100;	
+	WaitAction("*");
+	Delete("*セリフ*");
+
+
+	CreateBalloon("透花セリフ◇どうします", 101, 224, 52, 227, 137, "DropDumpling", 238, 
+	"どうしましょう");
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇急いで", 101, 347, 172, 280, 130, "PolyRect", "invalid", 
+	"<TYPE interval=30>･･････</TYPE>僕の責任だ,..<BR>今は何時だい？");
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon("透花セリフ◇８時", 101, 286, 239, 162, 95, "Ellipse", "invalid", 
+	"８時です");
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇始発", 101, 107, 321, 316, 156, "PolyRect", 344, 
+	"始発電車に乗ったとしたら<BR>,もう着いてる頃か<TYPE interval=30>･･･</TYPE>,<BR>,..行くのは　...僕一人でいい");
+	WaitAction("*");
+
+	wait 1000;
+	
+	CreateBalloon("透花セリフ◇はい", 101, 25, 453, 205, 110, "NoiseEllipse", "invalid", 
+	"<TYPE interval=0>はい</TYPE>　..ご主人様");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey(); //----------------------------------------------
+
+	//変更（↓フェード速度）
+	SoundVolume( BGM0, 8000, 0 );
+	
+	// 消去
+	Opaque("透花セリフ◇どうします", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇急いで", 200, 0, false);
+	wait 100;
+	Opaque("透花セリフ◇８時", 200, 0, false);
+	wait 100;
+	Opaque("津名川セリフ◇始発", 200, 0, false);
+	wait 100;	
+	Opaque("透花セリフ◇はい", 200, 0, false);
+	wait 100;	
+	WaitAction("*");
+	Delete("*セリフ*");
+
+	CreateColor("幕2",1000, 0, 0, 800, 600, black);
+//豊原さんゴメン。シーン切り替えにワイプ使うなって指定なので
+//	DrawEffect("幕2",1000, "FanCenterDouble", 1000, 0);
+//	WaitAction("*");
+	Opaque( "幕2", 0, 0, false );
+	Opaque( "幕2", 1000, 1000, true );
+
+	wait 2000;
+
+
+	//変更（↓なし）
+	SoundStop( BGM0 );
+	
+	Delete("*");
+}

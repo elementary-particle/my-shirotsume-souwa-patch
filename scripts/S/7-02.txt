@@ -1,0 +1,83 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// 2. ƒXƒpƒCŠˆ“®‚ğ‚·‚é•i“¡
+	CreateColor("back", -20, 0, 0, 800, 600, "white");
+	SetBaseTextInterval( 100 );
+
+
+	SoundPlayEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true );
+	SoundVolume( BGM0, 6000, 950 );
+
+
+	// ”wŒi
+	CreateColor("•01", -10, 0, 0, 800, 600, "black");
+	CreateColorEx("•02", 110, 0, 0, 800, 600, "white", "Sub");
+	Opaque("•*", 0, 0, false);
+	Opaque("•01", 2000, 1000, false);
+	DrawEffect("•01", 2000, "ShaveAll", 1000, 0);
+
+	CreateWindow("”wŒi‡A‘‹", 100, 0, 0, 300,600, true);
+	CreateOutlineEx("”wŒi‡A‘‹˜g", 100, 0, 0, 300, 600, "Vivide", gray, 2);
+	CreateImage("”wŒi‡A‘‹/”wŒi", 100, 0, 0, "I07/7-2-2.bmp");
+	Opaque("”wŒi‡A‘‹*", 0, 0, false);
+
+	wait 2000;
+	Opaque("•02", 0, 1000, false);
+	Opaque("•02", 4000, 0, false);
+
+	Opaque("”wŒi‡A‘‹*", 1000, 1000, false);
+
+
+	//•ÏX
+	SoundPlayEx( SE1, "K/ƒoƒCƒ“ƒ_‚ß‚­‚é.wav", 950, 0, 1000, false );
+
+
+	MoveEx("”wŒi‡A‘‹/”wŒi", 4000, @0, @-200, true, "Linear");
+
+
+	wait 300;
+
+
+	WaitKey();
+
+	CreateFrameEx("‰æ‘œ•i“¡‡B", 100, 200, 300, "I07/7-2-3.bmp", "Fade", #ffffff,2);
+	Opaque("‰æ‘œ•i“¡‡B", 0, 0, false);
+
+	CreateFrameEx("‰æ‘œ”wŒi‡C", 99, 520, -50, "I07/7-2-4.bmp", "Fade", gray,6);
+	Opaque("‰æ‘œ”wŒi‡C", 0, 0, false);
+
+	wait 300;
+
+	Opaque("”wŒi‡@‘‹*", 300, 0, false);
+
+
+	CreateBalloon("•i“¡ƒZƒŠƒt‚ ", 101, 240, 167, 245, 100, "StepEllipse", invalid, "<TYPE interval=45>cc<TYPE interval=60>—L—¹");
+	Request("•i“¡ƒZƒŠƒt‚ ","Enter");
+	wait 500;
+
+	MoveEx("‰æ‘œ•i“¡‡B", 1200, 240, @0, false, "Dec2");
+	Opaque("‰æ‘œ•i“¡‡B", 500, 1000, false);
+	WaitAction("‰æ‘œ•i“¡‡B");
+
+	Opaque("‰æ‘œ”wŒi‡C", 500, 1000, false);
+	MoveEx("‰æ‘œ”wŒi‡C", 1000, @0, 0, true, "Linear");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+
+	Opaque("*ƒZƒŠƒt*", 500, 0, false);
+	Opaque("•02", 2000, 1000, false);
+	
+	SoundVolume( BGM0, 2000, 400);
+	wait 2000;
+	SoundStop( BGM0 );
+	
+//‚VŒ‚W“úC³: DisableControl‚ğƒJƒbƒgBi¬—Ñj
+//	System( "DisableControl" );
+	Delete( "*" );
+}

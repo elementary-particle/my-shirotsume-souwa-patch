@@ -1,0 +1,90 @@
+//6-16. ガレージ
+
+#base_path "../"
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "黒", -10, 0, 0, 800, 600, black );
+	
+	//BGMなしで
+	
+//---------------------------------------------------
+//コンテ1-1
+	
+	CreateBalloon( "津名川◇あの子", 101, 0, 130, 350, 160, "PolyRect", invalid, 
+		"自从和那些孩子在一起后<BR>就没再用了<TYPE interval=40>……" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateImage( "じゃがー", 99, 0, 100, "I06/6-16-1a.bmp" );
+	CreateImageEx( "光減算", 100, 0, 100, "I06/6-16-1b.bmp", "Sub" );
+	Opaque( "じゃがー", 0, 0, false );
+
+
+	//SE: スイッチ「パチンッ」
+	SoundPlayEx( SE0, "K/タンブラースイッチ２fast.wav", 1000, 0, 1000, false );
+
+
+	Opaque( "光減算", 400, 0, false );
+	Opaque( "じゃがー", 400, 1000, true );
+	
+	wait 600;
+	
+	CreateBalloon( "津名川◇こいつ", 101, 500, 380, 270, 150, "PolyRect", invalid, 
+		"<TYPE interval=40>……</TYPE>……是双人座<BR>来着" );
+	WaitEffect( "*" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*あの子", 300, 0, false );
+	wait 100;
+	Opaque( "*こいつ", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "光減算" );
+	
+	wait 300;
+	
+	CreateBalloon( "津名川◇天気", 101, 380, 330, 270, 110, "PolyRect", invalid, "天气也看了，没" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川◇ガソリン", 101, 440, 390, 240, 140, "PolyRect", invalid, "汽油……<BR>有油" );
+	WaitEffect( "*" );
+
+
+	//変更
+	SoundPlayEx( SE0, "K/かぎ束rev.wav", 1000, 0, 1000, false );
+
+
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*天気", 300, 0, false );
+	wait 50;
+	Opaque( "*ガソリン", 300, 0, true );
+	Delete( "*◇*" );
+	
+	//SE: 車の鍵を出す音
+	//いらないのでは
+	
+	Opaque( "じゃがー", 2500, 0, true );
+	
+	wait 1500;
+	
+	Delete( "*" );
+}

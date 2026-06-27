@@ -1,0 +1,277 @@
+// 6-2.エレンのエクストラをプレゼンするスパッド
+
+#base_path "../"
+
+
+//===================================================
+class Projector_6_2
+{
+	method Main
+	{
+		CreateColorEx( "白減算", 102, 260, 220, 280, 170, white, "Sub" );
+		CreateImage( "映写機", 100, 260, 220, "I06/6-02-1a.bmp" );
+		CreateImage( "映写機光", 101, 260, 220, "I06/6-02-1b.png" );
+	}
+	
+	
+	method Show
+	{
+		Opaque( "白減算", 1000, 0, false );
+		wait 500;
+		
+		while( 1 )
+		{
+			Opaque( "映写機光", 0, 850, false );
+			wait 33;
+			Opaque( "映写機光", 0, 1000, false );
+			wait 33;
+		}
+	}
+	
+	
+	method Vanish
+	{
+		Opaque( "映写機*", 300, 0, true );
+		Delete( "映写機*" );
+		Delete( "白減算" );
+	}
+	
+}
+
+
+//===================================================
+class Audience_6_2
+{
+	method Main
+	{
+		CreateImage( "聴衆", 100, 380, 360, "I06/6-02-2a.bmp" );
+		CreateImage( "聴衆光", 101, 380, 360, "I06/6-02-2b.png" );
+		Opaque( "聴衆*", 0, 0, false );
+	}
+	
+	
+	method Show
+	{
+		Opaque( "聴衆*", 500, 1000, false );
+		wait 300;
+		
+		while( 1 )
+		{
+			Opaque( "聴衆光", 0, 820, false );
+			wait 33;
+			Opaque( "聴衆光", 0, 1000, false );
+			wait 33;
+		}
+	}
+	
+	
+	method Vanish
+	{
+		Opaque( "聴衆*", 300, 0, true );
+		Delete( "聴衆*" );
+	}
+}
+
+
+//===================================================
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	//背景真っ暗
+	CreateColor( "背景黒", -10, 0, 0, 800, 600, black );
+
+
+	//SE: プロジェクターの作動音
+	//変更
+	SoundPlayEx( SE0, "K/プロジェクタファン音LP.wav", 600,  0, 1000, true );
+	SoundVolume( SE0, 2000, 1000 );
+
+	CreateImage( "タイトル", 100, 50, 50, "I06/always.png" );
+	Opaque( "タイトル", 0, 0, false );
+	
+	wait 1000;
+	
+//---------------------------------------------------
+//コンテ1-1
+
+
+	CreateClass( "プロジェクタ", 100, 0, 0, "Projector_6_2" );
+	Draw();
+	
+	Request( "プロジェクタ", "Show" );
+	
+	Opaque( "タイトル", 300, 1000, false );
+	DrawEffect( "タイトル", 100, "LinearLeft", 1000, 0 );
+	wait 100;
+	MoveEx( "タイトル", 800, @10, @0, true, Dec2 );
+	
+	wait 500;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-2
+
+	//変更（↓音量下げ）
+	SoundPlayEx( BGM0, "M/BGM_25.ogg", 950, 0, 1000, true );
+	
+	Opaque( "タイトル", 400, 0, false );
+
+	Request( "プロジェクタ", "Vanish" );
+	wait 300;
+	Delete( "プロジェクタ" );
+	
+	//プリクリ
+	CreateBalloon( "スパッド◇核", 101, 70, 60, 380, 150, "PolyRect", invalid, 
+		"在核武……以及精制……等兵器世的当下<BR>" );
+	CreateBalloon( "スパッド◇もっとも", 101, 260, 160, 300, 150, "PolyRect", invalid, 
+		"最重要的……早已不再是……用于大模作的<BR>破坏性武器了" );
+	CreateBalloon( "スパッド◇局地", 101, 420, 300, 280, 150, "PolyRect", invalid, 
+		"而是用于局部制的……<BR>“活机的武器”" );
+	Request( "*◇*", "Erase" );
+	
+	CreateClass( "軍人", 100, 0, 0, "Audience_6_2" );
+	
+	wait 300;
+	
+	Request( "軍人", "Show" );
+	Move( "軍人", 8300, @-340, @0, false );
+	
+	wait 500;
+	
+	Request( "*核", "TapEnter" );
+	WaitEffect( "*核" );
+	
+	wait 200;
+	
+	Request( "*もっとも", "TapEnter" );
+	WaitEffect( "*もっとも" );
+	
+	wait 700;
+	
+	Request( "*局地", "TapEnter" );
+	WaitEffect( "*局地" );
+	
+	WaitMove( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+//---------------------------------------------------
+//コンテ1-3
+	
+	Opaque( "*核", 300, 0, false );
+	wait 50;
+	Opaque( "*もっとも", 300, 0, false );
+	wait 50;
+	Opaque( "*局地", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "タイトル" );
+	
+	CreateWindow( "スパッド窓", 100, 440, 0, 280, 600, true );
+	CreateImage( "スパッド窓/Image", 100, -105, 0, "I06/6-02-3.bmp" );
+	Opaque( "スパッド窓", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "スパッド◇これまで", 101, 110, 110, 300, 150, "PolyRect", invalid, 
+		"迄今止，我……在方面……一直落后一……但<TYPE interval=40>……" );
+	CreateBalloon( "スパッド◇ここに", 101, 410, 300, 300, 160, "PolyRect", invalid, 
+		"而如今，我要将<BR>力量平衡<BR>底逆" );
+	CreateBalloon( "スパッド◇いくつか", 101, 500, 410, 250, 150, "PolyRect", invalid, 
+		"并正逐取得一些成果" );
+	Request( "*◇*", "Erase" );
+	
+	wait 300;
+	
+	Opaque( "スパッド窓", 500, 1000, false );
+	Move( "スパッド窓/Image", 7800, 0, @0, false );
+	
+	wait 500;
+	
+	Request( "*これまで", "TapEnter" );
+	WaitEffect( "*これまで" );
+	
+	wait 700;
+	
+	Request( "*ここに", "TapEnter" );
+	WaitEffect( "*ここに" );
+	
+	Request( "*いくつか", "TapEnter" );
+	WaitEffect( "*いくつか" );
+	
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	Opaque( "*これまで", 300, 0, false );
+	wait 50;
+	Request( "軍人", "Vanish" );
+	Opaque( "*ここに", 300, 0, false );
+	wait 50;
+	Opaque( "*スパッド窓", 300, 0, false );
+	Opaque( "*いくつか", 300, 0, true );
+	Delete( "*◇*" );
+	Delete( "スパッド窓" );
+	Delete( "軍人" );
+	
+	CreateWindow( "スパッド窓", 100, 160, 200, 540, 220, true );
+	CreateImage( "スパッド窓/Image", 100, 0, -180, "I06/6-02-4.bmp" );
+	Opaque( "スパッド窓", 0, 0, false );
+	
+	//プリクリ
+	CreateBalloon( "スパッド◇今日は", 101, 190, 390, 230, 150, "PolyRect", invalid, "<TYPE interval=80>今天，我要向大家展示的……<BR>不再是影像，" );
+	CreateBalloon( "スパッド◇皆さん", 101, 360, 420, 330, 150, "PolyRect", invalid, 
+		"<TYPE interval=80>而是将各位召集于此……<BR>大家行况演示" );
+	Request( "*◇*", "Erase" );
+	
+	wait 300;
+	
+	Opaque( "スパッド窓", 500, 1000, false );
+	Move( "スパッド窓/Image", 6000, @0, -30, false );
+	
+	wait 1000;
+	
+	Request( "*今日は", "TapEnter" );
+	WaitEffect( "*今日は" );
+	
+	wait 500;
+	
+	Request( "*皆さん", "TapEnter" );
+	WaitEffect( "*皆さん" );
+	
+	WaitMove( "*" );
+	wait 300;
+	
+	
+	//-----
+	WaitKey();
+	
+	
+	SoundVolume( BGM0, 7000, 100 );
+	//変更
+	SoundVolume( SE0, 7000, 100 );
+
+
+
+
+	CreateColor( "白", 200, 0, 0, 800, 600, white );
+	Opaque( "白", 0, 0, false );
+	Opaque( "白", 1700, 1000, true );
+	
+	wait 2000;
+	
+	SoundStop( SE0 );
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

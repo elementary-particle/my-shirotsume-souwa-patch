@@ -1,0 +1,290 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	SetBaseTextInterval( 60 );
+	
+	CreateColor( "背", -50, 0, 0, 800, 600, "black" );
+
+	// ４－１．エレンとキリタアツコ
+
+// 背景指定
+
+	Opaque("背景", 0, 0, false);
+	Opaque("背景", 2000, 1000, false);
+
+// １段落準備
+
+	//雨
+	//追加
+	SoundPlayEx( SE0, "K/小雨.wav", 900, 0, 1000, true );
+
+	CreateWindow( "窓", 100, 0, 60, 800, 200, true );
+	CreateImageEx( "窓/Image", 98, 0, 0, "I04/4-1-1.bmp", "Add" );
+	CreateEffect("窓/雨", 101, 0, 0, 300, 200, "Rain"); 
+	CreateOutlineEx("窓枠", 0, 0, 60, 300, 200, "Vivide", white, 2);
+	
+	
+	Opaque("窓*", 0, 0, false);
+	Opaque("窓*", 500, 1000, false);
+	Move("窓*", 8000, 800, 60, false);
+
+	wait 3000;
+
+	Opaque( "窓*", 500, 0, true );
+	Delete( "窓*" );
+
+	//StopSound( BGM0 );
+	//追加
+	SoundVolume( SE0, 4000, 800 );
+
+	wait 500;
+
+	Delete("窓");
+
+	wait 300;
+
+	CreateFrame( "エレンと桐田", 100, 0, 40, "I04/4-4-1'.bmp" );
+	Opaque("エレンと桐田", 0, 0, false);
+	Opaque("エレンと桐田", 1000, 1000, false);
+
+	wait 300;
+
+	CreateBalloon("エレンセリフ◇雨ね", 101, 30, 325, 250, 130, "FlickerEllipse", 60, 
+	"雨ね<TYPE interval=30>･･････</TYPE>,<BR>もう梅雨かしら？");
+	WaitAction("*");
+
+	wait 400;
+	
+	CreateBalloon("桐田セリフ◇まだ", 101, 285, 330, 310, 140, "Ellipse", 110, 
+	"まだそんな時期でもないと<BR>思いますけど<TYPE interval=30>･･････" );
+	WaitAction("*");
+	wait 500;
+
+	CreateBalloon( "桐田セリフ◇ちょっと", 101, 405, 415, 260, 130, "Ellipse", invalid, 
+	"ちょっと　..憂鬱に<BR>なりますね" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque("*雨ね", 300, 0, false);
+	wait 50;
+	Opaque("*まだ", 300, 0, false);
+	wait 50;
+	Opaque("*ちょっと", 300, 0, true);
+	
+	CreateFrame( "エレン", 100, 60, 280, "I04/4-4-4.bmp" );
+	Opaque("エレン", 0, 0, false);
+	Opaque("エレン", 1000, 1000, false);
+	
+	CreateBalloon("エレンセリフ◇あの子達は", 101, 160, 205, 228, 117, "FlickerEllipse", 247, "あの子達は？");
+	WaitAction("*");
+
+	wait 500;
+	
+	CreateFrame("桐田", 100, 450, 186, "I04/4-4-1''.bmp");
+	Opaque("桐田", 0, 0, false);
+	Opaque("桐田", 1000, 1000, false);
+
+	
+	CreateBalloon("桐田セリフ◇ほとんど", 101,344, 344, 260, 130, "Ellipse", 65, 
+	"ほとんどダメージも<BR>残ってませんし");
+	WaitAction("*");
+	
+	wait 500;
+
+	CreateBalloon("桐田セリフ◇スリープ", 101, 470, 420, 260, 130, "Ellipse", invalid, 
+	"スリープ・モードで<BR>眠らせてますけど");
+	WaitAction("*");
+
+
+	wait 500;
+	
+	WaitKey();
+
+	wait 300;
+	
+
+	Opaque("*あの子達は", 300, 0, false);
+	wait 50;
+	Opaque("*ほとんど", 300, 0, false);
+	wait 50;
+	Opaque("*スリープ", 300, 0, true);
+
+	CreateBalloon("エレンセリフ◇もっと", 101, 215, 192, 270, 130, "FlickerEllipse", 260, 
+	"もっといい方法が<BR>あったのかしら");
+	WaitAction("*");
+	
+	wait 200;
+
+	CreateBalloon("桐田セリフ◇あったかも", 101, 475, 337, 310, 120, "Ellipse", 110, 
+	"あったかも知れませんけど" );
+	WaitAction("*");
+
+	wait 200;
+
+	CreateBalloon( "桐田セリフ２◇やっぱり", 101, 530, 413, 300, 140, "Ellipse", invalid, 
+	"やっぱりこれで<BR>良かったんだと思います" );
+	WaitAction("*");
+
+	wait 500;
+	Opaque( "*もっと", 300, 0, true );
+	
+	CreateBalloon("エレンセリフ◇何も", 101, 307, 468, 260, 120, "FlickerEllipse", invalid, "何も良くないわよ" );
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque("*あったかも", 300, 0, false);
+	wait 50;
+	Opaque( "*やっぱり", 300, 0, false );
+	wait 50;
+	Opaque("*何も", 300, 0, false);
+	
+	Opaque("エレン", 500, 0, false);
+	Opaque("桐田", 500, 0, false);
+	Opaque("エレンと桐田", 500, 0, true);
+	
+	Delete("*セ*");
+	Delete("エレンと桐田");
+	Delete( "エレン*" );
+	Delete( "桐田*" );
+
+	CreateFrame( "エレン", 100, 60, 40, "I04/4-4-4.bmp" );
+	Opaque("エレン", 0, 0, false);
+	Opaque("エレン", 500, 1000, false);
+
+	CreateBalloon( "エレンセリフ◇でも", 101, 365, 15, 150, 100, "FlickerEllipse", invalid, 
+	"<TYPE interval=30>･･････</TYPE>でも" );
+	WaitAction( "*" );
+
+	wait 500;
+
+	CreateBalloon( "エレンセリフ◇それも", 101, 400, 65, 310, 140, "FlickerEllipse", 190, 
+	"それもまた良しなのかしら,<BR>とりあえずの気は済んだし" );
+	WaitAction( "*" );
+
+	wait 400;
+
+	CreateBalloon("エレンセリフ２◇圧倒でき", 101, 300, 160, 330, 140, "FlickerEllipse", invalid, 
+	"圧倒できなかったのは<BR>やっぱりまだ..<BR>やることがあるってことよね");
+	WaitAction("*");
+
+	wait 400;
+
+	CreateFrame( "桐田", 100, 440, 300, "I04/4-4-5.bmp" );
+	Opaque("桐田", 0, 0, false);
+	Opaque("桐田", 500, 1000, false);
+
+	wait 500;
+	
+	CreateBalloon("桐田セリフ◇そうです", 101, 257, 282, 288, 117, "Ice", 325, "<FONT size=19>そうです！");
+	WaitAction( "*" );
+
+	CreateBalloon("桐田セリフ２◇そういう風", 101, 130, 380, 300, 110, "Ellipse", invalid, "そういう風に考えなきゃ");
+	WaitAction("*");
+
+	wait 800;
+
+	CreateBalloon("桐田セリフ◇そんなに", 101, 248, 445, 280, 140, "Ellipse", invalid, 
+	"そんなにボーっとは<BR>してられませんよ");
+	WaitAction("*");
+
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque( "*でも", 300, 0, false );
+	wait 50;
+	Opaque( "*それも", 300, 0, false );
+	wait 50;
+	Opaque( "*圧倒でき", 300, 0, false );
+	wait 50;
+	Opaque("*そうです", 300, 0, false );
+	wait 50;
+	Opaque( "*そういう風", 300, 0, false );
+	wait 50;
+	Opaque( "*そんなに", 300, 0, true );
+	
+	Opaque( "エレン*", 500, 0, false );
+	Opaque( "桐田", 300, 0, true );
+	
+	Delete( "エレン" );
+	Delete( "桐田" );
+	Delete( "エレンと桐田");
+
+	CreateBalloon("エレンセリフ◇でも･･････", 101, 25, 340, 280, 140, "FlickerEllipse", invalid, 
+	"<TYPE interval=30>･･････</TYPE>でも..<BR>今くらいはボーっと<BR>してましょうよ" );
+	WaitAction( "*" );
+	
+	CreateFrame( "エレンと桐田", 100, 0, 40, "I04/4-4-1.bmp" );
+	Opaque("エレンと桐田", 0, 0, false);
+	Opaque("エレンと桐田", 1000, 1000, false);
+	
+	wait 500;
+
+	CreateBalloon( "エレンセリフ２◇せめて", 101, 155, 430, 280, 140, "FlickerEllipse", invalid, 
+	"せめてこの雨が<BR>上がるまでくらいは" );
+	WaitAction("*");
+
+	wait 600;
+
+	CreateBalloon("桐田セリフ◇無言", 101, 500, 365, 200, 100, "Ellipse", 110, "<TYPE interval=30>･･････");
+	WaitAction("*");
+
+	wait 300;
+	WaitKey();
+
+	Opaque("*でも･･････", 300, 0, false );
+	wait 50;
+	Opaque( "*せめて", 300, 0, false );
+	wait 50;
+	Opaque( "*無言", 300, 0, true );
+	
+	Opaque( "エレンと桐田", 300, 0, true );
+	Delete("*セリフ*");
+
+	//PlaySound( BGM0, "K/rain03.wav" );
+	//追加
+	SoundVolume( SE0, 2000, 950 );
+
+	wait 300;
+
+	CreateWindow( "窓", 100, 40, 0, 800, 200, true );
+	CreateImageEx( "窓/Image", 98, 0, 0, "I04/4-1-1.bmp", "Add" );
+	CreateEffect("窓/雨", 101, 0, 0, 300, 200, "Rain"); 
+	CreateOutlineEx("窓枠", 0, 40, 0, 300, 200, "Vivide", white, 2);
+
+	Opaque("窓*", 0, 0, false);
+	Opaque("窓*", 500, 1000, false);
+	
+	Move("窓*", 8000, 40, 600, false);
+
+	wait 3000;
+	Opaque("窓*", 300, 0, true);
+	WaitAction("*");
+	
+	Delete("窓*");
+	
+	wait 500;	
+	//縦パン
+
+	//追加
+	SoundVolume( BGM0, 6000, 0 );
+	SoundVolume( SE0, 6000, 0 );
+	
+	wait 6000;
+	
+	SoundStop( BGM0 );
+	SoundStop( SE0 );
+
+	Delete("*");
+}

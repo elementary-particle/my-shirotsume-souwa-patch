@@ -1,0 +1,150 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+page Main
+{
+	// BGM
+	SoundContinueEx( BGM0, "M/BGM_18.ogg", 950, 0, 1000, true );
+
+	//裸でぺたぺた。
+	CreateColor("黒", -15, 0, 0, 800, 600,"black");
+
+	CreateWindow("三人窓⑧", 99, 100, 160, 620, 220, true);
+	CreateOutlineEx("三人窓枠⑧", 99, 100, 160, 620, 220, "Vivide", "white", 2);
+	CreateColor("三人窓⑧/白", 100, 0, 0, 620,220, "white");
+	Opaque("三人窓*", 0, 0, false);
+
+	CreateBalloon("エマセリフ◇緊張", 110, 462, 35, 205, 112, "Dumpling", invalid, "<TYPE interval=80>緊張するね");
+	CreateBalloon("沙友セリフ◇うん", 110, 235, 50, 235, 143, "DropEllipse", 280, "<TYPE interval=68>うん　<BR>..きんちょー<BR>する<TYPE interval=60>･･････");
+	CreateBalloon("透花セリフ◇久しぶり", 110, 127, 350, 340, 155, "Ellipse", 110, 
+	"<TYPE interval=70>久しぶりだしね,<BR>なまってたら..<BR>どうしよう･･････");
+	CreateBalloon("エマセリフ◇ね", 110, 410, 420, 130, 85, "Ellipse", invalid, "ね");
+	Request("*セ*","Erase");
+
+	wait 1000;
+
+	Opaque("三人窓*", 500, 1000, true);
+	wait 500;
+
+	CreateImage("三人窓⑧/三人⑧", 100, 0, @-100, "I05/5-4-8.bmp");
+	Opaque("三人窓⑧/三人⑧", 0, 0, false);
+	Opaque("三人窓⑧/三人⑧",1000, 1000, false);
+	Move("三人窓⑧/三人⑧", 4500, @0, @100, false);
+	wait 1500;
+
+	Request("エマセリフ◇緊張","TapEnter");
+	WaitEffect("エマセリフ◇*");
+	wait 500;
+
+	Request("沙友セリフ◇うん","TapEnter");
+	WaitEffect("沙友セリフ◇*");
+	wait 400;
+
+
+	Request("透花セリフ◇久しぶり","TapEnter");
+	WaitEffect("透花セリフ◇久しぶり");
+
+	wait 200;
+
+	Request("エマセリフ◇ね","TapEnter");
+	WaitEffect("エマセリフ◇ね");
+
+
+	wait 500;
+
+	WaitKey();
+
+	CreateFrameEx("画像◇背景⑨", 100, 630, -40, "I05/5-4-9.bmp","Vivide", white, 2);
+	Opaque("画像◇背景⑨", 0, 0, false);
+
+	CreateFrameEx("画像◇透花⑩", 100, 77, 265, "I05/5-4-10.bmp","Vivide", white, 2);
+	Opaque("画像◇透花⑩", 0, 0, false);
+
+	CreateFrameEx("画像◇沙友⑪", 100, 315, 160, "I05/5-4-11.bmp","Vivide", white, 2);
+	Opaque("画像◇沙友⑪", 0, 0, false);
+
+	CreateFrameEx("画像◇エマ⑫", 100, 503, 290, "I05/5-4-12.bmp","Vivide", white, 2);
+	Opaque("画像◇エマ⑫", 0, 0, false);
+
+	wait 300;
+
+	Opaque("エマセリフ◇緊張", 200, 0, false);
+	wait 50;
+	Opaque("沙友セリフ◇うん", 200, 0, false);
+	wait 50;
+	Opaque("透花セリフ◇久しぶり", 200, 0, false);
+	wait 50;
+	Opaque("エマセリフ◇ね", 200, 0, true);
+	Delete("*セリフ*");
+
+	//追加
+	//スピーカ。
+	SoundPlayEx( SE1, "K/タンブラースイッチ２fast.wav", 950, 0, 1000, false );
+	WaitPlay( SE1 );
+
+	CreateBalloon("スピーカセリフ◇そろそろ", 110, 405, 17, 260, 137, "VNoiseRect", 0, 
+	"<TYPE interval=70>そろそろポッドに...<BR>入ってくれるかい");
+	wait 300;
+
+	MoveEx("画像◇背景⑨", 1200, @0, 0, false, "Dec2");
+	Opaque("画像◇背景⑨", 500, 1000, false);
+	WaitEffect("スピーカセリフ◇そろそろ");
+
+	wait 800;
+	Opaque("三人窓*", 500, 0, true);
+	Opaque("スピーカセリフ◇そろそろ", 300, 0, true);
+	
+	CreateBalloon("沙友セリフ◇わぁあ～", 110, 132, 60, 265, 180, "Cloud", 312, "<TYPE interval=80><FONT size=20 face=\"MS ゴシック\">わぁあ～");
+	Request("沙友セリフ◇わぁあ～","BoundEnter");
+	wait 300;
+
+	Opaque("画像◇沙友⑪", 400, 1000, false);
+	WaitEffect("沙友セリフ◇*");
+
+	wait 400;
+	
+	CreateBalloon("エマセリフ◇よーし", 110, 405, 205, 230, 135, "Potato", 300, "<TYPE interval=70><FONT size=16 face=\"MS ゴシック\>よーし<BR>..<TYPE interval=40>やるか！");
+	wait 300;
+
+	Opaque("画像◇エマ⑫", 300, 1000, false);
+	WaitEffect("エマセリフ◇*");
+	wait 300;
+
+	CreateBalloon("透花セリフ◇うん", 110, 200, 425, 200, 95, "Ellipse", 130, "うん");
+	wait 300;
+
+	Opaque("画像◇透花⑩", 500, 1000, false);
+	WaitEffect("透花セリフ◇*");
+
+	wait 500;
+
+	WaitKey();
+
+	CreateColor("bo", 110, 0, 0, 800, 600,"black");
+	Opaque("bo", 0, 0, false);
+
+	wait 300;
+
+	Opaque("bo", 2000, 1000, false);
+	Opaque("*セリフ*", 500, 0, false);
+
+	//追加
+	//ポッドのロック音。がっちゃん。
+
+	//変更
+	SoundPlayEx( SE0, "K/pod01.wav", 1000, -1000, 1000, false );
+	wait 600;
+	SoundPlayEx( SE1, "K/pod01.wav", 1000,     0, 1000, false );
+	wait 800;
+	SoundPlayEx( SE2, "K/pod01.wav", 1000,  1000, 1000, false );
+	WaitPlay( SE2 );
+
+	wait 2000;
+	
+	//B.O.
+
+
+
+	Delete("*");
+
+
+}

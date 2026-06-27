@@ -1,0 +1,525 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	SoundContinueEx( BGM0, "M/BGM_31.ogg", 950, 0, 1000, true );
+
+	//8.津名川、品藤、荒山の会話。
+	CreateColor("black", 0, 0, 0, 800, 600, "black");
+	SetBaseTextInterval( 65 );
+
+
+	CreateWindow("背景窓①", 99, 0, 0, 800, 240, true);
+	CreateImage("背景窓①/空", 100, 0, 0, "I05/5-8-1b.bmp");
+	CreateImage("背景窓①/背景", 100, 0, 0, "I05/5-8-1a.png");
+
+
+	CreateFrame("画像◇荒山②", 100, 430, 200, "I05/5-8-2.bmp");
+	Opaque("画像◇荒山②", 0, 0, false);
+
+	CreateFrame("画像◇津名川③", 100, -20, 360, "I05/5-8-3.bmp");
+	Opaque("画像◇津名川③", 0, 0, false);
+
+
+	CreateColorEx("黒", 101, 0, 0, 800, 600, "white", "Sub");
+	wait 1000;
+
+
+	Opaque("黒", 1000, 0, true);
+	//道の上。
+
+
+	CreateBalloon("荒山セリフ◇……", 110, 312, 235, 200, 105, "Clay", 0, "<TYPE interval=45><FONT size=15>･･････");
+	wait 300;
+
+	Opaque("画像◇荒山②", 500, 1000, false);
+	WaitEffect("荒山セリフ◇……");
+	wait 800;
+
+	Opaque("画像◇津名川③", 500, 1000, true);
+
+	CreateBalloon("品藤セリフ◇来たわよ", 110, 375, 412, 255, 130, "Ellipse", 180, "<FONT size=15>来たわよ.....<BR>なにか用事なの？");
+	WaitEffect("品藤セリフ◇*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇……", 110, 90, 488, 240, 105, "FlickerRect", invalid, "<TYPE interval=45>･･････</TYPE>この男が..荒山か");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+
+	WaitKey();
+
+
+	wait 300;
+	Opaque("荒山セリフ◇……", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇来たわよ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇……", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloon("荒山セリフ◇久しぶりだ", 110, 283, 90, 387, 160, "Clay", 300, "久しぶりだな....<BR>世間話でも　と思ったんだが...<BR>そういう雰囲気でもなさそうだ");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("品藤セリフ◇忙しいの", 110, 133, 260, 240, 130, "Ellipse", 280, "<FONT size=15>忙しいのよ...<BR>私は");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	CreateBalloon("荒山セリフ◇だろうな", 110, 493, 360, 270, 142, "Clay", 75, "だろうな.....<BR>だが働きすぎは<BR>..身体に良くない");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("品藤セリフ◇……何が", 110, 348, 460, 287, 130, "Ellipse", 150, "<TYPE interval=45><FONT size=15>･･････</TYPE>何が<BR>言いたいのかしら");
+	WaitEffect("品藤セリフ◇*");
+
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("荒山セリフ◇久しぶりだ", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇忙しいの", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇だ*", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇……何が", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇そっちは", 110, 295, 100, 295, 140, "Clay", 290, 
+	"そっちは津名川宗慈だな......<BR>腕のいい遺伝子技術者だ");
+	WaitEffect("荒山セリフ◇*");
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇……有名", 110, 20, 255, 290, 140, "PolyRect", 270, 
+	"<TYPE interval=45>･･････</TYPE>有名なもんですね<BR>...僕も");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("荒山セリフ◇もう少し", 110, 350, 315, 270, 130, "Clay", 20, 
+	"もう少し自分の立場を...<BR>理解したほうがいいな");
+	WaitEffect("荒山セリフ◇もう少し");
+	wait 300;
+
+	CreateBalloon("荒山セリフ◇こんなところ", 110, 465, 405, 315, 148, "Clay", invalid, 
+	"こんなところにノコノコ<BR>出てくるようでは<BR>...先が思いやられる");
+	WaitEffect("荒山セリフ◇*");
+	wait 300;
+	
+	WaitKey();
+
+	wait 300;
+	Opaque("荒山セリフ◇そっちは", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇……有名", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇もう少し", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇こんなところ", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("津名川セリフ◇あなたは", 110, 25, 170, 250, 130, "PolyRect", invalid, "あなたは一体<BR>...なんなんです");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+
+	CreateBalloon("荒山セリフ◇…先輩だよ", 110, 310, 207, 260, 130, "Clay", 0, "･･････先輩だよ,<BR>君の");
+	WaitEffect("荒山セリフ◇*");
+	wait 600;
+
+	CreateBalloon("津名川セリフ◇どうして", 110, 190, 460, 289, 127, "PolyRect", invalid, 
+	"どうして辞めたんです.....<BR>なぜ公安に？");
+	WaitEffect("津名川セリフ◇どうして");
+	wait 400;
+
+	CreateBalloon("荒山セリフ◇知りたがり", 110, 433, 420, 283, 127, "Clay", invalid, 
+	"知りたがりやだな<BR>..津名川");
+	WaitEffect("荒山セリフ◇知りたがり");
+
+	WaitKey();
+
+	wait 300;
+	Opaque("津名川セリフ◇あなたは", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇…先輩だよ", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇どうして", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇知りたがり", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇だが", 110, 265, 115, 350, 147, "Clay", 300, 
+	"<TYPE interval=66>だが..私より先に古痕の事を...<BR>知るべきだ");
+	WaitEffect("荒山セリフ◇だが");
+	wait 400;
+	
+	CreateBalloon("荒山セリフ◇君のやって", 110, 172, 212, 300, 133, "Clay", invalid, 
+	"君のやっていることは...<BR>子供の遊びではない");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+	
+	CreateBalloon("津名川セリフ◇そんな事", 110, 162, 480, 278, 120, "PolyRect", 170, "そんな事　わかってますよ");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateFrame("画像◇荒山③", 100, 520, 0, "I05/5-8-4.bmp");
+	Opaque("画像◇荒山③", 0, 0, false);
+
+	wait 300;
+	Opaque("荒山セリフ◇だが", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇君のやって", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇そんな事", 200, 0, false);
+	Opaque("画像◇荒山②", 0, 0, true);
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇本", 110, 362, 30, 188, 117, "Ice", invalid, 
+	"<FONT size=18><TYPE interval=45>本当に？");
+	wait 200;
+
+	Opaque("画像◇荒山③", 200, 1000, false);
+	WaitEffect("荒山セリフ◇*");
+
+	CreateBalloon("荒山セリフ◇本当", 110, 425, 120, 195, 110, "Ice", invalid, 
+	"<FONT size=18><TYPE interval=45>本当に？");
+	WaitEffect("荒山セリフ◇*");
+
+	CreateBalloon("荒山セリフ◇本当に", 110, 280, 200, 330, 142, "Ice", invalid, 
+	"<TYPE interval=35>本当に分かっているのか？...<BR>津名川宗慈");
+	WaitEffect("荒山セリフ◇*");
+	wait 100;
+	
+	CreateBalloon("荒山セリフ◇本当に知って", 110, 372, 335, 210, 110, "Ice", invalid, 
+	"<TYPE interval=40>古痕を？");
+	WaitEffect("荒山セリフ◇*");
+	wait 200;
+
+	CreateBalloon("荒山セリフ◇本グ", 110, 410, 435, 267, 110, "Ice", invalid, 
+	"<TYPE interval=55>グラハム・へゼルを？");
+	WaitEffect("荒山セリフ◇*");
+	wait 300;
+
+	
+	CreateBalloon("品藤セリフ◇……", 110, 122,495, 227, 105, "Ellipse", invalid, "<TYPE interval=45>･･････");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+
+	WaitKey();
+
+	wait 300;
+	Opaque("荒山セリフ◇本*", 200, 0, false);
+	wait 50;
+	Opaque("*セリフ*", 200, 0, true);
+	Opaque("画像◇荒山③", 800, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+
+	//区切
+	CreateBalloon("津名川セリフ◇僕がやって", 110, 17, 240, 320, 155, "PolyRect", 255, 
+	"僕がやっていることは<BR>..科学の研究だ,<BR>それ以上でも以下でもない");
+	wait 300;
+
+	Opaque("画像◇荒山②", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	CreateBalloon("荒山セリフ◇原爆を作った", 110, 300, 310, 330, 150, "Clay", 43, 
+	"原爆を作った科学者達も..<BR>そんな事を言ったろうさ");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇……っ", 110, 160, 492, 200, 105, "Ice", invalid, "<TYPE interval=30>･･････</TYPE>っ");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("津名川セリフ◇僕がやって", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇原爆を作った", 200, 0, false);
+	wait 50;
+	Opaque("*セリフ*", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇科学者の", 110, 315, 95, 285, 140, "Clay", 310, 
+	"\"科学者の責任\"<BR>..というものがある");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("荒山セリフ◇俺が", 110, 170, 205, 290, 142, "Clay", invalid, 
+	"俺が古痕を抜けたのは<BR>...正義の為だ");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇正義？", 110, 450, 372, 300, 132, "PolyRect", invalid, 
+	"正義？　.....それこそ<BR>あいまいな事を言う人だ");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("荒山セリフ◇科学者の", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇俺が", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇正義？", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇目的", 110, 245, 45, 335, 145, "Clay", invalid, 
+	"目的も無く..知識欲という<BR>脳の肉欲だけで研究をして");
+	WaitEffect("荒山セリフ◇*");
+
+	CreateBalloon("荒山セリフ◇目的も無く", 110, 160, 145, 340, 142, "Clay", invalid, 
+	"それを利用されているのが<BR>...わからないのか");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("荒山セリフ◇グラハムが", 110, 440, 325, 313, 142, "Clay", invalid, 
+	"グラハムが<BR>..作ろうとしているのは..<BR>私設の軍隊だ");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("荒山セリフ◇それも最強", 110, 362, 432, 300, 140, "Clay", invalid, 
+	"それも最強のな.....<BR>どこへでも現れ<BR>..誰も敵わぬ");
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("荒山セリフ◇目的", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇目的も無く", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇グラハムが", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇それも最強", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇ヤツの選民", 110, 255, 100, 320, 153, "Clay", 300, 
+	"ヤツの選民思想と<BR>行動の行きつく先が<BR>何故見えないのだ？");
+	WaitEffect("荒山セリフ◇*");
+	wait 300;
+
+	CreateBalloon("津名川セリフ◇グラハムさん", 110, 45, 250, 290, 140, "PolyRect", 280, 
+	"グラハムさんが何を<BR>しようとしてるって言うんだ");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("荒山セリフ◇ヤツの選民", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇グラハムさん", 200, 0, true);
+	Opaque("画像◇荒山②", 500, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloon("荒山セリフ◇簡単なこと", 110, 363, 130, 210, 110, "Clay", invalid, 
+	"簡単なことさ");
+	wait 300;
+
+	Opaque("画像◇荒山③", 500, 1000, false);
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("荒山セリフ◇大昔", 110, 252, 290, 380, 153, "Clay", 45, 
+	"大昔に袂を別った神と科学を<BR>再び統一して<BR>..その盟主となることだ");
+	WaitEffect("荒山セリフ◇*");
+	wait 800;
+
+	CreateBalloon("津名川セリフ◇…", 110, 122, 482, 185, 95, "PolyRect", invalid, "<TYPE interval=45>･･････");
+	WaitEffect("津名川セリフ◇…");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("荒山セリフ◇簡単なこと", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇大昔", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇…", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	
+	CreateBalloon("荒山セリフ◇もっと簡単", 110, 285, 47, 315, 155, "Clay", 310, 
+	"もっと簡単に言えば　..<BR>救世主<TYPE interval=40>･･････</TYPE><BR>神になろうというわけさ");
+	WaitEffect("荒山セリフ◇*");
+	wait 500;
+
+	CreateBalloon("津名川セリフ◇まさか", 110, 95, 250, 200, 95, "Ice", 260, "まさか");
+	WaitEffect("津名川セリフ◇*");
+	wait 300;
+	
+	CreateBalloon("品藤セリフ◇それはあなた", 110,293, 285, 270, 135, "Ellipse",250, "それはあなたの<BR>独断よ");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("荒山セリフ◇もっと簡単", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇まさか", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇それはあなた", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇独断？", 110, 270, 62, 310, 140, "Clay", 300, 
+	"独断？.....　ではどう判断しろ<BR>というのだ");
+	WaitEffect("荒山セリフ◇*");
+	wait 200;
+
+	CreateBalloon("荒山セリフ◇君に", 110, 180, 180, 305, 140, "Clay", invalid, 
+	"君にはあの老人の真意が<BR>分かるとでも？");
+	WaitEffect("荒山セリフ◇*");
+	wait 800;
+
+	CreateBalloon("品藤セリフ◇それは…", 110, 320, 487, 215, 115, "Ellipse", 110, "それは<TYPE interval=40>･･････");
+	WaitEffect("品藤セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	wait 300;
+	Opaque("荒山セリフ◇独断？", 200, 0, false);
+	wait 50;
+	Opaque("荒山セリフ◇君に", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇それは…", 200, 0, true);
+	Opaque("画像◇荒山③", 500, 0, true);
+	Delete("*セ*");
+	Delete("画像◇荒山③");
+	wait 100;
+
+
+	CreateBalloon("荒山セリフ◇何年経", 110, 335, 105, 260, 127, "Clay",310, "何年経っても同じか");
+	wait 300;
+
+	Opaque("画像◇荒山②", 500, 1000, false);
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	CreateBalloon("津名川セリフ◇僕にどうしろ", 110, 55, 200, 260, 125, "PolyRect", 250, "僕にどうしろ<BR>っていうんだ");
+	WaitEffect("津名川セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+	CreateFrame("画像◇荒山④", 100, 563, 85, "I05/5-8-5.bmp");
+	Opaque("画像◇荒山④", 0, 0, false);
+
+	CreateFrame("画像◇津名川⑥", 100, 80, 180, "I05/5-8-6.bmp");
+	Opaque("画像◇津名川⑥", 0, 0, false);
+
+	CreateFrame("画像◇品藤⑦", 100, 293, 320, "I05/5-8-7.bmp");
+	Opaque("画像◇品藤⑦", 0, 0, false);
+
+	wait 300;
+	Opaque("荒山セリフ◇何年経", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇僕にどうしろ", 200, 0, true);
+	Opaque("画像◇荒山②", 500, 0, false);
+	Opaque("画像◇津名川③", 500, 0, true);
+	Delete("画像◇津名川③");
+	Delete("画像◇荒山②");
+	Delete("*セ*");
+	wait 100;
+
+	CreateBalloon("荒山セリフ◇研究を", 110,273, 113, 330, 163, "Clay", 0, "研究を止めろ<BR>俺も　..話してわかる相手と<BR>戦争するほど馬鹿ではない");
+	wait 300;
+
+	Opaque("画像◇荒山④", 500, 1000, false);
+	WaitEffect("荒山セリフ◇*");
+	wait 500;
+	
+	
+	CreateBalloon("津名川セリフ◇……", 110, 210, 245, 215, 110, "PolyRect", invalid, "<TYPE interval=40>･･････");
+	wait 300;
+
+	Opaque("画像◇津名川⑥", 500, 1000, false);
+	WaitEffect("津名川セリフ◇*");
+	wait 800;
+
+	CreateBalloon("品藤セリフ◇津名川君", 110, 418, 460, 225, 110, "Ellipse", invalid, "津名川君<TYPE interval=45>･･････");
+	wait 300;
+
+	Opaque("画像◇品藤⑦", 500, 1000, false);
+	WaitEffect("荒山セリフ◇*");
+	wait 300;
+	
+
+	WaitKey();
+
+	wait 300;
+	Opaque("荒山セリフ◇研究を", 200, 0, false);
+	wait 50;
+	Opaque("津名川セリフ◇……", 200, 0, false);
+	wait 50;
+	Opaque("品藤セリフ◇津名川君", 200, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+	Opaque("黒", 2000, 1000, true);
+	Delete("背景窓*");
+	Delete("画像◇荒山④");
+	Delete("画像◇津名川⑥");
+	Delete("画像◇品藤⑦");
+
+	CreateFrame("画像◇荒山⑧", 200, 460, 100, "I05/5-8-8.bmp");
+	Opaque("画像◇荒山⑧", 0, 0, false);
+
+
+	wait 500;
+	//ゴッ（車のドアが閉まる音
+	SoundPlayEx( SE0, "K/車ドア閉める.wav", 1000, 0, 1000, false );
+	wait 400;
+
+
+	CreateBalloon("荒山セリフ◇……子供", 210, 120, 330, 287, 140, "Clay", invalid, 
+	"<TYPE interval=45>･･････</TYPE>子供のような<BR>やつだ");
+	wait 300;
+
+	Opaque("画像◇荒山⑧", 500, 1000, false);
+	WaitEffect("荒山セリフ◇*");
+	wait 400;
+
+	WaitKey();
+
+
+	wait 300;
+	Opaque("*セリフ*", 300, 0, false);
+	Opaque("画像*", 1000, 0, true);
+
+	//追加
+	//BGM
+	SoundVolume( BGM0, 8000, 0);
+
+	wait 1000;
+	Delete("*");
+
+
+}
+
+

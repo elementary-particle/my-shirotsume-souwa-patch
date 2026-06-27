@@ -1,0 +1,435 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// 26. 無駄足
+	
+	SetBaseTextInterval( 60 );
+
+	//追加
+	SoundPlayEx( SE0, "K/小雨.wav", 950, 0, 1000, true );
+
+	CreateColor( "雨天", -10, 0, 0, 800, 600, #000000 );
+
+	CreateWindow( "窓", 100, 100, 0, 800, 600, true );
+	CreateImage( "窓/Image", 100, 0, 0, "I04/4-26-1.bmp");
+	CreateEffect("窓/雨", 101, 0, 0, 320, 600, "Rain");
+//	CreateOutlineEx("窓枠", 100, 100, 0, 320, 600, "Fade", white, 8);
+	Opaque("窓*", 0, 0, false);
+	wait 1000;
+
+	Opaque("窓*", 1000, 1000, false);
+
+	wait 1500;
+	
+	CreateFrame( "透花", 100, 530, 60, "I04/4-26-2.bmp" );
+	Opaque("透花", 0, 0, false);
+	Opaque("透花", 500, 1000, false);
+	
+	CreateBalloon( "透花セリフ◇残念", 101, 310, 10, 200, 110, "Ellipse", invalid, "真憾" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "透花セリフ◇古すぎ", 101, 310, 80, 250, 150, "Ellipse", 340, 
+	"因年代太久<BR>已不到了<TYPE interval=30>……" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateFrame( "津名川", 100, 540, 320, "I04/4-26-3.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+	
+	CreateBalloon( "津名川セリフ◇まあ", 101, 280, 255, 280, 140, "PolyRect", 330, 
+	"嘛……只能<BR>找人定制零件了" );
+	WaitEffect( "*" );
+	
+	wait 400;
+
+	WaitKey();
+	wait 300;
+	
+	Opaque( "*残念", 300, 0, false );
+	wait 50;
+	Opaque( "*古すぎ", 300, 0, false );
+	wait 50;
+	Opaque( "*まあ", 300, 0, true );
+	
+	Delete( "*セリフ*" );
+
+	CreateBalloon( "津名川セリフ◇ずいぶん", 101, 280, 280, 250, 140, "PolyRect", invalid, 
+	"竟那台油暖器<BR>在太老旧了" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "津名川セリフ◇しょうが", 101, 340, 370, 250, 140, "PolyRect", invalid, 
+	"也是没法的<BR>事" );
+	WaitEffect( "*" );
+	
+	wait 500;
+
+	WaitKey();
+	
+
+	//追加
+	SoundVolume( SE0, 30000, 400 );	
+	
+	Opaque( "*ずいぶん", 300, 0, false );
+	wait 50;
+	Opaque( "*しょうが", 300, 0, true );
+	
+	Opaque( "透花", 300, 0, false);
+	Opaque( "津名川", 300, 0, false);
+	Opaque( "４人", 300, 0, true);
+	Opaque( "窓*", 300, 0, true);
+	
+	
+	Delete( "*セリフ*" );
+	Delete( "透花" );
+	Delete( "津名川" );
+	Delete( "４人" );
+	Delete("窓*");
+	
+	CreateWindow( "窓", 100, 120, 0, 300, 600, true );
+	CreateImage( "窓/Image", 100, 0, 0, "I04/4-26-4.bmp");
+	CreateImage( "窓/津名川", 100, 0, -100, "I04/4-26-4a.png" );
+	CreateEffect("窓/雨", 102, 0, 0, 300, 600, "Rain");
+	CreateOutlineEx("窓枠", 100, 120, 0, 300, 600, "Fade", white, 8);
+	
+	Opaque("窓*", 0, 0, false);
+	Opaque("窓*", 500, 1000, false);
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+
+	Move( "窓/Image", 4500, @0, -30, false );
+	Move( "窓/津名川", 4500, @0, -50, false );
+	wait 1000;
+	
+	CreateBalloon( "津名川セリフ◇無駄足", 101, 380, 0, 260, 140, "PolyRect", 230, 
+	"下白一<BR>了<TYPE interval=30>……" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateFrame( "透花", 100, 460, 300, "I04/4-26-5.bmp" );
+	Opaque("透花", 0, 0, false);
+	Opaque("透花", 500, 1000, false);
+	
+	CreateBalloon( "透花セリフ◇そんな", 101, 330, 210, 300, 120, "Ellipse", 300, 
+	"没那回事哦……<BR>我……非常心" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	WaitKey();
+	wait 200;
+	
+	
+	//追加
+	SoundPlayEx( BGM0, "M/BGM_23.ogg", 800, 0, 1000, true );
+	SoundVolume( BGM0, 3000, 950 );
+	
+	Opaque( "*無駄足", 300, 0, false );
+	wait 50;
+	Opaque( "*そんな", 300, 0, false );
+	wait 50;
+	Opaque( "*私", 300, 0, true );
+	
+	Opaque( "*津名川", 300, 0, false );
+	Opaque( "窓*", 300, 0, false );
+	Opaque( "*透花", 300, 0, true );
+	Opaque( "*Image", 300, 0, true);
+	
+	Delete("窓*");
+	Delete( "津名川*" );
+	Delete( "透花*" );
+	Delete("*Image");
+	
+	CreateWindow( "沙友", 100, 400, 40, 800, 600, true );
+	CreateImage( "沙友/Image", 100, 0, -296, "I04/4-26-7.bmp");
+	CreateOutlineEx("沙友枠", 100, 400, 40, 360, 600, "Fade", white, 8);
+	
+	Opaque("沙友*", 0, 0, false);
+	Opaque("沙友*", 500, 1000, false);
+	
+	Move( "沙友/Image", 3000, @0, 0, false );
+	
+	wait 800;
+	
+	CreateBalloon( "沙友セリフ◇さゆ", 101,570, 0, 220, 120, "Ellipse", 240, "沙友～也～" );
+	WaitAction( "*" );
+
+	wait 700;
+	
+	CreateFrame( "エマ", 100, 70, 240, "I04/4-26-6.bmp" );
+	Opaque("エマ", 0, 0, false);
+	Opaque("エマ", 500, 1000, false);
+
+	CreateBalloon( "エマセリフ◇外の", 101, 90, 80, 220, 150, "Ellipse", 290, 
+	"竟好久没<BR>呼吸外面的空气了" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque( "*さゆ", 300, 0, false );
+	wait 50;
+	Opaque( "*外の", 300, 0, true );
+	
+	Opaque( "*エマ", 300, 0, false );
+	Opaque( "沙友*", 300, 0, true );
+	
+	Delete( "エマ*" );
+	Delete( "*沙友*" );
+
+	CreateFrame( "津名川", 100, 20, 80, "I04/4-26-8.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+	
+	CreateBalloon( "津名川セリフ◇うん", 101, 370, 0, 280, 140, "PolyRect", 200, 
+	"，<BR>回去后我打游" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateFrame( "沙友", 100, 800, 180, "I04/4-26-9.bmp" );
+	Opaque("沙友", 0, 0, false);
+	Opaque("沙友", 500, 1000, false);
+	MoveEx( "沙友", 600, 480, @0, true, "Dec2" );
+	
+	CreateBalloon( "沙友セリフ◇やた", 101, 280, 180, 230, 120, "Ellipse", 340, 
+	"太好<TYPE style=Spring>～" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateFrame( "エマ", 100, 140, 600, "I04/4-26-6b.bmp" );
+	Opaque("エマ", 0, 0, false);
+	Opaque("エマ", 500, 1000, false);
+	MoveEx( "エマ", 600, @0, 340, true, "Dec2" );
+	
+	CreateBalloon( "エマセリフ◇今度こそ", 101, 400, 380, 300, 120, "Ellipse", 190, 
+	"<FONT size=18>次一定要！" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	WaitKey();
+	
+	
+	Opaque( "*うん", 300, 0, false );
+	wait 50;
+	Opaque( "*やった", 300, 0, false );
+	wait 50;
+	Opaque( "*今度こそ", 300, 0, true );
+	
+	Opaque( "*沙友", 300, 0, false );
+	Opaque( "*エマ", 300, 0, true );
+	
+	Delete( "津名川セリフ*" );
+	Delete( "沙友*" );
+	Delete( "エマ*" );
+	
+	Move( "津名川", 2500, @0, 280, false );
+	
+	wait 1500;
+
+	//追加
+	SoundVolume( SE0, 6000, 0 );
+
+	CreateFrame( "雲間", 100, 360, 40, "I04/4-26-9+.bmp" );
+	Opaque( "雲間", 0, 0, false );
+	Opaque( "雲間", 1000, 1000, false );
+	
+	wait 1000;
+	
+	CreateBalloon( "エマセリフ◇あれ", 101, 170, 50, 230, 130, "Ellipse", invalid, 
+	"？<WAIT time=400><BR>好像停了" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "津名川セリフ◇ほんとだ", 101, 290, 240, 150, 110, "PolyRect", invalid, "真的" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateBalloon( "津名川セリフ◇映画", 101, 320, 300, 300, 150, "PolyRect", 190, 
+		"<TYPE interval=30>……</TYPE>要是漫画的，<BR>候通常会<BR>出彩虹" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	CreateBalloon( "津名川セリフ◇そんな", 101, 440, 410, 240, 130, "PolyRect", invalid, 
+	"可没<BR>那巧" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	WaitKey();
+	
+	
+	SoundStop( SE0 );
+	
+	Opaque( "*あれ", 300, 0, false );
+	wait 50;
+	Opaque( "*ほんとだ", 300, 0, false );
+	wait 50;
+	Opaque( "*映画", 300, 0, false );
+	wait 50;
+	Opaque( "*そんな", 300, 0, true );
+	
+	Opaque( "津名川", 300, 0, false );
+	Opaque( "雲間", 300, 0, false );
+	Opaque( "エマ", 300, 0, true );
+	
+	Delete( "津名川*" );
+	Delete( "雲間" );
+	Delete( "エマ*" );
+	Delete( "*セリフ*" );
+	
+	CreateFrame( "透花", 100, 440, 40, "I04/4-26-10.bmp" );
+	Opaque("透花", 0, 0, false);
+	Opaque("透花", 500, 1000, false);
+	
+	wait 300;
+	
+	CreateBalloon( "透花セリフ◇虹", 101, 190, 20, 280, 120, "Ellipse", 340, "彩虹是什？" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateFrame( "沙友", 100, 500, 320, "I04/4-26-11.bmp" );
+	Opaque("沙友", 0, 0, false);
+	Opaque("沙友", 500, 1000, false);
+	
+	CreateBalloon( "沙友◇にー", 101, 280, 405, 240, 120, "Ellipse", 30, "彩～虹～？" );
+	WaitEffect( "*" );
+	
+	wait 800;
+	
+	CreateFrame( "津名川", 100, 40, 140, "I04/4-26-3.bmp" );
+	Opaque("津名川", 0, 0, false);
+	Opaque("津名川", 500, 1000, false);
+	
+	CreateBalloon( "津名川セリフ◇いや", 101, 235, 170, 150, 110, "PolyRect", invalid, "没没" );
+	WaitEffect( "*" );
+	
+	CreateBalloon( "津名川セリフ◇いつか", 101, 265, 240, 280, 140, "PolyRect", invalid, 
+	"等天偶然的，<BR>到候再告" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	WaitKey();
+	
+
+	Opaque( "*虹", 300, 0, false);
+	wait 50;
+	Opaque( "*にー", 300, 0, false);
+	wait 50;
+	Opaque( "*いや", 300, 0, false);
+	wait 50;
+	Opaque( "*いつか", 300, 0, true);
+	
+	Opaque( "透花*", 300, 0, false);
+	Opaque( "沙友*", 300, 0, true);
+	
+	Delete( "透花*" );
+	Delete( "沙友*" );
+	Delete( "津名川セリフ*" );
+
+	CreateWindow( "エマ", 100, 440, 240, 320, 600, true );
+	CreateImage( "エマ/Image", 100, 0, 0, "I04/4-26-13.bmp");
+	CreateOutlineEx("エマ枠", 100, 440, 240, 320, 220, "Fade", white, 8);
+	
+	Opaque("エマ*", 0, 0, false);
+	Opaque("エマ*", 500, 1000, false);
+	
+	MoveEx("エマ/Image", 500, @-70, @0, false,"DecSin");
+	WaitAction("*");
+
+	CreateBalloon( "エマセリフ◇見に", 101, 320, 140, 320, 140, "FatStar", invalid, 
+	"<FONT size=18>好想看～！" );
+	WaitEffect( "*" );
+	
+	wait 700;
+	
+	CreateBalloon( "津名川セリフ◇見に", 101, 0, 320, 260, 140, "PolyRect", 80, 
+	"彩虹可不是去看<BR>就能看到的哦" );
+	WaitEffect( "*" );
+	
+	wait 600;
+	
+	CreateBalloon( "津名川セリフ◇だが", 101, 150, 415, 250, 140, "PolyRect", invalid, 
+	"不……<BR>有一天能看到的" );
+	WaitEffect( "*" );
+	
+	wait 500;
+	
+	WaitKey();
+	System( "DisableControl" );
+	
+	
+	Opaque( "エマセリフ*", 300, 0, false );
+	wait 50;
+	Opaque( "*見に", 300, 0, false );
+	wait 50;
+	Opaque( "*だが", 300, 0, true );
+	
+	Opaque( "津名川*", 300, 0, false );
+	Opaque( "エマ*", 300, 0, true );
+	
+	Delete( "津名川*" );
+	Delete( "エマ*" );
+
+	CreateImage( "虹", 100, 240, 0, "I04/4-26-14.bmp" );
+	CreateImage( "人", 100, 240, 340, "I04/4-26-14.png" );
+	CreateOutlineEx("虹枠", 100, 240, 0, 360, 600, "Fade", white, 6);
+	
+	Opaque("人", 0, 0, false);
+	Opaque("虹*", 0, 0, false);
+	Opaque("虹*", 500, 1000, false);
+	Opaque("人", 500, 1000, false);
+	
+	wait 1000;
+	
+	SoundVolume( BGM0, 7000, 400 );
+
+	SoundPlayEx( BGM1, "M/BGM_35.ogg", 1000, 0, 1000, false );
+	
+	Move( "虹", 7500, @0, @-250, false );
+	Move( "人", 7500, @0, 600, false );
+	wait 500;
+	
+	CreateBalloon( "エマセリフ◇ぜったい", 101, 440, 90, 250, 120, "Ellipse", invalid, "一定？" );
+	WaitEffect( "*ぜったい" );
+	
+	wait 800;
+	
+	CreateBalloon( "津名川◇絶対", 101, 100, 380, 200, 110, "PolyRect", invalid, "一定" );
+	WaitEffect( "*絶対" );
+	
+	//WaitKey();
+
+	wait 1500;
+	
+	
+	CreateColor( "黒", 200, 0, 0, 800, 600, #000000 );
+	Opaque( "黒", 0, 0, true );
+
+	Opaque( "*ぜったい", 300, 0, false );
+	Opaque( "*絶対", 300, 0, false );
+	Opaque( "黒", 1500, 1000, true );
+	Delete("人");	
+	Delete("虹");	
+	
+	wait 1000;
+	SoundStop( SE0 );
+	SoundStop( BGM0 );
+	
+	Delete( "*" );
+}

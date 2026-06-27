@@ -1,0 +1,88 @@
+#base_path "../"
+//----------------------------------------------------------------------------------------------------------------------------------------
+
+page Main
+{
+	// 26. それぞれの正義。バベルの完成の予感
+	CreateColor( "黒", -10, 0, 0, 800, 600, "black" );
+	SetBaseTextInterval( 60 );	
+
+	CreateWindow("窓", 100, 0, 200, 800,200, true);
+	CreateImage("窓/スパ", 100, 0, 0, "I07/7-26-1.bmp");
+	Opaque("窓*", 0, 0, false);
+
+
+	//変更
+	//SoundPlayEx( BGM1, "M/BGM_30.ogg", 600, 0, 1000, true );
+	//SoundVolume( BGM1, 6000, 950 );
+	SoundVolume( BGM0, 8000, 0 );
+
+
+	wait 1000;
+     	Opaque("窓*", 1000, 1000, false);
+	Move("窓/スパ", 6000, @0, @-100, false);
+	wait 1000;
+
+	CreateBalloon( "スパッドセリフ◇女という", 101, 282, 77, 270, 125, "Rock", invalid, "女人西<BR>……真是无法理解" );
+	WaitAction("*セ*");
+	
+	wait 400;
+
+	CreateBalloon( "スパッドセリフ◇お前は", 101, 235, 375, 285, 130, "Rock", invalid, "怎看，<BR>……赤目" );
+	WaitAction("*セ*");
+	
+	wait 600;
+
+	CreateBalloon( "？セリフ◇オレの", 101, 453, 435, 267, 130, "PolyRect", invalid, "我的工作……<BR>不是做判断" );
+	WaitAction("*セ*");
+	
+	wait 400;
+	
+	WaitKey();
+	
+
+	wait 400;
+
+	Opaque("*セリフ*", 500, 0, true);
+	Delete("*セ*");
+	wait 100;
+
+
+	CreateBalloon( "スパッドセリフ◇そうだな", 101, 265, 87, 220,113, "Rock", invalid, "也是" );
+	WaitAction("*セ*");
+	
+	wait 400;
+
+	CreateBalloon( "スパッドセリフ◇あと", 101, 30, 405, 295, 130, "Rock", invalid, "有周<BR>，真是个微妙的期" );
+	WaitAction("*セ*");
+	
+	wait 500;
+
+	CreateBalloon( "？セリフ◇やるなら", 101, 285, 467, 295, 122, "PolyRect", invalid, 
+	"要干的就想一口气全部解决<BR>……真想干……" );
+	WaitAction("*セ*");
+
+	wait 500;
+	
+	WaitKey();
+
+
+	//変更
+	//SoundVolume( BGM1, 8000, 0 );
+
+
+	CreateColor( "白", -10, 0, 0, 800, 600, "white" );
+	Opaque("白*", 0, 0, true);
+
+
+	wait 300;
+
+
+	Opaque("*セリフ*", 500, 0, true);
+	Opaque("*窓*", 800, 0, true);
+
+	wait 2000;
+	Opaque("白*",2000, 1000, true);
+
+	Delete( "*" );
+}
